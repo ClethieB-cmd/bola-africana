@@ -161,6 +161,15 @@ se atualiza sozinha: confira de novo nas fontes depois de cada rodada, troque `t
 `jogos` e mude `atualizado`. Antes de publicar, a soma de vitórias, empates e derrotas tem de dar o número de jogos,
 os pontos têm de ser 3 por vitória e 1 por empate, e o total de gols pró tem de ser igual ao de gols contra.
 
+### Liga dos Campeões e Copa das Confederações
+
+A API também não traz a fase de grupos da temporada 2026/27 das duas competições de clubes da CAF. Grupos, resultados
+e próximos jogos estão em `conteudo/continentais-manuais.js`, conferidos no FotMob e no Sofascore, com o país de cada
+clube (para a bandeira). As páginas `competicoes/liga-dos-campeoes-caf.html` e `competicoes/copa-das-confederacoes-caf.html`
+e os quadros de grupos das páginas Liga dos Campeões, Copa das Confederações e Tabelas usam esses dados. Depois de cada
+rodada, troque `tabela`, `resultados` e `proximos` e mude `atualizado`. Jogo com data diferente nas duas fontes fica fora
+dos próximos jogos até ser confirmado.
+
 ### Em números de cada campeonato
 
 A coluna lateral de cada campeonato mostra o último campeão, o clube com mais títulos, a última final da copa
