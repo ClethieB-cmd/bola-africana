@@ -198,7 +198,7 @@ module.exports = function (h) {
     const liga = `<p class="pb-liga">${bandeira(c.code)}<b>${esc(c.liga)}</b></p>${HI.linhasLiga(c)}${mais(u("campeonatos/" + c.slug), T("pVerLiga"))}`;
     const times = TM.lista(c);
     const a = (AUTO.ligas || {})[c.code];
-    const clubes = times.length ? `<ul class="pb-chips">${times.map((t) => `<li><a href="${t.href}">${esc(t.nome)}</a></li>`).join("")}</ul>${a && a.temporada ? `<p class="note">${esc(T("pClubesNota", { s: a.temporada }))}</p>` : ""}` : "";
+    const clubes = times.length ? `<ul class="pb-chips">${times.map((t) => `<li><a href="${t.href}">${t.escudo}${esc(t.nome)}</a></li>`).join("")}</ul>${a && a.temporada ? `<p class="note">${esc(T("pClubesNota", { s: a.temporada }))}</p>` : ""}` : "";
     const caf = [[ESP.NOMES_FUT.cl, d.cl], [ESP.NOMES_FUT.cc, d.cc]].filter(([, l]) => l.length)
       .map(([nome, l]) => `<h4>${esc(L(nome))}</h4><ul class="pb-tit">${l.map(([cl, , n, as]) => `<li><b>${n}</b> <span class="n">${esc(cl)}</span> <span>${esc(as.join(", "))}</span></li>`).join("")}</ul>`).join("");
     return blocos([
