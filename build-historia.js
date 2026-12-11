@@ -9,6 +9,7 @@ module.exports = function (h) {
 
   Object.assign(D.UI, {
     hQual: { pt: "Eliminatórias da CAN 2027: classificação", fr: "Éliminatoires de la CAN 2027 : classement", en: "AFCON 2027 qualifiers: standings", ar: "تصفيات كأس أمم أفريقيا 2027: الترتيب" },
+    hClassif: { pt: "classificada", fr: "qualifiée", en: "qualified", ar: "متأهل" },
     hQualAte: { pt: "Classificação até os jogos de {d}.", fr: "Classement après les matchs du {d}.", en: "Standings up to the games of {d}.", ar: "الترتيب حتى مباريات {d}." },
     hQualRegra: {
       pt: "Os dois primeiros de cada grupo vão à CAN. Nos grupos D, H e L estão Quênia, Uganda e Tanzânia, sedes já classificadas: ali vão à CAN a sede e o melhor colocado entre os outros três.",
@@ -107,7 +108,7 @@ module.exports = function (h) {
       <p class="note">${esc(T("hQualAte", { d: data(q.ate) }))} ${esc(T("hQualRegra"))}</p>
       <div class="qual-grid">${q.grupos.map(([g, linhas]) => { const vai = zona(linhas, q.sedes); return `<div class="qual-g"><h3 class="camp-grupo">${esc(T("group"))} ${esc(g)}</h3>
         ${tabela(`<th class="num">#</th>${th("thSelecao")}${thAbbr("thP")}${thAbbr("thW")}${thAbbr("thD")}${thAbbr("thL")}${thAbbr("thGD")}${thAbbr("thPts")}`,
-          linhas.map((r, i) => `<tr${vai.includes(r[0]) ? ' class="zona"' : ""}><td class="num">${i + 1}</td><td>${sel(r[0])}${q.sedes.includes(r[0]) ? ` <span class="host">${esc(T("hSede"))}</span>` : ""}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td><td class="num">${r[4]}</td><td class="num">${r[5] > 0 ? "+" + r[5] : r[5]}</td><td class="num"><b>${r[6]}</b></td></tr>`), "compacta")}</div>`; }).join("")}</div>
+          linhas.map((r, i) => `<tr${vai.includes(r[0]) ? ' class="zona"' : ""}><td class="num">${i + 1}</td><td>${sel(r[0])}${q.sedes.includes(r[0]) ? ` <span class="host">${esc(T("hSede"))}</span>` : (q.classificados || []).includes(r[0]) ? ` <span class="host">${esc(T("hClassif"))}</span>` : ""}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td><td class="num">${r[4]}</td><td class="num">${r[5] > 0 ? "+" + r[5] : r[5]}</td><td class="num"><b>${r[6]}</b></td></tr>`), "compacta")}</div>`; }).join("")}</div>
       ${fontes(q.fontes)}</section>`;
   }
   /* versão curta, para a página Tabelas: cada grupo com os pontos */
