@@ -68,6 +68,72 @@ module.exports = function (h) {
   const info = (c, t) => (t.id && TIMES[t.id]) || Object.values(TIMES).find((x) => x.pais === c.code && x.nome === t.nome) || {};
   const historia = (c, t, inf) => HIST[inf.id] || HIST[`${c.code}:${t.nome}`] || null;
 
+  /* ---------- escudos ----------
+     O escudo vem da linha da classificação (API-Football). Quando a linha não tem, o time é procurado pelo nome entre
+     os clubes do mesmo país que a API conhece: classificações da API, dados dos times e a lista de clubes de cada país
+     que o robô guarda (AUTO.escudos). Nomes que não batem sozinhos ficam em conteudo/escudos.js. Sem escudo, entra um
+     círculo com as iniciais do time. */
+  let APELIDO = {};
+  try { APELIDO = require("./conteudo/escudos.js"); } catch (e) { /* sem apelidos */ }
+  const logoId = (id) => `https://media.api-sports.io/football/teams/${id}.png`;
+  const PREF = new Set(["fc", "as", "us", "cs", "sc", "ac", "es", "cr", "rs", "tp", "af", "sm", "co", "ofc", "afc", "cf", "cd", "ca", "js", "jsk", "club", "clube", "de", "du", "la", "le", "les", "des", "d", "l", "the", "of", "and", "et", "sporting", "sports", "sport", "football", "futebol", "athletic", "fk"]);
+  const fichas = (s) => plano(s).split(/[^a-z0-9]+/).filter((w) => w && !PREF.has(w));
+  const compacto = (s) => plano(s).replace(/[^a-z0-9]/g, "");
+  const candCache = {};
+  function candidatos(code) {
+    if (candCache[code]) return candCache[code];
+    const out = new Map();
+    const pos = (id, nome, logo) => { if (id && nome && !out.has(`${id}|${nome}`)) out.set(`${id}|${nome}`, { id, nome, logo: logo || logoId(id) }); };
+    for (const fonte of [AUTO.ligasApi || {}, AUTO.ligas || {}]) {
+      for (const g of ((fonte[code] || {}).tabela) || []) for (const r of g.linhas) pos(r[8], r[1], r[9]);
+    }
+    for (const t of Object.values(TIMES)) if (t.pais === code) pos(t.id, t.nome, t.logo);
+    for (const [id, nome] of ((AUTO.escudos || {})[code] || {}).lista || []) pos(id, nome);
+    return (candCache[code] = [...out.values()]);
+  }
+  const achados = {};
+  function acharLogo(code, nome) {
+    const k = `${code}:${nome}`;
+    if (k in achados) return achados[k];
+    let res = null;
+    const ap = APELIDO[k];
+    const cands = candidatos(code);
+    if (ap === null) res = null;
+    else if (typeof ap === "number") res = logoId(ap);
+    else {
+      const alvo = ap || nome;
+      const ids = (l) => [...new Set(l.map((x) => x.id))];
+      const exato = cands.filter((x) => compacto(x.nome) === compacto(alvo));
+      if (ids(exato).length === 1) res = exato[0].logo;
+      else if (!exato.length) {
+        const q = fichas(alvo);
+        const sub = (a, b) => a.length && a.every((w) => b.includes(w));
+        /* todas as palavras do nome procurado precisam estar no nome da API (o contrário acharia "Aigle Royal" para dois times diferentes) */
+        const parecidos = q.length ? cands.filter((x) => sub(q, fichas(x.nome))) : [];
+        if (ids(parecidos).length === 1) res = parecidos[0].logo;
+      }
+    }
+    return (achados[k] = res);
+  }
+  /* logo de um time: o da linha da tabela ou o achado pelo nome */
+  const logoDe = (code, nome, logo) => logo || (code ? acharLogo(code, nome) : null);
+  function iniciais(nome) {
+    const w = String(nome).normalize("NFC").split(/[\s\-–'’.]+/).filter(Boolean);
+    const sig = w.filter((x) => !PREF.has(plano(x)) && /\p{L}|\d/u.test(x));
+    const base = sig.length ? sig : w;
+    const ini = (base.length > 1 ? base[0][0] + base[1][0] : base[0] ? base[0].slice(0, 2) : "?");
+    return ini.toLocaleUpperCase("fr");
+  }
+  const CORES = ["#1f6f5c", "#8a3b12", "#24537a", "#6b2c6f", "#7a6a12", "#2f5d1e", "#7a1f2b", "#3d4b8a", "#0f6470", "#5a4630"];
+  function cor(nome) { let h = 0; for (const ch of String(nome)) h = (h * 31 + ch.codePointAt(0)) >>> 0; return CORES[h % CORES.length]; }
+  function escudo(code, nome, logo, tam = 20) {
+    const src = logoDe(code, nome, logo);
+    if (src) return `<img class="escudo-mini" src="${esc(src)}" alt="" width="${tam}" height="${tam}" loading="lazy" decoding="async">`;
+    return `<span class="escudo-mini ini" style="background:${cor(nome)}" aria-hidden="true">${esc(iniciais(nome))}</span>`;
+  }
+  /* escudo e nome (com link para a página do time, quando ela existe) */
+  const timeHtml = (c, nome, logo) => `<span class="clube">${escudo(c.code, nome, logo)}${link(c, nome)}</span>`;
+
   function jogosDe(a, nome) {
     const lista = a.jogos ? a.jogos.map(([d, c, f, gc, gf]) => ({ d, c, f, gc, gf })) : (a.resultados || []);
     return lista.filter((g) => g.c === nome || g.f === nome);
@@ -89,7 +155,7 @@ module.exports = function (h) {
         res = meu > deles ? `<b class="res v">${V}</b>` : meu < deles ? `<b class="res d">${Dr}</b>` : `<b class="res e">${E}</b>`;
       }
       return `<div class="fx ${feitos ? "done" : ""}">
-        <span class="teams">${res}${link(c, g.c)} × ${link(c, g.f)}</span>
+        <span class="teams">${res}${timeHtml(c, g.c)} × ${timeHtml(c, g.f)}</span>
         <span class="when">${feitos ? esc(`${g.gc ?? ""}–${g.gf ?? ""}`) : timeTag(g.d, "time", fmtTime(g.d))}</span>
         <span class="comp">${timeTag(g.d, "day", fmtDay(g.d))}</span></div>`;
     }).join("");
@@ -111,7 +177,7 @@ module.exports = function (h) {
     const hist = historia(c, t, inf);
     const jogos = jogosDe(a, t.nome);
     const prox = (a.proximos || []).filter((g) => g.c === t.nome || g.f === t.nome);
-    const logo = t.logo || inf.logo;
+    const logo = t.logo || inf.logo || acharLogo(c.code, t.nome);
     const quando = a.atualizado ? fmt({ day: "numeric", month: "long", year: "numeric" }).format(new Date(a.atualizado)) : "";
     const caixa = (rot, val, extra) => `<div class="stat"><span class="v">${esc(val)}</span><span class="k">${esc(rot)}${extra ? ` <small>${esc(extra)}</small>` : ""}</span></div>`;
     const dados = [
@@ -161,6 +227,6 @@ module.exports = function (h) {
 
   const total = () => CAMP.reduce((n, c) => n + timesDe(c).length, 0);
   /* os times de um campeonato com página própria, para a página do país (build-paises.js) */
-  const lista = (c) => timesDe(c).map((t) => ({ nome: t.nome, href: u(idPagina(c, t.nome)), logo: t.logo }));
-  return { link, emitir, total, lista };
+  const lista = (c) => timesDe(c).map((t) => ({ nome: t.nome, href: u(idPagina(c, t.nome)), logo: t.logo, escudo: escudo(c.code, t.nome, t.logo) }));
+  return { link, emitir, total, lista, escudo, timeHtml, acharLogo };
 };
