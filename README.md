@@ -30,7 +30,7 @@ o que ajuda o Google a encontrar o site e é o que o AdSense espera.
 | `build-extras.js` | Central de jogos, menu e página de Países, Especiais, assinatura e botões de compartilhar, dados para o Google (JSON-LD) e RSS. |
 | `assets/og.png.b64` | Imagem que aparece quando alguém compartilha o site (WhatsApp, Facebook, X), guardada como texto; o build cria o `og.png`. |
 | `conteudo/ligas-historia.js` | Último campeão, maior campeão, copa, artilheiro e melhor jogador de cada campeonato, com as fontes. |
-| `conteudo/ligas-manuais.js` | Tabelas preenchidas à mão: a temporada 2026/27 de Marrocos, Egito, África do Sul, Camarões, Costa do Marfim e RD Congo, e o campeonato do Congo, que a API não cobre. |
+| `conteudo/ligas-manuais.js` | Tabelas preenchidas à mão: a temporada em curso de 22 ligas (2026/27 na maioria), as últimas temporadas encerradas de Gâmbia e Moçambique e o campeonato do Congo, que a API não cobre. |
 | `assets/` | Visual (`style.css`) e pequenos ajustes no navegador (`site.js`). |
 | `build.js` | Gera as páginas do site na pasta `_site/`. |
 | `.github/workflows/publicar.yml` | Faz o GitHub gerar e publicar o site sozinho a cada alteração. |
@@ -143,7 +143,7 @@ FECOFOOT, com a fonte e o dia da conferência. Para atualizar, troque as linhas 
 Se um dia a API passar a ter o campeonato, os dados dela entram no lugar sozinhos.
 
 O plano gratuito da API-Football vai só até a temporada 2024, então ela mostra a temporada 2024/25 já encerrada. Para
-seis ligas, a temporada 2026/27 em curso está no mesmo arquivo, marcada com `atual: true` e `ano: 2026`, e entra no
+as ligas da tabela abaixo, a temporada em curso (ou a última encerrada, quando é mais nova que a da API) está no mesmo arquivo, marcada com `atual: true` e `ano` (o ano em que a temporada começou), e entra no
 lugar da API enquanto a API não chegar a essa temporada:
 
 | Liga | Fontes |
@@ -154,6 +154,9 @@ lugar da API enquanto a API não chegar a essa temporada:
 | Camarões, Elite One | Flashscore (tabela e placares) e Sofascore (datas e próximos jogos) |
 | Costa do Marfim, Ligue 1 | Flashscore e Sofascore, iguais |
 | RD Congo, Linafoot Ligue 1 | Sofascore (o Flashscore ainda não tinha um jogo de 05/11) |
+| Argélia, Chade, Gabão, Quênia, Lesoto, Ruanda, Senegal, Seicheles, Gana e Tunísia | Sofascore e Flashscore, iguais (em Gana e na Tunísia, um jogo listado pelo Sofascore e não contado nas tabelas ficou de fora) |
+| Gâmbia 2025/26 e Moçambique 2026 | Sofascore e Flashscore, iguais; temporadas já encerradas, mostradas como classificação final |
+| Uganda, Etiópia, Tanzânia, Botsuana, Libéria e Mali | Tabela igual no Sofascore e no Flashscore; a lista de jogos do Sofascore está incompleta, então entram só os últimos resultados e os próximos jogos, sem `jogos` |
 
 Cada liga traz a classificação, os últimos resultados, os próximos jogos e todos os jogos da temporada (que alimentam a
 página de cada time). Os jogos de "próximos" com data passada somem sozinhos na publicação seguinte, mas a tabela não
@@ -225,7 +228,12 @@ Cada time das tabelas dos campeonatos nacionais tem uma página própria (clique
 - O robô busca os dados do clube e o elenco aos poucos, com a cota que sobra do dia. Leva alguns dias para todos os times.
 - A API não traz a história dos clubes. Para um clube ganhar história, escreva em `conteudo/times.js` (o arquivo explica como).
 - A página do time só entra no Google quando tem elenco, dados do clube ou história.
-- Os escudos vêm da API-Sports e pertencem aos clubes.
+- Os escudos vêm da API-Sports e pertencem aos clubes. Aparecem ao lado do nome do time nas tabelas, nos jogos, na
+  lista de clubes da página do país e nos grupos da Liga dos Campeões e da Copa das Confederações.
+- Quando a linha da tabela não traz o escudo (tabelas feitas à mão), o build procura o time pelo nome entre os clubes do
+  mesmo país que a API conhece. Para isso o robô guarda, uma vez a cada 60 dias, a lista de clubes de cada país
+  (`escudos` em `conteudo/ligas-auto.json`, até 8 países por dia). Nomes que não batem sozinhos vão em
+  `conteudo/escudos.js`. Sem escudo, aparece um círculo com as iniciais do time.
 
 ## Abas Masculino e Feminino e "Em números" de cada esporte
 
