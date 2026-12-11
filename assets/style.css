@@ -798,6 +798,7 @@ table.compacta tr.eu td { background: rgba(224, 161, 27, .16); font-weight: 700;
 .escudo-mini.ini img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .escudo-mini.ini.ok { background: none !important; color: transparent; }
 .cj .escudo-mini { width: 16px; height: 16px; margin: 0; font-size: 6.5px; }
+.artilharia .escudo-mini { vertical-align: middle; margin-inline-end: 6px; }
 .central.liga .central-tit span { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fx .teams .clube { gap: 5px; }
 .fx .teams .escudo-mini { width: 18px; height: 18px; }
