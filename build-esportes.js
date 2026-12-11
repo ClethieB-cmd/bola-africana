@@ -10,6 +10,18 @@ module.exports = function (h) {
   const ESPORTES = require("./conteudo/esportes.js");
   const ler = (f) => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "conteudo", f), "utf8")); } catch (e) { return {}; } };
   const FUT = ler("ligas-auto.json").continentais || {};
+  /* Liga dos Campeões e Copa das Confederações da temporada em curso, preenchidas à mão (conteudo/continentais-manuais.js):
+     entram quando a API não tem a competição ou só tem uma temporada mais antiga */
+  {
+    const hoje = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
+    let MAN = {};
+    try { MAN = require("./conteudo/continentais-manuais.js"); } catch (e) { /* sem dados manuais */ }
+    for (const [k, v] of Object.entries(MAN)) {
+      const api = FUT[k];
+      if (api && !(v.atual && (!api.ano || api.ano < v.ano))) continue;
+      FUT[k] = { ...v, proximos: (v.proximos || []).filter((g) => String(g.d).slice(0, 10) >= hoje) };
+    }
+  }
   const AUTO = ler("esportes-auto.json");
 
   Object.assign(D.UI, {
@@ -55,8 +67,11 @@ module.exports = function (h) {
   [["ivorycoast", "CIV"], ["congodr", "COD"], ["drcongo", "COD"], ["capeverdeislands", "CPV"], ["swaziland", "SWZ"],
    ["saotomeandprincipe", "STP"], ["thegambia", "GAM"], ["centralafricanrep", "CTA"], ["equatorialguinea", "EQG"]]
     .forEach(([n, code]) => SELECAO.set(n, CAMP.find((c) => c.code === code)));
+  /* país de cada clube das competições preenchidas à mão, para a bandeira */
+  const CLUBE = new Map();
+  for (const c of Object.values(FUT)) for (const [nome, code] of Object.entries(c.paises || {})) CLUBE.set(plano(nome), code);
   const time = (n) => { const c = SELECAO.get(plano(n)); return c ? L(c.nome) : n; };
-  const flag = (n) => { const c = SELECAO.get(plano(n)); return c && bandeira ? bandeira(c.code) : ""; };
+  const flag = (n) => { const c = SELECAO.get(plano(n)); if (c && bandeira) return bandeira(c.code); const k = CLUBE.get(plano(n)); return k && bandeira ? bandeira(k) : ""; };
   const grupoNome = (g) => { const m = String(g).match(/^group\s+(.+)$/i); return m ? `${T("group")} ${m[1]}` : g; };
 
   /* tabela completa, com colunas que se ajustam ao esporte */
@@ -90,7 +105,7 @@ module.exports = function (h) {
       ${ad("meio")}
       ${c.resultados && c.resultados.length ? `<section class="section ${cat}">${sectionHead(T("resultsT"))}<div class="panel">${jogosHtml(c.resultados, true)}</div></section>` : ""}
       ${c.proximos && c.proximos.length ? `<section class="section ${cat}">${sectionHead(T("nextT"))}${tzHint()}<div class="panel">${jogosHtml(c.proximos, false)}</div></section>` : ""}
-      <p class="note">${esc(T(fonteKey, { d: quando }))}</p>`;
+      <p class="note">${c.manual && (c.fontes || c.fonte) ? `${esc(T((c.fontes || [c.fonte]).length > 1 ? "campManualN" : "campManual", { d: quando }))} ${(c.fontes || [c.fonte]).map(([nome, href]) => `<a href="${esc(href)}">${esc(nome)}</a>`).join(", ")}` : esc(T(fonteKey, { d: quando }))}</p>`;
   }
 
   /* ---------- futebol: competições continentais ---------- */
