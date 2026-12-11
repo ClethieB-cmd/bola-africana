@@ -703,59 +703,76 @@ module.exports = {
       {"d": "2026-12-14T14:00:00Z", "c": "New Jak", "f": "Maniema Union", "gc": null, "gf": null} ]
   },
 
-  /* Congo (Brazzaville). Classificação e resultados copiados da página da FECOFOOT (Saison sportive 2023 - 2024),
-     conferidos em 13/11/2026: 14 clubes, 26 jogos cada, 182 jogos, gols pró = gols contra = 352.
-     Nomes na página da federação -> nome usado aqui:
-       Léopards -> AC Léopards; As Otôho -> AS Otôho; Inter / Inter club -> Inter Club; Jst -> JS Talangaï;
-       Etoile / Étoile -> Étoile du Congo; DNS / Diables noirs -> Diables Noirs; CARA / Cara -> CARA;
-       Cheminots -> AS Cheminots; V.club / V. club -> V. Club Mokanda; Kondzo / Real Kondzo -> Real Kondzo;
-       BNG / As BNG -> AS BNG; AS JUK / As Juk -> AS JUK; As vegas -> AS Vegas; Nathalys -> Nathalys.
-     DNS é o único nome da tabela que não aparece no calendário, e Diables noirs o único do calendário que não
-     aparece na tabela: por isso DNS = Diables Noirs. Jst = JS Talangaï (Jeunesse Sportive de Talangaï). */
+  /* Congo, Ligue 1 Agrima 2026/27 (novo nome do Championnat National de Ligue 1). Formato da FECOFOOT (10/12/2026): fase de zonas,
+     Zona A em Brazzaville (12 clubes) e Zona B em Pointe-Noire e Dolisie (6 clubes); depois, play-off do título com os 6 primeiros da
+     Zona A e os 3 primeiros da Zona B, play-off de classificação com os demais, e o último de cada zona cai para a Ligue 2.
+     Classificação: a geral publicada pela FECOFOOT após a 3ª rodada (conferida em 11/12/2026), separada por zona na ordem da FECOFOOT.
+     Nomes da FECOFOOT -> nome usado aqui: As Otôho -> AS Otohô; Jst -> JS Talangaï; Kondzo -> FC Kondzo; CARA -> CARA Brazzaville;
+     Red Stars -> AS Red Stars; Etoile -> Étoile du Congo; DNS -> Diables Noirs; Inter -> Inter Club; As vegas -> AS Vegas;
+     Juk -> Jeunesse Unie de Kintélé; BNG -> AS Bana Nouvelle Génération; RCB -> Racing Club de Brazzaville; Cheminots -> AS Cheminots;
+     Nathalys -> FC Nathaly's; V.club -> Vita Club Mokanda; Léopards -> AC Léopards; KFA -> Kouilou FA; ASP -> ASP.
+     Resultados da 2ª rodada: FECOFOOT, iguais aos do Sofascore. Próximos jogos: Sofascore.
+     O Sofascore dá AS Otohô 1-3 AS Bana Nouvelle Génération (06/12), mas a tabela da FECOFOOT só fecha com 3-1 para o Otohô;
+     por isso a 3ª rodada não entra na lista de resultados. */
   CGO: {
     manual: true,
-    apiNome: "Ligue 1",
-    temporada: "2023/24",
-    anterior: true,
-    atualizado: "2026-11-13T12:00:00Z",
-    fonte: ["FECOFOOT", "https://fecofoot.cg/championnat-national-l1/"],
+    atual: true,
+    ano: 2026,
+    apiNome: "Ligue 1 Agrima",
+    temporada: "2026/27",
+    atualizado: "2026-12-11T22:00:00Z",
+    fontes: [["FECOFOOT", "https://fecofoot.cg/championnat-national-l1/"], ["FECOFOOT (formato)", "https://fecofoot.cg/2026/12/10/ligue-1-agrima-comprendre-le-format-du-championnat/"], ["Sofascore", "https://www.sofascore.com/football/tournament/congo-republic/premier-league/10784"]],
     nota: {
       texto: {
-        pt: "A temporada seguinte, de 2025, foi interrompida antes do fim e ficou sem campeão.",
-        fr: "La saison suivante, en 2025, a été interrompue avant son terme et n'a pas désigné de champion.",
-        en: "The following season, in 2025, was abandoned before the end with no champion.",
-        ar: "توقف الموسم التالي، موسم 2025، قبل نهايته دون تتويج بطل."
+        pt: "A Ligue 1 Agrima começa em duas zonas: Zona A, em Brazzaville, com 12 clubes, e Zona B, em Pointe-Noire e Dolisie, com 6. Depois, os 6 primeiros da Zona A e os 3 primeiros da Zona B disputam o play-off do título, em turno único, e o campeão vai à Liga dos Campeões da CAF. O último de cada zona cai para a Ligue 2. A tabela é a da FECOFOOT após a 3ª rodada.",
+        fr: "La Ligue 1 Agrima débute en deux zones : la zone A, à Brazzaville, avec 12 clubs, et la zone B, à Pointe-Noire et Dolisie, avec 6. Ensuite, les 6 premiers de la zone A et les 3 premiers de la zone B disputent le play-off pour le titre, en matchs aller simple, et le champion va en Ligue des champions de la CAF. Le dernier de chaque zone descend en Ligue 2. Le classement est celui de la FECOFOOT après la 3e journée.",
+        en: "Ligue 1 Agrima starts in two zones: Zone A, in Brazzaville, with 12 clubs, and Zone B, in Pointe-Noire and Dolisie, with 6. The top 6 of Zone A and the top 3 of Zone B then play a single round-robin title play-off, and the champion goes to the CAF Champions League. The bottom club of each zone is relegated to Ligue 2. The table is the FECOFOOT one after round 3.",
+        ar: "ينطلق الدوري الأول أغريما في منطقتين: المنطقة أ في برازافيل وتضم 12 ناديًا، والمنطقة ب في بوانت نوار ودوليزي وتضم 6 أندية. بعد ذلك تخوض الأندية الستة الأولى في المنطقة أ والثلاثة الأولى في المنطقة ب ملحق اللقب من دور واحد، ويتأهل البطل إلى دوري أبطال أفريقيا. ويهبط صاحب المركز الأخير في كل منطقة إلى الدرجة الثانية. الترتيب هو ترتيب الاتحاد الكونغولي لكرة القدم بعد الجولة الثالثة."
       },
-      fonte: ["RSSSF", "https://rsssf.org/tablesk/kong2025.html"]
+      fonte: ["FECOFOOT", "https://fecofoot.cg/2026/12/10/ligue-1-agrima-comprendre-le-format-du-championnat/"]
     },
-    tabela: [{ grupo: "", linhas: [
-      [1, "AC Léopards", 26, 15, 7, 4, 19, 52],
-      [2, "AS Otôho", 26, 14, 7, 5, 20, 49],
-      [3, "Inter Club", 26, 14, 7, 5, 14, 49],
-      [4, "JS Talangaï", 26, 12, 5, 9, 1, 41],
-      [5, "Étoile du Congo", 26, 10, 9, 7, 6, 39],
-      [6, "Diables Noirs", 26, 9, 10, 7, 9, 37],
-      [7, "CARA", 26, 9, 9, 8, 3, 36],
-      [8, "AS Cheminots", 26, 9, 9, 8, 1, 36],
-      [9, "V. Club Mokanda", 26, 10, 3, 13, -3, 33],
-      [10, "Real Kondzo", 26, 8, 7, 11, -3, 31],
-      [11, "AS BNG", 26, 7, 6, 13, -11, 27],
-      [12, "AS JUK", 26, 5, 10, 11, -12, 25],
-      [13, "AS Vegas", 26, 5, 7, 14, -19, 22],
-      [14, "Nathalys", 26, 3, 8, 15, -25, 17]
-    ] }],
+    tabela: [
+    { grupo: "Zone A (Brazzaville)", linhas: [
+      [1, "AS Otohô", 3, 2, 1, 0, 4, 7],
+      [2, "JS Talangaï", 3, 2, 1, 0, 2, 7],
+      [3, "FC Kondzo", 3, 2, 0, 1, 1, 6],
+      [4, "CARA Brazzaville", 3, 1, 2, 0, 2, 5],
+      [5, "AS Red Stars", 3, 1, 1, 1, 1, 4],
+      [6, "Étoile du Congo", 3, 1, 1, 1, 0, 4],
+      [7, "Diables Noirs", 3, 1, 1, 1, 0, 4],
+      [8, "Inter Club", 3, 0, 3, 0, 0, 3],
+      [9, "AS Vegas", 3, 0, 2, 1, -1, 2],
+      [10, "Jeunesse Unie de Kintélé", 3, 0, 2, 1, -1, 2],
+      [11, "AS Bana Nouvelle Génération", 3, 0, 1, 2, -4, 1],
+      [12, "Racing Club de Brazzaville", 3, 0, 1, 2, -4, 1] ] },
+    { grupo: "Zone B (Pointe-Noire, Dolisie)", linhas: [
+      [1, "AS Cheminots", 3, 2, 0, 1, 2, 6],
+      [2, "FC Nathaly's", 3, 1, 2, 0, 1, 5],
+      [3, "Vita Club Mokanda", 3, 1, 1, 1, -1, 4],
+      [4, "AC Léopards", 3, 1, 1, 1, -1, 4],
+      [5, "Kouilou FA", 3, 1, 0, 2, 0, 3],
+      [6, "ASP", 3, 1, 0, 2, -1, 3] ] } ],
     resultados: [
-      { d: "2024-06-02T12:00:00Z", c: "AS Cheminots", f: "AC Léopards", gc: 1, gf: 0 },
-      { d: "2024-06-02T12:00:00Z", c: "Inter Club", f: "AS Otôho", gc: 0, gf: 2 },
-      { d: "2024-06-02T12:00:00Z", c: "Étoile du Congo", f: "AS Vegas", gc: 3, gf: 0 },
-      { d: "2024-06-01T12:00:00Z", c: "AS JUK", f: "V. Club Mokanda", gc: 0, gf: 0 },
-      { d: "2024-06-01T12:00:00Z", c: "CARA", f: "Nathalys", gc: 2, gf: 0 },
-      { d: "2024-05-31T12:00:00Z", c: "Diables Noirs", f: "AS BNG", gc: 4, gf: 0 },
-      { d: "2024-05-31T12:00:00Z", c: "JS Talangaï", f: "Real Kondzo", gc: 3, gf: 1 },
-      { d: "2024-05-26T12:00:00Z", c: "AS Otôho", f: "JS Talangaï", gc: 3, gf: 0 },
-      { d: "2024-05-26T12:00:00Z", c: "AC Léopards", f: "V. Club Mokanda", gc: 2, gf: 1 },
-      { d: "2024-05-26T12:00:00Z", c: "AS BNG", f: "CARA", gc: 1, gf: 2 }
-    ]
+      {"d": "2026-11-29T12:00:00Z", "c": "Inter Club", "f": "AS Otohô", "gc": 1, "gf": 1},
+      {"d": "2026-11-29T12:00:00Z", "c": "Vita Club Mokanda", "f": "AS Cheminots", "gc": 1, "gf": 0},
+      {"d": "2026-11-29T12:00:00Z", "c": "AS Red Stars", "f": "Racing Club de Brazzaville", "gc": 4, "gf": 1},
+      {"d": "2026-11-28T12:00:00Z", "c": "FC Nathaly's", "f": "ASP", "gc": 1, "gf": 0},
+      {"d": "2026-11-28T12:00:00Z", "c": "Étoile du Congo", "f": "CARA Brazzaville", "gc": 0, "gf": 0},
+      {"d": "2026-11-28T12:00:00Z", "c": "Diables Noirs", "f": "Jeunesse Unie de Kintélé", "gc": 1, "gf": 0},
+      {"d": "2026-11-28T12:00:00Z", "c": "Kouilou FA", "f": "AC Léopards", "gc": 0, "gf": 1},
+      {"d": "2026-11-27T12:00:00Z", "c": "AS Vegas", "f": "JS Talangaï", "gc": 0, "gf": 1},
+      {"d": "2026-11-27T12:00:00Z", "c": "AS Bana Nouvelle Génération", "f": "FC Kondzo", "gc": 1, "gf": 3} ],
+    proximos: [
+      {"d": "2026-12-12T15:00:00Z", "c": "JS Talangaï", "f": "Étoile du Congo", "gc": null, "gf": null},
+      {"d": "2026-12-13T13:00:00Z", "c": "Jeunesse Unie de Kintélé", "f": "AS Red Stars", "gc": null, "gf": null},
+      {"d": "2026-12-13T15:00:00Z", "c": "CARA Brazzaville", "f": "Diables Noirs", "gc": null, "gf": null},
+      {"d": "2026-12-16T14:00:00Z", "c": "AC Léopards", "f": "AS Cheminots", "gc": null, "gf": null},
+      {"d": "2026-12-17T13:00:00Z", "c": "Vita Club Mokanda", "f": "ASP", "gc": null, "gf": null},
+      {"d": "2026-12-17T15:00:00Z", "c": "FC Nathaly's", "f": "Kouilou FA", "gc": null, "gf": null},
+      {"d": "2026-12-18T13:00:00Z", "c": "AS Otohô", "f": "Étoile du Congo", "gc": null, "gf": null},
+      {"d": "2026-12-18T15:00:00Z", "c": "FC Kondzo", "f": "Jeunesse Unie de Kintélé", "gc": null, "gf": null},
+      {"d": "2026-12-19T13:00:00Z", "c": "AS Vegas", "f": "Diables Noirs", "gc": null, "gf": null},
+      {"d": "2026-12-19T15:00:00Z", "c": "AS Bana Nouvelle Génération", "f": "AS Red Stars", "gc": null, "gf": null} ]
   },
   /* Argélia, Ligue 1, temporada 2026/27. Tabela e jogos do Sofascore conferidos em 11/12/2026; a tabela bate com a soma dos jogos e com a do Flashscore, linha por linha. */
   ALG: {
