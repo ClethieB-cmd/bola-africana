@@ -5,7 +5,7 @@
 "use strict";
 
 module.exports = function (h) {
-  const { D, CAMP, AUTO, CATS, esc, L, T, u, sectionHead, sidebar, storyCard, sorted, timeTag, fmt, fmtDay, fmtTime, tzHint, bandeira, campTitle, LOCALE, getLang } = h;
+  const { D, CAMP, AUTO, CATS, esc, L, T, u, sectionHead, sidebar, storyCard, sorted, timeTag, fmt, fmtDay, fmtTime, tzHint, bandeira, campTitle, LOCALE, centralLiga, getLang } = h;
   let HIST = {};
   try { HIST = require("./conteudo/times.js"); } catch (e) { /* nenhuma história escrita ainda */ }
   const TIMES = AUTO.times || {};
@@ -75,6 +75,9 @@ module.exports = function (h) {
      círculo com as iniciais do time. */
   let APELIDO = {};
   try { APELIDO = require("./conteudo/escudos.js"); } catch (e) { /* sem apelidos */ }
+  /* escudos achados na Wikipédia (conteudo/escudos-wiki.js), usados antes dos da API */
+  let WIKI = {};
+  try { WIKI = require("./conteudo/escudos-wiki.js"); } catch (e) { /* ainda sem a lista */ }
   const logoId = (id) => `https://media.api-sports.io/football/teams/${id}.png`;
   const PREF = new Set(["fc", "as", "us", "cs", "sc", "ac", "es", "cr", "rs", "tp", "af", "sm", "co", "ofc", "afc", "cf", "cd", "ca", "js", "jsk", "club", "clube", "de", "du", "la", "le", "les", "des", "d", "l", "the", "of", "and", "et", "sporting", "sports", "sport", "football", "futebol", "athletic", "fk"]);
   const fichas = (s) => plano(s).split(/[^a-z0-9]+/).filter((w) => w && !PREF.has(w));
@@ -126,10 +129,14 @@ module.exports = function (h) {
   }
   const CORES = ["#1f6f5c", "#8a3b12", "#24537a", "#6b2c6f", "#7a6a12", "#2f5d1e", "#7a1f2b", "#3d4b8a", "#0f6470", "#5a4630"];
   function cor(nome) { let h = 0; for (const ch of String(nome)) h = (h * 31 + ch.codePointAt(0)) >>> 0; return CORES[h % CORES.length]; }
+  /* endereços do escudo, do preferido ao reserva: Wikipédia, depois API-Football */
+  const fontesEscudo = (code, nome, logo) => [...new Set([WIKI[`${code}:${nome}`], logoDe(code, nome, logo)].filter(Boolean))];
+  /* se a imagem não carregar, tenta o endereço reserva; sem reserva, a imagem sai e fica o círculo com as iniciais */
+  const ERRO = "if(this.dataset.alt){this.src=this.dataset.alt;this.removeAttribute('data-alt')}else{this.remove()}";
   function escudo(code, nome, logo, tam = 20) {
-    const src = logoDe(code, nome, logo);
-    if (src) return `<img class="escudo-mini" src="${esc(src)}" alt="" width="${tam}" height="${tam}" loading="lazy" decoding="async">`;
-    return `<span class="escudo-mini ini" style="background:${cor(nome)}" aria-hidden="true">${esc(iniciais(nome))}</span>`;
+    const [src, alt] = fontesEscudo(code, nome, logo);
+    const img = src ? `<img src="${esc(src)}"${alt ? ` data-alt="${esc(alt)}"` : ""} alt="" width="${tam}" height="${tam}" loading="lazy" decoding="async" onload="this.parentNode.classList.add('ok')" onerror="${ERRO}">` : "";
+    return `<span class="escudo-mini ini" style="background:${cor(nome)}" aria-hidden="true">${esc(iniciais(nome))}${img}</span>`;
   }
   /* escudo e nome (com link para a página do time, quando ela existe) */
   const timeHtml = (c, nome, logo) => `<span class="clube">${escudo(c.code, nome, logo)}${link(c, nome)}</span>`;
@@ -178,6 +185,7 @@ module.exports = function (h) {
     const jogos = jogosDe(a, t.nome);
     const prox = (a.proximos || []).filter((g) => g.c === t.nome || g.f === t.nome);
     const logo = t.logo || inf.logo || acharLogo(c.code, t.nome);
+    const [logoSrc, logoAlt] = fontesEscudo(c.code, t.nome, logo);
     const quando = a.atualizado ? fmt({ day: "numeric", month: "long", year: "numeric" }).format(new Date(a.atualizado)) : "";
     const caixa = (rot, val, extra) => `<div class="stat"><span class="v">${esc(val)}</span><span class="k">${esc(rot)}${extra ? ` <small>${esc(extra)}</small>` : ""}</span></div>`;
     const dados = [
@@ -189,7 +197,7 @@ module.exports = function (h) {
     const elenco = inf.elenco || [];
     return `<div class="layout"><div class="article camp time">
       <a class="back" href="${u("campeonatos/" + c.slug)}">‹ ${esc(campTitle(c))}</a>
-      <div class="time-head">${logo ? `<img class="escudo" src="${esc(logo)}" alt="" width="72" height="72" loading="lazy" decoding="async">` : ""}
+      <div class="time-head">${logoSrc ? `<img class="escudo" src="${esc(logoSrc)}"${logoAlt ? ` data-alt="${esc(logoAlt)}"` : ""} alt="" width="72" height="72" loading="lazy" decoding="async" onerror="${ERRO}">` : ""}
         <div><h1>${esc(t.nome)}</h1><p>${bandeira(c.code)}${esc(a.apiNome || c.liga)} · ${esc(L(c.nome))}</p></div></div>
       ${a.anterior ? `<p class="note camp-old">${esc(T("campOld", { s: a.temporada }))}</p>` : ""}
       <section class="section">${sectionHead(a.anterior ? T("tNowEnd", { s: a.temporada }) : T("tNow", { s: a.temporada }))}
@@ -218,7 +226,7 @@ module.exports = function (h) {
       for (const t of timesDe(c)) {
         const p = emit(idPagina(c, t.nome), {
           title: T("tTitle", { nome: t.nome }), desc: T("tDesc", { nome: t.nome, liga: (a && a.apiNome) || c.liga, pais: L(c.nome) }),
-          body: () => pagina(c, t), active: CATS.ligas.route, noindex: !indexavel(c, t)
+          body: () => pagina(c, t), active: CATS.ligas.route, noindex: !indexavel(c, t), central: centralLiga ? () => centralLiga(c) : undefined
         });
         if (indexavel(c, t)) pages.push(p);
       }
