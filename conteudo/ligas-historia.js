@@ -90,7 +90,9 @@ module.exports = {
   MAR: { campeao: ["MAS Fès", S], maior: [["Wydad"], 22], copa: ["Coupe du Trône", "Olympic Safi", "2024/25", "RS Berkane"],
     art: [S, ["Soufiane Benjdida", "MAS Fès", 20]],
     fontes: [CL, W("Botola"), W("Moroccan_Throne_Cup"), ["Le Matin", "https://lematin.ma/sports/botola-les-chiffres-qui-ont-marque-une-saison-historique/354626"]] },
-  MOZ: { campeao: ["UD Songo", "2025"], maior: [["Ferroviário de Maputo"], 18], fontes: [CL, W("Moçambola")] },
+  /* Moçambola 2026 terminou em 29/11/2026 com o Black Bulls em 1º, 7 pontos à frente (classificação final conferida em 11/12/2026) */
+  MOZ: { campeao: ["Black Bulls", "2026"], maior: [["Ferroviário de Maputo"], 18],
+    fontes: [["Flashscore (Moçambola 2026, classificação final)", "https://www.flashscore.com/football/mozambique/mocambola/standings/"], W("Moçambola")] },
   NAM: { campeao: ["African Stars", S], copa: ["NFA Cup", "UNAM", "2026"], fontes: [CL, CC] },
   NIG: { campeao: ["ASN Nigelec", S], fontes: [CL] },
   NGA: { campeao: ["Enugu Rangers", S], maior: [["Enugu Rangers", "Enyimba"], 9], copa: ["Federation Cup", "El-Kanemi Warriors", "2026"],
