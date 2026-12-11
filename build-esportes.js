@@ -6,7 +6,7 @@ const fs = require("fs");
 const path = require("path");
 
 module.exports = function (h) {
-  const { D, CAMP, NEWS, cfg, esc, L, T, u, ad, sectionHead, sidebar, timeTag, fmt, fmtDay, fmtTime, tzHint, storyCard, sorted, LANGS, getLang, bandeira, ABAS, painelFut, futFem } = h;
+  const { D, CAMP, NEWS, cfg, esc, L, T, u, ad, sectionHead, sidebar, timeTag, fmt, fmtDay, fmtTime, tzHint, storyCard, sorted, LANGS, getLang, bandeira, escudo, ABAS, painelFut, futFem } = h;
   const ESPORTES = require("./conteudo/esportes.js");
   const ler = (f) => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, "conteudo", f), "utf8")); } catch (e) { return {}; } };
   const FUT = ler("ligas-auto.json").continentais || {};
@@ -72,6 +72,12 @@ module.exports = function (h) {
   for (const c of Object.values(FUT)) for (const [nome, code] of Object.entries(c.paises || {})) CLUBE.set(plano(nome), code);
   const time = (n) => { const c = SELECAO.get(plano(n)); return c ? L(c.nome) : n; };
   const flag = (n) => { const c = SELECAO.get(plano(n)); if (c && bandeira) return bandeira(c.code); const k = CLUBE.get(plano(n)); return k && bandeira ? bandeira(k) : ""; };
+  /* nome do time com bandeira (seleção) ou com escudo e a bandeira do país depois do nome (clube) */
+  const nomeTime = (n, curto) => {
+    const k = !SELECAO.get(plano(n)) && CLUBE.get(plano(n));
+    if (k && escudo) return `<span class="clube">${escudo(k, n)}${esc(n)}${bandeira && !curto ? bandeira(k).replace('class="bandeira"', 'class="bandeira depois"') : ""}</span>`;
+    return `${flag(n)}${esc(time(n))}`;
+  };
   const grupoNome = (g) => { const m = String(g).match(/^group\s+(.+)$/i); return m ? `${T("group")} ${m[1]}` : g; };
 
   /* tabela completa, com colunas que se ajustam ao esporte */
@@ -81,20 +87,20 @@ module.exports = function (h) {
   function tabelaHtml(grupos) {
     return grupos.map((g) => {
       const cols = COLS.filter(([i]) => g.linhas.some((r) => r[i] !== null && r[i] !== undefined && r[i] !== ""));
-      return `${g.grupo ? `<h3 class="camp-grupo">${esc(grupoNome(g.grupo))}</h3>` : ""}<div class="table-wrap"><table>
+      return `${g.grupo ? `<h3 class="camp-grupo">${esc(grupoNome(g.grupo))}</h3>` : ""}<div class="table-wrap"><table${cols.length === COLS.length ? ' class="classif"' : ""}>
       <thead><tr><th class="num">#</th><th>${esc(T("thTeam"))}</th>${cols.map(([, k]) => th(k)).join("")}</tr></thead>
-      <tbody>${g.linhas.map((r) => `<tr><td class="num">${esc(r[0])}</td><td>${flag(r[1])}${esc(time(r[1]))}</td>${cols.map(([i]) => `<td class="num">${i === 7 ? `<b>${esc(r[i])}</b>` : esc(i === 6 ? fmtSg(r[i]) : r[i])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      <tbody>${g.linhas.map((r) => `<tr><td class="num">${esc(r[0])}</td><td>${nomeTime(r[1])}</td>${cols.map(([i]) => `<td class="num">${i === 7 ? `<b>${esc(r[i])}</b>` : esc(i === 6 ? fmtSg(r[i]) : r[i])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     }).join("");
   }
   /* cartões compactos: todos os times de cada grupo, do primeiro ao último */
   function gruposCards(grupos, link) {
     return `<div class="groups gtab">${grupos.map((g) => `<div class="group"><h3>${esc(g.grupo ? grupoNome(g.grupo) : T("campTable"))}</h3><ol>${
-      g.linhas.map((r) => `<li><span class="pos">${esc(r[0])}</span><span class="tm">${flag(r[1])}${esc(time(r[1]))}</span><span class="pj">${r[2] !== null ? esc(r[2]) + " " + esc(T("jShort")) : ""}</span><span class="pt">${r[7] !== null ? `<b>${esc(r[7])}</b> ${esc(T("ptsShort"))}` : esc(`${r[3] ?? ""}-${r[5] ?? ""}`)}</span></li>`).join("")
+      g.linhas.map((r) => `<li><span class="pos">${esc(r[0])}</span><span class="tm">${nomeTime(r[1], true)}</span><span class="pj">${r[2] !== null ? esc(r[2]) + " " + esc(T("jShort")) : ""}</span><span class="pt">${r[7] !== null ? `<b>${esc(r[7])}</b> ${esc(T("ptsShort"))}` : esc(`${r[3] ?? ""}-${r[5] ?? ""}`)}</span></li>`).join("")
     }</ol></div>`).join("")}</div>${link ? `<p class="note"><a href="${link}">${esc(T("fullPage"))}</a></p>` : ""}`;
   }
   function jogosHtml(lista, feitos) {
     return lista.map((g) => `<div class="fx ${feitos ? "done" : ""}">
-      <span class="teams">${flag(g.c)}${esc(time(g.c))} × ${flag(g.f)}${esc(time(g.f))}</span>
+      <span class="teams">${nomeTime(g.c)} × ${nomeTime(g.f)}</span>
       <span class="when">${feitos ? esc(`${g.gc ?? ""}–${g.gf ?? ""}`) : timeTag(g.d, "time", fmtTime(g.d))}</span>
       <span class="comp">${timeTag(g.d, "day", fmtDay(g.d))}</span></div>`).join("");
   }
