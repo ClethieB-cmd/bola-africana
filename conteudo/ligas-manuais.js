@@ -26,6 +26,12 @@ module.exports = {
     temporada: "2026/27",
     atualizado: "2026-12-11T19:00:00Z",
     fontes: [["FotMob", "https://www.fotmob.com/leagues/530/table/botola-pro"]],
+    artilharia: [
+      ["Imad Riahi", "Hassania Agadir", 6, null],
+      ["Abderrazak Ennakouss", "Difaa El Jadida", 6, null],
+      ["Zakaria Essalhi", "Amal Tiznit", 6, null] ],
+    artilhariaEm: "2026-12-12T00:30:00Z",
+    artilhariaFontes: [["Sofascore", "https://www.sofascore.com/football/tournament/morocco/botola-pro/937"], ["Flashscore", "https://www.flashscore.com/football/morocco/botola-pro/standings/GKXUiwEl/top-scorers/"]],
     tabela: [
     { grupo: "", linhas: [
       [1, "CODM Meknès", 8, 5, 2, 1, 7, 17, 22218, "https://media.api-sports.io/football/teams/22218.png"],
@@ -139,6 +145,11 @@ module.exports = {
     temporada: "2026/27",
     atualizado: "2026-12-11T19:00:00Z",
     fontes: [["FotMob", "https://www.fotmob.com/leagues/519/table/premier-league"], ["Sofascore", "https://www.sofascore.com/football/tournament/egypt/premier-league/808"]],
+    artilharia: [
+      ["Mahmoud Mamdouh", "Modern Sport", 8, null],
+      ["Salah Mohsen", "Al Masry", 5, null] ],
+    artilhariaEm: "2026-12-12T00:30:00Z",
+    artilhariaFontes: [["Sofascore", "https://www.sofascore.com/football/tournament/egypt/premier-league/808"], ["Flashscore", "https://www.flashscore.com/football/egypt/premier-league/standings/jD0zriYA/top-scorers/"]],
     tabela: [
     { grupo: "", linhas: [
       [1, "Pyramids FC", 10, 10, 0, 0, 19, 30, 1036, "https://media.api-sports.io/football/teams/1036.png"],
@@ -293,6 +304,18 @@ module.exports = {
     temporada: "2026/27",
     atualizado: "2026-12-11T19:00:00Z",
     fontes: [["FotMob", "https://www.fotmob.com/leagues/537/table/premier-soccer-league"], ["Sofascore", "https://www.sofascore.com/football/tournament/south-africa/premiership/358"]],
+    artilharia: [
+      ["Thandolwenkosi Ngwenya", "AmaZulu", 9, null],
+      ["Iqraam Rayners", "Mamelodi Sundowns", 7, null],
+      ["Nqaba Xulu", "Richards Bay", 6, null],
+      ["Victor Letsoalo", "TS Galaxy", 5, null],
+      ["Tshepang Moremi", "Orlando Pirates", 5, null],
+      ["Tashreeq Matthews", "Mamelodi Sundowns", 4, null],
+      ["Boitumelo Radiopane", "Orlando Pirates", 4, null],
+      ["Khetukuthula Ndlovu", "Kruger United", 4, null],
+      ["Mvelo Zikakayo", "Milford FC", 4, null] ],
+    artilhariaEm: "2026-12-12T00:30:00Z",
+    artilhariaFontes: [["Sofascore", "https://www.sofascore.com/football/tournament/south-africa/premiership/358"], ["Flashscore", "https://www.flashscore.com/football/south-africa/betway-premiership/standings/2N2ZS3Mj/top-scorers/"]],
     tabela: [
     { grupo: "", linhas: [
       [1, "Mamelodi Sundowns", 12, 10, 2, 0, 25, 32, 2699, "https://media.api-sports.io/football/teams/2699.png"],
@@ -706,68 +729,102 @@ module.exports = {
   /* Congo, Ligue 1 Agrima 2026/27 (novo nome do Championnat National de Ligue 1). Formato da FECOFOOT (10/12/2026): fase de zonas,
      Zona A em Brazzaville (12 clubes) e Zona B em Pointe-Noire e Dolisie (6 clubes); depois, play-off do título com os 6 primeiros da
      Zona A e os 3 primeiros da Zona B, play-off de classificação com os demais, e o último de cada zona cai para a Ligue 2.
-     Classificação: a geral publicada pela FECOFOOT após a 3ª rodada (conferida em 11/12/2026), separada por zona na ordem da FECOFOOT.
-     Nomes da FECOFOOT -> nome usado aqui: As Otôho -> AS Otohô; Jst -> JS Talangaï; Kondzo -> FC Kondzo; CARA -> CARA Brazzaville;
-     Red Stars -> AS Red Stars; Etoile -> Étoile du Congo; DNS -> Diables Noirs; Inter -> Inter Club; As vegas -> AS Vegas;
-     Juk -> Jeunesse Unie de Kintélé; BNG -> AS Bana Nouvelle Génération; RCB -> Racing Club de Brazzaville; Cheminots -> AS Cheminots;
-     Nathalys -> FC Nathaly's; V.club -> Vita Club Mokanda; Léopards -> AC Léopards; KFA -> Kouilou FA; ASP -> ASP.
-     Resultados da 2ª rodada: FECOFOOT, iguais aos do Sofascore. Próximos jogos: Sofascore.
-     O Sofascore dá AS Otohô 1-3 AS Bana Nouvelle Génération (06/12), mas a tabela da FECOFOOT só fecha com 3-1 para o Otohô;
-     por isso a 3ª rodada não entra na lista de resultados. */
+     Classificação após a 4ª rodada (12/12/2026): a do Sofascore, igual linha por linha à do quadro do Google; para os clubes com 3 jogos,
+     igual também à da FECOFOOT após a 3ª rodada. Nomes da FECOFOOT -> nome usado aqui: As Otôho -> AS Otohô; Jst -> JS Talangaï;
+     Kondzo -> FC Kondzo; CARA -> CARA Brazzaville; Red Stars -> AS Red Stars; Etoile -> Étoile du Congo; DNS -> Diables Noirs;
+     Inter -> Inter Club; As vegas -> AS Vegas; Juk -> Jeunesse Unie de Kintélé; BNG -> AS Bana Nouvelle Génération;
+     RCB -> Racing Club de Brazzaville; Cheminots -> AS Cheminots; Nathalys -> FC Nathaly's; V.club -> Vita Club Mokanda;
+     Léopards -> AC Léopards; KFA -> Kouilou FA; ASP -> AS Ponténégrine (nome do Google e do Wikidata).
+     Jogos: Sofascore. Na Zona A, a tabela fecha exatamente com os jogos listados. Ficam fora da lista dois jogos que o Sofascore
+     mostra com placar invertido (a tabela dele mesmo, a do Google e a da FECOFOOT só fecham com AS Otohô 3-1 BNG e AS Cheminots 3-1
+     AS Ponténégrine, e não se sabe quem jogou em casa). Dois jogos da 4ª rodada da Zona B (FC Nathaly's x AS Cheminots e
+     Kouilou FA x AS Ponténégrine) não aparecem no Sofascore; a tabela indica 1-0 e 2-1, mas é dedução e não entra na lista. */
   CGO: {
     manual: true,
     atual: true,
     ano: 2026,
     apiNome: "Ligue 1 Agrima",
     temporada: "2026/27",
-    atualizado: "2026-12-11T22:00:00Z",
+    atualizado: "2026-12-12T00:30:00Z",
     fontes: [["FECOFOOT", "https://fecofoot.cg/championnat-national-l1/"], ["FECOFOOT (formato)", "https://fecofoot.cg/2026/12/10/ligue-1-agrima-comprendre-le-format-du-championnat/"], ["Sofascore", "https://www.sofascore.com/football/tournament/congo-republic/premier-league/10784"]],
     nota: {
       texto: {
-        pt: "A Ligue 1 Agrima começa em duas zonas: Zona A, em Brazzaville, com 12 clubes, e Zona B, em Pointe-Noire e Dolisie, com 6. Depois, os 6 primeiros da Zona A e os 3 primeiros da Zona B disputam o play-off do título, em turno único, e o campeão vai à Liga dos Campeões da CAF. O último de cada zona cai para a Ligue 2. A tabela é a da FECOFOOT após a 3ª rodada.",
-        fr: "La Ligue 1 Agrima débute en deux zones : la zone A, à Brazzaville, avec 12 clubs, et la zone B, à Pointe-Noire et Dolisie, avec 6. Ensuite, les 6 premiers de la zone A et les 3 premiers de la zone B disputent le play-off pour le titre, en matchs aller simple, et le champion va en Ligue des champions de la CAF. Le dernier de chaque zone descend en Ligue 2. Le classement est celui de la FECOFOOT après la 3e journée.",
-        en: "Ligue 1 Agrima starts in two zones: Zone A, in Brazzaville, with 12 clubs, and Zone B, in Pointe-Noire and Dolisie, with 6. The top 6 of Zone A and the top 3 of Zone B then play a single round-robin title play-off, and the champion goes to the CAF Champions League. The bottom club of each zone is relegated to Ligue 2. The table is the FECOFOOT one after round 3.",
-        ar: "ينطلق الدوري الأول أغريما في منطقتين: المنطقة أ في برازافيل وتضم 12 ناديًا، والمنطقة ب في بوانت نوار ودوليزي وتضم 6 أندية. بعد ذلك تخوض الأندية الستة الأولى في المنطقة أ والثلاثة الأولى في المنطقة ب ملحق اللقب من دور واحد، ويتأهل البطل إلى دوري أبطال أفريقيا. ويهبط صاحب المركز الأخير في كل منطقة إلى الدرجة الثانية. الترتيب هو ترتيب الاتحاد الكونغولي لكرة القدم بعد الجولة الثالثة."
+        pt: "A Ligue 1 Agrima começa em duas zonas: Zona A, em Brazzaville, com 12 clubes, e Zona B, em Pointe-Noire e Dolisie, com 6. Depois, os 6 primeiros da Zona A e os 3 primeiros da Zona B disputam o play-off do título, em turno único, e o campeão vai à Liga dos Campeões da CAF. O último de cada zona cai para a Ligue 2. A tabela é a da 4ª rodada, igual no Sofascore e no Google; a da FECOFOOT, publicada até a 3ª rodada, bate com ela.",
+        fr: "La Ligue 1 Agrima débute en deux zones : la zone A, à Brazzaville, avec 12 clubs, et la zone B, à Pointe-Noire et Dolisie, avec 6. Ensuite, les 6 premiers de la zone A et les 3 premiers de la zone B disputent le play-off pour le titre, en matchs aller simple, et le champion va en Ligue des champions de la CAF. Le dernier de chaque zone descend en Ligue 2. Le classement est celui de la 4e journée, identique sur Sofascore et Google ; celui de la FECOFOOT, publié jusqu'à la 3e journée, concorde.",
+        en: "Ligue 1 Agrima starts in two zones: Zone A, in Brazzaville, with 12 clubs, and Zone B, in Pointe-Noire and Dolisie, with 6. The top 6 of Zone A and the top 3 of Zone B then play a single round-robin title play-off, and the champion goes to the CAF Champions League. The bottom club of each zone is relegated to Ligue 2. The table is after round 4, the same on Sofascore and Google; the FECOFOOT table, published up to round 3, matches it.",
+        ar: "ينطلق الدوري الأول أغريما في منطقتين: المنطقة أ في برازافيل وتضم 12 ناديًا، والمنطقة ب في بوانت نوار ودوليزي وتضم 6 أندية. بعد ذلك تخوض الأندية الستة الأولى في المنطقة أ والثلاثة الأولى في المنطقة ب ملحق اللقب من دور واحد، ويتأهل البطل إلى دوري أبطال أفريقيا. ويهبط صاحب المركز الأخير في كل منطقة إلى الدرجة الثانية. الترتيب بعد الجولة الرابعة، وهو نفسه في سوفاسكور وغوغل، ويتطابق مع ترتيب الاتحاد الكونغولي المنشور حتى الجولة الثالثة."
       },
       fonte: ["FECOFOOT", "https://fecofoot.cg/2026/12/10/ligue-1-agrima-comprendre-le-format-du-championnat/"]
     },
     tabela: [
     { grupo: "Zone A (Brazzaville)", linhas: [
-      [1, "AS Otohô", 3, 2, 1, 0, 4, 7],
+      [1, "AS Otohô", 4, 2, 2, 0, 4, 8],
       [2, "JS Talangaï", 3, 2, 1, 0, 2, 7],
-      [3, "FC Kondzo", 3, 2, 0, 1, 1, 6],
+      [3, "FC Kondzo", 4, 2, 0, 2, 0, 6],
       [4, "CARA Brazzaville", 3, 1, 2, 0, 2, 5],
-      [5, "AS Red Stars", 3, 1, 1, 1, 1, 4],
-      [6, "Étoile du Congo", 3, 1, 1, 1, 0, 4],
-      [7, "Diables Noirs", 3, 1, 1, 1, 0, 4],
-      [8, "Inter Club", 3, 0, 3, 0, 0, 3],
-      [9, "AS Vegas", 3, 0, 2, 1, -1, 2],
+      [5, "AS Vegas", 4, 1, 2, 1, 0, 5],
+      [6, "AS Red Stars", 3, 1, 1, 1, 1, 4],
+      [7, "Étoile du Congo", 3, 1, 1, 1, 0, 4],
+      [8, "Diables Noirs", 3, 1, 1, 1, 0, 4],
+      [9, "Inter Club", 3, 0, 3, 0, 0, 3],
       [10, "Jeunesse Unie de Kintélé", 3, 0, 2, 1, -1, 2],
-      [11, "AS Bana Nouvelle Génération", 3, 0, 1, 2, -4, 1],
-      [12, "Racing Club de Brazzaville", 3, 0, 1, 2, -4, 1] ] },
+      [11, "Racing Club de Brazzaville", 4, 0, 2, 2, -4, 2],
+      [12, "AS Bana Nouvelle Génération", 3, 0, 1, 2, -4, 1] ] },
     { grupo: "Zone B (Pointe-Noire, Dolisie)", linhas: [
-      [1, "AS Cheminots", 3, 2, 0, 1, 2, 6],
-      [2, "FC Nathaly's", 3, 1, 2, 0, 1, 5],
-      [3, "Vita Club Mokanda", 3, 1, 1, 1, -1, 4],
-      [4, "AC Léopards", 3, 1, 1, 1, -1, 4],
-      [5, "Kouilou FA", 3, 1, 0, 2, 0, 3],
-      [6, "ASP", 3, 1, 0, 2, -1, 3] ] } ],
+      [1, "FC Nathaly's", 4, 2, 2, 0, 2, 8],
+      [2, "AC Léopards", 4, 2, 1, 1, 0, 7],
+      [3, "AS Cheminots", 4, 2, 0, 2, 1, 6],
+      [4, "Kouilou FA", 4, 2, 0, 2, 1, 6],
+      [5, "Vita Club Mokanda", 4, 1, 1, 2, -2, 4],
+      [6, "AS Ponténégrine", 4, 1, 0, 3, -2, 3] ] } ],
+    jogos: [
+      ["2026-12-11T15:00:00Z", "FC Kondzo", "AS Vegas", 1, 2],
+      ["2026-12-11T13:00:00Z", "Racing Club de Brazzaville", "AS Otohô", 0, 0],
+      ["2026-12-09T14:00:00Z", "Vita Club Mokanda", "AC Léopards", 0, 1],
+      ["2026-12-06T13:00:15Z", "Kouilou FA", "Vita Club Mokanda", 2, 0],
+      ["2026-12-06T13:00:00Z", "CARA Brazzaville", "AS Red Stars", 2, 0],
+      ["2026-12-05T15:00:47Z", "Jeunesse Unie de Kintélé", "Racing Club de Brazzaville", 1, 1],
+      ["2026-12-05T14:00:18Z", "AC Léopards", "FC Nathaly's", 0, 0],
+      ["2026-12-05T13:00:00Z", "Inter Club", "AS Vegas", 2, 2],
+      ["2026-12-01T15:00:00Z", "JS Talangaï", "Diables Noirs", 1, 0],
+      ["2026-12-01T13:00:00Z", "FC Kondzo", "Étoile du Congo", 2, 1],
+      ["2026-11-29T15:00:00Z", "Inter Club", "AS Otohô", 1, 1],
+      ["2026-11-29T14:00:00Z", "Vita Club Mokanda", "AS Cheminots", 1, 0],
+      ["2026-11-29T13:00:00Z", "AS Red Stars", "Racing Club de Brazzaville", 4, 1],
+      ["2026-11-28T15:00:00Z", "FC Nathaly's", "AS Ponténégrine", 1, 0],
+      ["2026-11-28T15:00:00Z", "Étoile du Congo", "CARA Brazzaville", 0, 0],
+      ["2026-11-28T13:00:00Z", "Kouilou FA", "AC Léopards", 0, 1],
+      ["2026-11-28T13:00:00Z", "Diables Noirs", "Jeunesse Unie de Kintélé", 1, 0],
+      ["2026-11-27T15:00:00Z", "AS Vegas", "JS Talangaï", 0, 1],
+      ["2026-11-27T13:00:00Z", "AS Bana Nouvelle Génération", "FC Kondzo", 1, 3],
+      ["2026-11-25T15:00:00Z", "AS Red Stars", "Diables Noirs", 0, 0],
+      ["2026-11-25T13:00:00Z", "Racing Club de Brazzaville", "Étoile du Congo", 0, 1],
+      ["2026-11-22T15:00:00Z", "Jeunesse Unie de Kintélé", "AS Vegas", 0, 0],
+      ["2026-11-22T13:00:00Z", "AS Otohô", "FC Kondzo", 2, 0],
+      ["2026-11-21T15:00:00Z", "Vita Club Mokanda", "FC Nathaly's", 1, 1],
+      ["2026-11-21T15:00:00Z", "CARA Brazzaville", "AS Bana Nouvelle Génération", 1, 1],
+      ["2026-11-21T14:00:00Z", "AC Léopards", "AS Ponténégrine", 0, 2],
+      ["2026-11-21T13:00:00Z", "AS Cheminots", "Kouilou FA", 1, 0],
+      ["2026-11-21T13:00:00Z", "JS Talangaï", "Inter Club", 1, 1] ],
     resultados: [
-      {"d": "2026-11-29T12:00:00Z", "c": "Inter Club", "f": "AS Otohô", "gc": 1, "gf": 1},
-      {"d": "2026-11-29T12:00:00Z", "c": "Vita Club Mokanda", "f": "AS Cheminots", "gc": 1, "gf": 0},
-      {"d": "2026-11-29T12:00:00Z", "c": "AS Red Stars", "f": "Racing Club de Brazzaville", "gc": 4, "gf": 1},
-      {"d": "2026-11-28T12:00:00Z", "c": "FC Nathaly's", "f": "ASP", "gc": 1, "gf": 0},
-      {"d": "2026-11-28T12:00:00Z", "c": "Étoile du Congo", "f": "CARA Brazzaville", "gc": 0, "gf": 0},
-      {"d": "2026-11-28T12:00:00Z", "c": "Diables Noirs", "f": "Jeunesse Unie de Kintélé", "gc": 1, "gf": 0},
-      {"d": "2026-11-28T12:00:00Z", "c": "Kouilou FA", "f": "AC Léopards", "gc": 0, "gf": 1},
-      {"d": "2026-11-27T12:00:00Z", "c": "AS Vegas", "f": "JS Talangaï", "gc": 0, "gf": 1},
-      {"d": "2026-11-27T12:00:00Z", "c": "AS Bana Nouvelle Génération", "f": "FC Kondzo", "gc": 1, "gf": 3} ],
+      {"d": "2026-12-11T15:00:00Z", "c": "FC Kondzo", "f": "AS Vegas", "gc": 1, "gf": 2},
+      {"d": "2026-12-11T13:00:00Z", "c": "Racing Club de Brazzaville", "f": "AS Otohô", "gc": 0, "gf": 0},
+      {"d": "2026-12-09T14:00:00Z", "c": "Vita Club Mokanda", "f": "AC Léopards", "gc": 0, "gf": 1},
+      {"d": "2026-12-06T13:00:15Z", "c": "Kouilou FA", "f": "Vita Club Mokanda", "gc": 2, "gf": 0},
+      {"d": "2026-12-06T13:00:00Z", "c": "CARA Brazzaville", "f": "AS Red Stars", "gc": 2, "gf": 0},
+      {"d": "2026-12-05T15:00:47Z", "c": "Jeunesse Unie de Kintélé", "f": "Racing Club de Brazzaville", "gc": 1, "gf": 1},
+      {"d": "2026-12-05T14:00:18Z", "c": "AC Léopards", "f": "FC Nathaly's", "gc": 0, "gf": 0},
+      {"d": "2026-12-05T13:00:00Z", "c": "Inter Club", "f": "AS Vegas", "gc": 2, "gf": 2},
+      {"d": "2026-12-01T15:00:00Z", "c": "JS Talangaï", "f": "Diables Noirs", "gc": 1, "gf": 0},
+      {"d": "2026-12-01T13:00:00Z", "c": "FC Kondzo", "f": "Étoile du Congo", "gc": 2, "gf": 1},
+      {"d": "2026-11-29T15:00:00Z", "c": "Inter Club", "f": "AS Otohô", "gc": 1, "gf": 1},
+      {"d": "2026-11-29T14:00:00Z", "c": "Vita Club Mokanda", "f": "AS Cheminots", "gc": 1, "gf": 0} ],
     proximos: [
       {"d": "2026-12-12T15:00:00Z", "c": "JS Talangaï", "f": "Étoile du Congo", "gc": null, "gf": null},
       {"d": "2026-12-13T13:00:00Z", "c": "Jeunesse Unie de Kintélé", "f": "AS Red Stars", "gc": null, "gf": null},
       {"d": "2026-12-13T15:00:00Z", "c": "CARA Brazzaville", "f": "Diables Noirs", "gc": null, "gf": null},
       {"d": "2026-12-16T14:00:00Z", "c": "AC Léopards", "f": "AS Cheminots", "gc": null, "gf": null},
-      {"d": "2026-12-17T13:00:00Z", "c": "Vita Club Mokanda", "f": "ASP", "gc": null, "gf": null},
+      {"d": "2026-12-17T13:00:00Z", "c": "Vita Club Mokanda", "f": "AS Ponténégrine", "gc": null, "gf": null},
       {"d": "2026-12-17T15:00:00Z", "c": "FC Nathaly's", "f": "Kouilou FA", "gc": null, "gf": null},
       {"d": "2026-12-18T13:00:00Z", "c": "AS Otohô", "f": "Étoile du Congo", "gc": null, "gf": null},
       {"d": "2026-12-18T15:00:00Z", "c": "FC Kondzo", "f": "Jeunesse Unie de Kintélé", "gc": null, "gf": null},
@@ -783,6 +840,12 @@ module.exports = {
     temporada: "2026/27",
     atualizado: "2026-12-11T21:00:00Z",
     fontes: [["Sofascore", "https://www.sofascore.com/football/tournament/algeria/ligue-1/841"], ["Flashscore", "https://www.flashscore.com/football/algeria/ligue-1/standings/"]],
+    artilharia: [
+      ["Riad Benayad", "ES Sétif", 5, null],
+      ["Dadi El Hocine Mouaki", "JS El Biar", 5, null],
+      ["Mohamed El Amine Ramdaoui", "USM Alger", 5, null] ],
+    artilhariaEm: "2026-12-12T00:30:00Z",
+    artilhariaFontes: [["Sofascore", "https://www.sofascore.com/football/tournament/algeria/ligue-1/841"], ["Flashscore", "https://www.flashscore.com/football/algeria/ligue-1/standings/lpzkCV24/top-scorers/"]],
     tabela: [
     { grupo: "", linhas: [
       [1, "JS Kabylie", 12, 7, 3, 2, 12, 24, 918, "https://media.api-sports.io/football/teams/918.png"],
@@ -1647,6 +1710,11 @@ module.exports = {
     temporada: "2026/27",
     atualizado: "2026-12-11T21:00:00Z",
     fontes: [["Sofascore", "https://www.sofascore.com/football/tournament/ghana/ghana-premier-league/1191"], ["Flashscore", "https://www.flashscore.com/football/ghana/premier-league/standings/"]],
+    artilharia: [
+      ["Stephen Amankona", "Aduana Stars", 9, null],
+      ["Kingsley Braye", "Medeama", 7, null] ],
+    artilhariaEm: "2026-12-12T00:30:00Z",
+    artilhariaFontes: [["Sofascore", "https://www.sofascore.com/football/tournament/ghana/ghana-premier-league/1191"], ["Flashscore", "https://www.flashscore.com/football/ghana/premier-league/standings/roI8PrIq/top-scorers/"]],
     tabela: [
     { grupo: "", linhas: [
       [1, "Medeama", 13, 8, 4, 1, 11, 28, 12255, "https://media.api-sports.io/football/teams/12255.png"],
@@ -1816,6 +1884,10 @@ module.exports = {
     temporada: "2026/27",
     atualizado: "2026-12-11T21:00:00Z",
     fontes: [["Sofascore", "https://www.sofascore.com/football/tournament/tunisia/ligue-1/984"], ["Flashscore", "https://www.flashscore.com/football/tunisia/ligue-professionnelle-1/standings/"]],
+    artilharia: [
+      ["Hamdi Labidi", "ES Zarzis", 5, null] ],
+    artilhariaEm: "2026-12-12T00:30:00Z",
+    artilhariaFontes: [["Sofascore", "https://www.sofascore.com/football/tournament/tunisia/ligue-1/984"], ["Flashscore", "https://www.flashscore.com/football/tunisia/ligue-professionnelle-1/standings/G4Jhegue/top-scorers/"]],
     tabela: [
     { grupo: "", linhas: [
       [1, "US Ben Guerdane", 10, 6, 3, 1, 8, 21, 986, "https://media.api-sports.io/football/teams/986.png"],
