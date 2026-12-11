@@ -15,6 +15,8 @@ try { AUTO = JSON.parse(fs.readFileSync(path.join(__dirname, "conteudo", "ligas-
 /* campeonatos preenchidos à mão (conteudo/ligas-manuais.js). Entram quando a API não tem o campeonato ou, se marcados
    com "atual", quando a API só tem uma temporada mais antiga; jogos marcados para dias que já passaram saem da lista */
 AUTO.ligas = AUTO.ligas || {};
+/* as tabelas da API antes da troca pelas manuais: servem para achar o escudo dos times pelo nome */
+AUTO.ligasApi = { ...AUTO.ligas };
 {
   const hoje = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
   for (const [k, v] of Object.entries(require("./conteudo/ligas-manuais.js"))) {
@@ -394,13 +396,13 @@ function campDirHtml() {
 }
 const th = (k, cls = "") => { const [a, t] = T(k).split("|"); return `<th${cls ? ` class="${cls}"` : ""}><abbr title="${esc(t)}">${esc(a)}</abbr></th>`; };
 function campTabela(a, c) {
-  return a.tabela.map((g) => `${g.grupo ? `<h3 class="camp-grupo">${esc(g.grupo)}</h3>` : ""}<div class="table-wrap"><table>
+  return a.tabela.map((g) => `${g.grupo ? `<h3 class="camp-grupo">${esc(g.grupo)}</h3>` : ""}<div class="table-wrap"><table class="classif">
     <thead><tr><th class="num">#</th><th>${esc(T("thClub"))}</th>${th("thP", "num")}${th("thW", "num")}${th("thD", "num")}${th("thL", "num")}${th("thGD", "num")}${th("thPts", "num")}</tr></thead>
-    <tbody>${g.linhas.map(([pos, time, j, v, e, d, sg, pts]) => `<tr><td class="num">${esc(pos)}</td><td>${TM.link(c, time)}</td><td class="num">${esc(j)}</td><td class="num">${esc(v)}</td><td class="num">${esc(e)}</td><td class="num">${esc(d)}</td><td class="num">${esc(sg > 0 ? "+" + sg : sg)}</td><td class="num"><b>${esc(pts)}</b></td></tr>`).join("")}</tbody></table></div>`).join("");
+    <tbody>${g.linhas.map(([pos, time, j, v, e, d, sg, pts, , logo]) => `<tr><td class="num">${esc(pos)}</td><td>${TM.timeHtml(c, time, logo)}</td><td class="num">${esc(j)}</td><td class="num">${esc(v)}</td><td class="num">${esc(e)}</td><td class="num">${esc(d)}</td><td class="num">${esc(sg > 0 ? "+" + sg : sg)}</td><td class="num"><b>${esc(pts)}</b></td></tr>`).join("")}</tbody></table></div>`).join("");
 }
 function campJogos(lista, feitos, c) {
   return lista.map((g) => `<div class="fx ${feitos ? "done" : ""}">
-    <span class="teams">${TM.link(c, g.c)} × ${TM.link(c, g.f)}</span>
+    <span class="teams">${TM.timeHtml(c, g.c)} × ${TM.timeHtml(c, g.f)}</span>
     <span class="when">${feitos ? esc(`${g.gc ?? ""}–${g.gf ?? ""}`) : timeTag(g.d, "time", fmtTime(g.d))}</span>
     <span class="comp">${timeTag(g.d, "day", fmtDay(g.d))}</span></div>`).join("");
 }
@@ -449,7 +451,7 @@ function campPage(c) {
 /* grupos das competições africanas e seção "Mais esportes" (arquivo build-esportes.js) */
 /* abas Masculino e Feminino e "Em números" dos outros esportes (arquivo build-abas.js) */
 const ABAS = require("./build-abas.js")({ D, esc, L, T, fmt });
-const ESP = require("./build-esportes.js")({ D, CAMP, NEWS, cfg, esc, L, T, u, ad, sectionHead, sidebar, timeTag, fmt, fmtDay, fmtTime, tzHint, storyCard, sorted, LANGS, LOCALE, bandeira, ABAS, painelFut: (k) => HI.painel(k), futFem: { canf: () => HI.canfHtml(), clf: () => HI.clfHtml() }, getLang: () => lang });
+const ESP = require("./build-esportes.js")({ D, CAMP, NEWS, cfg, esc, L, T, u, ad, sectionHead, sidebar, timeTag, fmt, fmtDay, fmtTime, tzHint, storyCard, sorted, LANGS, LOCALE, bandeira, escudo: (code, nome) => TM.escudo(code, nome), ABAS, painelFut: (k) => HI.painel(k), futFem: { canf: () => HI.canfHtml(), clf: () => HI.clfHtml() }, getLang: () => lang });
 /* página de cada time dos campeonatos nacionais (arquivo build-times.js) */
 const TM = require("./build-times.js")({ D, CAMP, AUTO, CATS, esc, L, T, u, sectionHead, sidebar, storyCard, sorted, timeTag, fmt, fmtDay, fmtTime, tzHint, bandeira, campTitle, LOCALE, getLang: () => lang });
 /* história, títulos e recordes (arquivo build-historia.js, dados em conteudo/historia.js) */
