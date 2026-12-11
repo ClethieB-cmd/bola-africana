@@ -788,3 +788,35 @@ table.compacta tr.eu td { background: rgba(224, 161, 27, .16); font-weight: 700;
 .fatos-esp li { grid-template-columns: 76px minmax(0, 1fr); }
 .fatos-esp b.longo { font-size: 21px; }
 @media (max-width: 480px) { .gb { padding-left: 16px; padding-right: 16px; } }
+
+/* escudos dos times nas tabelas, jogos e listas de clubes */
+.clube { display: inline-flex; align-items: center; gap: 7px; vertical-align: middle; }
+.escudo-mini { flex: none; width: 20px; height: 20px; object-fit: contain; }
+.escudo-mini.ini { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: #fff; font: 800 8.5px/1 var(--font-body); letter-spacing: .02em; }
+.fx .teams .clube { gap: 5px; }
+.fx .teams .escudo-mini { width: 18px; height: 18px; }
+.fx .teams .escudo-mini.ini { font-size: 7.5px; }
+.bandeira.depois { width: 16px; height: 11px; margin: 0 0 0 2px; vertical-align: 0; }
+[dir="rtl"] .bandeira.depois { margin: 0 2px 0 0; }
+.pb-chips a { display: inline-flex; align-items: center; gap: 6px; }
+.pb-chips .escudo-mini { width: 18px; height: 18px; }
+.pb-chips a:hover .escudo-mini.ini { box-shadow: 0 0 0 1px #fff; }
+.group .tm .clube { gap: 5px; }
+.group .tm .escudo-mini { width: 16px; height: 16px; }
+.group .tm .escudo-mini.ini { font-size: 7px; }
+/* tabelas de classificação no celular: colunas de números estreitas e, nas telas mais estreitas, sem vitórias,
+   empates e derrotas (ficam jogos, saldo e pontos), para o nome do time caber sem quebrar letra por letra */
+@media (max-width: 640px) {
+  table.classif { font-size: 13.5px; }
+  table.classif th, table.classif td { padding-left: 6px; padding-right: 6px; overflow-wrap: normal; }
+  table.classif th.num, table.classif td.num { width: 30px; padding-left: 3px; padding-right: 3px; }
+  table.classif td .clube { gap: 5px; }
+  table.classif td .escudo-mini { width: 16px; height: 16px; }
+  table.classif td .escudo-mini.ini { font-size: 7px; }
+}
+@media (max-width: 480px) {
+  table.classif th:nth-child(4), table.classif th:nth-child(5), table.classif th:nth-child(6),
+  table.classif td:nth-child(4), table.classif td:nth-child(5), table.classif td:nth-child(6) { display: none; }
+  table.classif th.num, table.classif td.num { width: 34px; }
+  table.classif th:first-child, table.classif td:first-child { width: 24px; }
+}
