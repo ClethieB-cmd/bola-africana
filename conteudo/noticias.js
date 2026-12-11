@@ -17,6 +17,197 @@
    sources: [nome do veículo, link] — sempre cite de onde veio a informação */
 module.exports = [
   {
+    slug: "ligas-nacionais-pyramids-sundowns-lideram", cat: "ligas", paises: ["EGY", "RSA", "MAR", "CMR", "CIV", "COD"], tags: ["ligas"], date: "2026-12-11T18:00",
+    cover: { big: "10/10", cx: "70%", small: { pt: "Pyramids · Premier League do Egito", fr: "Pyramids · Premier League égyptienne", en: "Pyramids · Egyptian Premier League", ar: "بيراميدز · الدوري المصري الممتاز" } },
+    title: { pt: "Pyramids vence os dez jogos no Egito, e Sundowns lidera na África do Sul", fr: "Le Pyramids gagne ses dix matchs en Égypte, Sundowns mène en Afrique du Sud", en: "Pyramids win all ten games in Egypt as Sundowns lead in South Africa", ar: "بيراميدز يفوز بمبارياته العشر في مصر، وصن داونز يتصدر في جنوب أفريقيا" },
+    lead: { pt: "Como estão os seis campeonatos nacionais que o site acompanha rodada a rodada: Egito, África do Sul, Marrocos, Camarões, Costa do Marfim e RD Congo.", fr: "Le point sur les six championnats nationaux que le site suit journée après journée : Égypte, Afrique du Sud, Maroc, Cameroun, Côte d'Ivoire et RD Congo.", en: "Where the six domestic leagues we follow round by round stand: Egypt, South Africa, Morocco, Cameroon, Côte d'Ivoire and DR Congo.", ar: "أين تقف الدوريات الوطنية الست التي يتابعها الموقع جولة بجولة: مصر وجنوب أفريقيا والمغرب والكاميرون وكوت ديفوار والكونغو الديمقراطية." },
+    body: {
+      pt: [
+        "No Egito, o Pyramids venceu os dez jogos que disputou e soma 30 pontos, sete à frente de Al Ahly e Zamalek, que têm 23 cada. O último a cair foi o Petrojet, por 2 a 0, nesta quinta-feira (10).",
+        "Na África do Sul, o Mamelodi Sundowns lidera com 32 pontos em 12 jogos, invicto. O Orlando Pirates, também invicto, tem 28 pontos e dois jogos a menos, e o AmaZulu é o terceiro, com 26.",
+        "No Marrocos, o CODM Meknès lidera a Botola Pro com 17 pontos, um à frente do KAC Marrakech. O Wydad e o Ittihad Tanger têm 14. Em Camarões, o Unisport Bafang é o líder da Elite One, com 18 pontos; na Costa do Marfim, o Stade d'Abidjan, único invicto, lidera com 14.",
+        "Na RD Congo, a Linafoot tem dois grupos: o Saint-Éloi Lupopo lidera o Grupo A com 18 pontos, e o Ufalya Simba, o Grupo B com 19. O TP Mazembe jogou só cinco vezes e não perdeu. As tabelas completas estão na página de cada campeonato."
+      ],
+      fr: [
+        "En Égypte, le Pyramids a remporté ses dix matchs et compte 30 points, sept de plus qu'Al Ahly et le Zamalek, à 23 chacun. Dernière victime : Petrojet, battu 2-0 ce jeudi 10 décembre.",
+        "En Afrique du Sud, Mamelodi Sundowns mène avec 32 points en 12 matchs, sans défaite. Les Orlando Pirates, également invaincus, ont 28 points et deux matchs de moins, et AmaZulu est troisième avec 26 points.",
+        "Au Maroc, le CODM Meknès mène la Botola Pro avec 17 points, un de plus que le KAC Marrakech. Le Wydad et l'Ittihad Tanger en ont 14. Au Cameroun, l'Unisport Bafang est en tête de l'Elite One avec 18 points ; en Côte d'Ivoire, le Stade d'Abidjan, seul invaincu, mène avec 14 points.",
+        "En RD Congo, la Linafoot compte deux groupes : Saint-Éloi Lupopo mène le groupe A avec 18 points, et Ufalya Simba le groupe B avec 19. Le TP Mazembe n'a joué que cinq fois, sans perdre. Les classements complets sont sur la page de chaque championnat."
+      ],
+      en: [
+        "In Egypt, Pyramids have won all ten of their games and have 30 points, seven ahead of Al Ahly and Zamalek on 23 each. Their latest victims were Petrojet, beaten 2-0 on Thursday (10 December).",
+        "In South Africa, Mamelodi Sundowns lead on 32 points from 12 games, unbeaten. Orlando Pirates, also unbeaten, have 28 points with two games in hand, and AmaZulu are third on 26.",
+        "In Morocco, CODM Meknès lead the Botola Pro on 17 points, one ahead of KAC Marrakech. Wydad and Ittihad Tanger have 14. In Cameroon, Unisport Bafang top the Elite One on 18 points; in Côte d'Ivoire, Stade d'Abidjan, the only unbeaten side, lead on 14.",
+        "In DR Congo, the Linafoot is split into two groups: Saint-Éloi Lupopo lead Group A on 18 points and Ufalya Simba lead Group B on 19. TP Mazembe have played only five times and are unbeaten. Full tables are on each league's page."
+      ],
+      ar: [
+        "في مصر فاز بيراميدز في مبارياته العشر ورصيده 30 نقطة، بفارق سبع نقاط عن الأهلي والزمالك اللذين يملك كل منهما 23 نقطة. وكان بتروجت آخر ضحاياه بهزيمته 2-0 يوم الخميس 10 ديسمبر.",
+        "وفي جنوب أفريقيا يتصدر ماميلودي صن داونز بـ32 نقطة من 12 مباراة دون هزيمة. ويملك أورلاندو بايرتس، الذي لم يخسر أيضاً، 28 نقطة مع مباراتين أقل، ويحل أمازولو ثالثاً بـ26 نقطة.",
+        "وفي المغرب يتصدر النادي المكناسي البطولة الاحترافية بـ17 نقطة، بفارق نقطة عن الكوكب المراكشي، فيما يملك الوداد واتحاد طنجة 14 نقطة. وفي الكاميرون يتصدر يونيسبور بافانغ الدوري الممتاز بـ18 نقطة، وفي كوت ديفوار يتصدر ستاد أبيدجان، الفريق الوحيد الذي لم يخسر، بـ14 نقطة.",
+        "وفي الكونغو الديمقراطية ينقسم الدوري إلى مجموعتين: يتصدر سان إيلوا لوبوبو المجموعة A بـ18 نقطة، ويتصدر أوفاليا سيمبا المجموعة B بـ19 نقطة. ولم يلعب تي بي مازيمبي سوى خمس مباريات دون هزيمة. والجداول الكاملة في صفحة كل دوري."
+      ]
+    },
+    sources: [
+      ["FotMob (Egito)", "https://www.fotmob.com/leagues/519/table/premier-league"],
+      ["FotMob (África do Sul)", "https://www.fotmob.com/leagues/537/table/premier-soccer-league"],
+      ["FotMob (Marrocos)", "https://www.fotmob.com/leagues/530/table/botola-pro"],
+      ["Flashscore (Camarões)", "https://www.flashscore.com/football/cameroon/elite-one/standings/"],
+      ["Flashscore (Costa do Marfim)", "https://www.flashscore.com/football/ivory-coast/ligue-1/standings/"],
+      ["Flashscore (RD Congo)", "https://www.flashscore.com/football/dr-congo/ligue-1/standings/"]
+    ]
+  },
+  {
+    slug: "champions-caf-segunda-rodada-zamalek-pyramids-esperance", cat: "cl", paises: ["EGY", "TUN", "MAR"], tags: ["cl"], date: "2026-12-06T23:00",
+    cover: { big: "6", cx: "70%", small: { pt: "Pontos de Zamalek, Pyramids e Espérance", fr: "Points du Zamalek, du Pyramids et de l'Espérance", en: "Points for Zamalek, Pyramids and Espérance", ar: "نقاط الزمالك وبيراميدز والترجي" } },
+    title: { pt: "Zamalek, Pyramids e Espérance vencem as duas primeiras rodadas da Liga dos Campeões", fr: "Le Zamalek, le Pyramids et l'Espérance gagnent leurs deux premiers matchs en Ligue des champions", en: "Zamalek, Pyramids and Espérance win their first two Champions League games", ar: "الزمالك وبيراميدز والترجي يفوزون في أول جولتين من دوري الأبطال" },
+    lead: { pt: "Os três lideram seus grupos com 6 pontos. No Grupo C, o RS Berkane está na frente com 4, depois de empatar com o Orlando Pirates fora de casa.", fr: "Les trois mènent leur groupe avec 6 points. Dans le groupe C, la RS Berkane est en tête avec 4 points après son nul chez les Orlando Pirates.", en: "All three lead their groups on 6 points. In Group C, RS Berkane top the table on 4 after a draw away to Orlando Pirates.", ar: "يتصدر الثلاثة مجموعاتهم بست نقاط. وفي المجموعة C تتصدر نهضة بركان بأربع نقاط بعد تعادلها مع أورلاندو بايرتس." },
+    body: {
+      pt: [
+        "O Zamalek venceu o Club Africain por 1 a 0 na estreia, em 28 de novembro, e repetiu o placar fora de casa contra o MC Alger, na sexta-feira (4). O Club Africain se recuperou batendo o Young Africans por 1 a 0, e tem 3 pontos, os mesmos do MC Alger. O time tanzaniano perdeu os dois jogos.",
+        "No Grupo D, o Pyramids fez 2 a 0 no Maghreb Fès em casa e 3 a 0 no Horoya fora, sem sofrer gols. Al Hilal, Maghreb Fès e Horoya ainda não venceram. No Grupo A, a Espérance bateu o Wiliete por 3 a 0 em casa e o Nouadhibou por 3 a 1 fora. O Petro de Luanda é o segundo, com 4 pontos.",
+        "O Grupo C é o mais equilibrado. O RS Berkane goleou o Colombe por 4 a 1 e empatou sem gols com o Orlando Pirates, fora de casa. O Pirates e o Simba têm 2 pontos cada, depois de empatarem por 2 a 2 entre si na 1ª rodada, e o Colombe tem 1.",
+        "A 3ª rodada vai de 18 a 20 de dezembro, com Espérance × Petro de Luanda, Zamalek × Young Africans e RS Berkane × Simba. Os dois primeiros de cada grupo vão às quartas de final."
+      ],
+      fr: [
+        "Le Zamalek a battu le Club Africain 1-0 en ouverture, le 28 novembre, puis s'est imposé sur le même score chez le MC Alger vendredi 4 décembre. Le Club Africain s'est relancé en battant les Young Africans 1-0 et compte 3 points, autant que le MC Alger. Le club tanzanien a perdu ses deux matchs.",
+        "Dans le groupe D, le Pyramids a battu le Maghreb de Fès 2-0 à domicile puis Horoya 3-0 à l'extérieur, sans encaisser de but. Al Hilal, le Maghreb de Fès et Horoya n'ont pas encore gagné. Dans le groupe A, l'Espérance a battu Wiliete 3-0 à domicile et Nouadhibou 3-1 à l'extérieur. Petro de Luanda est deuxième avec 4 points.",
+        "Le groupe C est le plus serré. La RS Berkane a battu Colombe 4-1 puis a fait 0-0 chez les Orlando Pirates. Les Pirates et Simba ont 2 points chacun après leur nul 2-2 lors de la 1re journée, et Colombe a 1 point.",
+        "La 3e journée a lieu du 18 au 20 décembre, avec Espérance-Petro de Luanda, Zamalek-Young Africans et RS Berkane-Simba. Les deux premiers de chaque groupe vont en quarts de finale."
+      ],
+      en: [
+        "Zamalek beat Club Africain 1-0 on opening day, 28 November, and won by the same score away to MC Alger on Friday (4 December). Club Africain bounced back by beating Young Africans 1-0 and have 3 points, level with MC Alger. The Tanzanian side have lost both games.",
+        "In Group D, Pyramids beat Maghreb Fès 2-0 at home and Horoya 3-0 away without conceding. Al Hilal, Maghreb Fès and Horoya are still without a win. In Group A, Espérance beat Wiliete 3-0 at home and Nouadhibou 3-1 away. Petro de Luanda are second on 4 points.",
+        "Group C is the tightest. RS Berkane beat Colombe 4-1 and drew 0-0 with Orlando Pirates. Pirates and Simba have 2 points each after their 2-2 draw on matchday 1, and Colombe have 1.",
+        "Matchday 3 runs from 18 to 20 December, with Espérance v Petro de Luanda, Zamalek v Young Africans and RS Berkane v Simba. The top two in each group reach the quarter-finals."
+      ],
+      ar: [
+        "فاز الزمالك على النادي الأفريقي 1-0 في الجولة الأولى يوم 28 نوفمبر، ثم فاز بالنتيجة نفسها على مولودية الجزائر خارج أرضه يوم الجمعة 4 ديسمبر. واستعاد النادي الأفريقي توازنه بالفوز على يانغ أفريكانز 1-0 ورصيده 3 نقاط، مثل مولودية الجزائر، فيما خسر الفريق التنزاني مباراتيه.",
+        "وفي المجموعة D فاز بيراميدز على المغرب الفاسي 2-0 على أرضه ثم على حوريا 3-0 خارج أرضه دون أن تهتز شباكه، ولم يحقق الهلال والمغرب الفاسي وحوريا أي فوز بعد. وفي المجموعة A فاز الترجي على ويليتي 3-0 على أرضه وعلى نواذيبو 3-1 خارج أرضه، ويحل بترو دي لواندا ثانياً بأربع نقاط.",
+        "والمجموعة C هي الأكثر توازناً: فازت نهضة بركان على كولومب 4-1 ثم تعادلت سلبياً مع أورلاندو بايرتس. ويملك بايرتس وسيمبا نقطتين لكل منهما بعد تعادلهما 2-2 في الجولة الأولى، ولكولومب نقطة واحدة.",
+        "وتقام الجولة الثالثة من 18 إلى 20 ديسمبر، ومن أبرز مبارياتها الترجي وبترو دي لواندا، والزمالك ويانغ أفريكانز، ونهضة بركان وسيمبا. ويتأهل الأول والثاني من كل مجموعة إلى ربع النهائي."
+      ]
+    },
+    sources: [
+      ["FotMob", "https://www.fotmob.com/leagues/526/table/caf-champions-league"],
+      ["Nigfooty", "https://www.nigfooty.com/2026/12/caf-champions-league-matchday-2-results.html"],
+      ["Sofascore", "https://www.sofascore.com/football/tournament/africa/caf-champions-league/1054"]
+    ]
+  },
+  {
+    slug: "copa-confederacoes-al-ahly-100-por-cento-as-far-perde", cat: "cc", paises: ["EGY", "MAR", "LBA", "ALG", "TUN"], tags: ["cc"], date: "2026-12-06T22:00",
+    cover: { big: "6–0", cx: "70%", small: { pt: "Gols do Al Ahly em dois jogos · Copa das Confederações", fr: "Buts d'Al Ahly en deux matchs · Coupe de la Confédération", en: "Al Ahly's goals in two games · Confederation Cup", ar: "أهداف الأهلي في مباراتين · كأس الكونفدرالية" } },
+    title: { pt: "Al Ahly soma 6 pontos sem sofrer gol, e o AS FAR perde para o Al Ahli Tripoli", fr: "Al Ahly compte 6 points sans encaisser, l'AS FAR battue par Al Ahli Tripoli", en: "Al Ahly take 6 points without conceding as AS FAR lose to Al Ahli Tripoli", ar: "الأهلي يجمع 6 نقاط دون أن تهتز شباكه، والجيش الملكي يخسر أمام أهلي طرابلس" },
+    lead: { pt: "O Raja tem só 1 ponto no Grupo A, e o CR Belouizdad estreou com derrota por 4 a 0 depois de garantir a última vaga do Grupo C.", fr: "Le Raja n'a qu'un point dans le groupe A, et le CR Belouizdad a débuté par une défaite 4-0 après avoir décroché la dernière place du groupe C.", en: "Raja have just 1 point in Group A, and CR Belouizdad opened with a 4-0 defeat after securing the last place in Group C.", ar: "لا يملك الرجاء سوى نقطة واحدة في المجموعة A، وبدأ شباب بلوزداد بهزيمة 4-0 بعد حصوله على المقعد الأخير في المجموعة C." },
+    body: {
+      pt: [
+        "No Grupo A da Copa das Confederações, o Al Ahly goleou o Primeiro de Agosto por 4 a 0 em casa e venceu o ASKO Kara por 2 a 0 fora. O Raja empatou sem gols com o ASKO Kara em casa e perdeu por 2 a 1 para o Primeiro de Agosto fora de casa. O Al Ahly recebe o Raja em 20 de dezembro.",
+        "No Grupo B, o AS FAR estreou com vitória por 3 a 1 sobre o Durban City, mas perdeu por 2 a 0 para o Al Ahli Tripoli, que lidera com 6 pontos. O Azam, da Tanzânia, perdeu em casa para os líbios e venceu o Durban City fora, e tem 3 pontos, como o AS FAR.",
+        "O CR Belouizdad ficou com a última vaga do Grupo C ao vencer o AS Douanes por 6 a 0 no jogo de volta, em 1º de dezembro, depois do 0 a 0 na ida. Na estreia, perdeu por 4 a 0 para o Singida Black Stars, fora de casa. O jogo contra o Red Arrows, atrasado da 1ª rodada, está marcado para este sábado (12).",
+        "No Grupo D, CS Sfaxien e USM Alger venceram os dois jogos e têm 6 pontos. Os dois se enfrentam na 3ª rodada."
+      ],
+      fr: [
+        "Dans le groupe A de la Coupe de la Confédération, Al Ahly a battu Primeiro de Agosto 4-0 à domicile puis l'ASKO Kara 2-0 à l'extérieur. Le Raja a fait 0-0 à domicile contre l'ASKO Kara avant de s'incliner 2-1 chez Primeiro de Agosto. Al Ahly reçoit le Raja le 20 décembre.",
+        "Dans le groupe B, l'AS FAR a démarré par une victoire 3-1 contre Durban City, mais s'est inclinée 2-0 face à Al Ahli Tripoli, en tête avec 6 points. Azam (Tanzanie) a perdu à domicile contre les Libyens puis a gagné à Durban et compte 3 points, comme l'AS FAR.",
+        "Le CR Belouizdad a pris la dernière place du groupe C en battant l'AS Douanes 6-0 au match retour, le 1er décembre, après le 0-0 de l'aller. Pour son entrée, il a perdu 4-0 chez Singida Black Stars. Son match contre Red Arrows, en retard de la 1re journée, est prévu ce samedi 12 décembre.",
+        "Dans le groupe D, le CS Sfaxien et l'USM Alger ont gagné leurs deux matchs et comptent 6 points. Ils s'affrontent lors de la 3e journée."
+      ],
+      en: [
+        "In Confederation Cup Group A, Al Ahly beat Primeiro de Agosto 4-0 at home and ASKO Kara 2-0 away. Raja drew 0-0 at home to ASKO Kara and lost 2-1 away to Primeiro de Agosto. Al Ahly host Raja on 20 December.",
+        "In Group B, AS FAR opened with a 3-1 win over Durban City but lost 2-0 to Al Ahli Tripoli, who lead on 6 points. Tanzania's Azam lost at home to the Libyans and won away at Durban City, and have 3 points, like AS FAR.",
+        "CR Belouizdad took the last place in Group C by beating AS Douanes 6-0 in the second leg on 1 December, after a 0-0 first leg. On their debut they lost 4-0 away to Singida Black Stars. Their catch-up game against Red Arrows from matchday 1 is set for Saturday (12 December).",
+        "In Group D, CS Sfaxien and USM Alger have won both games and have 6 points. They meet on matchday 3."
+      ],
+      ar: [
+        "في المجموعة A من كأس الكونفدرالية فاز الأهلي على بريميرو دي أغوستو 4-0 على أرضه وعلى أسكو كارا 2-0 خارج أرضه. وتعادل الرجاء سلبياً على أرضه مع أسكو كارا ثم خسر 2-1 أمام بريميرو دي أغوستو خارج أرضه. ويستقبل الأهلي الرجاء يوم 20 ديسمبر.",
+        "وفي المجموعة B بدأ الجيش الملكي بالفوز 3-1 على ديربان سيتي، لكنه خسر 2-0 أمام أهلي طرابلس الذي يتصدر بست نقاط. وخسر عزام التنزاني على أرضه أمام الفريق الليبي ثم فاز خارج أرضه على ديربان سيتي، ورصيده 3 نقاط مثل الجيش الملكي.",
+        "وحصل شباب بلوزداد على المقعد الأخير في المجموعة C بفوزه على الجمارك 6-0 في مباراة الإياب يوم 1 ديسمبر بعد التعادل 0-0 ذهاباً. وخسر في أول مبارياته 4-0 أمام سينغيدا بلاك ستارز خارج أرضه. ومباراته المؤجلة من الجولة الأولى أمام ريد أروز مقررة يوم السبت 12 ديسمبر.",
+        "وفي المجموعة D فاز النادي الرياضي الصفاقسي واتحاد العاصمة في مباراتيهما ولكل منهما 6 نقاط، ويلتقيان في الجولة الثالثة."
+      ]
+    },
+    sources: [
+      ["FotMob", "https://www.fotmob.com/leagues/9468/table/caf-confed-cup"],
+      ["AfricaSoccer", "https://africasoccer.com/2026-27-caf-confederation-cup-fixtures-results/"],
+      ["Morocco World News", "https://www.moroccoworldnews.com/2026/12/349712/caf-confederation-cup-2026-as-far-fall-2-0-to-al-ahli-tripoli/"],
+      ["Nigfooty", "https://www.nigfooty.com/2026/12/caf-confederation-cup-matchday-2.html"]
+    ]
+  },
+  {
+    slug: "premios-caf-2026-hakimi-chawinga", cat: "sel", paises: ["MAR", "MWI", "RSA", "CMR"], tags: ["sel", "fem"], date: "2026-12-02T22:00",
+    cover: { big: "2", cx: "70%", small: { pt: "Prêmios seguidos de Hakimi · Lagos", fr: "Trophées consécutifs pour Hakimi · Lagos", en: "Hakimi's back-to-back awards · Lagos", ar: "جائزتان متتاليتان لحكيمي · لاغوس" } },
+    title: { pt: "Hakimi e Chawinga são os melhores jogadores da África em 2026", fr: "Hakimi et Chawinga élus meilleurs joueurs africains de 2026", en: "Hakimi and Chawinga named African Players of the Year 2026", ar: "حكيمي وتشاوينغا أفضل لاعبين في أفريقيا لعام 2026" },
+    lead: { pt: "O marroquino ganhou pelo segundo ano seguido, e a malauiana ganhou o prêmio feminino. O Marrocos levou o prêmio de seleção do ano, e Camarões, o de seleção feminina.", fr: "Le Marocain l'emporte pour la deuxième année de suite, et la Malawite est sacrée chez les femmes. Le Maroc est élu sélection de l'année, le Cameroun sélection féminine.", en: "The Moroccan won for the second year running and the Malawian took the women's award. Morocco were named national team of the year and Cameroon women's national team.", ar: "فاز المغربي للعام الثاني على التوالي، وتوجت المالاوية بجائزة السيدات. واختير المغرب منتخب العام، والكاميرون منتخب العام للسيدات." },
+    body: {
+      pt: [
+        "A CAF entregou seus prêmios de 2026 na quarta-feira (2), em Lagos, na Nigéria. Achraf Hakimi, do Marrocos e do Paris Saint-Germain, foi eleito o melhor jogador africano pela segunda vez seguida. Entre as mulheres, a vencedora foi Temwa Chawinga, do Malawi e do Kansas City Current, artilheira da CAN Feminina de 2026 com cinco gols.",
+        "O Marrocos ganhou ainda os prêmios de seleção masculina do ano, de melhor goleiro, com Yassine Bounou, e de melhor técnico, com Mohamed Ouahbi. Camarões foi escolhido seleção feminina do ano, e o prêmio de técnico do ano no futebol feminino ficou com Valentine Nguélé, também de Camarões.",
+        "Teboho Mokoena, do Mamelodi Sundowns, ganhou como melhor jogador de clubes africanos e fez o gol do ano. O Sundowns foi eleito o clube do ano, e o AS FAR, o clube feminino. Ghizlane Chebbak, do AS FAR, foi a melhor jogadora de clubes africanos.",
+        "Os prêmios de jovens ficaram com o marfinense Yan Diomande, do Real Madrid, e com a camaronesa Maeva Nyadjou. O senegalês Sadio Mané recebeu o Prêmio do Presidente da CAF."
+      ],
+      fr: [
+        "La CAF a remis ses trophées 2026 mercredi 2 décembre à Lagos, au Nigeria. Achraf Hakimi (Maroc, Paris Saint-Germain) est élu meilleur joueur africain pour la deuxième année consécutive. Chez les femmes, le trophée revient à Temwa Chawinga (Malawi, Kansas City Current), meilleure buteuse de la CAN féminine 2026 avec cinq buts.",
+        "Le Maroc remporte aussi les trophées de sélection masculine de l'année, de meilleur gardien avec Yassine Bounou et de meilleur entraîneur avec Mohamed Ouahbi. Le Cameroun est élu sélection féminine de l'année, et le trophée d'entraîneur de l'année chez les femmes revient à Valentine Nguélé, également camerounaise.",
+        "Teboho Mokoena (Mamelodi Sundowns) est sacré meilleur joueur évoluant en Afrique et auteur du but de l'année. Sundowns est élu club de l'année, et l'AS FAR club féminin de l'année. Ghizlane Chebbak (AS FAR) est la meilleure joueuse évoluant en Afrique.",
+        "Les trophées de jeunes reviennent à l'Ivoirien Yan Diomande (Real Madrid) et à la Camerounaise Maeva Nyadjou. Le Sénégalais Sadio Mané reçoit le Prix du président de la CAF."
+      ],
+      en: [
+        "CAF handed out its 2026 awards on Wednesday (2 December) in Lagos, Nigeria. Morocco and Paris Saint-Germain's Achraf Hakimi was named African Player of the Year for the second year running. The women's award went to Malawi and Kansas City Current forward Temwa Chawinga, top scorer at the 2026 Women's AFCON with five goals.",
+        "Morocco also won men's national team of the year, goalkeeper of the year through Yassine Bounou and coach of the year through Mohamed Ouahbi. Cameroon were named women's national team of the year, and the women's coach of the year award went to Valentine Nguélé, also from Cameroon.",
+        "Mamelodi Sundowns' Teboho Mokoena won interclub player of the year and goal of the year. Sundowns were named club of the year and AS FAR women's club of the year. AS FAR's Ghizlane Chebbak was women's interclub player of the year.",
+        "The young player awards went to Côte d'Ivoire's Yan Diomande of Real Madrid and Cameroon's Maeva Nyadjou. Senegal's Sadio Mané received the CAF President's Award."
+      ],
+      ar: [
+        "وزع الاتحاد الأفريقي جوائزه لعام 2026 يوم الأربعاء 2 ديسمبر في لاغوس بنيجيريا. واختير المغربي أشرف حكيمي، لاعب باريس سان جيرمان، أفضل لاعب أفريقي للعام الثاني على التوالي. وعند السيدات فازت المالاوية تيموا تشاوينغا، لاعبة كانساس سيتي كارنت وهدافة كأس أمم أفريقيا للسيدات 2026 بخمسة أهداف.",
+        "وفاز المغرب أيضاً بجائزة منتخب العام للرجال، وبجائزة أفضل حارس عبر ياسين بونو، وأفضل مدرب عبر محمد وهبي. واختيرت الكاميرون منتخب العام للسيدات، وذهبت جائزة أفضل مدرب في كرة القدم النسائية إلى فالنتين نغيلي من الكاميرون أيضاً.",
+        "وفاز تيبوهو موكوينا، لاعب ماميلودي صن داونز، بجائزة أفضل لاعب في الأندية الأفريقية وبجائزة هدف العام، واختير صن داونز نادي العام، والجيش الملكي نادي العام للسيدات. وتوجت غزلان الشباك، لاعبة الجيش الملكي، بجائزة أفضل لاعبة في الأندية الأفريقية.",
+        "وذهبت جائزتا اللاعبين الشباب إلى الإيفواري يان ديوماندي، لاعب ريال مدريد، والكاميرونية مايفا نياجو. ونال السنغالي ساديو ماني جائزة رئيس الاتحاد الأفريقي."
+      ]
+    },
+    sources: [
+      ["CAF", "https://www.cafonline.com/news/achraf-hakimi-and-temwa-chawinga-crowned-african-players-of-the-year-at-a-star-studded-2026-caf-awards-ceremony-in-lagos/"],
+      ["Channels Television", "https://www.channelstv.com/2026/12/02/full-list-hakimi-chawinga-flamingos-among-caf-awards-winners/"],
+      ["Graphic Online", "https://www.graphic.com.gh/sports/sports-news/hakimi-chawinga-crowned-african-players-of-the-year-at-2026-caf-awards-in-lagos.html"]
+    ]
+  },
+  {
+    slug: "eliminatorias-seis-classificados-togo-goleia-argelia", cat: "can", paises: ["MAR", "MLI", "BFA", "BEN", "CMR", "SEN", "TOG", "ALG", "RSA", "KEN", "ANG", "EGY"], tags: ["can", "sel"], date: "2026-11-17T23:30",
+    cover: { big: "9", cx: "82%", small: { pt: "Seleções já garantidas na CAN 2027", fr: "Sélections déjà qualifiées pour la CAN 2027", en: "Teams already through to AFCON 2027", ar: "منتخبات ضمنت التأهل لكأس أمم أفريقيا 2027" } },
+    title: { pt: "Marrocos, Mali e mais quatro garantem vaga na CAN 2027, e o Togo goleia a Argélia", fr: "Le Maroc, le Mali et quatre autres qualifiés pour la CAN 2027, le Togo corrige l'Algérie", en: "Morocco, Mali and four others book AFCON 2027 places as Togo thrash Algeria", ar: "المغرب ومالي وأربعة منتخبات أخرى تتأهل لكأس أمم أفريقيا 2027، وتوغو يكتسح الجزائر" },
+    lead: { pt: "Com as três sedes, nove seleções já estão na fase final. A África do Sul venceu o Quênia em Nairóbi, e Angola passou o Egito no Grupo B.", fr: "Avec les trois pays hôtes, neuf sélections sont déjà qualifiées. L'Afrique du Sud a gagné au Kenya, et l'Angola a dépassé l'Égypte dans le groupe B.", en: "With the three hosts, nine teams are now through. South Africa won in Nairobi and Angola overtook Egypt in Group B.", ar: "مع الدول المستضيفة الثلاث، ضمنت تسعة منتخبات مقعدها في النهائيات. وفازت جنوب أفريقيا في نيروبي، وتجاوزت أنغولا مصر في المجموعة B." },
+    body: {
+      pt: [
+        "Segundo a CAF, a 4ª rodada das eliminatórias, encerrada nesta terça-feira (17), garantiu na CAN 2027 Marrocos, Senegal, Mali, Burkina Faso, Benin e Camarões, que se juntam às sedes Quênia, Tanzânia e Uganda. O Marrocos venceu o Níger por 1 a 0 em Rabat, com gol de Abdellah Ouazzane, e segue com 100% de aproveitamento. O Mali ganhou por 2 a 0 em Kigali, com gols de Modibo Sagnan e Gaoussou Diarra.",
+        "Burkina Faso venceu a Mauritânia por 3 a 1 em Nouakchott, resultado que também classificou Benin. Camarões nem jogou: a vitória das Comores por 1 a 0 sobre o Congo, em Brazzaville, garantiu os camaroneses.",
+        "A maior surpresa veio do Togo, que goleou a Argélia por 3 a 0 em casa, com dois gols de Thibault Klidjé e um de Kennedy Boateng, todos no primeiro tempo. A Argélia segue líder do Grupo I, com 7 pontos, um à frente do Togo.",
+        "Em Nairóbi, Relebohile Mofokeng marcou duas vezes nos 2 a 1 da África do Sul sobre o Quênia, e os sul-africanos voltaram à liderança do Grupo D. No Grupo B, Angola venceu o Sudão do Sul por 1 a 0 em Juba, com gol de Miro, e passou o Egito, que ficou no 0 a 0 com o Malawi. As duas últimas rodadas serão disputadas de 22 a 30 de março de 2027."
+      ],
+      fr: [
+        "Selon la CAF, la 4e journée des éliminatoires, achevée ce mardi 17 novembre, a qualifié pour la CAN 2027 le Maroc, le Sénégal, le Mali, le Burkina Faso, le Bénin et le Cameroun, qui rejoignent les pays hôtes Kenya, Tanzanie et Ouganda. Le Maroc a battu le Niger 1-0 à Rabat grâce à Abdellah Ouazzane et reste invaincu avec quatre victoires. Le Mali s'est imposé 2-0 à Kigali grâce à Modibo Sagnan et Gaoussou Diarra.",
+        "Le Burkina Faso a battu la Mauritanie 3-1 à Nouakchott, résultat qui qualifie aussi le Bénin. Le Cameroun n'a même pas joué : la victoire des Comores 1-0 face au Congo, à Brazzaville, lui a offert son billet.",
+        "La grande surprise est venue du Togo, vainqueur 3-0 de l'Algérie à domicile, avec un doublé de Thibault Klidjé et un but de Kennedy Boateng, tous en première période. L'Algérie reste en tête du groupe I avec 7 points, un de plus que le Togo.",
+        "À Nairobi, Relebohile Mofokeng a marqué deux fois lors de la victoire 2-1 de l'Afrique du Sud sur le Kenya, qui reprend la tête du groupe D. Dans le groupe B, l'Angola a battu le Soudan du Sud 1-0 à Juba grâce à Miro et dépasse l'Égypte, tenue en échec 0-0 par le Malawi. Les deux dernières journées auront lieu du 22 au 30 mars 2027."
+      ],
+      en: [
+        "According to CAF, matchday 4 of qualifying, completed on Tuesday (17 November), sent Morocco, Senegal, Mali, Burkina Faso, Benin and Cameroon to AFCON 2027, joining hosts Kenya, Tanzania and Uganda. Morocco beat Niger 1-0 in Rabat through Abdellah Ouazzane and kept their perfect record. Mali won 2-0 in Kigali with goals from Modibo Sagnan and Gaoussou Diarra.",
+        "Burkina Faso beat Mauritania 3-1 in Nouakchott, a result that also sent Benin through. Cameroon did not even play: Comoros' 1-0 win over Congo in Brazzaville sealed their place.",
+        "The biggest shock came from Togo, who beat Algeria 3-0 at home with two goals from Thibault Klidjé and one from Kennedy Boateng, all in the first half. Algeria still lead Group I on 7 points, one ahead of Togo.",
+        "In Nairobi, Relebohile Mofokeng scored twice as South Africa beat Kenya 2-1 to go back top of Group D. In Group B, Angola beat South Sudan 1-0 in Juba through Miro and moved above Egypt, who were held 0-0 by Malawi. The last two matchdays will be played from 22 to 30 March 2027."
+      ],
+      ar: [
+        "بحسب الاتحاد الأفريقي، حسمت الجولة الرابعة من التصفيات، التي انتهت يوم الثلاثاء 17 نوفمبر، تأهل المغرب والسنغال ومالي وبوركينا فاسو وبنين والكاميرون إلى كأس أمم أفريقيا 2027، لتنضم إلى الدول المستضيفة كينيا وتنزانيا وأوغندا. وفاز المغرب على النيجر 1-0 في الرباط بهدف عبد الله وزان وحافظ على العلامة الكاملة، وفازت مالي 2-0 في كيغالي بهدفي موديبو سانيان وغاوسو ديارا.",
+        "وفازت بوركينا فاسو على موريتانيا 3-1 في نواكشوط، وهي نتيجة أهلت بنين أيضاً. ولم تلعب الكاميرون أصلاً، إذ ضمن فوز جزر القمر على الكونغو 1-0 في برازافيل تأهلها.",
+        "وجاءت المفاجأة الكبرى من توغو الذي فاز على الجزائر 3-0 على أرضه بهدفين لتيبو كليدجي وهدف لكينيدي بواتينغ، وكلها في الشوط الأول. وتبقى الجزائر في صدارة المجموعة I بـ7 نقاط، بفارق نقطة عن توغو.",
+        "وفي نيروبي سجل ريليبوهيلي موفوكينغ هدفين في فوز جنوب أفريقيا على كينيا 2-1، لتعود إلى صدارة المجموعة D. وفي المجموعة B فازت أنغولا على جنوب السودان 1-0 في جوبا بهدف ميرو وتجاوزت مصر التي تعادلت سلبياً مع مالاوي. وتقام الجولتان الأخيرتان من 22 إلى 30 مارس 2027."
+      ]
+    },
+    sources: [
+      ["CAF", "https://www.cafonline.com/afcon2025/news/morocco-complete-perfect-streak-burkina-faso-mali-win-to-qualify-benin-and-cameroon-join-the-2027-totalenergies-afcon-pack/"],
+      ["AfricaSoccer", "https://africasoccer.com/togo-stun-algeria-as-klidje-double-inspires-3-0-africa-cup-of-nations-qualifying-win/"],
+      ["Afreeque", "https://afreeque.com/en/news/south-africa-beat-kenya-2-1-in-afcon-2027-qualifier"],
+      ["AfricaSoccer", "https://africasoccer.com/miro-goal-puts-angola-in-command-of-2027-africa-cup-of-nations-qualifying/"],
+      ["Swift Sports", "https://swiftsportsug.com/2026/11/morocco-perfect-burkina-faso-and-mali-through-as-afcon-2027-field-grows-to-nine/"]
+    ]
+  },
+  {
     slug: "as-far-tricampea-liga-dos-campeoes-feminina", cat: "fem", paises: ["RSA", "MAR"], tags: ["fem"], date: "2026-11-15T18:00",
     cover: { big: "3–1", cx: "70%", small: { pt: "AS FAR campeã · Final em Ismailia", fr: "L'AS FAR championne · Finale à Ismaïlia", en: "AS FAR champions · Final in Ismailia", ar: "الجيش الملكي بطلاً · النهائي في الإسماعيلية" } },
     title: { pt: "AS FAR vence o Sundowns e conquista a terceira Liga dos Campeões Feminina", fr: "L'AS FAR bat Sundowns et remporte sa troisième Ligue des champions féminine", en: "AS FAR beat Sundowns to win a third Women's Champions League", ar: "الجيش الملكي يهزم صن داونز ويتوج بلقبه الثالث في دوري أبطال أفريقيا للسيدات" },
