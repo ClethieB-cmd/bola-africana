@@ -793,6 +793,12 @@ table.compacta tr.eu td { background: rgba(224, 161, 27, .16); font-weight: 700;
 .clube { display: inline-flex; align-items: center; gap: 7px; vertical-align: middle; }
 .escudo-mini { flex: none; width: 20px; height: 20px; object-fit: contain; }
 .escudo-mini.ini { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; color: #fff; font: 800 8.5px/1 var(--font-body); letter-spacing: .02em; }
+/* a imagem do escudo fica por cima do círculo com as iniciais; quando ela carrega, o círculo some */
+.escudo-mini.ini { position: relative; }
+.escudo-mini.ini img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.escudo-mini.ini.ok { background: none !important; color: transparent; }
+.cj .escudo-mini { width: 16px; height: 16px; margin: 0; font-size: 6.5px; }
+.central.liga .central-tit span { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .fx .teams .clube { gap: 5px; }
 .fx .teams .escudo-mini { width: 18px; height: 18px; }
 .fx .teams .escudo-mini.ini { font-size: 7.5px; }
