@@ -412,12 +412,20 @@ Object.assign(D.UI, {
   artJog: { pt: "Jogador", fr: "Joueur", en: "Player", ar: "اللاعب" },
   artTime: { pt: "Time", fr: "Équipe", en: "Team", ar: "الفريق" },
   artGols: { pt: "Gols", fr: "Buts", en: "Goals", ar: "الأهداف" },
-  artJogos: { pt: "Jogos", fr: "Matchs", en: "Games", ar: "المباريات" }
+  artJogos: { pt: "Jogos", fr: "Matchs", en: "Games", ar: "المباريات" },
+  artNota: { pt: "Só entram jogadores com o mesmo número de gols nas duas fontes. Conferido em {d}. Fontes:", fr: "Seuls figurent les joueurs crédités du même nombre de buts par les deux sources. Vérifié le {d}. Sources :", en: "Only players credited with the same number of goals by both sources are listed. Checked on {d}. Sources:", ar: "لا تضم القائمة إلا اللاعبين الذين يتفق المصدران على عدد أهدافهم. جرى التحقق في {d}. المصادر:" }
 });
-function campArtilharia(a) {
+/* artilharia: posição com empate (três com 5 gols ficam todos em 1º), escudo do time e, quando preenchida à mão, as fontes */
+function campArtilharia(a, c) {
   if (!a.artilharia || !a.artilharia.length) return "";
-  const linhas = a.artilharia.map(([nome, time, gols, jogos], i) => `<tr><td class="num">${i + 1}</td><td>${esc(nome)}</td><td>${esc(time)}</td><td class="num"><b>${esc(gols)}</b></td><td class="num">${jogos == null ? "" : esc(jogos)}</td></tr>`).join("");
-  return `<section class="section cat-ligas">${sectionHead(T("campArt", { s: a.temporada }))}<div class="table-wrap"><table class="hist compacta artilharia"><thead><tr><th class="num">#</th><th>${esc(T("artJog"))}</th><th>${esc(T("artTime"))}</th><th class="num">${esc(T("artGols"))}</th><th class="num">${esc(T("artJogos"))}</th></tr></thead><tbody>${linhas}</tbody></table></div></section>`;
+  const comJogos = a.artilharia.some((x) => x[3] != null);
+  let pos = 0;
+  const linhas = a.artilharia.map(([nome, time, gols, jogos], i, l) => {
+    if (!i || l[i - 1][2] !== gols) pos = i + 1;
+    return `<tr><td class="num">${pos}</td><td>${esc(nome)}</td><td>${c ? TM.escudo(c.code, time) : ""}${esc(time)}</td><td class="num"><b>${esc(gols)}</b></td>${comJogos ? `<td class="num">${jogos == null ? "" : esc(jogos)}</td>` : ""}</tr>`;
+  }).join("");
+  const nota = a.artilhariaFontes ? `<p class="note">${esc(T("artNota", { d: fmt({ day: "numeric", month: "long", year: "numeric" }).format(new Date(a.artilhariaEm)) }))} ${a.artilhariaFontes.map(([n, h]) => `<a href="${esc(h)}">${esc(n)}</a>`).join(", ")}.</p>` : "";
+  return `<section class="section cat-ligas" id="artilharia">${sectionHead(T("campArt", { s: a.temporada }))}<div class="table-wrap"><table class="hist compacta artilharia"><thead><tr><th class="num">#</th><th>${esc(T("artJog"))}</th><th>${esc(T("artTime"))}</th><th class="num">${esc(T("artGols"))}</th>${comJogos ? `<th class="num">${esc(T("artJogos"))}</th>` : ""}</tr></thead><tbody>${linhas}</tbody></table></div>${nota}</section>`;
 }
 
 /* faixa "Jogos da liga" no topo da página do campeonato e das páginas dos times: últimos resultados e próximos jogos
@@ -479,7 +487,7 @@ function campPage(c) {
     ${a ? `${a.anterior ? `<p class="note camp-old">${esc(T("campOld", { s: a.temporada }))}</p>` : ""}
       ${a.nota ? `<p class="note">${esc(L(a.nota.texto))} ${esc(T("source"))}: <a href="${esc(a.nota.fonte[1])}">${esc(a.nota.fonte[0])}</a>.</p>` : ""}
       ${a.tabela && a.tabela.length ? `<section class="section cat-ligas">${sectionHead(a.anterior ? T("campFinal", { s: a.temporada }) : T("campTable") + (a.temporada ? " · " + T("campSeason", { s: a.temporada }) : ""))}${campTabela(a, c)}</section>` : ""}
-      ${campArtilharia(a)}
+      ${campArtilharia(a, c)}
       ${ad("meio")}
       ${a.resultados && a.resultados.length ? `<section class="section cat-ligas" id="resultados">${sectionHead(a.anterior ? T("campResultsOld", { s: a.temporada }) : T("campResults"))}<div class="panel">${campJogos(a.resultados, true, c)}</div></section>` : ""}
       ${a.proximos && a.proximos.length ? `<section class="section cat-ligas" id="proximos">${sectionHead(T("campNext"))}${tzHint()}<div class="panel">${campJogos(a.proximos, false, c)}</div></section>` : ""}
