@@ -11,27 +11,29 @@ module.exports = {
 
   /* Eliminatórias da CAN 2027: [seleção, jogos, vitórias, empates, derrotas, saldo, pontos] */
   canq: {
-    ate: "2026-11-16",
+    ate: "2026-11-17",
     sedes: ["KEN", "UGA", "TAN"],
+    /* classificadas antes das duas últimas rodadas (CAF, 17/11/2026), além das três sedes */
+    classificados: ["MAR", "SEN", "MLI", "BFA", "BEN", "CMR"],
     fontes: [
+      ["CAF", "https://www.cafonline.com/afcon2025/news/morocco-complete-perfect-streak-burkina-faso-mali-win-to-qualify-benin-and-cameroon-join-the-2027-totalenergies-afcon-pack/"],
       ["Sofascore", "https://www.sofascore.com/football/tournament/africa/africa-cup-of-nations-qual/1848"],
-      ["Africa Soccer", "https://africasoccer.com/afcon-2027-qualifiers-cameroon-and-senegal-continue-unbeaten-runs-as-somalia-and-central-african-republic-exit/"],
-      ["Sport News Africa", "https://sportnewsafrica.com/en/fixtures/afcon-2027-qualifiers/table/"],
-      ["CAF", "https://www.cafonline.com/afcon2025/news/crucial-matchdays-3-and-4-to-shape-totalenergies-caf-afcon-pamoja-2027-qualification-race/"]
+      ["Africa Soccer", "https://africasoccer.com/togo-stun-algeria-as-klidje-double-inspires-3-0-africa-cup-of-nations-qualifying-win/"],
+      ["Swift Sports", "https://swiftsportsug.com/2026/11/morocco-perfect-burkina-faso-and-mali-through-as-afcon-2027-field-grows-to-nine/"]
     ],
     grupos: [
-      ["A", [["MAR", 3, 3, 0, 0, 8, 9], ["GAB", 3, 2, 0, 1, 2, 6], ["NIG", 3, 1, 0, 2, -5, 3], ["LES", 3, 0, 0, 3, -5, 0]]],
-      ["B", [["EGY", 3, 2, 1, 0, 10, 7], ["ANG", 3, 2, 1, 0, 4, 7], ["MWI", 3, 1, 0, 2, -6, 3], ["SSD", 3, 0, 0, 3, -8, 0]]],
-      ["C", [["CIV", 3, 3, 0, 0, 5, 9], ["GAM", 3, 2, 0, 1, 2, 6], ["GHA", 4, 2, 0, 2, -1, 6], ["SOM", 4, 0, 0, 4, -6, 0]]],
-      ["D", [["GUI", 4, 3, 0, 1, 3, 9], ["RSA", 3, 2, 1, 0, 6, 7], ["KEN", 3, 0, 2, 1, -1, 2], ["ERI", 4, 0, 1, 3, -8, 1]]],
-      ["E", [["COD", 3, 3, 0, 0, 5, 9], ["ZIM", 4, 2, 1, 1, 3, 7], ["EQG", 4, 1, 1, 2, -4, 4], ["SLE", 3, 0, 0, 3, -4, 0]]],
-      ["F", [["BEN", 4, 3, 1, 0, 5, 10], ["BFA", 3, 2, 1, 0, 2, 7], ["MTN", 3, 1, 0, 2, 0, 3], ["CTA", 4, 0, 0, 4, -7, 0]]],
-      ["G", [["CMR", 4, 3, 1, 0, 7, 10], ["COM", 3, 1, 1, 1, -1, 4], ["NAM", 4, 1, 0, 3, -5, 3], ["CGO", 3, 0, 2, 1, -1, 2]]],
-      ["H", [["UGA", 3, 1, 2, 0, 1, 5], ["LBA", 3, 1, 1, 1, 1, 4], ["BOT", 3, 0, 3, 0, 0, 3], ["TUN", 3, 0, 2, 1, -2, 2]]],
-      ["I", [["ALG", 3, 2, 1, 0, 3, 7], ["ZAM", 3, 1, 1, 1, 0, 4], ["TOG", 3, 1, 0, 2, -2, 3], ["BDI", 3, 0, 2, 1, -1, 2]]],
-      ["J", [["SEN", 4, 3, 1, 0, 6, 10], ["MOZ", 3, 1, 1, 1, 2, 4], ["ETH", 3, 1, 0, 2, -1, 3], ["SDN", 4, 1, 0, 3, -7, 3]]],
-      ["K", [["MLI", 3, 3, 0, 0, 4, 9], ["RWA", 3, 2, 0, 1, 2, 6], ["CPV", 3, 1, 0, 2, -1, 3], ["LBR", 3, 0, 0, 3, -5, 0]]],
-      ["L", [["GNB", 3, 2, 1, 0, 5, 7], ["NGA", 3, 2, 0, 1, 0, 6], ["MAD", 3, 0, 2, 1, -1, 2], ["TAN", 3, 0, 1, 2, -4, 1]]]
+      ["A", [["MAR", 4, 4, 0, 0, 9, 12], ["GAB", 4, 2, 0, 2, 1, 6], ["LES", 4, 1, 0, 3, -4, 3], ["NIG", 4, 1, 0, 3, -6, 3]]],
+      ["B", [["ANG", 4, 3, 1, 0, 5, 10], ["EGY", 4, 2, 2, 0, 10, 8], ["MWI", 4, 1, 1, 2, -6, 4], ["SSD", 4, 0, 0, 4, -9, 0]]],
+      ["C", [["CIV", 4, 3, 1, 0, 5, 10], ["GAM", 4, 2, 1, 1, 2, 7], ["GHA", 4, 2, 0, 2, -1, 6], ["SOM", 4, 0, 0, 4, -6, 0]]],
+      ["D", [["RSA", 4, 3, 1, 0, 7, 10], ["GUI", 4, 3, 0, 1, 3, 9], ["KEN", 4, 0, 2, 2, -2, 2], ["ERI", 4, 0, 1, 3, -8, 1]]],
+      ["E", [["COD", 4, 3, 1, 0, 5, 10], ["ZIM", 4, 2, 1, 1, 3, 7], ["EQG", 4, 1, 1, 2, -4, 4], ["SLE", 4, 0, 1, 3, -4, 1]]],
+      ["F", [["BEN", 4, 3, 1, 0, 5, 10], ["BFA", 4, 3, 1, 0, 4, 10], ["MTN", 4, 1, 0, 3, -2, 3], ["CTA", 4, 0, 0, 4, -7, 0]]],
+      ["G", [["CMR", 4, 3, 1, 0, 7, 10], ["COM", 4, 2, 1, 1, 0, 7], ["NAM", 4, 1, 0, 3, -5, 3], ["CGO", 4, 0, 2, 2, -2, 2]]],
+      ["H", [["UGA", 4, 1, 3, 0, 1, 6], ["LBA", 4, 1, 2, 1, 1, 5], ["BOT", 4, 0, 4, 0, 0, 4], ["TUN", 4, 0, 3, 1, -2, 3]]],
+      ["I", [["ALG", 4, 2, 1, 1, 0, 7], ["TOG", 4, 2, 0, 2, 1, 6], ["ZAM", 4, 1, 2, 1, 0, 5], ["BDI", 4, 0, 3, 1, -1, 3]]],
+      ["J", [["SEN", 4, 3, 1, 0, 6, 10], ["MOZ", 4, 2, 1, 1, 3, 7], ["ETH", 4, 1, 0, 3, -2, 3], ["SDN", 4, 1, 0, 3, -7, 3]]],
+      ["K", [["MLI", 4, 4, 0, 0, 6, 12], ["RWA", 4, 2, 0, 2, 0, 6], ["CPV", 4, 1, 0, 3, -3, 3], ["LBR", 4, 1, 0, 3, -3, 3]]],
+      ["L", [["GNB", 4, 3, 1, 0, 7, 10], ["NGA", 4, 2, 1, 1, 0, 7], ["MAD", 4, 0, 2, 2, -3, 2], ["TAN", 4, 0, 2, 2, -4, 2]]]
     ]
   },
 
