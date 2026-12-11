@@ -216,6 +216,33 @@ async function atualizar(liga, ano) {
   }
   for (const code of Object.keys(dados.ligas)) if (!mapa[code]) delete dados.ligas[code];
 
+  /* Escudos: a lista de clubes de cada país na API (uma consulta por país, refeita a cada 60 dias), guardada como
+     [id, nome]. O build.js procura nela os times que não têm escudo na classificação: os das tabelas feitas à mão
+     (conteudo/ligas-manuais.js) e os das competições continentais. Começa pelos países com mais times sem escudo. */
+  dados.escudos = dados.escudos || {};
+  let nEsc = 0;
+  const semEscudo = (code) => {
+    let n = 0;
+    try { for (const g of (require("../conteudo/ligas-manuais.js")[code] || {}).tabela || []) n += g.linhas.filter((r) => !r[8]).length; } catch (e) { /* sem tabelas manuais */ }
+    return n;
+  };
+  const filaEsc = CAMP.filter((c) => !recente((dados.escudos[c.code] || {}).em, 60))
+    .sort((a, b) => semEscudo(b.code) - semEscudo(a.code) || String((dados.escudos[a.code] || {}).em || "").localeCompare(String((dados.escudos[b.code] || {}).em || "")))
+    .slice(0, Number(process.env.ESCUDOS_POR_DIA || 8));
+  for (const c of parar ? [] : filaEsc) {
+    const pais = (mapa[c.code] && mapa[c.code].apiPais) || c.nome.en.replace(/\s+/g, "-");
+    try {
+      const r = await api("/teams", { country: pais });
+      dados.escudos[c.code] = { em: new Date().toISOString(), pais, lista: r.filter((t) => !t.team.national).map((t) => [t.team.id, t.team.name]) };
+      nEsc++;
+    } catch (e) {
+      if (e instanceof Limite) { parar = true; break; }
+      console.log(`erro escudos ${c.code} (${pais}): ${e.message}`);
+      dados.escudos[c.code] = { em: new Date().toISOString(), pais, lista: [], erro: e.message };
+    }
+  }
+  console.log(`Listas de clubes (escudos) atualizadas: ${nEsc}.`);
+
   /* Artilharia: os 10 maiores goleadores da temporada que o site mostra. Uma consulta por campeonato,
      refeita uma vez por semana com a temporada em andamento e uma vez por mês com a temporada encerrada. */
   let nArt = 0;
