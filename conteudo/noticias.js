@@ -17,6 +17,38 @@
    sources: [nome do veículo, link] — sempre cite de onde veio a informação */
 module.exports = [
   {
+    slug: "congo-ligue-1-agrima-otoho-talangai-cheminots-lideram", cat: "ligas", paises: ["CGO"], tags: ["ligas"], date: "2026-12-11T22:00",
+    cover: { big: "18", cx: "70%", small: { pt: "clubes na Ligue 1 Agrima do Congo", fr: "clubs en Ligue 1 Agrima du Congo", en: "clubs in Congo's Ligue 1 Agrima", ar: "ناديًا في الدوري الأول أغريما بالكونغو" } },
+    title: { pt: "Ligue 1 Agrima: Otohô e JS Talangaï lideram a Zona A, e o Cheminots, a Zona B", fr: "Ligue 1 Agrima : l'AS Otohô et la JS Talangaï en tête de la zone A, les Cheminots dans la zone B", en: "Ligue 1 Agrima: Otohô and JS Talangaï lead Zone A, Cheminots top Zone B", ar: "الدوري الأول أغريما: أوتوهو وجي إس تالانغاي في صدارة المنطقة أ، وشيمينو في صدارة المنطقة ب" },
+    lead: { pt: "O campeonato do Congo mudou de nome e de formato: começa em duas zonas e termina num play-off pelo título. Depois de três rodadas, AS Otohô e JS Talangaï têm 7 pontos.", fr: "Le championnat du Congo change de nom et de formule : il commence en deux zones et se termine par un play-off pour le titre. Après trois journées, l'AS Otohô et la JS Talangaï comptent 7 points.", en: "Congo's league has a new name and a new format: it starts in two zones and ends with a title play-off. After three rounds, AS Otohô and JS Talangaï have 7 points.", ar: "غيّر دوري الكونغو اسمه ونظامه: يبدأ في منطقتين وينتهي بملحق على اللقب. وبعد ثلاث جولات يملك أوتوهو وجي إس تالانغاي 7 نقاط لكل منهما." },
+    body: {
+      pt: [
+        "O Championnat National de Ligue 1 do Congo agora se chama Ligue 1 Agrima. Segundo a FECOFOOT, a primeira fase é dividida em duas zonas: a Zona A, em Brazzaville, com 12 clubes, e a Zona B, em Pointe-Noire e Dolisie, com 6. Os 6 primeiros da Zona A e os 3 primeiros da Zona B disputam depois o play-off do título, em turno único, e o campeão representa o país na Liga dos Campeões da CAF. O último de cada zona cai para a Ligue 2.",
+        "Na tabela da FECOFOOT após a 3ª rodada, AS Otohô e JS Talangaï lideram a Zona A com 7 pontos, o Otohô à frente pelo saldo de gols. O FC Kondzo tem 6, e o CARA, 5. Na Zona B, o AS Cheminots lidera com 6 pontos, um a mais que o FC Nathaly's.",
+        "Na 2ª rodada, o AS Red Stars fez 4 a 1 no Racing Club de Brazzaville, o FC Kondzo venceu o AS Bana Nouvelle Génération por 3 a 1 fora de casa, e o Inter Club empatou com o AS Otohô por 1 a 1. A tabela completa, os resultados e os próximos jogos estão na página do campeonato."
+      ],
+      fr: [
+        "Le Championnat national de Ligue 1 du Congo s'appelle désormais Ligue 1 Agrima. Selon la FECOFOOT, la première phase se joue en deux zones : la zone A, à Brazzaville, avec 12 clubs, et la zone B, à Pointe-Noire et Dolisie, avec 6. Les 6 premiers de la zone A et les 3 premiers de la zone B disputent ensuite le play-off pour le titre, en matchs aller simple, et le champion représente le pays en Ligue des champions de la CAF. Le dernier de chaque zone descend en Ligue 2.",
+        "Au classement de la FECOFOOT après la 3e journée, l'AS Otohô et la JS Talangaï mènent la zone A avec 7 points, l'Otohô devant à la différence de buts. Le FC Kondzo a 6 points et le CARA 5. Dans la zone B, l'AS Cheminots est en tête avec 6 points, un de plus que le FC Nathaly's.",
+        "Lors de la 2e journée, l'AS Red Stars a battu le Racing Club de Brazzaville 4-1, le FC Kondzo s'est imposé 3-1 chez l'AS Bana Nouvelle Génération, et l'Inter Club a fait match nul 1-1 avec l'AS Otohô. Le classement complet, les résultats et les prochains matchs sont sur la page du championnat."
+      ],
+      en: [
+        "Congo's Championnat National de Ligue 1 is now called Ligue 1 Agrima. According to FECOFOOT, the first phase is split into two zones: Zone A, in Brazzaville, with 12 clubs, and Zone B, in Pointe-Noire and Dolisie, with 6. The top 6 of Zone A and the top 3 of Zone B then play a single round-robin title play-off, and the champion represents the country in the CAF Champions League. The bottom club of each zone goes down to Ligue 2.",
+        "In the FECOFOOT table after round 3, AS Otohô and JS Talangaï lead Zone A on 7 points, with Otohô ahead on goal difference. FC Kondzo have 6 and CARA 5. In Zone B, AS Cheminots lead on 6 points, one more than FC Nathaly's.",
+        "In round 2, AS Red Stars beat Racing Club de Brazzaville 4-1, FC Kondzo won 3-1 away to AS Bana Nouvelle Génération, and Inter Club drew 1-1 with AS Otohô. The full table, results and upcoming fixtures are on the league page."
+      ],
+      ar: [
+        "أصبح اسم الدوري الوطني الأول في الكونغو الدوري الأول أغريما. وبحسب الاتحاد الكونغولي لكرة القدم، تُلعب المرحلة الأولى في منطقتين: المنطقة أ في برازافيل وتضم 12 ناديًا، والمنطقة ب في بوانت نوار ودوليزي وتضم 6 أندية. ثم تخوض الأندية الستة الأولى في المنطقة أ والثلاثة الأولى في المنطقة ب ملحق اللقب من دور واحد، ويمثل البطل البلاد في دوري أبطال أفريقيا. ويهبط صاحب المركز الأخير في كل منطقة إلى الدرجة الثانية.",
+        "وفي ترتيب الاتحاد بعد الجولة الثالثة، يتصدر أوتوهو وجي إس تالانغاي المنطقة أ بـ7 نقاط لكل منهما، مع تقدم أوتوهو بفارق الأهداف. ويملك كوندزو 6 نقاط وكارا 5. وفي المنطقة ب يتصدر شيمينو بـ6 نقاط، بفارق نقطة عن ناتالي.",
+        "وفي الجولة الثانية فاز ريد ستارز على راسينغ كلوب برازافيل 4-1، وفاز كوندزو على بانا نوفيل جينيراسيون 3-1 خارج أرضه، وتعادل إنتر كلوب مع أوتوهو 1-1. والترتيب الكامل والنتائج والمباريات المقبلة في صفحة الدوري."
+      ]
+    },
+    sources: [
+      ["FECOFOOT (formato)", "https://fecofoot.cg/2026/12/10/ligue-1-agrima-comprendre-le-format-du-championnat/"],
+      ["FECOFOOT (classificação e resultados)", "https://fecofoot.cg/championnat-national-l1/"]
+    ]
+  },
+  {
     slug: "ligas-nacionais-pyramids-sundowns-lideram", cat: "ligas", paises: ["EGY", "RSA", "MAR", "CMR", "CIV", "COD"], tags: ["ligas"], date: "2026-12-11T18:00",
     cover: { big: "10/10", cx: "70%", small: { pt: "Pyramids · Premier League do Egito", fr: "Pyramids · Premier League égyptienne", en: "Pyramids · Egyptian Premier League", ar: "بيراميدز · الدوري المصري الممتاز" } },
     title: { pt: "Pyramids vence os dez jogos no Egito, e Sundowns lidera na África do Sul", fr: "Le Pyramids gagne ses dix matchs en Égypte, Sundowns mène en Afrique du Sud", en: "Pyramids win all ten games in Egypt as Sundowns lead in South Africa", ar: "بيراميدز يفوز بمبارياته العشر في مصر، وصن داونز يتصدر في جنوب أفريقيا" },
