@@ -293,7 +293,7 @@ function logoHtml(cls = "logo") {
   return `${esc(w[0])}<span class="dot" aria-hidden="true"></span>${esc(w.slice(1).join(" "))}`;
 }
 
-function layout({ id, title, desc, body, active, type = "website", jsonld, noindex }) {
+function layout({ id, title, desc, body, active, type = "website", jsonld, noindex, central }) {
   const fullTitle = id === "index" ? `${brand()} | ${T("homeTag")}` : `${title} | ${brand()}`;
   const canonical = absUrl(pathOf(id));
   const editionLabel = T("updated", { d: fmt({ day: "numeric", month: "long", year: "numeric" }).format(new Date(HOJE + "T12:00:00Z")) });
@@ -352,7 +352,7 @@ ${adsHead}${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld
   ${PA.janela()}
 </header>
 ${drawerHtml(active, editionLabel)}
-${EX.central()}
+${central || EX.central()}
 <main id="conteudo">
   <div class="wrap">${body}</div>
 </main>
@@ -420,6 +420,46 @@ function campArtilharia(a) {
   return `<section class="section cat-ligas">${sectionHead(T("campArt", { s: a.temporada }))}<div class="table-wrap"><table class="hist compacta artilharia"><thead><tr><th class="num">#</th><th>${esc(T("artJog"))}</th><th>${esc(T("artTime"))}</th><th class="num">${esc(T("artGols"))}</th><th class="num">${esc(T("artJogos"))}</th></tr></thead><tbody>${linhas}</tbody></table></div></section>`;
 }
 
+/* faixa "Jogos da liga" no topo da página do campeonato e das páginas dos times: últimos resultados e próximos jogos
+   daquele campeonato, no lugar da Central de jogos das competições africanas. Sem jogos, fica a Central de sempre. */
+Object.assign(D.UI, {
+  ligaJogos: { pt: "Jogos da liga", fr: "Matchs du championnat", en: "League games", ar: "مباريات الدوري" },
+  ligaJogosAria: { pt: "Jogos do campeonato: últimos resultados e próximos jogos", fr: "Matchs du championnat : derniers résultats et prochains matchs", en: "League games: latest results and upcoming fixtures", ar: "مباريات الدوري: آخر النتائج والمباريات المقبلة" },
+  ligaTabela: { pt: "Tabela", fr: "Classement", en: "Table", ar: "الترتيب" },
+  campNoticias: { pt: "Notícias do futebol de clubes {de}", fr: "Actualité du football de clubs {de}", en: "Club football news from {de}", ar: "أخبار كرة الأندية في {pais}" }
+});
+function siglaTime(nome) {
+  const PREF = /^(fc|as|us|cs|sc|ac|es|cr|rs|ofc|afc|cf|cd|ca|club|clube|asc|aso|ud|ad|al|el|de|du|la|le)$/i;
+  const w = String(nome).normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/[\s\-'’.]+/).filter(Boolean);
+  const sig = w.filter((x) => !PREF.test(x));
+  const base = (sig[0] || w[0] || "?").replace(/[^A-Za-z0-9]/g, "");
+  return (base.length <= 4 && /^[A-Z0-9]+$/.test(base) ? base : base.slice(0, 3)).toUpperCase();
+}
+function centralLiga(c) {
+  const a = campAuto(c);
+  if (!a) return "";
+  const feitos = (a.resultados || []).slice().sort((x, y) => String(y.d).localeCompare(String(x.d))).slice(0, 4).reverse();
+  const prox = (a.proximos || []).slice().sort((x, y) => String(x.d).localeCompare(String(y.d))).slice(0, 10);
+  if (!feitos.length && !prox.length) return "";
+  const chip = (g, feito) => {
+    const aria = `${g.c} ${feito ? g.gc : ""} ${T("vs")} ${g.f} ${feito ? g.gf : ""}`;
+    const quando = feito ? timeTag(g.d, "day", fmtDay(g.d)) : timeTag(g.d, "daytime", `${fmtDay(g.d)} ${fmtTime(g.d)}`);
+    return `<a class="cj ${feito ? "done" : ""}" href="${campUrl(c)}#${feito ? "resultados" : "proximos"}" aria-label="${esc(aria)}" title="${esc(`${g.c} × ${g.f}`)}">
+        <span class="t">${TM.escudo(c.code, g.c, null, 16)}${esc(siglaTime(g.c))}</span><span class="s">${feito ? esc(g.gc ?? "") : ""}</span>
+        <span class="t">${TM.escudo(c.code, g.f, null, 16)}${esc(siglaTime(g.f))}</span><span class="s">${feito ? esc(g.gf ?? "") : ""}</span>
+        <span class="m">${quando}</span></a>`;
+  };
+  return `<section class="central liga" aria-label="${esc(T("ligaJogosAria"))}"><div class="wrap central-in">
+      <a class="central-tit" href="${campUrl(c)}">${esc(T("ligaJogos"))}<span>${esc(c.liga)} ›</span></a>
+      <div class="central-jogos" data-central>${feitos.map((g) => chip(g, true)).join("")}${prox.map((g) => chip(g, false)).join("")}</div></div></section>`;
+}
+/* notícias de futebol de clubes que citam o país (campeonatos nacionais e competições africanas de clubes) */
+function campNoticias(c) {
+  const lista = sorted.filter((n) => ["ligas", "cl", "cc"].includes(n.cat) && mencionaPais(n, c)).slice(0, 6);
+  if (!lista.length) return "";
+  return `<section class="section cat-ligas" id="noticias">${sectionHead(T("campNoticias", { de: L(c.de), pais: C(c.code) }))}<div class="grid-stories">${lista.map(storyCard).join("")}</div></section>`;
+}
+
 /* fonte (ou fontes) de um campeonato preenchido à mão */
 function fontesManual(a, quando) {
   const f = a.fontes || [a.fonte];
@@ -441,10 +481,11 @@ function campPage(c) {
       ${a.tabela && a.tabela.length ? `<section class="section cat-ligas">${sectionHead(a.anterior ? T("campFinal", { s: a.temporada }) : T("campTable") + (a.temporada ? " · " + T("campSeason", { s: a.temporada }) : ""))}${campTabela(a, c)}</section>` : ""}
       ${campArtilharia(a)}
       ${ad("meio")}
-      ${a.resultados && a.resultados.length ? `<section class="section cat-ligas">${sectionHead(a.anterior ? T("campResultsOld", { s: a.temporada }) : T("campResults"))}<div class="panel">${campJogos(a.resultados, true, c)}</div></section>` : ""}
-      ${a.proximos && a.proximos.length ? `<section class="section cat-ligas">${sectionHead(T("campNext"))}${tzHint()}<div class="panel">${campJogos(a.proximos, false, c)}</div></section>` : ""}
+      ${a.resultados && a.resultados.length ? `<section class="section cat-ligas" id="resultados">${sectionHead(a.anterior ? T("campResultsOld", { s: a.temporada }) : T("campResults"))}<div class="panel">${campJogos(a.resultados, true, c)}</div></section>` : ""}
+      ${a.proximos && a.proximos.length ? `<section class="section cat-ligas" id="proximos">${sectionHead(T("campNext"))}${tzHint()}<div class="panel">${campJogos(a.proximos, false, c)}</div></section>` : ""}
       <p class="note">${a.manual ? fontesManual(a, quando) : esc(T("campUpdated", { d: quando }))}</p>`
     : `<p class="note">${esc(T("campNoData"))}</p>`}
+    ${campNoticias(c)}
   </div>${HI.fatosLiga(c, ad("lateral")) || sidebar()}</div>`;
 }
 
@@ -453,7 +494,7 @@ function campPage(c) {
 const ABAS = require("./build-abas.js")({ D, esc, L, T, fmt });
 const ESP = require("./build-esportes.js")({ D, CAMP, NEWS, cfg, esc, L, T, u, ad, sectionHead, sidebar, timeTag, fmt, fmtDay, fmtTime, tzHint, storyCard, sorted, LANGS, LOCALE, bandeira, escudo: (code, nome) => TM.escudo(code, nome), ABAS, painelFut: (k) => HI.painel(k), futFem: { canf: () => HI.canfHtml(), clf: () => HI.clfHtml() }, getLang: () => lang });
 /* página de cada time dos campeonatos nacionais (arquivo build-times.js) */
-const TM = require("./build-times.js")({ D, CAMP, AUTO, CATS, esc, L, T, u, sectionHead, sidebar, storyCard, sorted, timeTag, fmt, fmtDay, fmtTime, tzHint, bandeira, campTitle, LOCALE, getLang: () => lang });
+const TM = require("./build-times.js")({ D, CAMP, AUTO, CATS, esc, L, T, u, sectionHead, sidebar, storyCard, sorted, timeTag, fmt, fmtDay, fmtTime, tzHint, bandeira, campTitle, LOCALE, centralLiga: (c) => centralLiga(c), getLang: () => lang });
 /* história, títulos e recordes (arquivo build-historia.js, dados em conteudo/historia.js) */
 const HI = require("./build-historia.js")({ D, esc, L, T, C, u, CATS, bandeira, sectionHead, fmt });
 /* Central de jogos, Países, Especiais, assinatura, compartilhamento, JSON-LD e RSS (arquivo build-extras.js) */
@@ -631,7 +672,8 @@ function write(file, content) {
 function emit(id, opts) {
   cur = pathOf(id);
   const body = typeof opts.body === "function" ? opts.body() : opts.body;
-  write(cur, layout({ id, ...opts, body }));
+  const central = typeof opts.central === "function" ? opts.central() : opts.central;
+  write(cur, layout({ id, ...opts, body, central }));
   return cur;
 }
 
@@ -657,7 +699,7 @@ for (const l of LANGS) {
   emit("busca", { title: T("searchTitle"), desc: T("searchIntro"), body: () => searchPage(), active: "", noindex: true });
   for (const c of CAMP) {
     const indexavel = campIndexavel(c);
-    const p = emit("campeonatos/" + c.slug, { title: campTitle(c), desc: T("campDesc", { de: L(c.de), liga: c.liga }), body: () => campPage(c), active: CATS.ligas.route, noindex: !indexavel });
+    const p = emit("campeonatos/" + c.slug, { title: campTitle(c), desc: T("campDesc", { de: L(c.de), liga: c.liga }), body: () => campPage(c), active: CATS.ligas.route, noindex: !indexavel, central: () => centralLiga(c) });
     if (indexavel) pages.push(p);
   }
   TM.emitir(emit, pages);
