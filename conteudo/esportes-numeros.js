@@ -102,18 +102,24 @@ module.exports = {
       },
       feminino: {
         itens: [
+          [5, t(
+            "títulos africanos do Congo; o quinto em 12 de dezembro de 2026, na Tunísia, com 26 a 25 sobre Angola na final, o primeiro desde 1985",
+            "titres africains du Congo ; le cinquième le 12 décembre 2026, en Tunisie, 26-25 contre l'Angola en finale, le premier depuis 1985",
+            "African titles for Congo; the fifth on 12 December 2026 in Tunisia, 26-25 over Angola in the final, their first since 1985",
+            "ألقاب أفريقية للكونغو؛ الخامس في 12 ديسمبر 2026 في تونس بالفوز على أنغولا 26-25 في النهائي، وهو الأول منذ 1985")],
           [16, t(
-            "títulos de Angola no Campeonato Africano feminino, a maior campeã; o último em 2024, na RD Congo, com 27 a 18 sobre o Senegal",
-            "titres de l'Angola au championnat d'Afrique féminin, un record ; le dernier en 2024, en RD Congo, 27-18 contre le Sénégal",
-            "African women's titles for Angola, a record; the latest in 2024 in DR Congo, 27-18 over Senegal",
-            "لقبًا لأنغولا في بطولة أفريقيا للسيدات، وهو رقم قياسي؛ آخرها عام 2024 في الكونغو الديمقراطية بالفوز على السنغال 27-18")],
+            "títulos de Angola no Campeonato Africano feminino, ainda a maior campeã; a derrota na final de 2026 foi a primeira da seleção na competição desde janeiro de 2014",
+            "titres de l'Angola au championnat d'Afrique féminin, toujours un record ; la finale perdue en 2026 est sa première défaite dans la compétition depuis janvier 2014",
+            "African women's titles for Angola, still a record; the 2026 final was their first defeat at the championship since January 2014",
+            "لقبًا لأنغولا في بطولة أفريقيا للسيدات، وما زال رقمًا قياسيًا؛ وكانت خسارة نهائي 2026 الأولى لها في البطولة منذ يناير 2014")],
           [2, t(
             "títulos africanos de clubes do Al Ahly no feminino; o segundo em 2026, em Luanda, com 21 a 20 sobre o Primeiro de Agosto",
             "titres africains des clubs pour Al Ahly chez les femmes ; le deuxième en 2026, à Luanda, 21-20 contre Primeiro de Agosto",
             "African club titles for Al Ahly's women; the second in 2026 in Luanda, 21-20 over Primeiro de Agosto",
             "لقبان أفريقيان لسيدات الأهلي على مستوى الأندية؛ الثاني عام 2026 في لواندا بالفوز على بريميرو دي أغوستو 21-20")]
         ],
-        fontes: [W("African_Women%27s_Handball_Championship"), ["IHF", "https://www.ihf.info/media-center/news/al-ahly-make-historic-double-cahb-african-club-championship"], ["Al Ahly", "https://www.alahlyegypt.com/en/news/article/warm-welcome-for-al-ahly-mens-and-womens-handball-teams-at-cairo-airport"]]
+        fontes: [W("African_Women%27s_Handball_Championship"), ["IHF", "https://www.ihf.info/competitions/women/307/27th-women-seniors-africa-nations-cup-2026-tunisia/305945/news/322179"], ["IHF", "https://www.ihf.info/media-center/news/al-ahly-make-historic-double-cahb-african-club-championship"], ["Al Ahly", "https://www.alahlyegypt.com/en/news/article/warm-welcome-for-al-ahly-mens-and-womens-handball-teams-at-cairo-airport"]],
+        conferido: "2026-12-17"
       }
     },
     volei: {
