@@ -5,7 +5,9 @@
 "use strict";
 
 module.exports = function (h) {
-  const { D, CAMP, AUTO, CATS, esc, L, T, u, sectionHead, sidebar, storyCard, sorted, timeTag, fmt, fmtDay, fmtTime, tzHint, bandeira, campTitle, LOCALE, centralLiga, getLang } = h;
+  const { D, CAMP, AUTO, CATS, esc, L, T, u, sectionHead, sidebar, storyCard, sorted, timeTag, fmt, fmtDay, fmtTime, tzHint, bandeira, campTitle, LOCALE, centralLiga, getLang, ad, linhasLiga } = h;
+  let LH = {};
+  try { LH = require("./conteudo/ligas-historia.js").ligas || {}; } catch (e) { /* sem dados das ligas */ }
   let HIST = {};
   try { HIST = require("./conteudo/times.js"); } catch (e) { /* nenhuma história escrita ainda */ }
   const TIMES = AUTO.times || {};
@@ -37,6 +39,25 @@ module.exports = function (h) {
     thPlayer: { pt: "Jogador", fr: "Joueur", en: "Player", ar: "اللاعب" },
     thAge: { pt: "Idade", fr: "Âge", en: "Age", ar: "العمر" },
     thNat: { pt: "País", fr: "Pays", en: "Country", ar: "البلد" },
+    tnPos: { pt: "colocação na {liga}, entre {n} clubes", fr: "place en {liga}, sur {n} clubs", en: "place in the {liga}, out of {n} clubs", ar: "المركز في {liga} من أصل {n} ناديًا" },
+    tnPosG: { pt: "colocação em {g}, entre {n} clubes", fr: "place en {g}, sur {n} clubs", en: "place in {g}, out of {n} clubs", ar: "المركز في {g} من أصل {n} ناديًا" },
+    tnAprov: { pt: "dos pontos possíveis: {p} pontos em {j} jogos", fr: "des points possibles : {p} points en {j} matchs", en: "of available points: {p} points from {j} games", ar: "من النقاط الممكنة: {p} نقطة من {j} مباريات" },
+    tnFrente: { pt: "pontos à frente do 2º colocado, {x}", fr: "points d'avance sur le 2e, {x}", en: "points clear of second-placed {x}", ar: "نقاط أمام صاحب المركز الثاني، {x}" },
+    tnAtras: { pt: "pontos atrás do líder, {x}", fr: "points de retard sur le leader, {x}", en: "points behind the leader, {x}", ar: "نقاط خلف المتصدر، {x}" },
+    tnFrente1: { pt: "ponto à frente do 2º colocado, {x}", fr: "point d'avance sur le 2e, {x}", en: "point clear of second-placed {x}", ar: "نقطة أمام صاحب المركز الثاني، {x}" },
+    tnAtras1: { pt: "ponto atrás do líder, {x}", fr: "point de retard sur le leader, {x}", en: "point behind the leader, {x}", ar: "نقطة خلف المتصدر، {x}" },
+    tnMaiorE: { pt: "{n}, empatado com {x} como maior campeão do país", fr: "{n}, à égalité avec {x} comme club le plus titré du pays", en: "{n}, level with {x} as the country's most successful club", ar: "{n}، بالتساوي مع {x} كأكثر الأندية تتويجًا في البلاد" },
+    tnGM: { pt: "gols marcados na temporada", fr: "buts marqués cette saison", en: "goals scored this season", ar: "أهداف مسجلة هذا الموسم" },
+    tnGS: { pt: "gols sofridos na temporada", fr: "buts encaissés cette saison", en: "goals conceded this season", ar: "أهداف مستقبلة هذا الموسم" },
+    tnInv: { pt: "jogos seguidos sem perder", fr: "matchs de suite sans défaite", en: "games in a row without defeat", ar: "مباريات متتالية دون خسارة" },
+    tnCampeao: { pt: "Campeão nacional", fr: "Champion national", en: "National champion", ar: "بطل الدوري" },
+    tnTemp: { pt: "temporada {s}", fr: "saison {s}", en: "{s} season", ar: "موسم {s}" },
+    tnMaior: { pt: "Títulos nacionais", fr: "Titres nationaux", en: "National titles", ar: "ألقاب الدوري" },
+    tnMaiorN: { pt: "{n}, o maior campeão do país", fr: "{n}, le club le plus titré du pays", en: "{n}, the most of any club in the country", ar: "{n}، وهو الأكثر تتويجًا في البلاد" },
+    tnCopa: { pt: "campeão em {s}", fr: "vainqueur en {s}", en: "winner in {s}", ar: "البطل في {s}" },
+    tnArt: { pt: "Artilheiro da temporada {s}", fr: "Meilleur buteur de la saison {s}", en: "Top scorer, {s} season", ar: "هداف موسم {s}" },
+    tnGols: { pt: "{x}, {n} gols", fr: "{x}, {n} buts", en: "{x}, {n} goals", ar: "{x}، {n} أهداف" },
+    tnNota: { pt: "Números do time calculados com a classificação e os jogos desta página.", fr: "Chiffres de l'équipe calculés à partir du classement et des matchs de cette page.", en: "Team figures worked out from the table and results on this page.", ar: "أرقام الفريق محسوبة من الترتيب والمباريات في هذه الصفحة." },
     posTodos: { pt: "Equipe completa", fr: "Effectif complet", en: "Full squad", ar: "التشكيلة كاملة" },
     tSquadNoteW: { pt: "Elenco da lista do clube na Wikipedia, conferido jogador por jogador com o Sofascore em {d}. Idade pela data de nascimento do Wikidata, quando bate com a do Sofascore.", fr: "Effectif tiré de la liste du club sur Wikipédia, vérifié joueur par joueur avec Sofascore le {d}. Âge d'après la date de naissance de Wikidata, quand elle concorde avec celle de Sofascore.", en: "Squad from the club's Wikipedia list, checked player by player against Sofascore on {d}. Age from the Wikidata date of birth, when it matches Sofascore's.", ar: "التشكيلة من قائمة النادي في ويكيبيديا، وتم التحقق منها لاعبًا لاعبًا مع سوفاسكور في {d}. العمر حسب تاريخ الميلاد في ويكي بيانات عندما يتطابق مع سوفاسكور." },
     tSquadNoteA: { pt: "Elenco segundo a API-Football, atualizado em {d}. Os nomes vêm abreviados na fonte.", fr: "Effectif selon API-Football, mis à jour le {d}. Les prénoms sont abrégés dans la source.", en: "Squad according to API-Football, updated {d}. First names are abbreviated in the source.", ar: "التشكيلة بحسب API-Football، حُدّثت في {d}. الأسماء الأولى مختصرة في المصدر." },
@@ -240,6 +261,48 @@ module.exports = function (h) {
     return { lista, nota: T("tSquadNoteA", { d: fmt({ day: "numeric", month: "long", year: "numeric" }).format(new Date(inf.elencoEm)) }) };
   }
 
+  /* quadro "Em números" da página do time: números do time na temporada, o que o clube tem no quadro da liga
+     (último campeão, maior campeão, copa, artilheiro) e, embaixo, o quadro do campeonato */
+  const ordinal = (n) => ({ pt: `${n}º`, fr: n === 1 ? "1er" : `${n}e`, en: n + (n % 10 === 1 && n % 100 !== 11 ? "st" : n % 10 === 2 && n % 100 !== 12 ? "nd" : n % 10 === 3 && n % 100 !== 13 ? "rd" : "th"), ar: `${n}` })[getLang()];
+  const mesmoClube = (a, b) => compacto(a) === compacto(b) || (() => { const x = fichas(a), y = fichas(b); return x.length && y.length && (x.every((w) => y.includes(w)) || y.every((w) => x.includes(w))); })();
+  function quadroTime(c, t, a) {
+    const r = t.linha, liga = a.apiNome || c.liga;
+    const item = (num, rot) => `<li><b>${esc(num)}</b><span>${esc(rot)}</span></li>`;
+    const itens = [];
+    itens.push(item(ordinal(r[0]), t.grupo ? T("tnPosG", { g: t.grupo, n: t.total }) : T("tnPos", { liga, n: t.total })));
+    if (r[2] > 0) itens.push(item(`${Math.round((r[7] / (3 * r[2])) * 100)}%`, T("tnAprov", { p: r[7], j: r[2] })));
+    const grupo = ((a.tabela || []).find((g) => g.linhas.some((l) => l[1] === t.nome)) || {}).linhas || [];
+    if (grupo.length > 1 && !a.anterior) {
+      if (r[0] === 1 && grupo[1] && r[7] > grupo[1][7]) { const d = r[7] - grupo[1][7]; itens.push(item(d, T(d === 1 ? "tnFrente1" : "tnFrente", { x: grupo[1][1] }))); }
+      else if (r[0] > 1 && grupo[0][7] > r[7]) { const d = grupo[0][7] - r[7]; itens.push(item(d, T(d === 1 ? "tnAtras1" : "tnAtras", { x: grupo[0][1] }))); }
+    }
+    /* gols e sequência só quando a lista de jogos está completa e fecha com o saldo da tabela */
+    const feitos = jogosDe(a, t.nome).filter((g) => g.gc != null && g.gf != null).sort((x, y) => String(y.d).localeCompare(String(x.d)));
+    if (feitos.length && feitos.length === r[2]) {
+      const gm = feitos.reduce((s, g) => s + (g.c === t.nome ? g.gc : g.gf), 0), gs = feitos.reduce((s, g) => s + (g.c === t.nome ? g.gf : g.gc), 0);
+      if (gm - gs === r[6]) {
+        itens.push(item(gm, T("tnGM")), item(gs, T("tnGS")));
+        let inv = 0;
+        for (const g of feitos) { const meu = g.c === t.nome ? g.gc : g.gf, deles = g.c === t.nome ? g.gf : g.gc; if (meu < deles) break; inv++; }
+        if (inv >= 3) itens.push(item(inv, T("tnInv")));
+      }
+    }
+    const f = LH[c.code] || {}, clube = [];
+    if (f.campeao && mesmoClube(f.campeao[0], t.nome)) clube.push([T("tnCampeao"), esc(T("tnTemp", { s: f.campeao[1] }))]);
+    if (f.maior && f.maior[1] != null && f.maior[0].some((x) => mesmoClube(x, t.nome))) {
+      const outros = f.maior[0].filter((x) => !mesmoClube(x, t.nome));
+      clube.push([T("tnMaior"), esc(outros.length ? T("tnMaiorE", { n: f.maior[1], x: outros.join(", ") }) : T("tnMaiorN", { n: f.maior[1] }))]);
+    }
+    if (f.copa && mesmoClube(f.copa[1], t.nome)) clube.push([f.copa[0] || T("lCopa"), esc(T("tnCopa", { s: f.copa[2] }))]);
+    if (f.art) for (const [j, cl, n] of f.art.slice(1)) if (mesmoClube(cl, t.nome)) clube.push([T("tnArt", { s: f.art[0] }), esc(T("tnGols", { x: j, n }))]);
+    const ligaHtml = linhasLiga ? linhasLiga(c) : "";
+    return `<aside class="sidebar"><section class="panel fatos liga time" aria-labelledby="fatos-h"><h2 id="fatos-h">${esc(T("fTitulo"))}</h2>
+      <p class="liga-nome">${escudo(c.code, t.nome, t.logo)}${esc(t.nome)}</p>${a.temporada ? `<p class="note">${esc(T(a.anterior ? "tNowEnd" : "tNow", { s: a.temporada }))}</p>` : ""}<ul>${itens.join("")}</ul>
+      ${clube.length ? `<dl>${clube.map(([dt, dd]) => `<div><dt>${esc(dt)}</dt><dd>${dd}</dd></div>`).join("")}</dl>` : ""}
+      <p class="note">${esc(T("tnNota"))}</p>
+      ${ligaHtml ? `<p class="liga-nome sub">${bandeira(c.code)}${esc(liga)}</p>${ligaHtml}` : ""}</section>${ad ? ad("lateral") : ""}</aside>`;
+  }
+
   function pagina(c, t) {
     const a = auto(c);
     const inf = info(c, t);
@@ -274,7 +337,7 @@ module.exports = function (h) {
         ${hist.fontes ? `<p class="note">${esc(T("sources"))}: ${hist.fontes.map(([nome, href]) => `<a href="${href}">${esc(nome)}</a>`).join(", ")}</p>` : ""}</section>` : ""}
       ${!a.manual && !inf.elencoEm && !dados.length ? `<p class="note">${esc(T("tSoon"))}</p>` : ""}
       <p class="note">${a.manual ? `${esc(T((a.fontes || [a.fonte]).length > 1 ? "tSrcManN" : "tSrcMan", { d: quando }))} ${(a.fontes || [a.fonte]).map(([nome, href]) => `<a href="${esc(href)}">${esc(nome)}</a>`).join(", ")}` : esc(T("tSrc", { d: quando }))}</p>
-    </div>${sidebar()}</div>`;
+    </div>${quadroTime(c, t, a)}</div>`;
   }
 
   /* página entra no Google quando tem mais do que a linha da tabela: elenco, dados do clube ou história */
