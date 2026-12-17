@@ -502,7 +502,7 @@ function campPage(c) {
 const ABAS = require("./build-abas.js")({ D, esc, L, T, fmt });
 const ESP = require("./build-esportes.js")({ D, CAMP, NEWS, cfg, esc, L, T, u, ad, sectionHead, sidebar, timeTag, fmt, fmtDay, fmtTime, tzHint, storyCard, sorted, LANGS, LOCALE, bandeira, escudo: (code, nome) => TM.escudo(code, nome), ABAS, painelFut: (k) => HI.painel(k), futFem: { canf: () => HI.canfHtml(), clf: () => HI.clfHtml() }, getLang: () => lang });
 /* página de cada time dos campeonatos nacionais (arquivo build-times.js) */
-const TM = require("./build-times.js")({ D, CAMP, AUTO, CATS, esc, L, T, u, sectionHead, sidebar, storyCard, sorted, timeTag, fmt, fmtDay, fmtTime, tzHint, bandeira, campTitle, LOCALE, centralLiga: (c) => centralLiga(c), getLang: () => lang });
+const TM = require("./build-times.js")({ D, CAMP, AUTO, CATS, esc, L, T, u, sectionHead, sidebar, storyCard, sorted, timeTag, fmt, fmtDay, fmtTime, tzHint, bandeira, campTitle, LOCALE, centralLiga: (c) => centralLiga(c), getLang: () => lang, ad, linhasLiga: (c) => HI.linhasLiga(c) });
 /* história, títulos e recordes (arquivo build-historia.js, dados em conteudo/historia.js) */
 const HI = require("./build-historia.js")({ D, esc, L, T, C, u, CATS, bandeira, sectionHead, fmt });
 /* Central de jogos, Países, Especiais, assinatura, compartilhamento, JSON-LD e RSS (arquivo build-extras.js) */
