@@ -72,7 +72,7 @@ module.exports = function (h) {
     if (futCards.length) lista.push({ id: "futebol", nome: T("gFut"), link: null, cards: futCards, n: nFut, news: [], tabelas: futTabelas, newsN: futNews.length, rotulo: g === "masc" ? T("gFutM") : null });
 
     for (const e of ESP.ESPORTES) {
-      const cs = ESP.comps(e).filter((c) => ESP.generoComp(c.nome) === g);
+      const cs = ESP.comps(e).filter((c) => ESP.generoComp(c) === g);
       const news = ESP.newsDe(e).filter((n) => ESP.temGenero(n, g));
       if (g === "fem" && !cs.length && !news.length) continue;
       lista.push({
