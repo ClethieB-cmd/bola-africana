@@ -843,3 +843,8 @@ table.elenco tr.grp th { text-align: start; font: 700 12px/1 var(--font-body); t
 table.elenco td.pais { white-space: nowrap; }
 table.elenco td.pais .bandeira { margin-inline-end: 6px; vertical-align: -2px; }
 @media (max-width: 480px) { table.elenco td.pais .pn { display: none; } }
+
+/* quadro "Em números" da página do time */
+.fatos.time .liga-nome .escudo-mini { width: 22px; height: 22px; }
+.fatos.time .liga-nome.sub { margin: 16px 0 6px; padding-top: 12px; border-top: 2px solid var(--ink); }
+.fatos.time li > b { font-size: 27px; }
