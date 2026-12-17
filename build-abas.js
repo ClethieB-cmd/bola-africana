@@ -42,7 +42,7 @@ module.exports = function (h) {
     const itens = q.itens.map(([n, txt]) => `<li><b class="${String(n).length > 3 ? "longo" : ""}">${esc(n)}</b><span>${esc(L(txt))}</span></li>`).join("");
     return `<section class="panel fatos fatos-esp"><h2>${esc(T("fTitulo"))}</h2><ul>${itens}</ul>
       <p class="note src">${esc(T("sources"))}: ${q.fontes.map(([t, href]) => `<a href="${href}">${esc(t)}</a>`).join(", ")}.</p>
-      <p class="note">${esc(T("numConferido", { d: data(NUM.conferido) }))}</p></section>`;
+      <p class="note">${esc(T("numConferido", { d: data(q.conferido || NUM.conferido) }))}</p></section>`;
   }
 
   return { pagina, numeros, vazio };
