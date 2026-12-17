@@ -827,3 +827,19 @@ table.compacta tr.eu td { background: rgba(224, 161, 27, .16); font-weight: 700;
   table.classif th.num, table.classif td.num { width: 34px; }
   table.classif th:first-child, table.classif td:first-child { width: 24px; }
 }
+
+/* elenco do time: abas por posição feitas só com CSS (rádios escondidos antes das abas e da tabela) */
+.elenco-box > input { position: absolute; opacity: 0; pointer-events: none; }
+.elenco-abas { display: flex; flex-wrap: wrap; gap: 4px 18px; border-bottom: 1px solid var(--line); margin: 0 0 10px; }
+.elenco-abas label { cursor: pointer; padding: 8px 2px; font: 600 14px/1.2 var(--font-body); color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.elenco-abas label:hover { color: var(--ink); }
+#el-todos:checked ~ .elenco-abas label[for="el-todos"], #el-g:checked ~ .elenco-abas label[for="el-g"], #el-d:checked ~ .elenco-abas label[for="el-d"],
+#el-m:checked ~ .elenco-abas label[for="el-m"], #el-a:checked ~ .elenco-abas label[for="el-a"], #el-x:checked ~ .elenco-abas label[for="el-x"] { color: var(--ink); border-bottom-color: currentColor; }
+.elenco-box > input:focus-visible ~ .elenco-abas { outline: 2px solid var(--ink); outline-offset: 2px; }
+#el-g:checked ~ .table-wrap tbody tr:not(.p-G), #el-d:checked ~ .table-wrap tbody tr:not(.p-D), #el-m:checked ~ .table-wrap tbody tr:not(.p-M),
+#el-a:checked ~ .table-wrap tbody tr:not(.p-A), #el-x:checked ~ .table-wrap tbody tr:not(.p-X) { display: none; }
+#el-todos:not(:checked) ~ .table-wrap tbody tr.grp { display: none; }
+table.elenco tr.grp th { text-align: start; font: 700 12px/1 var(--font-body); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding-top: 14px; }
+table.elenco td.pais { white-space: nowrap; }
+table.elenco td.pais .bandeira { margin-inline-end: 6px; vertical-align: -2px; }
+@media (max-width: 480px) { table.elenco td.pais .pn { display: none; } }
