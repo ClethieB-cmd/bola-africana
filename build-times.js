@@ -36,6 +36,10 @@ module.exports = function (h) {
     thNum: { pt: "Nº", fr: "N°", en: "No.", ar: "رقم" },
     thPlayer: { pt: "Jogador", fr: "Joueur", en: "Player", ar: "اللاعب" },
     thAge: { pt: "Idade", fr: "Âge", en: "Age", ar: "العمر" },
+    thNat: { pt: "País", fr: "Pays", en: "Country", ar: "البلد" },
+    posTodos: { pt: "Equipe completa", fr: "Effectif complet", en: "Full squad", ar: "التشكيلة كاملة" },
+    tSquadNoteW: { pt: "Elenco da lista do clube na Wikipedia, conferido jogador por jogador com o Sofascore em {d}. Idade pela data de nascimento do Wikidata, quando bate com a do Sofascore.", fr: "Effectif tiré de la liste du club sur Wikipédia, vérifié joueur par joueur avec Sofascore le {d}. Âge d'après la date de naissance de Wikidata, quand elle concorde avec celle de Sofascore.", en: "Squad from the club's Wikipedia list, checked player by player against Sofascore on {d}. Age from the Wikidata date of birth, when it matches Sofascore's.", ar: "التشكيلة من قائمة النادي في ويكيبيديا، وتم التحقق منها لاعبًا لاعبًا مع سوفاسكور في {d}. العمر حسب تاريخ الميلاد في ويكي بيانات عندما يتطابق مع سوفاسكور." },
+    tSquadNoteA: { pt: "Elenco segundo a API-Football, atualizado em {d}. Os nomes vêm abreviados na fonte.", fr: "Effectif selon API-Football, mis à jour le {d}. Les prénoms sont abrégés dans la source.", en: "Squad according to API-Football, updated {d}. First names are abbreviated in the source.", ar: "التشكيلة بحسب API-Football، حُدّثت في {d}. الأسماء الأولى مختصرة في المصدر." },
     tClub: { pt: "O clube", fr: "Le club", en: "The club", ar: "النادي" },
     tFounded: { pt: "Fundação", fr: "Fondation", en: "Founded", ar: "التأسيس" },
     tStadium: { pt: "Estádio", fr: "Stade", en: "Stadium", ar: "الملعب" },
@@ -65,7 +69,10 @@ module.exports = function (h) {
   const idPagina = (c, nome) => `times/${c.slug}/${slug(nome)}`;
   const temPagina = (c, nome) => timesDe(c).some((t) => t.nome === nome);
   const link = (c, nome) => (temPagina(c, nome) ? `<a class="time-link" href="${u(idPagina(c, nome))}">${esc(nome)}</a>` : esc(nome));
-  const info = (c, t) => (t.id && TIMES[t.id]) || Object.values(TIMES).find((x) => x.pais === c.code && x.nome === t.nome) || {};
+  const info = (c, t) => (t.id && TIMES[t.id]) || Object.values(TIMES).find((x) => x.pais === c.code && x.nome === t.nome) || TIMES[acharId(c.code, t.nome)] || {};
+  /* elencos conferidos à mão (conteudo/elencos.js), por "CODIGO:nome do time" */
+  let ELENCOS = {};
+  try { ELENCOS = require("./conteudo/elencos.js"); } catch (e) { /* sem elencos conferidos */ }
   const historia = (c, t, inf) => HIST[inf.id] || HIST[`${c.code}:${t.nome}`] || null;
 
   /* ---------- escudos ----------
@@ -118,6 +125,28 @@ module.exports = function (h) {
     }
     return (achados[k] = res);
   }
+  /* id do time na API pelo nome, com a mesma regra do escudo; só vale se houver um único candidato */
+  const idsAchados = {};
+  function acharId(code, nome) {
+    const k = `${code}:${nome}`;
+    if (k in idsAchados) return idsAchados[k];
+    let res = null;
+    const ap = APELIDO[k];
+    const cands = candidatos(code).filter((x) => TIMES[x.id]);
+    const ids = (l) => [...new Set(l.map((x) => x.id))];
+    if (typeof ap === "number") res = ap;
+    else if (ap !== null) {
+      const alvo = ap || nome;
+      const exato = cands.filter((x) => compacto(x.nome) === compacto(alvo));
+      if (ids(exato).length === 1) res = exato[0].id;
+      else if (!exato.length) {
+        const q = fichas(alvo);
+        const parecidos = q.length ? cands.filter((x) => q.every((w) => fichas(x.nome).includes(w))) : [];
+        if (ids(parecidos).length === 1) res = parecidos[0].id;
+      }
+    }
+    return (idsAchados[k] = res);
+  }
   /* logo de um time: o da linha da tabela ou o achado pelo nome */
   const logoDe = (code, nome, logo) => logo || (code ? acharLogo(code, nome) : null);
   function iniciais(nome) {
@@ -168,13 +197,47 @@ module.exports = function (h) {
     }).join("");
   }
 
-  function elencoHtml(elenco) {
-    const grupos = [["Goalkeeper", "posG"], ["Defender", "posD"], ["Midfielder", "posM"], ["Attacker", "posA"]];
-    const outros = elenco.filter((p) => !grupos.some(([k]) => k === p[3]));
-    return [...grupos.map(([k, rot]) => [rot, elenco.filter((p) => p[3] === k)]), ["posX", outros]].filter(([, l]) => l.length).map(([rot, l]) => `
-      <h3 class="camp-grupo">${esc(T(rot))}</h3><div class="table-wrap"><table class="elenco">
-      <thead><tr><th class="num">${esc(T("thNum"))}</th><th>${esc(T("thPlayer"))}</th><th class="num">${esc(T("thAge"))}</th></tr></thead>
-      <tbody>${l.map(([nome, idade, num]) => `<tr><td class="num">${esc(num ?? "")}</td><td>${esc(nome)}</td><td class="num">${esc(idade ?? "")}</td></tr>`).join("")}</tbody></table></div>`).join("");
+  /* elenco: abas por posição (só CSS), número, nome, país e idade. Linhas: [nome, número, posição G|D|M|A, país, nascimento, idade] */
+  const POS = { Goalkeeper: "G", Defender: "D", Midfielder: "M", Attacker: "A" };
+  const PAIS_EXTRA = { "gb-eng": { pt: "Inglaterra", fr: "Angleterre", en: "England", ar: "إنجلترا" }, ps: { pt: "Palestina", fr: "Palestine", en: "Palestine", ar: "فلسطين" } };
+  const nomesPais = {};
+  function paisHtml(p) {
+    if (!p) return "";
+    const lg = getLang();
+    const africa = CAMP.find((c) => c.code === p);
+    if (africa) return `${bandeira(p)}<span class="pn">${esc(L(africa.nome))}</span>`;
+    const nome = PAIS_EXTRA[p] ? PAIS_EXTRA[p][lg] : ((nomesPais[lg] = nomesPais[lg] || new Intl.DisplayNames([LOCALE[lg]], { type: "region" })).of(p.toUpperCase()));
+    return `<img class="bandeira" src="https://flagcdn.com/w40/${p}.png" srcset="https://flagcdn.com/w80/${p}.png 2x" width="20" height="14" alt="" loading="lazy" decoding="async"><span class="pn">${esc(nome)}</span>`;
+  }
+  const HOJE = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
+  const idade = (nasc, alt) => {
+    if (!nasc) return alt ?? "";
+    const [a, m, d] = nasc.split("-").map(Number), [ha, hm, hd] = HOJE.split("-").map(Number);
+    return ha - a - (hm < m || (hm === m && hd < d) ? 1 : 0);
+  };
+  function elencoHtml(lista) {
+    const grupos = [["G", "posG"], ["D", "posD"], ["M", "posM"], ["A", "posA"], ["X", "posX"]];
+    const usados = grupos.filter(([k]) => lista.some((p) => (p[2] || "X") === k));
+    const ordenar = (l) => l.slice().sort((x, y) => (x[1] ?? 999) - (y[1] ?? 999) || String(x[0]).localeCompare(String(y[0])));
+    const abas = [["todos", "posTodos"], ...usados.map(([k, rot]) => [k.toLowerCase(), rot])];
+    const temPais = lista.some((p) => p[3]);
+    const temIdade = lista.some((p) => p[4] || p[5] != null);
+    const cols = 2 + (temPais ? 1 : 0) + (temIdade ? 1 : 0);
+    const corpo = usados.map(([k, rot]) => `<tr class="grp p-${k}"><th colspan="${cols}">${esc(T(rot))}</th></tr>` +
+      ordenar(lista.filter((p) => (p[2] || "X") === k)).map((p) => `<tr class="p-${k}"><td class="num">${esc(p[1] ?? "")}</td><td class="nome">${esc(p[0])}</td>${temPais ? `<td class="pais">${paisHtml(p[3])}</td>` : ""}${temIdade ? `<td class="num">${esc(idade(p[4], p[5]))}</td>` : ""}</tr>`).join("")).join("");
+    return `<div class="elenco-box">${abas.map(([k], i) => `<input type="radio" name="elenco" id="el-${k}" class="f-${k}"${i ? "" : " checked"}>`).join("")}
+      <div class="elenco-abas" role="presentation">${abas.map(([k, rot]) => `<label for="el-${k}">${esc(T(rot))}</label>`).join("")}</div>
+      <div class="table-wrap"><table class="elenco"><thead><tr><th class="num">${esc(T("thNum"))}</th><th>${esc(T("thPlayer"))}</th>${temPais ? `<th>${esc(T("thNat"))}</th>` : ""}${temIdade ? `<th class="num">${esc(T("thAge"))}</th>` : ""}</tr></thead>
+      <tbody>${corpo}</tbody></table></div></div>`;
+  }
+  /* elenco do time: o conferido à mão, se houver; senão o da API-Football */
+  function elencoDe(c, t, inf) {
+    const w = ELENCOS[`${c.code}:${t.nome}`];
+    if (w) return { lista: w.jogadores, nota: T("tSquadNoteW", { d: fmt({ day: "numeric", month: "long", year: "numeric" }).format(new Date(w.conferido)) }), fontes: w.fontes };
+    if (!inf.elenco || !inf.elenco.length) return null;
+    /* a idade que a API manda está um ano abaixo da real na maioria dos jogadores conferidos (12/12/2026): fica de fora */
+    const lista = inf.elenco.map(([nome, , num, pos]) => [nome, num, POS[pos] || "X", null, null, null]);
+    return { lista, nota: T("tSquadNoteA", { d: fmt({ day: "numeric", month: "long", year: "numeric" }).format(new Date(inf.elencoEm)) }) };
   }
 
   function pagina(c, t) {
@@ -194,7 +257,7 @@ module.exports = function (h) {
       inf.cidade && [T("tCity"), inf.cidade],
       inf.capacidade && [T("tCap"), T("tCapN", { n: numero(inf.capacidade) })]
     ].filter(Boolean);
-    const elenco = inf.elenco || [];
+    const el = elencoDe(c, t, inf);
     return `<div class="layout"><div class="article camp time">
       <a class="back" href="${u("campeonatos/" + c.slug)}">‹ ${esc(campTitle(c))}</a>
       <div class="time-head">${logoSrc ? `<img class="escudo" src="${esc(logoSrc)}"${logoAlt ? ` data-alt="${esc(logoAlt)}"` : ""} alt="" width="72" height="72" loading="lazy" decoding="async" onerror="${ERRO}">` : ""}
@@ -205,7 +268,7 @@ module.exports = function (h) {
         <p class="note"><a href="${u("campeonatos/" + c.slug)}">${esc(T("campTable"))} · ${esc(a.apiNome || c.liga)}</a></p></section>
       ${prox.length ? `<section class="section">${sectionHead(T("campNext"))}${tzHint()}<div class="panel">${jogosHtml(c, prox, t.nome, false)}</div></section>` : ""}
       ${jogos.length ? `<section class="section">${sectionHead(T("tLast"))}<div class="panel">${jogosHtml(c, jogos.slice(0, 10), t.nome, true)}</div></section>` : ""}
-      ${elenco.length ? `<section class="section">${sectionHead(T("tSquad"))}${elencoHtml(elenco)}<p class="note">${esc(T("tSquadNote"))}</p></section>` : ""}
+      ${el ? `<section class="section" id="elenco">${sectionHead(T("tSquad"))}${elencoHtml(el.lista)}<p class="note">${esc(el.nota)}${el.fontes ? ` ${el.fontes.map(([n, h]) => `<a href="${esc(h)}">${esc(n)}</a>`).join(", ")}` : ""}</p></section>` : ""}
       ${dados.length ? `<section class="section">${sectionHead(T("tClub"))}<dl class="ficha">${dados.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></section>` : ""}
       ${hist ? `<section class="section">${sectionHead(T("tHist"))}<div class="prose">${L(hist.texto).map((p) => `<p>${esc(p)}</p>`).join("")}</div>
         ${hist.fontes ? `<p class="note">${esc(T("sources"))}: ${hist.fontes.map(([nome, href]) => `<a href="${href}">${esc(nome)}</a>`).join(", ")}</p>` : ""}</section>` : ""}
@@ -217,7 +280,7 @@ module.exports = function (h) {
   /* página entra no Google quando tem mais do que a linha da tabela: elenco, dados do clube ou história */
   function indexavel(c, t) {
     const inf = info(c, t);
-    return !!((inf.elenco && inf.elenco.length) || inf.estadio || historia(c, t, inf));
+    return !!((inf.elenco && inf.elenco.length) || ELENCOS[`${c.code}:${t.nome}`] || inf.estadio || historia(c, t, inf));
   }
 
   function emitir(emit, pages) {
