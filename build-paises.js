@@ -125,7 +125,7 @@ module.exports = function (h) {
     return new Set(nomes.map(ESP.selCode).filter(Boolean));
   }
   function outro(code, e, g) {
-    const cs = ESP.comps(e).filter((cmp) => ESP.generoComp(cmp.nome) === G_API[g]);
+    const cs = ESP.comps(e).filter((cmp) => ESP.generoComp(cmp) === G_API[g]);
     const nac = cs.filter((cmp) => cmp.pais === code);
     const afr = cs.filter((cmp) => cmp.pais === "AFR" && equipes(cmp).has(code));
     const res = afr.flatMap((cmp) => (cmp.resultados || []).filter((r) => ESP.selCode(r.c) === code || ESP.selCode(r.f) === code).map((r) => ({ ...r, cmp })))
