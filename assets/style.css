@@ -217,7 +217,7 @@ main { padding: 28px 0 56px; }
 .section { margin-top: 44px; }
 .section-head { display: flex; align-items: baseline; gap: 14px; border-top: 3px solid var(--ink); padding-top: 10px; margin-bottom: 6px; }
 .section-head h2 { font-family: var(--font-display); font-weight: 800; font-size: 30px; line-height: 1; }
-.section-head a { margin-left: auto; font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; text-align: right; }
+.section-head a { margin-left: auto; font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: none; text-align: right; white-space: nowrap; }
 .section-head a:hover { color: var(--ink); text-decoration: underline; }
 .grid-stories { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0 30px; }
 .story { display: flex; flex-direction: column; gap: 8px; text-decoration: none; padding: 16px 0 22px; border-top: 1px solid var(--line); }
@@ -848,3 +848,30 @@ table.elenco td.pais .bandeira { margin-inline-end: 6px; vertical-align: -2px; }
 .fatos.time .liga-nome .escudo-mini { width: 22px; height: 22px; }
 .fatos.time .liga-nome.sub { margin: 16px 0 6px; padding-top: 12px; border-top: 2px solid var(--ink); }
 .fatos.time li > b { font-size: 27px; }
+
+/* competições de outros esportes preenchidas à mão (handebol): sede e datas, destaque, pódio, classificados, elencos */
+.hb-info { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+.hb-destaque { font-size: 17px; line-height: 1.5; margin: 0 0 16px; }
+.hb-destaque.curto { font-size: 15px; margin-bottom: 10px; }
+.hb-podio { list-style: none; padding: 0; margin: 0 0 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.hb-podio li { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; font-weight: 700; display: flex; align-items: center; }
+.hb-podio .med { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; margin-inline-end: 10px; font-family: var(--font-display); font-weight: 800; font-size: 15px; flex: none; color: #14211B; }
+.hb-podio .m1 { background: var(--gold); }
+.hb-podio .m2 { background: #C9CED1; }
+.hb-podio .m3 { background: #D9A06B; }
+.hb-mundial { margin: 0 0 22px; }
+.hb-mundial-t { font-size: 14px; font-weight: 700; margin: 0 0 6px; }
+.hb-mundial ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; }
+.hb-final { columns: 2 220px; column-gap: 24px; margin: 0; padding-inline-start: 22px; font-size: 14px; }
+.hb-final li { padding: 3px 0; break-inside: avoid; }
+.hb-elenco { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); margin: 0 0 8px; }
+.hb-elenco summary { cursor: pointer; padding: 10px 12px; display: flex; align-items: center; gap: 4px; list-style: none; }
+.hb-elenco summary::-webkit-details-marker { display: none; }
+.hb-elenco summary::after { content: "+"; margin-inline-start: auto; font-weight: 800; color: var(--muted); }
+.hb-elenco[open] summary::after { content: "−"; }
+.hb-elenco summary span { color: var(--muted); font-size: 13px; margin-inline-start: 8px; }
+.hb-elenco .table-wrap { padding: 0 12px 10px; }
+.hb-elenco table { font-size: 14px; }
+@media (max-width: 480px) {
+  .hb-elenco th:nth-child(4), .hb-elenco td:nth-child(4) { display: none; }
+}
