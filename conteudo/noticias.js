@@ -17,6 +17,167 @@
    sources: [nome do veículo, link] — sempre cite de onde veio a informação */
 module.exports = [
   {
+    slug: "congo-campeao-can-handebol-feminino-2026-angola", cat: "ligas", esporte: "handebol", genero: "fem", paises: ["CGO", "ANG", "GUI", "COD", "TUN", "CMR"], tags: ["handebol"], date: "2026-12-17T15:00",
+    cover: { big: "26–25", small: { pt: "Congo x Angola, final da CAN feminina", fr: "Congo-Angola, finale de la CAN féminine", en: "Congo v Angola, women's AFCON final", ar: "الكونغو وأنغولا، نهائي كأس أمم أفريقيا للسيدات" } },
+    title: {
+      pt: "Congo vence Angola por 26 a 25 e ganha a CAN feminina de handebol, o primeiro título desde 1985",
+      fr: "Le Congo bat l'Angola 26-25 et remporte la CAN féminine de handball, son premier titre depuis 1985",
+      en: "Congo beat Angola 26-25 to win the women's African Handball Championship, their first title since 1985",
+      ar: "الكونغو تهزم أنغولا 26-25 وتحرز كأس أمم أفريقيا لكرة اليد للسيدات، أول لقب لها منذ 1985"
+    },
+    lead: {
+      pt: "Janete Kassia marcou o gol do título a 24 segundos do fim, na final disputada na Tunísia. Angola não perdia um jogo na competição desde janeiro de 2014.",
+      fr: "Janete Kassia a marqué le but du titre à 24 secondes de la fin, lors de la finale disputée en Tunisie. L'Angola n'avait plus perdu un match dans la compétition depuis janvier 2014.",
+      en: "Janete Kassia scored the winning goal 24 seconds from time in the final in Tunisia. Angola had not lost a match in the competition since January 2014.",
+      ar: "سجلت جانيت كاسيا هدف اللقب قبل 24 ثانية من النهاية في النهائي الذي أقيم في تونس. ولم تكن أنغولا قد خسرت أي مباراة في البطولة منذ يناير 2014."
+    },
+    body: {
+      pt: [
+        "O Congo é campeão africano de handebol feminino pela quinta vez. Na final do sábado (12), na Tunísia, venceu Angola por 26 a 25. Os outros títulos são de 1979, 1981, 1983 e 1985. O Congo ganhou os sete jogos do torneio e voltou a uma final pela primeira vez desde 2000, quando perdeu para as angolanas.",
+        "O Congo foi para o intervalo vencendo por 16 a 7 e ainda tinha 22 a 15 a pouco mais de 13 minutos do fim. Angola empatou em 24 a 24 aos 58 minutos. Maelys Kouaya pôs o Congo na frente, Balbina Nunda empatou de novo, e Janete Kassia fez o 26 a 25 a 24 segundos do fim. O último arremesso angolano, de Stelvia Pascoal, foi bloqueado.",
+        "Betchaidelle Ngombele, com 6 gols, e Fanta Diagouraga, com 5, foram as artilheiras congolesas na final. A goleira Amandine Balzinc fez 15 defesas. Por Angola, Madalena Masseu marcou 5 gols, e Vilma Nenganga, 4.",
+        "Segundo a IHF, a última derrota de Angola no Campeonato Africano tinha sido em 24 de janeiro de 2014, por 31 a 30 para a Tunísia, na prorrogação da semifinal disputada na Argélia. Desde então, as angolanas venceram 40 jogos seguidos e cinco títulos (2016, 2018, 2021, 2022 e 2024). Angola continua a maior campeã, com 16 títulos.",
+        "A Guiné ficou com o bronze ao vencer a RD Congo por 27 a 21. As quatro semifinalistas estão no Mundial feminino de 2027, e a Tunísia levou a quinta vaga africana ao vencer o Egito na disputa do 5º lugar: 22 a 22 no tempo normal e vitória nos tiros de 7 metros, 26 a 24 no placar final.",
+        "A camaronesa Laeticia Ateba foi a artilheira do torneio, com 54 gols, 11 deles no último jogo, contra a Argélia. A classificação completa, os jogos e os elencos de todas as seleções estão na página da competição."
+      ],
+      fr: [
+        "Le Congo est champion d'Afrique de handball féminin pour la cinquième fois. En finale, samedi 12 décembre en Tunisie, il a battu l'Angola 26-25. Ses autres titres datent de 1979, 1981, 1983 et 1985. Le Congo a gagné ses sept matchs du tournoi et retrouvait une finale pour la première fois depuis 2000, perdue contre l'Angola.",
+        "Le Congo menait 16-7 à la pause et encore 22-15 à un peu plus de 13 minutes de la fin. L'Angola est revenu à 24-24 à la 58e minute. Maelys Kouaya a redonné l'avantage au Congo, Balbina Nunda a égalisé de nouveau, et Janete Kassia a marqué le 26-25 à 24 secondes de la fin. Le dernier tir angolais, de Stelvia Pascoal, a été contré.",
+        "Betchaidelle Ngombele (6 buts) et Fanta Diagouraga (5) ont été les meilleures marqueuses congolaises de la finale. La gardienne Amandine Balzinc a réalisé 15 arrêts. Côté angolais, Madalena Masseu a marqué 5 buts et Vilma Nenganga 4.",
+        "Selon l'IHF, la dernière défaite de l'Angola au championnat d'Afrique remontait au 24 janvier 2014 : 31-30 contre la Tunisie après prolongation, en demi-finale en Algérie. Depuis, les Angolaises avaient enchaîné 40 victoires et cinq titres (2016, 2018, 2021, 2022 et 2024). L'Angola reste le pays le plus titré, avec 16 couronnes.",
+        "La Guinée a pris le bronze en battant la RD Congo 27-21. Les quatre demi-finalistes sont qualifiées pour le Mondial féminin 2027, et la Tunisie a pris la cinquième place africaine en battant l'Égypte dans le match pour la 5e place : 22-22 à la fin du temps réglementaire, victoire aux jets de 7 mètres, 26-24 au score final.",
+        "La Camerounaise Laeticia Ateba a terminé meilleure buteuse du tournoi avec 54 buts, dont 11 lors de son dernier match, contre l'Algérie. Le classement complet, les matchs et les effectifs de toutes les sélections sont sur la page de la compétition."
+      ],
+      en: [
+        "Congo are African women's handball champions for the fifth time. In Saturday's final (12 December) in Tunisia, they beat Angola 26-25. Their other titles came in 1979, 1981, 1983 and 1985. Congo won all seven of their matches and were back in a final for the first time since 2000, when they lost to Angola.",
+        "Congo led 16-7 at half-time and were still 22-15 up with just over 13 minutes left. Angola levelled at 24-24 in the 58th minute. Maelys Kouaya put Congo back in front, Balbina Nunda equalised again, and Janete Kassia made it 26-25 with 24 seconds to go. Angola's last shot, by Stelvia Pascoal, was blocked.",
+        "Betchaidelle Ngombele, with 6 goals, and Fanta Diagouraga, with 5, were Congo's top scorers in the final. Goalkeeper Amandine Balzinc made 15 saves. For Angola, Madalena Masseu scored 5 and Vilma Nenganga 4.",
+        "According to the IHF, Angola's previous defeat at the African Championship came on 24 January 2014, a 31-30 extra-time loss to Tunisia in the semi-final in Algeria. Since then they had won 40 matches in a row and five titles (2016, 2018, 2021, 2022 and 2024). Angola remain the most successful nation, with 16 titles.",
+        "Guinea took bronze by beating DR Congo 27-21. The four semi-finalists qualify for the 2027 Women's World Championship, and Tunisia took the fifth African place by beating Egypt in the fifth-place match: 22-22 after normal time, then a win in the seven-metre shoot-out for a 26-24 final score.",
+        "Cameroon's Laeticia Ateba was the tournament's top scorer with 54 goals, 11 of them in her last match, against Algeria. The full ranking, results and every team's squad are on the competition page."
+      ],
+      ar: [
+        "أحرزت الكونغو لقب بطولة أفريقيا لكرة اليد للسيدات للمرة الخامسة، بعد فوزها على أنغولا 26-25 في النهائي يوم السبت 12 ديسمبر في تونس. وتعود ألقابها السابقة إلى أعوام 1979 و1981 و1983 و1985. وفازت الكونغو بمبارياتها السبع في البطولة، وبلغت النهائي لأول مرة منذ عام 2000 حين خسرته أمام أنغولا.",
+        "تقدمت الكونغو 16-7 بين الشوطين، وكانت متقدمة 22-15 قبل نحو 13 دقيقة من النهاية. وعادلت أنغولا 24-24 في الدقيقة 58. ثم أعادت ماييليس كوايا التقدم للكونغو، وعادلت بالبينا نوندا من جديد، قبل أن تسجل جانيت كاسيا الهدف السادس والعشرين قبل 24 ثانية من النهاية. وصُدّت آخر تسديدة أنغولية للاعبة ستيلفيا باسكوال.",
+        "كانت بيتشايديل نغومبيلي (6 أهداف) وفانتا دياغوراغا (5 أهداف) أبرز هدافات الكونغو في النهائي، وأنقذت الحارسة أماندين بالزانك 15 كرة. ومن جانب أنغولا، سجلت مادالينا ماسيو 5 أهداف وفيلما نينغانغا 4.",
+        "وبحسب الاتحاد الدولي لكرة اليد، كانت آخر خسارة لأنغولا في البطولة الأفريقية يوم 24 يناير 2014، حين فازت عليها تونس 31-30 بعد التمديد في نصف النهائي بالجزائر. ومنذ ذلك الحين فازت الأنغوليات بأربعين مباراة متتالية وبخمسة ألقاب (2016 و2018 و2021 و2022 و2024). وتبقى أنغولا الأكثر تتويجًا برصيد 16 لقبًا.",
+        "ونالت غينيا البرونزية بفوزها على الكونغو الديمقراطية 27-21. وتأهلت المنتخبات الأربعة التي بلغت نصف النهائي إلى بطولة العالم للسيدات 2027، وحصلت تونس على البطاقة الأفريقية الخامسة بفوزها على مصر في مباراة المركز الخامس: تعادل 22-22 في الوقت الأصلي ثم فوز في رميات السبعة أمتار، لتنتهي المباراة 26-24.",
+        "وتوجت الكاميرونية لايتيسيا أتيبا هدافة للبطولة برصيد 54 هدفًا، منها 11 في مباراتها الأخيرة أمام الجزائر. والترتيب الكامل والمباريات وقوائم جميع المنتخبات في صفحة البطولة."
+      ]
+    },
+    sources: [
+      ["IHF (relato da final)", "https://www.ihf.info/competitions/women/307/27th-women-seniors-africa-nations-cup-2026-tunisia/305945/news/322179"],
+      ["IHF (jogos)", "https://www.ihf.info/competitions/women/307/27th-women-seniors-africa-nations-cup-2026-tunisia/305945/stage-matches/320757"],
+      ["IHF (artilharia)", "https://www.ihf.info/competitions/women/307/27th-women-seniors-africa-nations-cup-2026-tunisia/305945/statistics/top-scorers"],
+      ["Wikipedia", "https://en.wikipedia.org/wiki/2026_African_Women%27s_Handball_Championship"]
+    ]
+  },
+  {
+    slug: "mundial-handebol-masculino-2027-cinco-selecoes-africanas", cat: "ligas", esporte: "handebol", paises: ["EGY", "TUN", "CPV", "ALG", "ANG"], tags: ["handebol"], date: "2026-12-17T14:00",
+    cover: { big: "5", small: { pt: "seleções africanas no Mundial da Alemanha", fr: "sélections africaines au Mondial en Allemagne", en: "African teams at the World Championship in Germany", ar: "منتخبات أفريقية في مونديال ألمانيا" } },
+    title: {
+      pt: "Mundial de handebol: Tunísia abre o torneio contra a Alemanha, e o Egito chega como campeão africano",
+      fr: "Mondial de handball : la Tunisie ouvre le tournoi contre l'Allemagne, l'Égypte arrive en championne d'Afrique",
+      en: "Handball World Championship: Tunisia open against Germany as African champions Egypt head to Stuttgart",
+      ar: "مونديال كرة اليد: تونس تفتتح البطولة أمام ألمانيا ومصر تدخلها بطلةً لأفريقيا"
+    },
+    lead: {
+      pt: "Egito, Tunísia, Cabo Verde, Argélia e Angola disputam o Mundial masculino de 13 a 31 de janeiro, na Alemanha. Os grupos, os jogos e os horários das seleções africanas.",
+      fr: "L'Égypte, la Tunisie, le Cap-Vert, l'Algérie et l'Angola disputent le Mondial masculin du 13 au 31 janvier en Allemagne. Les groupes, les matchs et les horaires des sélections africaines.",
+      en: "Egypt, Tunisia, Cape Verde, Algeria and Angola play at the men's World Championship in Germany from 13 to 31 January. The groups, fixtures and kick-off times for the African teams.",
+      ar: "تشارك مصر وتونس والرأس الأخضر والجزائر وأنغولا في بطولة العالم للرجال من 13 إلى 31 يناير في ألمانيا. المجموعات والمباريات ومواعيد المنتخبات الأفريقية."
+    },
+    body: {
+      pt: [
+        "O 30º Mundial masculino de handebol, com 32 seleções, começa em 13 de janeiro na Alemanha. A final será em 31 de janeiro, na Lanxess Arena, em Colônia. A África tem cinco representantes, os cinco primeiros da CAN disputada em janeiro, em Kigali.",
+        "A Tunísia, vice-campeã africana, faz o jogo de abertura contra a Alemanha, dona da casa, em 13 de janeiro, às 20h30 locais, no SAP Garden, em Munique. No Grupo A, os tunisianos enfrentam ainda a Sérvia, no dia 15, e o Uruguai, no dia 17.",
+        "O Egito, que bateu a Tunísia por 37 a 24 na final da CAN e ganhou o quarto título africano seguido, joga o Grupo B em Stuttgart. A estreia é no mesmo 13 de janeiro, às 20h30, contra Cabo Verde, terceiro colocado na CAN. Itália e Arábia Saudita completam o grupo.",
+        "A Argélia, quarta na CAN, está no Grupo F, em Magdeburg, com Portugal, Ilhas Faroé e Polônia; estreia em 14 de janeiro contra as Ilhas Faroé. Angola, quinta colocada, joga o Grupo G em Kiel, com Dinamarca, Eslovênia e Estados Unidos; estreia em 15 de janeiro contra a Eslovênia.",
+        "Todos os jogos das seleções africanas na primeira fase, com os horários no seu fuso, estão na página do Mundial."
+      ],
+      fr: [
+        "Le 30e championnat du monde masculin de handball, avec 32 équipes, commence le 13 janvier en Allemagne. La finale aura lieu le 31 janvier à la Lanxess Arena de Cologne. L'Afrique a cinq représentants, les cinq premiers de la CAN disputée en janvier à Kigali.",
+        "La Tunisie, vice-championne d'Afrique, dispute le match d'ouverture contre l'Allemagne, pays hôte, le 13 janvier à 20h30 heure locale, au SAP Garden de Munich. Dans le groupe A, les Tunisiens affronteront ensuite la Serbie le 15 et l'Uruguay le 17.",
+        "L'Égypte, qui a battu la Tunisie 37-24 en finale de la CAN pour un quatrième titre africain d'affilée, joue le groupe B à Stuttgart. Elle débute le même 13 janvier à 20h30 contre le Cap-Vert, troisième de la CAN. L'Italie et l'Arabie saoudite complètent le groupe.",
+        "L'Algérie, quatrième de la CAN, est dans le groupe F, à Magdebourg, avec le Portugal, les îles Féroé et la Pologne ; elle débute le 14 janvier contre les îles Féroé. L'Angola, cinquième, joue le groupe G à Kiel avec le Danemark, la Slovénie et les États-Unis ; il débute le 15 janvier contre la Slovénie.",
+        "Tous les matchs des sélections africaines au premier tour, avec les horaires dans votre fuseau, sont sur la page du Mondial."
+      ],
+      en: [
+        "The 30th men's Handball World Championship, with 32 teams, starts on 13 January in Germany. The final is on 31 January at the Lanxess Arena in Cologne. Africa has five representatives, the top five from January's African Championship in Kigali.",
+        "Tunisia, the African runners-up, play the opening match against hosts Germany on 13 January at 20:30 local time at the SAP Garden in Munich. In Group A they then face Serbia on the 15th and Uruguay on the 17th.",
+        "Egypt, who beat Tunisia 37-24 in the African final for a fourth straight continental title, play Group B in Stuttgart. They open on the same day, 13 January at 20:30, against Cape Verde, third at the African Championship. Italy and Saudi Arabia complete the group.",
+        "Algeria, fourth in Kigali, are in Group F in Magdeburg with Portugal, the Faroe Islands and Poland, and open against the Faroe Islands on 14 January. Angola, who finished fifth, play Group G in Kiel with Denmark, Slovenia and the United States, starting against Slovenia on 15 January.",
+        "Every preliminary-round match for the African teams, with times in your time zone, is on the World Championship page."
+      ],
+      ar: [
+        "تنطلق النسخة الثلاثون من بطولة العالم لكرة اليد للرجال، بمشاركة 32 منتخبًا، يوم 13 يناير في ألمانيا، ويقام النهائي يوم 31 يناير في لانكسس أرينا بمدينة كولونيا. وتمثل أفريقيا خمسة منتخبات، هي أصحاب المراكز الخمسة الأولى في كأس أمم أفريقيا التي أقيمت في يناير في كيغالي.",
+        "تخوض تونس، وصيفة بطلة أفريقيا، مباراة الافتتاح أمام ألمانيا المضيفة يوم 13 يناير في الساعة 20:30 بالتوقيت المحلي في ساب غاردن بميونخ. وفي المجموعة الأولى تواجه بعد ذلك صربيا يوم 15 والأوروغواي يوم 17.",
+        "أما مصر، التي فازت على تونس 37-24 في نهائي كأس أمم أفريقيا وأحرزت لقبها القاري الرابع على التوالي، فتلعب في المجموعة الثانية في شتوتغارت، وتبدأ مشوارها في اليوم نفسه، 13 يناير، في الساعة 20:30 أمام الرأس الأخضر صاحب المركز الثالث في البطولة الأفريقية. وتكمل إيطاليا والسعودية المجموعة.",
+        "وتلعب الجزائر، رابعة البطولة الأفريقية، في المجموعة السادسة بمدينة ماغدبورغ مع البرتغال وجزر فارو وبولندا، وتبدأ أمام جزر فارو يوم 14 يناير. وتلعب أنغولا، صاحبة المركز الخامس، في المجموعة السابعة بمدينة كيل مع الدنمارك وسلوفينيا والولايات المتحدة، وتبدأ أمام سلوفينيا يوم 15 يناير.",
+        "جميع مباريات المنتخبات الأفريقية في الدور الأول، بمواعيدها حسب توقيتك، في صفحة بطولة العالم."
+      ]
+    },
+    sources: [
+      ["IHF (sorteio)", "https://www.ihf.info/media-center/news/draw-munich-sets-stage-2027-ihf-mens-world-championship"],
+      ["IHF (grupos e jogos)", "https://www.ihf.info/competitions/men/308/30th-ihf-mens-handball-world-championship-2027-germany/263667/groups-rankings"],
+      ["IHF (CAN 2026)", "https://www.ihf.info/competitions/men/308/27th-mens-senior-africa-nations-cup-2026-rwanda/256551/stage-matches/261449"]
+    ]
+  },
+  {
+    slug: "handebol-ligas-nacionais-esperance-invicto-as-far-lidera", cat: "ligas", esporte: "handebol", genero: "misto", paises: ["TUN/masc", "MAR/masc", "ALG/fem"], tags: ["handebol"], date: "2026-12-17T13:00",
+    cover: { big: "14/14", small: { pt: "Espérance · Division Élite da Tunísia", fr: "Espérance · Division Élite tunisienne", en: "Espérance · Tunisian Division Élite", ar: "الترجي · القسم الوطني الممتاز في تونس" } },
+    title: {
+      pt: "Handebol: Espérance vence os 14 jogos na Tunísia, e o AS FAR lidera no Marrocos",
+      fr: "Handball : l'Espérance gagne ses 14 matchs en Tunisie, l'AS FAR en tête au Maroc",
+      en: "Handball: Espérance win all 14 games in Tunisia as AS FAR lead in Morocco",
+      ar: "كرة اليد: الترجي يفوز بمبارياته الأربع عشرة في تونس والجيش الملكي يتصدر في المغرب"
+    },
+    lead: {
+      pt: "Como estão os campeonatos nacionais de handebol que o site passou a acompanhar: a Division Élite da Tunísia, a Division Excellence do Marrocos e a Excellence feminina da Argélia.",
+      fr: "Le point sur les championnats nationaux de handball que le site suit désormais : la Division Élite tunisienne, la Division Excellence marocaine et l'Excellence féminine algérienne.",
+      en: "Where the national handball leagues the site now follows stand: Tunisia's Division Élite, Morocco's Division Excellence and Algeria's women's Excellence.",
+      ar: "أين وصلت بطولات كرة اليد الوطنية التي بات الموقع يتابعها: القسم الوطني الممتاز في تونس، وقسم الممتاز في المغرب، والقسم الممتاز للسيدات في الجزائر."
+    },
+    body: {
+      pt: [
+        "Na Tunísia, o Espérance de Tunis venceu os 14 jogos da Division Élite e soma 42 pontos, com saldo de 158 gols. Na 14ª rodada, na sexta-feira (11), bateu o EM Mahdia por 29 a 22. O BS Béni Khiar é o segundo, com 35 pontos, seguido de Club Africain e Étoile du Sahel, com 34. Na liga tunisiana, a vitória vale 3 pontos, o empate 2 e a derrota 1.",
+        "A 15ª rodada é nesta sexta-feira (18). O Club Africain visita o AS Hammamet, que venceu o CS Sakiet Ezzit fora de casa por 26 a 23 na rodada passada.",
+        "No Marrocos, o AS FAR venceu os seis jogos da Division Excellence e lidera com 18 pontos, cinco à frente do FUS Rabat. O Montada Derb Sultan tem 13 pontos em cinco jogos na tabela da federação, que ainda não inclui a vitória de 39 a 18 sobre o MC Oujda num jogo adiado, disputado no domingo (13).",
+        "Na Argélia, o TS Sétif e o MC Alger venceram os três primeiros jogos da Excellence feminina e dividem a liderança com 6 pontos. O CS Mouloud-Mammeri e o HC Mila têm 5. A 4ª rodada começa nesta sexta-feira (18).",
+        "As tabelas completas, os resultados e os próximos jogos estão nas páginas de cada campeonato, na seção de handebol."
+      ],
+      fr: [
+        "En Tunisie, l'Espérance de Tunis a gagné ses 14 matchs de Division Élite et compte 42 points, avec une différence de buts de +158. Lors de la 14e journée, vendredi 11 décembre, elle a battu l'EM Mahdia 29-22. Le BS Béni Khiar est deuxième avec 35 points, devant le Club Africain et l'Étoile du Sahel, 34 points chacun. Dans le championnat tunisien, la victoire vaut 3 points, le nul 2 et la défaite 1.",
+        "La 15e journée se joue ce vendredi 18 décembre. Le Club Africain se déplace à l'AS Hammamet, qui s'est imposée 26-23 chez le CS Sakiet Ezzit lors de la journée précédente.",
+        "Au Maroc, l'AS FAR a gagné ses six matchs de Division Excellence et mène avec 18 points, cinq de plus que le FUS Rabat. Le Montada Derb Sultan a 13 points en cinq matchs au classement de la fédération, qui n'inclut pas encore sa victoire 39-18 contre le MC Oujda dans un match en retard joué dimanche 13 décembre.",
+        "En Algérie, le TS Sétif et le MC Alger ont gagné leurs trois premiers matchs de l'Excellence dames et partagent la tête avec 6 points. Le CS Mouloud-Mammeri et le HC Mila en ont 5. La 4e journée commence ce vendredi 18 décembre.",
+        "Les classements complets, les résultats et les prochains matchs sont sur la page de chaque championnat, dans la rubrique handball."
+      ],
+      en: [
+        "In Tunisia, Espérance de Tunis have won all 14 Division Élite games and have 42 points, with a goal difference of +158. In round 14, on Friday 11 December, they beat EM Mahdia 29-22. BS Béni Khiar are second on 35 points, ahead of Club Africain and Étoile du Sahel on 34. In the Tunisian league a win is worth 3 points, a draw 2 and a defeat 1.",
+        "Round 15 is this Friday, 18 December. Club Africain visit AS Hammamet, who won 26-23 away to CS Sakiet Ezzit last time out.",
+        "In Morocco, AS FAR have won all six Division Excellence games and lead on 18 points, five clear of FUS Rabat. Montada Derb Sultan have 13 points from five games in the federation table, which does not yet include their 39-18 win over MC Oujda in a rescheduled game played on Sunday 13 December.",
+        "In Algeria, TS Sétif and MC Alger have won their first three games in the women's Excellence and share the lead on 6 points. CS Mouloud-Mammeri and HC Mila have 5. Round 4 starts this Friday, 18 December.",
+        "Full tables, results and upcoming fixtures are on each league's page in the handball section."
+      ],
+      ar: [
+        "في تونس، فاز الترجي الرياضي التونسي بمبارياته الأربع عشرة في القسم الوطني الممتاز ويملك 42 نقطة بفارق أهداف +158. وفي الجولة الرابعة عشرة، يوم الجمعة 11 ديسمبر، تغلب على المكارم بالمهدية 29-22. ويحل البعث الرياضي ببني خيار ثانيًا بـ35 نقطة، أمام النادي الإفريقي والنجم الرياضي الساحلي بـ34 نقطة لكل منهما. وفي الدوري التونسي يمنح الفوز 3 نقاط والتعادل نقطتين والخسارة نقطة.",
+        "تقام الجولة الخامسة عشرة يوم الجمعة 18 ديسمبر، ويحل النادي الإفريقي ضيفًا على الجمعية الرياضية بالحمامات التي فازت على النادي الرياضي بساقية الزيت 26-23 خارج أرضها في الجولة الماضية.",
+        "وفي المغرب، فاز الجيش الملكي بمبارياته الست في قسم الممتاز ويتصدر بـ18 نقطة، بفارق خمس نقاط عن الفتح الرباطي. ويملك منتدى درب السلطان 13 نقطة من خمس مباريات في ترتيب الجامعة، الذي لا يشمل بعد فوزه على المولودية الوجدية 39-18 في مباراة مؤجلة لُعبت يوم الأحد 13 ديسمبر.",
+        "وفي الجزائر، فاز تي إس سطيف ومولودية الجزائر بمبارياتهما الثلاث الأولى في القسم الممتاز للسيدات ويتقاسمان الصدارة بـ6 نقاط، ولكل من النادي الرياضي مولود معمري ونادي ميلة 5 نقاط. وتنطلق الجولة الرابعة يوم الجمعة 18 ديسمبر.",
+        "الترتيب الكامل والنتائج والمباريات المقبلة في صفحة كل بطولة ضمن قسم كرة اليد."
+      ]
+    },
+    sources: [
+      ["Tunisie Foot (14ª rodada)", "https://www.kawarji.com/actu-104591-handball-resultats-de-la-14eme-journee.html"],
+      ["Sofascore (Tunísia)", "https://www.sofascore.com/tournament/handball/tunisia/lnhb-division-elite/34425"],
+      ["FRMH (Marrocos)", "https://frmhandball.com/competitions.php"],
+      ["Sofascore (Marrocos)", "https://www.sofascore.com/tournament/handball/morocco/division-excellence/31454"],
+      ["Planète Sport (Argélia)", "https://planetesport.dz/3e-journee-du-championnat-excellence-dames-le-tss-et-le-mca-confirment-leur-statut-de-leader/"],
+      ["Sofascore (Argélia)", "https://www.sofascore.com/tournament/handball/algeria/division-excellence-a-women/34316"]
+    ]
+  },
+  {
     slug: "congo-ligue-1-agrima-otoho-talangai-cheminots-lideram", cat: "ligas", paises: ["CGO"], tags: ["ligas"], date: "2026-12-11T22:00",
     cover: { big: "18", cx: "70%", small: { pt: "clubes na Ligue 1 Agrima do Congo", fr: "clubs en Ligue 1 Agrima du Congo", en: "clubs in Congo's Ligue 1 Agrima", ar: "ناديًا في الدوري الأول أغريما بالكونغو" } },
     title: { pt: "Ligue 1 Agrima: Otohô e JS Talangaï lideram a Zona A, e o Cheminots, a Zona B", fr: "Ligue 1 Agrima : l'AS Otohô et la JS Talangaï en tête de la zone A, les Cheminots dans la zone B", en: "Ligue 1 Agrima: Otohô and JS Talangaï lead Zone A, Cheminots top Zone B", ar: "الدوري الأول أغريما: أوتوهو وجي إس تالانغاي في صدارة المنطقة أ، وشيمينو في صدارة المنطقة ب" },
