@@ -17,6 +17,163 @@
    sources: [nome do veículo, link] — sempre cite de onde veio a informação */
 module.exports = [
   {
+    slug: "rugbi-springboks-vice-nations-championship-springbok-women-campeas-africa-2026", cat: "sel", esporte: "rugbi", genero: "misto", paises: ["RSA", "KEN/fem"], tags: ["rugbi"], date: "2026-12-22T19:00",
+    cover: { big: "34–40", cx: "70%", small: { pt: "África do Sul x França, final da Nations Championship", fr: "Afrique du Sud-France, finale du Championnat des nations", en: "South Africa v France, Nations Championship final", ar: "جنوب أفريقيا وفرنسا، نهائي بطولة الأمم" } },
+    title: {
+      pt: "Rúgbi: Springboks fecham 2026 com o vice da Nations Championship; as mulheres são pentacampeãs da África",
+      fr: "Rugby : les Springboks finissent 2026 finalistes du Championnat des nations, les Sud-Africaines championnes d'Afrique pour la cinquième fois",
+      en: "Rugby: Springboks end 2026 as Nations Championship runners-up as Springbok Women win a fifth African title",
+      ar: "رغبي: سبرينغبوكس ينهون 2026 وصيفًا لبطولة الأمم، والسيدات بطلات أفريقيا للمرة الخامسة"
+    },
+    lead: {
+      pt: "A França venceu a final por 40 a 34 em Twickenham, com um try no último lance. Em maio, as Springbok Women ganharam a quinta Copa da África seguida.",
+      fr: "La France a gagné la finale 40-34 à Twickenham sur un essai à la dernière action. En mai, les Springbok Women ont remporté leur cinquième Rugby Africa Women's Cup de suite.",
+      en: "France won the final 40-34 at Twickenham with a try from the last play. In May the Springbok Women won a fifth straight Rugby Africa Women's Cup.",
+      ar: "فازت فرنسا بالنهائي 40-34 في تويكنهام بمحاولة في اللعبة الأخيرة، وفي مايو أحرزت سيدات جنوب أفريقيا كأس أفريقيا للمرة الخامسة على التوالي."
+    },
+    body: {
+      pt: [
+        "A África do Sul terminou a temporada como vice-campeã da primeira Nations Championship, torneio que reuniu as seis seleções do Seis Nações e seis do Hemisfério Sul. Em 29 de novembro, em Twickenham, Londres, a França venceu a final por 40 a 34 com um try de Théo Attissogbe no último lance, depois do sinal de fim de jogo.",
+        "Os franceses foram para o intervalo vencendo por 20 a 3. Mesmo com o ponta Kurt-Lee Arendse expulso no primeiro tempo, os Springboks reagiram com tries de Sacha Feinberg-Mngomezulu, Damian de Allende, Ethan Hooker e Eben Etzebeth, e Manie Libbok os pôs na frente, 34 a 33, com um pênalti a um minuto do fim. A França respondeu no lance seguinte.",
+        "Na fase de classificação, a África do Sul venceu em casa, em julho, Inglaterra (45 a 21), Escócia (42 a 28) e País de Gales (43 a 0), e a Itália fora (66 a 7) em novembro, mas perdeu para França (21 a 19) e Irlanda (20 a 17). Terminou empatada com a Nova Zelândia em 22 pontos e ficou com a vaga na final pelo saldo, +135 contra +41. Segundo a Sky Sports, o próximo jogo é contra a Nova Zelândia, em 10 de julho de 2027, no Eden Park.",
+        "No feminino, as Springbok Women ganharam em maio, em Nairóbi, a quinta Copa da África seguida: venceram o Quênia por 35 a 20 no jogo decisivo, depois de perder o primeiro tempo por 8 a 7. As tabelas e todos os resultados estão na página de rúgbi."
+      ],
+      fr: [
+        "L'Afrique du Sud termine la saison finaliste du premier Championnat des nations, qui a réuni les six équipes du Tournoi des Six Nations et six sélections de l'hémisphère Sud. Le 29 novembre à Twickenham (Londres), la France a gagné la finale 40-34 grâce à un essai de Théo Attissogbe à la dernière action, après la sirène.",
+        "Les Français menaient 20-3 à la pause. Malgré l'expulsion de l'ailier Kurt-Lee Arendse en première période, les Springboks sont revenus grâce à des essais de Sacha Feinberg-Mngomezulu, Damian de Allende, Ethan Hooker et Eben Etzebeth, et Manie Libbok les a fait passer devant, 34-33, sur une pénalité à une minute de la fin. La France a répondu sur l'action suivante.",
+        "En phase de poules, l'Afrique du Sud a battu à domicile en juillet l'Angleterre (45-21), l'Écosse (42-28) et le pays de Galles (43-0), puis l'Italie à l'extérieur (66-7) en novembre, mais a perdu contre la France (21-19) et l'Irlande (20-17). À égalité avec la Nouvelle-Zélande à 22 points, elle s'est qualifiée pour la finale à la différence de points, +135 contre +41. Selon Sky Sports, son prochain match est contre la Nouvelle-Zélande, le 10 juillet 2027 à l'Eden Park.",
+        "Chez les femmes, les Springbok Women ont remporté en mai à Nairobi leur cinquième Rugby Africa Women's Cup consécutive : elles ont battu le Kenya 35-20 lors du match décisif, après avoir été menées 8-7 à la pause. Les classements et tous les résultats sont sur la page rugby."
+      ],
+      en: [
+        "South Africa ended the season as runners-up in the first Nations Championship, which brought together the six Six Nations sides and six southern-hemisphere teams. On 29 November at Twickenham, London, France won the final 40-34 with a Théo Attissogbe try from the last play, after the full-time siren.",
+        "France led 20-3 at half-time. Even with wing Kurt-Lee Arendse sent off in the first half, the Springboks hit back with tries from Sacha Feinberg-Mngomezulu, Damian de Allende, Ethan Hooker and Eben Etzebeth, and Manie Libbok put them 34-33 ahead with a penalty a minute from time. France answered with the next play.",
+        "In the pool phase, South Africa beat England (45-21), Scotland (42-28) and Wales (43-0) at home in July and Italy away (66-7) in November, but lost to France (21-19) and Ireland (20-17). They finished level with New Zealand on 22 points and reached the final on points difference, +135 to +41. According to Sky Sports, their next match is against New Zealand on 10 July 2027 at Eden Park.",
+        "In the women's game, the Springbok Women won a fifth straight Rugby Africa Women's Cup in Nairobi in May, beating Kenya 35-20 in the decider after trailing 8-7 at half-time. The tables and all results are on the rugby page."
+      ],
+      ar: [
+        "أنهت جنوب أفريقيا الموسم وصيفة لأول نسخة من بطولة الأمم التي جمعت منتخبات الأمم الست وستة منتخبات من نصف الكرة الجنوبي. وفي 29 نوفمبر في تويكنهام بلندن، فازت فرنسا بالنهائي 40-34 بمحاولة لتيو أتيسوغبي في اللعبة الأخيرة بعد صافرة النهاية.",
+        "وتقدم الفرنسيون 20-3 بين الشوطين، ورغم طرد الجناح كيرت-لي أريندس في الشوط الأول، رد سبرينغبوكس بمحاولات لساشا فاينبرغ-منغوميزولو وداميان دي أليندي وإيثان هوكر وإيبن إتزيبيث، ومنحهم ماني ليبوك التقدم 34-33 بركلة جزاء قبل دقيقة من النهاية، لكن فرنسا ردت في اللعبة التالية.",
+        "وفي دور المجموعات، فازت جنوب أفريقيا على أرضها في يوليو على إنجلترا (45-21) واسكتلندا (42-28) وويلز (43-0)، ثم على إيطاليا خارج أرضها (66-7) في نوفمبر، لكنها خسرت أمام فرنسا (21-19) وأيرلندا (20-17). وتعادلت مع نيوزيلندا بـ22 نقطة وتأهلت إلى النهائي بفارق النقاط (+135 مقابل +41). وبحسب سكاي سبورتس، مباراتها المقبلة أمام نيوزيلندا في 10 يوليو 2027 على ملعب إيدن بارك.",
+        "وعلى صعيد السيدات، أحرزت سيدات جنوب أفريقيا في مايو بنيروبي كأس أفريقيا للمرة الخامسة على التوالي، بفوزهن على كينيا 35-20 في المباراة الحاسمة بعد التأخر 8-7 بين الشوطين. الجداول وجميع النتائج في صفحة الرغبي."
+      ]
+    },
+    sources: [
+      ["Sky Sports", "https://www.skysports.com/rugby-union/france-vs-south-africa/report/111705"],
+      ["TSN / AP", "https://www.tsn.ca/rugby/article/france-wins-rugbys-nations-championship-after-beating-south-africa-in-astonishing-finale/"],
+      ["Otago Daily Times", "https://www.odt.co.nz/sport/rugby/late-try-seals-win-for-france-against-springboks-k4jefetf"],
+      ["TimesLIVE", "https://www.timeslive.co.za/sport/rugby/2026-11-29-controversial-scrum-caps-thrilling-nations-championship-finale/"],
+      ["Club of Mozambique", "https://clubofmozambique.com/news/france-beat-springboks-to-win-nations-championship-in-all-time-classic/"],
+      ["Washington Post / AP", "https://www.washingtonpost.com/sports/2026/11/21/ireland-south-africa-springboks-nations-rugby/0905fe40-e5de-11f1-a99e-b3e3805c6b8b_story.html"],
+      ["Rugby Africa", "https://www.rugbyafrique.com/south-africa-crowned-champions-of-africa-for-a-record-fifth-time-as-kenya-and-uganda-survive-while-madagascar-relegated-in-nairobi/"],
+      ["IOL", "https://iol.co.za/sport/rugby/springboks/2026-05-31-springbok-women-overcome-fierce-kenya-challenge-to-retain-title/"]
+    ]
+  },
+  {
+    slug: "tenis-mayar-sherif-lloyd-harris-melhores-africanos-2026", cat: "sel", esporte: "tenis", genero: "misto", paises: ["EGY/fem", "RSA", "MAR/fem", "BDI/fem", "TUN"], tags: ["tenis"], date: "2026-12-22T18:00",
+    cover: { big: "75", cx: "70%", small: { pt: "posição de Mayar Sherif no ranking da WTA", fr: "rang de Mayar Sherif au classement WTA", en: "Mayar Sherif's WTA ranking", ar: "مركز ميار شريف في تصنيف WTA" } },
+    title: {
+      pt: "Tênis: Mayar Sherif e Lloyd Harris fecham 2026 como os africanos mais bem colocados",
+      fr: "Tennis : Mayar Sherif et Lloyd Harris terminent 2026 en tête des Africains",
+      en: "Tennis: Mayar Sherif and Lloyd Harris end 2026 as Africa's highest-ranked players",
+      ar: "تنس: ميار شريف ولويد هاريس ينهيان 2026 في صدارة اللاعبين الأفارقة"
+    },
+    lead: {
+      pt: "A egípcia é a 75ª da WTA e ganhou o torneio de Iasi em julho. O sul-africano é o 105º da ATP. Ons Jabeur planeja voltar em 2027.",
+      fr: "L'Égyptienne est 75e à la WTA et a gagné le tournoi de Iasi en juillet. Le Sud-Africain est 105e à l'ATP. Ons Jabeur prévoit de revenir en 2027.",
+      en: "The Egyptian is No. 75 on the WTA ranking and won in Iasi in July. The South African is No. 105 on the ATP ranking. Ons Jabeur plans to return in 2027.",
+      ar: "المصرية في المركز 75 بتصنيف WTA وأحرزت لقب ياش في يوليو، والجنوب أفريقي في المركز 105 بتصنيف ATP، فيما تخطط أنس جابر للعودة في 2027."
+    },
+    body: {
+      pt: [
+        "Os rankings de simples de 21 de dezembro mantêm Mayar Sherif, do Egito, e Lloyd Harris, da África do Sul, como os tenistas africanos mais bem colocados. Sherif é a 75ª da WTA, com 911 pontos. Harris é o 105º da ATP, com 579.",
+        "O melhor momento de Sherif no ano foi em julho, em Iasi, na Romênia: ela ganhou o segundo título da WTA na carreira quando a espanhola Paula Badosa abandonou a final, com 6-4 e 4-0 para a egípcia. O primeiro tinha sido em Parma, em 2022.",
+        "Atrás de Sherif aparecem a marroquina Yasmine Kabbaj, 250ª, e Sada Nahimana, do Burundi, 371ª. Entre os homens, nenhum africano está entre os cem primeiros; depois de Harris vêm o sul-africano Philip Henning, 249º, e o tunisiano Moez Echargui, 359º.",
+        "A tunisiana Ons Jabeur, ex-número 2 do mundo e a tenista africana que chegou mais alto no ranking, não joga desde Wimbledon de 2025. Ela teve o primeiro filho em abril e disse em novembro que pretende voltar ao circuito em 2027. Os dez africanos mais bem colocados de cada ranking estão na página de tênis."
+      ],
+      fr: [
+        "Les classements en simple du 21 décembre placent l'Égyptienne Mayar Sherif et le Sud-Africain Lloyd Harris en tête des joueurs africains. Sherif est 75e à la WTA avec 911 points, Harris 105e à l'ATP avec 579.",
+        "Le meilleur moment de l'année pour Sherif est venu en juillet à Iasi (Roumanie) : elle a remporté le deuxième titre WTA de sa carrière après l'abandon de l'Espagnole Paula Badosa en finale, à 6-4, 4-0. Le premier remontait à Parme, en 2022.",
+        "Derrière Sherif viennent la Marocaine Yasmine Kabbaj, 250e, et la Burundaise Sada Nahimana, 371e. Chez les hommes, aucun Africain ne figure dans le top 100 ; après Harris viennent le Sud-Africain Philip Henning, 249e, et le Tunisien Moez Echargui, 359e.",
+        "La Tunisienne Ons Jabeur, ancienne n° 2 mondiale et la joueuse africaine la mieux classée de l'histoire, n'a plus joué depuis Wimbledon 2025. Elle a eu son premier enfant en avril et a annoncé en novembre vouloir revenir sur le circuit en 2027. Les dix Africains les mieux classés de chaque classement sont sur la page tennis."
+      ],
+      en: [
+        "The singles rankings of 21 December keep Egypt's Mayar Sherif and South Africa's Lloyd Harris as Africa's highest-ranked players. Sherif is No. 75 on the WTA ranking with 911 points; Harris is No. 105 on the ATP ranking with 579.",
+        "Sherif's highlight of the year came in July in Iasi, Romania, where she won the second WTA title of her career when Spain's Paula Badosa retired from the final at 6-4, 4-0 down. Her first came in Parma in 2022.",
+        "Behind Sherif are Morocco's Yasmine Kabbaj at No. 250 and Burundi's Sada Nahimana at No. 371. No African man is in the top 100; after Harris come South Africa's Philip Henning at No. 249 and Tunisia's Moez Echargui at No. 359.",
+        "Tunisia's Ons Jabeur, a former world No. 2 and the highest-ranked African player in history, has not played since Wimbledon 2025. She had her first child in April and said in November that she intends to return to the tour in 2027. The ten highest-ranked African players in each ranking are on the tennis page."
+      ],
+      ar: [
+        "تبقي تصنيفات الفردي الصادرة في 21 ديسمبر المصرية ميار شريف والجنوب أفريقي لويد هاريس في صدارة اللاعبين الأفارقة؛ فشريف في المركز 75 بتصنيف WTA برصيد 911 نقطة، وهاريس في المركز 105 بتصنيف ATP برصيد 579 نقطة.",
+        "وجاءت أفضل لحظات شريف هذا العام في يوليو في ياش برومانيا، حين أحرزت ثاني ألقابها في WTA بعد انسحاب الإسبانية باولا بادوسا من النهائي والنتيجة 6-4 و4-0 لصالح المصرية. وكان لقبها الأول في بارما عام 2022.",
+        "وتأتي بعد شريف المغربية ياسمين القباج في المركز 250 والبوروندية سادا ناهيمانا في المركز 371. ولا يوجد أي لاعب أفريقي بين المئة الأوائل لدى الرجال، ويأتي بعد هاريس الجنوب أفريقي فيليب هينينغ في المركز 249 والتونسي معز الشرقي في المركز 359.",
+        "أما التونسية أنس جابر، المصنفة الثانية عالميًا سابقًا وصاحبة أعلى تصنيف للاعبة أفريقية في التاريخ، فلم تلعب منذ ويمبلدون 2025، وقد رُزقت بطفلها الأول في أبريل وأعلنت في نوفمبر أنها تنوي العودة إلى المنافسات في 2027. وأفضل عشرة لاعبين أفارقة في كل تصنيف موجودون في صفحة التنس."
+      ]
+    },
+    sources: [
+      ["ATP", "https://www.atptour.com/en/rankings/singles?rankRange=0-1000"],
+      ["WTA", "https://www.wtatennis.com/rankings/singles"],
+      ["WTA (Iasi)", "https://www.wtatennis.com/news/4539118/sherif-claims-second-wta-title-after-badosa-retires-in-iasi-final"],
+      ["CGTN", "https://news.cgtn.com/news/2026-07-21/Sherif-claims-second-WTA-title-as-Badosa-retires-injured-in-Iasi-final-1OXdkgqlwyc/p.html"],
+      ["The National", "https://www.thenationalnews.com/sport/tennis/2026/11/11/ons-jabeur-comeback-dubai/"],
+      ["New Straits Times / Reuters", "https://www.nst.com.my/amp/sports/racquet-sports/2026/11/1575992/tunisian-jabeur-targeting-wta-tour-return-2027"]
+    ]
+  },
+  {
+    slug: "africa-do-sul-tres-campeoes-mundiais-wbc-boxe-2026", cat: "sel", esporte: "boxe", genero: "misto", paises: ["RSA", "SOM/fem"], tags: ["boxe"], date: "2026-12-22T17:00",
+    cover: { big: "3", cx: "70%", small: { pt: "campeões mundiais do WBC na África do Sul", fr: "champions du monde WBC en Afrique du Sud", en: "South African WBC world champions", ar: "أبطال عالم WBC من جنوب أفريقيا" } },
+    title: {
+      pt: "Boxe: África do Sul fecha 2026 com três campeões mundiais do WBC ao mesmo tempo",
+      fr: "Boxe : l'Afrique du Sud termine 2026 avec trois champions du monde WBC en même temps",
+      en: "Boxing: South Africa end 2026 with three WBC world champions at once",
+      ar: "ملاكمة: جنوب أفريقيا تنهي 2026 بثلاثة أبطال عالم في WBC في وقت واحد"
+    },
+    lead: {
+      pt: "Siyakholwa Kuse, Bernice Ferreira e Ricardo Malajika ganharam seus cinturões neste ano. Malajika faz a primeira defesa em 20 de março, no México.",
+      fr: "Siyakholwa Kuse, Bernice Ferreira et Ricardo Malajika ont gagné leur ceinture cette année. Malajika fera sa première défense le 20 mars au Mexique.",
+      en: "Siyakholwa Kuse, Bernice Ferreira and Ricardo Malajika all won their belts this year. Malajika makes his first defence on 20 March in Mexico.",
+      ar: "أحرز سياخولوا كوسي وبرنيس فيريرا وريكاردو مالاجيكا أحزمتهم هذا العام، ويخوض مالاجيكا أول دفاع عن لقبه في 20 مارس بالمكسيك."
+    },
+    body: {
+      pt: [
+        "Pela primeira vez, a África do Sul tem três campeões mundiais do Conselho Mundial de Boxe (WBC) ao mesmo tempo. Os três cinturões foram conquistados em 2026.",
+        "Siyakholwa Kuse abriu a série em 16 de maio, no Emperors Palace, em Kempton Park: tirou o título dos mínimos do filipino Melvin Jerusalem por decisão unânime, mesmo depois de ir à lona no 11º assalto. Em 15 de agosto, em Atlanta, nos Estados Unidos, Bernice Ferreira ganhou o cinturão dos superpenas quando a canadense Caroline Veyre foi desclassificada no oitavo assalto por agarrar demais. Ferreira, que já era campeã da IBO, é a primeira sul-africana campeã do WBC.",
+        "Ricardo Malajika completou o trio em 27 de setembro, em Tóquio, ao vencer o japonês Tomoya Tsuboi por decisão dividida (116-112, 115-113 e 113-115) e ficar com o título vago dos supermoscas.",
+        "Segundo o TimesLIVE, Kuse defende o cinturão em fevereiro, no Emperors Palace, e Malajika enfrenta o mexicano Gohan Rodríguez García em 20 de março, no México. Kevin Lerena, que seria o quarto campeão do país, deixou o título do WBC no peso ponte para buscar um cinturão no cruzador.",
+        "Fora da África do Sul, a boxeadora britânico-somali Ramla Ali, nascida em Mogadíscio e primeira pugilista a defender a Somália numa Olimpíada, conquistou em 8 de novembro os títulos vagos da IBF e da WBO dos supergalos, em Arlington, nos Estados Unidos. A lista completa está na página de boxe."
+      ],
+      fr: [
+        "Pour la première fois, l'Afrique du Sud compte trois champions du monde du World Boxing Council (WBC) en même temps. Les trois ceintures ont été gagnées en 2026.",
+        "Siyakholwa Kuse a ouvert la série le 16 mai à l'Emperors Palace de Kempton Park : il a pris le titre des pailles au Philippin Melvin Jerusalem par décision unanime, malgré un knockdown au 11e round. Le 15 août à Atlanta, aux États-Unis, Bernice Ferreira a gagné la ceinture des super-plumes après la disqualification de la Canadienne Caroline Veyre au huitième round pour accrochages répétés. Déjà championne IBO, Ferreira est la première Sud-Africaine championne WBC.",
+        "Ricardo Malajika a complété le trio le 27 septembre à Tokyo en battant le Japonais Tomoya Tsuboi par décision partagée (116-112, 115-113, 113-115) pour le titre vacant des super-mouches.",
+        "Selon TimesLIVE, Kuse défendra sa ceinture en février à l'Emperors Palace, et Malajika affrontera le Mexicain Gohan Rodríguez García le 20 mars au Mexique. Kevin Lerena, qui aurait été le quatrième champion du pays, a abandonné son titre WBC des bridgers pour viser une ceinture chez les lourds-légers.",
+        "Hors d'Afrique du Sud, la Britanno-Somalienne Ramla Ali, née à Mogadiscio et première boxeuse à avoir représenté la Somalie aux Jeux olympiques, a remporté le 8 novembre les titres vacants IBF et WBO des super-coqs à Arlington, aux États-Unis. La liste complète est sur la page boxe."
+      ],
+      en: [
+        "For the first time, South Africa have three World Boxing Council (WBC) world champions at the same time. All three belts were won in 2026.",
+        "Siyakholwa Kuse started it on 16 May at Emperors Palace in Kempton Park, taking the minimumweight title from the Philippines' Melvin Jerusalem by unanimous decision despite a knockdown in round 11. On 15 August in Atlanta, USA, Bernice Ferreira won the super featherweight belt when Canada's Caroline Veyre was disqualified in round eight for excessive holding. Ferreira, already the IBO champion, is South Africa's first female WBC champion.",
+        "Ricardo Malajika completed the trio on 27 September in Tokyo, beating Japan's Tomoya Tsuboi by split decision (116-112, 115-113, 113-115) for the vacant super flyweight title.",
+        "According to TimesLIVE, Kuse defends his belt in February at Emperors Palace, and Malajika faces Mexico's Gohan Rodríguez García on 20 March in Mexico. Kevin Lerena, who would have been the country's fourth champion, gave up his WBC bridgerweight title to chase a cruiserweight belt.",
+        "Outside South Africa, Mogadishu-born British-Somali Ramla Ali, the first boxer to represent Somalia at the Olympics, won the vacant IBF and WBO super bantamweight titles on 8 November in Arlington, USA. The full list is on the boxing page."
+      ],
+      ar: [
+        "للمرة الأولى، تملك جنوب أفريقيا ثلاثة أبطال عالم في المجلس العالمي للملاكمة (WBC) في وقت واحد، وقد أُحرزت الأحزمة الثلاثة في 2026.",
+        "افتتح سياخولوا كوسي السلسلة في 16 مايو في إمبرورز بالاس بكيمبتون بارك، إذ انتزع لقب الوزن الأدنى من الفلبيني ملفين جيروزاليم بقرار إجماعي رغم سقوطه في الجولة الحادية عشرة. وفي 15 أغسطس في أتلانتا بالولايات المتحدة، أحرزت برنيس فيريرا حزام وزن الريشة الممتاز بعد استبعاد الكندية كارولين فير في الجولة الثامنة بسبب الإمساك المفرط. وفيريرا، التي كانت تحمل لقب IBO، أول جنوب أفريقية تحرز لقب WBC.",
+        "وأكمل ريكاردو مالاجيكا الثلاثي في 27 سبتمبر في طوكيو بفوزه على الياباني تومويا تسوبوي بقرار منقسم (116-112 و115-113 و113-115) ليحرز لقب وزن الذبابة الممتاز الشاغر.",
+        "وبحسب موقع تايمز لايف، يدافع كوسي عن حزامه في فبراير في إمبرورز بالاس، ويواجه مالاجيكا المكسيكي غوهان رودريغيز غارسيا في 20 مارس بالمكسيك. أما كيفن ليرينا، الذي كان سيصبح البطل الرابع للبلاد، فتخلى عن لقب WBC في وزن بريدجر سعيًا إلى حزام في الوزن الطراد.",
+        "وخارج جنوب أفريقيا، أحرزت البريطانية الصومالية رملة علي، المولودة في مقديشو وأول ملاكمة تمثل الصومال في الألعاب الأولمبية، لقبي IBF وWBO الشاغرين في وزن الديك الممتاز في 8 نوفمبر بأرلينغتون في الولايات المتحدة. القائمة الكاملة في صفحة الملاكمة."
+      ]
+    },
+    sources: [
+      ["TimesLIVE", "https://www.timeslive.co.za/sport/2026-12-19-boxing-wrap-sa-boxers-target-more-history-in-2027/"],
+      ["BusinessDay", "https://www.businessday.co.za/sport/2026-09-27-ricardo-malajika-wins-wbc-crown-by-split-decision-in-tokyo/"],
+      ["Sowetan", "https://www.sowetan.co.za/sport/boxing/2026-05-17-kuse-wins-boxings-biggest-prize-the-iconic-wbc-belt/"],
+      ["TimesLIVE", "https://www.timeslive.co.za/sport/2026-08-16-sas-bernice-ferreira-lifts-wbc-super-featherweight-title-on-dq-in-us/"],
+      ["Boxing Insider", "https://www.boxinginsider.com/2026/09/takuma-inoue-survives-knockdown-beats-tenshin-nasukawa-again-to-retain-wbc-bantamweight-title"],
+      ["TimesLIVE", "https://www.timeslive.co.za/sport/2026-12-10-malajika-to-defend-wbc-belt-against-garcia-in-mexico/"],
+      ["Al Jazeera", "https://www.aljazeera.com/sports/2026/11/9/british-somali-boxer-ramla-ali-defeats-mikiah-kreps-for-first-%e2%81%a0%e2%81%a0world-title"]
+    ]
+  },
+  {
     slug: "al-ahly-bicampeao-wbla-basquete-feminino-2026", cat: "ligas", esporte: "basquete", genero: "fem", paises: ["EGY", "MOZ", "RWA", "CMR"], tags: ["basquete"], date: "2026-12-22T16:00",
     cover: { big: "111–82", small: { pt: "Al Ahly x Ferroviário de Maputo, final da WBLA", fr: "Al Ahly-Ferroviário de Maputo, finale de la WBLA", en: "Al Ahly v Ferroviário de Maputo, WBLA final", ar: "الأهلي وفيروفياريو دي مابوتو، نهائي دوري السيدات" } },
     title: {
