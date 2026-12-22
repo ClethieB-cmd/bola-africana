@@ -11751,5 +11751,3598 @@ module.exports = {
     "mataTodas": true
    }
   ]
+ },
+ "boxe": {
+  "conferido": "2026-12-22",
+  "competicoes": [
+   {
+    "slug": "campeoes-mundiais-africanos-boxe",
+    "genero": "masc",
+    "pais": "AFR",
+    "tipo": "quadro",
+    "descricao": {
+     "pt": "Os boxeadores africanos com título mundial da WBA, do WBC, da IBF ou da WBO, como ganharam o cinturão e as próximas defesas.",
+     "fr": "Les boxeurs africains détenteurs d'un titre mondial WBA, WBC, IBF ou WBO, comment ils l'ont gagné et leurs prochaines défenses.",
+     "en": "African boxers holding a WBA, WBC, IBF or WBO world title, how they won their belts and their next defences.",
+     "ar": "الملاكمون الأفارقة حاملو ألقاب العالم في WBA وWBC وIBF وWBO، وكيف أحرزوا أحزمتهم ودفاعاتهم المقبلة."
+    },
+    "nome": {
+     "pt": "Campeões mundiais africanos de boxe",
+     "fr": "Champions du monde africains de boxe",
+     "en": "African world boxing champions",
+     "ar": "أبطال العالم الأفارقة في الملاكمة"
+    },
+    "destaque": {
+     "pt": "Boxeadores de países africanos com cinturão mundial de uma das quatro grandes entidades (WBA, WBC, IBF e WBO) em dezembro de 2026. Os dois são sul-africanos e campeões do WBC.",
+     "fr": "Boxeurs de pays africains détenteurs d'une ceinture mondiale de l'une des quatre grandes organisations (WBA, WBC, IBF et WBO) en décembre 2026. Les deux sont sud-africains et champions WBC.",
+     "en": "Boxers from African countries holding a world title from one of the four major bodies (WBA, WBC, IBF and WBO) as of December 2026. Both are South African WBC champions.",
+     "ar": "ملاكمون من دول أفريقية يحملون لقبًا عالميًا من إحدى الهيئات الأربع الكبرى (WBA وWBC وIBF وWBO) حتى ديسمبر 2026، وكلاهما من جنوب أفريقيا ويحمل حزام WBC."
+    },
+    "quadros": [
+     {
+      "titulo": {
+       "pt": "Campeões mundiais",
+       "fr": "Champions du monde",
+       "en": "World champions",
+       "ar": "أبطال العالم"
+      },
+      "id": "campeoes",
+      "cartao": 5,
+      "cols": [
+       {
+        "pt": "Categoria",
+        "fr": "Catégorie",
+        "en": "Division",
+        "ar": "الفئة"
+       },
+       {
+        "pt": "Entidade",
+        "fr": "Organisation",
+        "en": "Body",
+        "ar": "الهيئة"
+       },
+       {
+        "pt": "Campeão",
+        "fr": "Champion",
+        "en": "Champion",
+        "ar": "البطل"
+       },
+       {
+        "pt": "País",
+        "fr": "Pays",
+        "en": "Country",
+        "ar": "البلد"
+       },
+       {
+        "pt": "Desde",
+        "fr": "Depuis",
+        "en": "Since",
+        "ar": "منذ"
+       },
+       {
+        "pt": "Como ganhou o título",
+        "fr": "Comment il a gagné le titre",
+        "en": "How the title was won",
+        "ar": "كيف أحرز اللقب"
+       }
+      ],
+      "num": [
+       false,
+       false,
+       false,
+       false,
+       true,
+       false
+      ],
+      "linhas": [
+       [
+        {
+         "t": {
+          "pt": "Mínimo (47,6 kg)",
+          "fr": "Pailles (47,6 kg)",
+          "en": "Minimumweight (47.6 kg)",
+          "ar": "الوزن الأدنى (47.6 كغ)"
+         }
+        },
+        "WBC",
+        "Siyakholwa Kuse",
+        {
+         "sel": "RSA"
+        },
+        "16/05/2026",
+        {
+         "t": {
+          "pt": "venceu o filipino Melvin Jerusalem por decisão unânime no Emperors Palace, em Kempton Park, mesmo caindo no 11º assalto",
+          "fr": "victoire aux points (décision unanime) sur le Philippin Melvin Jerusalem à l'Emperors Palace de Kempton Park, malgré un knockdown au 11e round",
+          "en": "beat the Philippines' Melvin Jerusalem by unanimous decision at Emperors Palace, Kempton Park, despite a knockdown in round 11",
+          "ar": "فاز على الفلبيني ملفين جيروزاليم بقرار إجماعي في إمبرورز بالاس بكيمبتون بارك رغم سقوطه في الجولة الحادية عشرة"
+         }
+        }
+       ],
+       [
+        {
+         "t": {
+          "pt": "Supermosca (52,2 kg)",
+          "fr": "Super-mouches (52,2 kg)",
+          "en": "Super flyweight (52.2 kg)",
+          "ar": "وزن الذبابة الممتاز (52.2 كغ)"
+         }
+        },
+        "WBC",
+        "Ricardo Malajika",
+        {
+         "sel": "RSA"
+        },
+        "27/09/2026",
+        {
+         "t": {
+          "pt": "título vago: venceu o japonês Tomoya Tsuboi por decisão dividida (116-112, 115-113 e 113-115) em Tóquio",
+          "fr": "titre vacant : victoire sur le Japonais Tomoya Tsuboi par décision partagée (116-112, 115-113, 113-115) à Tokyo",
+          "en": "vacant title: beat Japan's Tomoya Tsuboi by split decision (116-112, 115-113, 113-115) in Tokyo",
+          "ar": "لقب شاغر: فاز على الياباني تومويا تسوبوي بقرار منقسم (116-112 و115-113 و113-115) في طوكيو"
+         }
+        }
+       ]
+      ],
+      "nota": {
+       "pt": "Kevin Lerena, também sul-africano, deixou o cinturão do WBC no peso ponte (bridgerweight) e agora mira um título no peso cruzador. Contamos só os títulos principais das quatro entidades; títulos interinos, regionais e da IBO ficam de fora.",
+       "fr": "Kevin Lerena, lui aussi sud-africain, a abandonné sa ceinture WBC des bridgers et vise désormais un titre chez les lourds-légers. Seuls les titres principaux des quatre organisations sont comptés ; les titres intérimaires, régionaux et IBO ne le sont pas.",
+       "en": "Fellow South African Kevin Lerena gave up his WBC bridgerweight belt and is now targeting a cruiserweight title. Only the four bodies' full world titles are counted; interim, regional and IBO belts are not.",
+       "ar": "تخلى الجنوب أفريقي كيفن ليرينا عن حزام WBC في وزن بريدجر ويسعى الآن إلى لقب في الوزن الطراد. نحتسب الألقاب الرئيسية للهيئات الأربع فقط، دون الألقاب المؤقتة والإقليمية وألقاب IBO."
+      }
+     },
+     {
+      "titulo": {
+       "pt": "Próximas defesas",
+       "fr": "Prochaines défenses",
+       "en": "Upcoming defences",
+       "ar": "الدفاعات المقبلة"
+      },
+      "id": "proximas",
+      "cols": [
+       {
+        "pt": "Data",
+        "fr": "Date",
+        "en": "Date",
+        "ar": "التاريخ"
+       },
+       {
+        "pt": "Campeão",
+        "fr": "Champion",
+        "en": "Champion",
+        "ar": "البطل"
+       },
+       {
+        "pt": "Adversário",
+        "fr": "Adversaire",
+        "en": "Opponent",
+        "ar": "المنافس"
+       },
+       {
+        "pt": "Local",
+        "fr": "Lieu",
+        "en": "Venue",
+        "ar": "المكان"
+       }
+      ],
+      "linhas": [
+       [
+        {
+         "t": {
+          "pt": "fevereiro de 2027",
+          "fr": "février 2027",
+          "en": "February 2027",
+          "ar": "فبراير 2027"
+         }
+        },
+        "Siyakholwa Kuse",
+        {
+         "t": {
+          "pt": "a definir",
+          "fr": "à déterminer",
+          "en": "to be confirmed",
+          "ar": "لم يحدد بعد"
+         }
+        },
+        {
+         "t": {
+          "pt": "Emperors Palace, Kempton Park (África do Sul)",
+          "fr": "Emperors Palace, Kempton Park (Afrique du Sud)",
+          "en": "Emperors Palace, Kempton Park (South Africa)",
+          "ar": "إمبرورز بالاس، كيمبتون بارك (جنوب أفريقيا)"
+         }
+        }
+       ],
+       [
+        "20/03/2027",
+        "Ricardo Malajika",
+        {
+         "t": {
+          "pt": "Gohan Rodríguez García (México), campeão Silver do WBC",
+          "fr": "Gohan Rodríguez García (Mexique), champion Silver WBC",
+          "en": "Gohan Rodríguez García (Mexico), WBC Silver champion",
+          "ar": "غوهان رودريغيز غارسيا (المكسيك)، بطل WBC الفضي"
+         }
+        },
+        {
+         "t": {
+          "pt": "México",
+          "fr": "Mexique",
+          "en": "Mexico",
+          "ar": "المكسيك"
+         }
+        }
+       ]
+      ],
+      "nota": {
+       "pt": "Datas e locais anunciados pelos promotores Rodney Berman e Golden Gloves e publicados pelo TimesLIVE.",
+       "fr": "Dates et lieux annoncés par les promoteurs Rodney Berman et Golden Gloves et publiés par TimesLIVE.",
+       "en": "Dates and venues announced by promoters Rodney Berman and Golden Gloves, as reported by TimesLIVE.",
+       "ar": "مواعيد وأماكن أعلنها المروجان رودني بيرمان وغولدن غلوفز ونشرها موقع تايمز لايف."
+      }
+     }
+    ],
+    "fontes": [
+     [
+      "Wikipedia (campeões atuais)",
+      "https://en.wikipedia.org/wiki/List_of_current_world_boxing_champions"
+     ],
+     [
+      "TimesLIVE (Kuse)",
+      "https://www.timeslive.co.za/sport/2026-05-16-siyakholwa-kuse-makes-history-as-he-conquers-jerusalem-to-win-wbc-crown/"
+     ],
+     [
+      "Sowetan",
+      "https://www.sowetan.co.za/sport/boxing/2026-05-17-kuse-wins-boxings-biggest-prize-the-iconic-wbc-belt/"
+     ],
+     [
+      "TimesLIVE (Malajika)",
+      "https://www.timeslive.co.za/sport/2026-09-27-ricardo-malajika-wins-wbc-crown-by-split-decision-in-tokyo/"
+     ],
+     [
+      "Boxing Insider",
+      "https://www.boxinginsider.com/2026/09/takuma-inoue-survives-knockdown-beats-tenshin-nasukawa-again-to-retain-wbc-bantamweight-title"
+     ],
+     [
+      "TimesLIVE (próximas lutas)",
+      "https://www.timeslive.co.za/sport/2026-12-10-malajika-to-defend-wbc-belt-against-garcia-in-mexico/"
+     ],
+     [
+      "TimesLIVE (balanço de 2026)",
+      "https://www.timeslive.co.za/sport/2026-12-19-boxing-wrap-sa-boxers-target-more-history-in-2027/"
+     ]
+    ]
+   },
+   {
+    "slug": "campeas-mundiais-africanas-boxe",
+    "genero": "fem",
+    "pais": "AFR",
+    "tipo": "quadro",
+    "descricao": {
+     "pt": "As boxeadoras ligadas a países africanos com título mundial da WBA, do WBC, da IBF ou da WBO e como ganharam o cinturão.",
+     "fr": "Les boxeuses liées à des pays africains détentrices d'un titre mondial WBA, WBC, IBF ou WBO, et comment elles l'ont gagné.",
+     "en": "Boxers with African ties holding a WBA, WBC, IBF or WBO world title, and how they won their belts.",
+     "ar": "الملاكمات من أصول أفريقية حاملات ألقاب العالم في WBA وWBC وIBF وWBO، وكيف أحرزن أحزمتهن."
+    },
+    "nome": {
+     "pt": "Campeãs mundiais africanas de boxe",
+     "fr": "Championnes du monde africaines de boxe",
+     "en": "African women's world boxing champions",
+     "ar": "بطلات العالم الأفريقيات في الملاكمة"
+    },
+    "destaque": {
+     "pt": "Boxeadoras ligadas a países africanos com cinturão mundial de uma das quatro grandes entidades (WBA, WBC, IBF e WBO) em dezembro de 2026.",
+     "fr": "Boxeuses liées à des pays africains détentrices d'une ceinture mondiale de l'une des quatre grandes organisations (WBA, WBC, IBF et WBO) en décembre 2026.",
+     "en": "Boxers with African ties holding a world title from one of the four major bodies (WBA, WBC, IBF and WBO) as of December 2026.",
+     "ar": "ملاكمات من أصول أفريقية يحملن لقبًا عالميًا من إحدى الهيئات الأربع الكبرى (WBA وWBC وIBF وWBO) حتى ديسمبر 2026."
+    },
+    "quadros": [
+     {
+      "titulo": {
+       "pt": "Campeãs mundiais",
+       "fr": "Championnes du monde",
+       "en": "World champions",
+       "ar": "بطلات العالم"
+      },
+      "id": "campeas",
+      "cartao": 5,
+      "cols": [
+       {
+        "pt": "Categoria",
+        "fr": "Catégorie",
+        "en": "Division",
+        "ar": "الفئة"
+       },
+       {
+        "pt": "Entidade",
+        "fr": "Organisation",
+        "en": "Body",
+        "ar": "الهيئة"
+       },
+       {
+        "pt": "Campeã",
+        "fr": "Championne",
+        "en": "Champion",
+        "ar": "البطلة"
+       },
+       {
+        "pt": "País",
+        "fr": "Pays",
+        "en": "Country",
+        "ar": "البلد"
+       },
+       {
+        "pt": "Desde",
+        "fr": "Depuis",
+        "en": "Since",
+        "ar": "منذ"
+       },
+       {
+        "pt": "Como ganhou o título",
+        "fr": "Comment elle a gagné le titre",
+        "en": "How the title was won",
+        "ar": "كيف أحرزت اللقب"
+       }
+      ],
+      "num": [
+       false,
+       false,
+       false,
+       false,
+       true,
+       false
+      ],
+      "linhas": [
+       [
+        {
+         "t": {
+          "pt": "Superpena (59 kg)",
+          "fr": "Super-plumes (59 kg)",
+          "en": "Super featherweight (59 kg)",
+          "ar": "وزن الريشة الممتاز (59 كغ)"
+         }
+        },
+        "WBC",
+        "Bernice Ferreira",
+        {
+         "sel": "RSA"
+        },
+        "15/08/2026",
+        {
+         "t": {
+          "pt": "venceu a campeã canadense Caroline Veyre, desclassificada no 8º assalto por agarrar demais, em Atlanta (EUA)",
+          "fr": "victoire sur la championne canadienne Caroline Veyre, disqualifiée au 8e round pour accrochages répétés, à Atlanta (États-Unis)",
+          "en": "beat Canadian champion Caroline Veyre, disqualified in round 8 for excessive holding, in Atlanta (USA)",
+          "ar": "فازت على البطلة الكندية كارولين فير التي استُبعدت في الجولة الثامنة بسبب الإمساك المفرط، في أتلانتا (الولايات المتحدة)"
+         }
+        }
+       ],
+       [
+        {
+         "t": {
+          "pt": "Supergalo (55,3 kg)",
+          "fr": "Super-coqs (55,3 kg)",
+          "en": "Super bantamweight (55.3 kg)",
+          "ar": "وزن الديك الممتاز (55.3 كغ)"
+         }
+        },
+        "IBF e WBO",
+        "Ramla Ali",
+        {
+         "sel": "SOM"
+        },
+        "08/11/2026",
+        {
+         "t": {
+          "pt": "títulos vagos: venceu a americana Mikiah Kreps por decisão dividida em Arlington (EUA)",
+          "fr": "titres vacants : victoire sur l'Américaine Mikiah Kreps par décision partagée à Arlington (États-Unis)",
+          "en": "vacant titles: beat American Mikiah Kreps by split decision in Arlington (USA)",
+          "ar": "لقبان شاغران: فازت على الأمريكية ميكايا كريبس بقرار منقسم في أرلينغتون (الولايات المتحدة)"
+         }
+        }
+       ]
+      ],
+      "nota": {
+       "pt": "Bernice Ferreira já era campeã da IBO na categoria e foi a primeira sul-africana campeã do WBC. A britânico-somali Ramla Ali nasceu em Mogadíscio e foi a primeira pugilista a defender a Somália numa Olimpíada, em Tóquio 2020; ela entrou no ringue com as bandeiras da Somália e do Reino Unido.",
+       "fr": "Bernice Ferreira détenait déjà le titre IBO de la catégorie et est la première Sud-Africaine championne WBC. La Britanno-Somalienne Ramla Ali est née à Mogadiscio et a été la première boxeuse à représenter la Somalie aux Jeux olympiques, à Tokyo en 2020 ; elle est montée sur le ring derrière les drapeaux somalien et britannique.",
+       "en": "Bernice Ferreira already held the IBO title in the division and became South Africa's first female WBC champion. British-Somali Ramla Ali was born in Mogadishu and became the first boxer to represent Somalia at the Olympics, in Tokyo 2020; she walked out behind the Somali and British flags.",
+       "ar": "كانت برنيس فيريرا تحمل لقب IBO في الفئة نفسها، وأصبحت أول جنوب أفريقية تحرز لقب WBC. أما البريطانية الصومالية رملة علي فمولودة في مقديشو، وكانت أول ملاكمة تمثل الصومال في الألعاب الأولمبية، في طوكيو 2020، ودخلت الحلبة خلف علمي الصومال والمملكة المتحدة."
+      }
+     }
+    ],
+    "fontes": [
+     [
+      "Wikipedia (campeãs atuais)",
+      "https://en.wikipedia.org/wiki/List_of_current_female_world_boxing_champions"
+     ],
+     [
+      "TimesLIVE (Ferreira)",
+      "https://www.timeslive.co.za/sport/2026-08-16-sas-bernice-ferreira-lifts-wbc-super-featherweight-title-on-dq-in-us/"
+     ],
+     [
+      "The Citizen",
+      "https://www.citizen.co.za/network-news/?p=1520324"
+     ],
+     [
+      "Al Jazeera (Ramla Ali)",
+      "https://www.aljazeera.com/sports/2026/11/9/british-somali-boxer-ramla-ali-defeats-mikiah-kreps-for-first-%e2%81%a0%e2%81%a0world-title"
+     ],
+     [
+      "Dawan Africa",
+      "https://www.dawan.africa/news/somali-british-boxer-ramla-ali-wins-first-world-title-with-decision-over-kreps"
+     ],
+     [
+      "BellaNaija",
+      "https://www.bellanaija.com/2026/11/ramla-ali-wins-ibf-wbo-super-bantamweight-world-titles/"
+     ],
+     [
+      "Wikipedia (Ramla Ali)",
+      "https://en.wikipedia.org/wiki/Ramla_Ali"
+     ]
+    ]
+   }
+  ]
+ },
+ "tenis": {
+  "conferido": "2026-12-22",
+  "competicoes": [
+   {
+    "slug": "ranking-africano-atp",
+    "genero": "masc",
+    "pais": "AFR",
+    "tipo": "quadro",
+    "nome": {
+     "pt": "Ranking africano da ATP",
+     "fr": "Classement africain ATP",
+     "en": "African ATP ranking",
+     "ar": "ترتيب الأفارقة في تصنيف ATP"
+    },
+    "descricao": {
+     "pt": "Os dez tenistas africanos mais bem colocados no ranking de simples da ATP.",
+     "fr": "Les dix joueurs africains les mieux classés au classement ATP en simple.",
+     "en": "The ten highest-ranked African men in the ATP singles ranking.",
+     "ar": "أفضل عشرة لاعبين أفارقة في تصنيف ATP للفردي."
+    },
+    "destaque": {
+     "pt": "Lloyd Harris, da África do Sul, é o africano mais bem colocado no ranking de simples da ATP, em 105º lugar. Nenhum africano está entre os cem primeiros.",
+     "fr": "Le Sud-Africain Lloyd Harris est l'Africain le mieux classé au classement ATP en simple, 105e. Aucun Africain ne figure dans le top 100.",
+     "en": "South Africa's Lloyd Harris is the highest-ranked African man in the ATP singles ranking, at No. 105. No African man is in the top 100.",
+     "ar": "الجنوب أفريقي لويد هاريس أفضل لاعب أفريقي في تصنيف ATP للفردي في المركز 105، ولا يوجد أي أفريقي بين المئة الأوائل."
+    },
+    "quadros": [
+     {
+      "titulo": {
+       "pt": "Os 10 africanos mais bem colocados",
+       "fr": "Les 10 Africains les mieux classés",
+       "en": "Top 10 African men",
+       "ar": "أفضل 10 لاعبين أفارقة"
+      },
+      "id": "ranking",
+      "cols": [
+       {
+        "pt": "#",
+        "fr": "#",
+        "en": "#",
+        "ar": "#"
+       },
+       {
+        "pt": "Ranking ATP",
+        "fr": "Rang ATP",
+        "en": "ATP rank",
+        "ar": "تصنيف ATP"
+       },
+       {
+        "pt": "Jogador",
+        "fr": "Joueur",
+        "en": "Player",
+        "ar": "اللاعب"
+       },
+       {
+        "pt": "País",
+        "fr": "Pays",
+        "en": "Country",
+        "ar": "البلد"
+       },
+       {
+        "pt": "Idade",
+        "fr": "Âge",
+        "en": "Age",
+        "ar": "العمر"
+       },
+       {
+        "pt": "Pontos",
+        "fr": "Points",
+        "en": "Points",
+        "ar": "النقاط"
+       }
+      ],
+      "num": [
+       true,
+       true,
+       false,
+       false,
+       true,
+       true
+      ],
+      "cartao": 4,
+      "linhas": [
+       [
+        1,
+        105,
+        "Lloyd Harris",
+        {
+         "sel": "RSA"
+        },
+        29,
+        579
+       ],
+       [
+        2,
+        249,
+        "Philip Henning",
+        {
+         "sel": "RSA"
+        },
+        26,
+        238
+       ],
+       [
+        3,
+        359,
+        "Moez Echargui",
+        {
+         "sel": "TUN"
+        },
+        33,
+        151
+       ],
+       [
+        4,
+        368,
+        "Eliakim Coulibaly",
+        {
+         "sel": "CIV"
+        },
+        24,
+        147
+       ],
+       [
+        5,
+        378,
+        "Aziz Dougaz",
+        {
+         "sel": "TUN"
+        },
+        29,
+        140
+       ],
+       [
+        6,
+        452,
+        "Karim Bennani",
+        {
+         "sel": "MAR"
+        },
+        19,
+        109
+       ],
+       [
+        7,
+        469,
+        "Aziz Ouakaa",
+        {
+         "sel": "TUN"
+        },
+        27,
+        103
+       ],
+       [
+        8,
+        562,
+        "Yassine Dlimi",
+        {
+         "sel": "MAR"
+        },
+        23,
+        75
+       ],
+       [
+        9,
+        568,
+        "Alec Beckley",
+        {
+         "sel": "RSA"
+        },
+        25,
+        74
+       ],
+       [
+        10,
+        573,
+        "Fares Zakaria",
+        {
+         "sel": "EGY"
+        },
+        25,
+        73
+       ]
+      ],
+      "nota": {
+       "pt": "Ranking de simples da ATP de 21 de dezembro de 2026. A coluna # é a posição entre os africanos; idade em 22 de dezembro.",
+       "fr": "Classement ATP en simple du 21 décembre 2026. La colonne # donne le rang parmi les Africains ; âge au 22 décembre.",
+       "en": "ATP singles ranking of 21 December 2026. The # column is the position among African players; age as of 22 December.",
+       "ar": "تصنيف ATP للفردي في 21 ديسمبر 2026. العمود # هو الترتيب بين الأفارقة، والعمر في 22 ديسمبر."
+      }
+     }
+    ],
+    "fontes": [
+     [
+      "ATP (ranking de simples)",
+      "https://www.atptour.com/en/rankings/singles?rankRange=0-1000"
+     ]
+    ]
+   },
+   {
+    "slug": "ranking-africano-wta",
+    "genero": "fem",
+    "pais": "AFR",
+    "tipo": "quadro",
+    "nome": {
+     "pt": "Ranking africano da WTA",
+     "fr": "Classement africain WTA",
+     "en": "African WTA ranking",
+     "ar": "ترتيب الأفريقيات في تصنيف WTA"
+    },
+    "descricao": {
+     "pt": "As dez tenistas africanas mais bem colocadas no ranking de simples da WTA.",
+     "fr": "Les dix joueuses africaines les mieux classées au classement WTA en simple.",
+     "en": "The ten highest-ranked African women in the WTA singles ranking.",
+     "ar": "أفضل عشر لاعبات أفريقيات في تصنيف WTA للفردي."
+    },
+    "destaque": {
+     "pt": "Mayar Sherif, do Egito, é a africana mais bem colocada, em 75º lugar. Em 20 de julho ela ganhou o WTA 250 de Iasi, na Romênia, o segundo título da carreira, quando Paula Badosa abandonou a final (6-4 e 4-0). Ons Jabeur, da Tunísia, ex-número 2 do mundo, não joga desde julho de 2025: teve o primeiro filho em abril e planeja voltar em 2027.",
+     "fr": "L'Égyptienne Mayar Sherif est l'Africaine la mieux classée, 75e. Le 20 juillet, elle a remporté le WTA 250 de Iasi (Roumanie), deuxième titre de sa carrière, après l'abandon de Paula Badosa en finale (6-4, 4-0). La Tunisienne Ons Jabeur, ancienne n° 2 mondiale, n'a plus joué depuis juillet 2025 : elle a eu son premier enfant en avril et prévoit de revenir en 2027.",
+     "en": "Egypt's Mayar Sherif is the highest-ranked African woman, at No. 75. On 20 July she won the WTA 250 in Iasi, Romania, her second career title, when Paula Badosa retired in the final (6-4, 4-0). Tunisia's Ons Jabeur, a former world No. 2, has not played since July 2025: she had her first child in April and plans to return in 2027.",
+     "ar": "المصرية ميار شريف أفضل لاعبة أفريقية في المركز 75، وقد أحرزت في 20 يوليو لقب بطولة ياش (WTA 250) في رومانيا، ثاني ألقابها، بعد انسحاب باولا بادوسا في النهائي (6-4 و4-0). أما التونسية أنس جابر، المصنفة الثانية عالميًا سابقًا، فلم تلعب منذ يوليو 2025، إذ رُزقت بطفلها الأول في أبريل وتخطط للعودة في 2027."
+    },
+    "quadros": [
+     {
+      "titulo": {
+       "pt": "As 10 africanas mais bem colocadas",
+       "fr": "Les 10 Africaines les mieux classées",
+       "en": "Top 10 African women",
+       "ar": "أفضل 10 لاعبات أفريقيات"
+      },
+      "id": "ranking",
+      "cols": [
+       {
+        "pt": "#",
+        "fr": "#",
+        "en": "#",
+        "ar": "#"
+       },
+       {
+        "pt": "Ranking WTA",
+        "fr": "Rang WTA",
+        "en": "WTA rank",
+        "ar": "تصنيف WTA"
+       },
+       {
+        "pt": "Jogadora",
+        "fr": "Joueuse",
+        "en": "Player",
+        "ar": "اللاعبة"
+       },
+       {
+        "pt": "País",
+        "fr": "Pays",
+        "en": "Country",
+        "ar": "البلد"
+       },
+       {
+        "pt": "Idade",
+        "fr": "Âge",
+        "en": "Age",
+        "ar": "العمر"
+       },
+       {
+        "pt": "Pontos",
+        "fr": "Points",
+        "en": "Points",
+        "ar": "النقاط"
+       }
+      ],
+      "num": [
+       true,
+       true,
+       false,
+       false,
+       true,
+       true
+      ],
+      "cartao": 4,
+      "linhas": [
+       [
+        1,
+        75,
+        "Mayar Sherif",
+        {
+         "sel": "EGY"
+        },
+        30,
+        911
+       ],
+       [
+        2,
+        250,
+        "Yasmine Kabbaj",
+        {
+         "sel": "MAR"
+        },
+        22,
+        313
+       ],
+       [
+        3,
+        371,
+        "Sada Nahimana",
+        {
+         "sel": "BDI"
+        },
+        25,
+        174
+       ],
+       [
+        4,
+        412,
+        "Lamis Alhussein Abdel Aziz",
+        {
+         "sel": "EGY"
+        },
+        28,
+        150
+       ],
+       [
+        5,
+        446,
+        "Sandra Samir",
+        {
+         "sel": "EGY"
+        },
+        29,
+        132
+       ],
+       [
+        6,
+        451,
+        "Angella Okutoyi",
+        {
+         "sel": "KEN"
+        },
+        22,
+        130
+       ],
+       [
+        7,
+        544,
+        "Yasmin Ezzat",
+        {
+         "sel": "EGY"
+        },
+        23,
+        96
+       ],
+       [
+        8,
+        584,
+        "Jana Hossam Salah",
+        {
+         "sel": "EGY"
+        },
+        19,
+        85
+       ],
+       [
+        9,
+        760,
+        "Nada Fouad",
+        {
+         "sel": "EGY"
+        },
+        23,
+        46
+       ],
+       [
+        10,
+        810,
+        "Wozuko Mdlulwa",
+        {
+         "sel": "RSA"
+        },
+        19,
+        38
+       ]
+      ],
+      "nota": {
+       "pt": "Ranking de simples da WTA de 21 de dezembro de 2026. A coluna # é a posição entre os africanos; idade em 22 de dezembro.",
+       "fr": "Classement WTA en simple du 21 décembre 2026. La colonne # donne le rang parmi les Africains ; âge au 22 décembre.",
+       "en": "WTA singles ranking of 21 December 2026. The # column is the position among African players; age as of 22 December.",
+       "ar": "تصنيف WTA للفردي في 21 ديسمبر 2026. العمود # هو الترتيب بين الأفارقة، والعمر في 22 ديسمبر."
+      }
+     }
+    ],
+    "fontes": [
+     [
+      "WTA (ranking de simples)",
+      "https://www.wtatennis.com/rankings/singles"
+     ],
+     [
+      "WTA (Iasi)",
+      "https://www.wtatennis.com/news/4539118/sherif-claims-second-wta-title-after-badosa-retires-in-iasi-final"
+     ],
+     [
+      "CGTN",
+      "https://news.cgtn.com/news/2026-07-21/Sherif-claims-second-WTA-title-as-Badosa-retires-injured-in-Iasi-final-1OXdkgqlwyc/p.html"
+     ],
+     [
+      "The National (Jabeur)",
+      "https://www.thenationalnews.com/sport/tennis/2026/11/11/ons-jabeur-comeback-dubai/"
+     ],
+     [
+      "New Straits Times / Reuters",
+      "https://www.nst.com.my/amp/sports/racquet-sports/2026/11/1575992/tunisian-jabeur-targeting-wta-tour-return-2027"
+     ]
+    ]
+   }
+  ]
+ },
+ "ciclismo": {
+  "conferido": "2026-12-22",
+  "competicoes": [
+   {
+    "pais": "AFR",
+    "tipo": "quadro",
+    "status": "encerrada",
+    "temporada": "2026",
+    "local": {
+     "pt": "Kisumu, Quênia",
+     "fr": "Kisumu, Kenya",
+     "en": "Kisumu, Kenya",
+     "ar": "كيسومو، كينيا"
+    },
+    "datas": [
+     "2026-10-21",
+     "2026-10-25"
+    ],
+    "slug": "campeonato-africano-ciclismo-estrada-2026",
+    "genero": "masc",
+    "nome": {
+     "pt": "Campeonato Africano de Ciclismo de Estrada 2026",
+     "fr": "Championnats d'Afrique de cyclisme sur route 2026",
+     "en": "2026 African Road Cycling Championships",
+     "ar": "بطولة أفريقيا للدراجات على الطريق 2026"
+    },
+    "descricao": {
+     "pt": "Resultados oficiais do Campeonato Africano de Estrada de 2026, em Kisumu: prova de estrada, contrarrelógio, sub-23, revezamento misto e quadro de medalhas.",
+     "fr": "Résultats officiels des Championnats d'Afrique sur route 2026 à Kisumu : course en ligne, contre-la-montre, moins de 23 ans, relais mixte et tableau des médailles.",
+     "en": "Official results of the 2026 African Road Championships in Kisumu: road race, time trial, under-23, mixed relay and medal table.",
+     "ar": "النتائج الرسمية لبطولة أفريقيا على الطريق 2026 في كيسومو: سباق الطريق وضد الساعة وتحت 23 عامًا والتتابع المختلط وجدول الميداليات."
+    },
+    "destaque": {
+     "pt": "Callum Ormiston, da África do Sul, ganhou a prova de estrada de elite, 20 segundos à frente do marroquino Driss El Alouani, e tirou o título do eritreu Merhawi Kudus. Alexandre Mayer, de Maurício, venceu o contrarrelógio. A África do Sul liderou o quadro de medalhas, com 13.",
+     "fr": "Le Sud-Africain Callum Ormiston a remporté la course en ligne élite, 20 secondes devant le Marocain Driss El Alouani, et succède à l'Érythréen Merhawi Kudus. Le Mauricien Alexandre Mayer a gagné le contre-la-montre. L'Afrique du Sud termine en tête du tableau des médailles, avec 13.",
+     "en": "South Africa's Callum Ormiston won the elite road race, 20 seconds ahead of Morocco's Driss El Alouani, taking the title from Eritrea's Merhawi Kudus. Mauritius' Alexandre Mayer won the time trial. South Africa topped the medal table with 13.",
+     "ar": "فاز الجنوب أفريقي كالوم أورميستون بسباق الطريق للنخبة متقدمًا بعشرين ثانية على المغربي إدريس العلواني، منتزعًا اللقب من الإريتري مرهاوي كودوس، وفاز الموريشيوسي ألكسندر ماير بسباق ضد الساعة، وتصدرت جنوب أفريقيا جدول الميداليات بـ13 ميدالية."
+    },
+    "quadros": [
+     {
+      "titulo": {
+       "pt": "Prova de estrada, elite",
+       "fr": "Course en ligne, élite",
+       "en": "Road race, elite",
+       "ar": "سباق الطريق، النخبة"
+      },
+      "id": "estrada",
+      "cols": [
+       {
+        "pt": "#",
+        "fr": "#",
+        "en": "#",
+        "ar": "#"
+       },
+       {
+        "pt": "Ciclista",
+        "fr": "Coureur",
+        "en": "Rider",
+        "ar": "الدراج"
+       },
+       {
+        "pt": "País",
+        "fr": "Pays",
+        "en": "Country",
+        "ar": "البلد"
+       },
+       {
+        "pt": "Tempo",
+        "fr": "Temps",
+        "en": "Time",
+        "ar": "الزمن"
+       }
+      ],
+      "num": [
+       true,
+       false,
+       false,
+       true
+      ],
+      "linhas": [
+       [
+        1,
+        "Callum Ormiston",
+        {
+         "sel": "RSA"
+        },
+        "3:44:02"
+       ],
+       [
+        2,
+        "Driss El Alouani",
+        {
+         "sel": "MAR"
+        },
+        "+20 s"
+       ],
+       [
+        3,
+        "Hebron Berhane",
+        {
+         "sel": "ERI"
+        },
+        "+34 s"
+       ],
+       [
+        4,
+        "Charles Kagimu",
+        {
+         "sel": "UGA"
+        },
+        "+43 s"
+       ],
+       [
+        5,
+        "Merhawi Kudus",
+        {
+         "sel": "ERI"
+        },
+        "+43 s"
+       ],
+       [
+        6,
+        "Shem Nsengiyumva",
+        {
+         "sel": "RWA"
+        },
+        "+43 s"
+       ],
+       [
+        7,
+        "Samuel Niyonkuru",
+        {
+         "sel": "RWA"
+        },
+        "+43 s"
+       ],
+       [
+        8,
+        "Awet Aman",
+        {
+         "sel": "ERI"
+        },
+        "+43 s"
+       ]
+      ]
+     },
+     {
+      "titulo": {
+       "pt": "Contrarrelógio individual, elite (30,6 km)",
+       "fr": "Contre-la-montre individuel, élite (30,6 km)",
+       "en": "Individual time trial, elite (30.6 km)",
+       "ar": "سباق ضد الساعة الفردي، النخبة (30.6 كم)"
+      },
+      "id": "contrarrelogio",
+      "cols": [
+       {
+        "pt": "#",
+        "fr": "#",
+        "en": "#",
+        "ar": "#"
+       },
+       {
+        "pt": "Ciclista",
+        "fr": "Coureur",
+        "en": "Rider",
+        "ar": "الدراج"
+       },
+       {
+        "pt": "País",
+        "fr": "Pays",
+        "en": "Country",
+        "ar": "البلد"
+       },
+       {
+        "pt": "Tempo",
+        "fr": "Temps",
+        "en": "Time",
+        "ar": "الزمن"
+       }
+      ],
+      "num": [
+       true,
+       false,
+       false,
+       true
+      ],
+      "linhas": [
+       [
+        1,
+        "Alexandre Mayer",
+        {
+         "sel": "MRI"
+        },
+        "40:32.49"
+       ],
+       [
+        2,
+        "Merhawi Kudus",
+        {
+         "sel": "ERI"
+        },
+        "40:42.05"
+       ],
+       [
+        3,
+        "Charles Kagimu",
+        {
+         "sel": "UGA"
+        },
+        "41:06.09"
+       ],
+       [
+        4,
+        "Eric Muhoza",
+        {
+         "sel": "RWA"
+        },
+        "41:32.17"
+       ],
+       [
+        5,
+        "Aurélien de Comarmond",
+        {
+         "sel": "MRI"
+        },
+        "41:34.17"
+       ],
+       [
+        6,
+        "Shem Nsengiyumva",
+        {
+         "sel": "RWA"
+        },
+        "41:37.83"
+       ],
+       [
+        7,
+        "Evan Kimani",
+        {
+         "sel": "KEN"
+        },
+        "41:37.96"
+       ],
+       [
+        8,
+        "Gustav Basson",
+        {
+         "sel": "RSA"
+        },
+        "41:38.26"
+       ]
+      ]
+     },
+     {
+      "titulo": {
+       "pt": "Campeões sub-23",
+       "fr": "Champions des moins de 23 ans",
+       "en": "Under-23 champions",
+       "ar": "أبطال تحت 23 عامًا"
+      },
+      "id": "sub23",
+      "cols": [
+       {
+        "pt": "Prova",
+        "fr": "Épreuve",
+        "en": "Event",
+        "ar": "السباق"
+       },
+       {
+        "pt": "Ciclista",
+        "fr": "Coureur",
+        "en": "Rider",
+        "ar": "الدراج"
+       },
+       {
+        "pt": "País",
+        "fr": "Pays",
+        "en": "Country",
+        "ar": "البلد"
+       },
+       {
+        "pt": "Tempo",
+        "fr": "Temps",
+        "en": "Time",
+        "ar": "الزمن"
+       }
+      ],
+      "num": [
+       false,
+       false,
+       false,
+       true
+      ],
+      "linhas": [
+       [
+        {
+         "t": {
+          "pt": "Estrada",
+          "fr": "Course en ligne",
+          "en": "Road race",
+          "ar": "سباق الطريق"
+         }
+        },
+        "Neriah Meunier Sow",
+        {
+         "sel": "SEN"
+        },
+        "3:44:45"
+       ],
+       [
+        {
+         "t": {
+          "pt": "Contrarrelógio",
+          "fr": "Contre-la-montre",
+          "en": "Time trial",
+          "ar": "ضد الساعة"
+         }
+        },
+        "Yafiet Mulugeta",
+        {
+         "sel": "ERI"
+        },
+        "41:53.75"
+       ]
+      ]
+     },
+     {
+      "titulo": {
+       "pt": "Revezamento misto (elite e sub-23)",
+       "fr": "Relais mixte (élite et moins de 23 ans)",
+       "en": "Mixed relay (elite and under-23)",
+       "ar": "التتابع المختلط (النخبة وتحت 23 عامًا)"
+      },
+      "id": "revezamento",
+      "cols": [
+       {
+        "pt": "#",
+        "fr": "#",
+        "en": "#",
+        "ar": "#"
+       },
+       {
+        "pt": "País",
+        "fr": "Pays",
+        "en": "Country",
+        "ar": "البلد"
+       },
+       {
+        "pt": "Tempo",
+        "fr": "Temps",
+        "en": "Time",
+        "ar": "الزمن"
+       }
+      ],
+      "num": [
+       true,
+       false,
+       true
+      ],
+      "linhas": [
+       [
+        1,
+        {
+         "sel": "RSA"
+        },
+        "56:04.38"
+       ],
+       [
+        2,
+        {
+         "sel": "MRI"
+        },
+        "56:17.27"
+       ],
+       [
+        3,
+        {
+         "sel": "RWA"
+        },
+        "56:30.13"
+       ],
+       [
+        4,
+        {
+         "sel": "ALG"
+        },
+        "59:04.60"
+       ],
+       [
+        5,
+        {
+         "sel": "KEN"
+        },
+        "59:30.56"
+       ]
+      ],
+      "nota": {
+       "pt": "Equipes de três homens e três mulheres. Uganda não largou.",
+       "fr": "Équipes de trois hommes et trois femmes. L'Ouganda n'a pas pris le départ.",
+       "en": "Teams of three men and three women. Uganda did not start.",
+       "ar": "فرق من ثلاثة رجال وثلاث سيدات، ولم تنطلق أوغندا."
+      }
+     },
+     {
+      "titulo": {
+       "pt": "Quadro de medalhas",
+       "fr": "Tableau des médailles",
+       "en": "Medal table",
+       "ar": "جدول الميداليات"
+      },
+      "id": "medalhas",
+      "cols": [
+       {
+        "pt": "#",
+        "fr": "#",
+        "en": "#",
+        "ar": "#"
+       },
+       {
+        "pt": "País",
+        "fr": "Pays",
+        "en": "Country",
+        "ar": "البلد"
+       },
+       {
+        "pt": "Ouro",
+        "fr": "Or",
+        "en": "Gold",
+        "ar": "ذهب"
+       },
+       {
+        "pt": "Prata",
+        "fr": "Argent",
+        "en": "Silver",
+        "ar": "فضة"
+       },
+       {
+        "pt": "Bronze",
+        "fr": "Bronze",
+        "en": "Bronze",
+        "ar": "برونز"
+       },
+       {
+        "pt": "Total",
+        "fr": "Total",
+        "en": "Total",
+        "ar": "المجموع"
+       }
+      ],
+      "num": [
+       true,
+       false,
+       true,
+       true,
+       true,
+       true
+      ],
+      "linhas": [
+       [
+        1,
+        {
+         "sel": "RSA"
+        },
+        5,
+        5,
+        3,
+        13
+       ],
+       [
+        2,
+        {
+         "sel": "RWA"
+        },
+        3,
+        1,
+        2,
+        6
+       ],
+       [
+        3,
+        {
+         "sel": "MRI"
+        },
+        2,
+        3,
+        0,
+        5
+       ],
+       [
+        4,
+        {
+         "sel": "ZIM"
+        },
+        2,
+        0,
+        0,
+        2
+       ],
+       [
+        5,
+        {
+         "sel": "ALG"
+        },
+        1,
+        2,
+        2,
+        5
+       ],
+       [
+        6,
+        {
+         "sel": "ERI"
+        },
+        1,
+        1,
+        1,
+        3
+       ],
+       [
+        7,
+        {
+         "sel": "SEN"
+        },
+        1,
+        0,
+        0,
+        1
+       ],
+       [
+        8,
+        {
+         "sel": "EGY"
+        },
+        0,
+        2,
+        1,
+        3
+       ],
+       [
+        9,
+        {
+         "sel": "MAR"
+        },
+        0,
+        1,
+        0,
+        1
+       ],
+       [
+        10,
+        {
+         "sel": "ETH"
+        },
+        0,
+        0,
+        3,
+        3
+       ],
+       [
+        11,
+        {
+         "sel": "UGA"
+        },
+        0,
+        0,
+        2,
+        2
+       ],
+       [
+        12,
+        {
+         "sel": "KEN"
+        },
+        0,
+        0,
+        1,
+        1
+       ]
+      ],
+      "nota": {
+       "pt": "Todas as categorias, masculinas e femininas (elite, sub-23, júnior e juvenil), e o revezamento misto, como na tabela dos comunicados da CAC.",
+       "fr": "Toutes les catégories, hommes et femmes (élite, moins de 23 ans, juniors et cadets), et le relais mixte, comme dans le tableau des communiqués de la CAC.",
+       "en": "All categories, men and women (elite, under-23, junior and youth), plus the mixed relay, as in the CAC communiqués' table.",
+       "ar": "جميع الفئات للرجال والسيدات (النخبة وتحت 23 عامًا والناشئون والأشبال) والتتابع المختلط، كما في جدول بلاغات الاتحاد الأفريقي للدراجات."
+      }
+     }
+    ],
+    "fontes": [
+     [
+      "CAC (resultados oficiais)",
+      "https://cac-4africa.com/en/evenements/championnats-d-afrique-sur-route-2026"
+     ],
+     [
+      "Nation",
+      "https://nation.africa/kenya/sports/other-sports/south-africa-came-saw-and-conquered-2026-african-road-cycling-championships--5645574"
+     ],
+     [
+      "The New Times",
+      "https://www.newtimes.co.rw/article/39957/sports/cycling/ormiston-wins-african-road-race-title-as-rwandans-miss-podium"
+     ],
+     [
+      "The Standard",
+      "https://www.standardmedia.co.ke/sports/article/2001560680/south-africa-pedals-to-gold-powered-by-kenyan-ugali"
+     ],
+     [
+      "CyclingFlash",
+      "https://cyclingflash.com/race/cac-road-cycling-african-championships-we-2026"
+     ]
+    ]
+   },
+   {
+    "pais": "AFR",
+    "tipo": "quadro",
+    "status": "encerrada",
+    "temporada": "2026",
+    "local": {
+     "pt": "Kisumu, Quênia",
+     "fr": "Kisumu, Kenya",
+     "en": "Kisumu, Kenya",
+     "ar": "كيسومو، كينيا"
+    },
+    "datas": [
+     "2026-10-21",
+     "2026-10-25"
+    ],
+    "slug": "campeonato-africano-ciclismo-estrada-2026-feminino",
+    "genero": "fem",
+    "nome": {
+     "pt": "Campeonato Africano de Ciclismo de Estrada 2026 (feminino)",
+     "fr": "Championnats d'Afrique de cyclisme sur route 2026 (femmes)",
+     "en": "2026 African Road Cycling Championships (women)",
+     "ar": "بطولة أفريقيا للدراجات على الطريق 2026 (سيدات)"
+    },
+    "descricao": {
+     "pt": "Resultados oficiais das provas femininas do Campeonato Africano de Estrada de 2026, em Kisumu.",
+     "fr": "Résultats officiels des épreuves féminines des Championnats d'Afrique sur route 2026 à Kisumu.",
+     "en": "Official results of the women's events at the 2026 African Road Championships in Kisumu.",
+     "ar": "النتائج الرسمية لسباقات السيدات في بطولة أفريقيا على الطريق 2026 في كيسومو."
+    },
+    "destaque": {
+     "pt": "A África do Sul fez as três primeiras na prova de estrada de elite, de 122,2 km: Magda Nieuwoudt venceu com 5min52s de vantagem sobre Lisa Bone. No contrarrelógio, Diane Ingabire, de Ruanda, bateu Aurélie Halbwachs, de Maurício, por 1,54 segundo.",
+     "fr": "L'Afrique du Sud a pris les trois premières places de la course en ligne élite (122,2 km) : Magda Nieuwoudt s'est imposée avec 5 min 52 s d'avance sur Lisa Bone. Dans le contre-la-montre, la Rwandaise Diane Ingabire a devancé la Mauricienne Aurélie Halbwachs de 1,54 seconde.",
+     "en": "South Africa took the top three places in the 122.2 km elite road race, with Magda Nieuwoudt winning by 5min52s from Lisa Bone. In the time trial, Rwanda's Diane Ingabire beat Mauritius' Aurélie Halbwachs by 1.54 seconds.",
+     "ar": "احتلت جنوب أفريقيا المراكز الثلاثة الأولى في سباق الطريق للنخبة (122.2 كم)، إذ فازت ماغدا نيووت بفارق 5 دقائق و52 ثانية عن ليزا بون، وفي سباق ضد الساعة تفوقت الرواندية ديان إنغابيري على الموريشيوسية أوريلي هالبواكس بفارق 1.54 ثانية."
+    },
+    "quadros": [
+     {
+      "titulo": {
+       "pt": "Prova de estrada, elite (122,2 km)",
+       "fr": "Course en ligne, élite (122,2 km)",
+       "en": "Road race, elite (122.2 km)",
+       "ar": "سباق الطريق، النخبة (122.2 كم)"
+      },
+      "id": "estrada",
+      "cols": [
+       {
+        "pt": "#",
+        "fr": "#",
+        "en": "#",
+        "ar": "#"
+       },
+       {
+        "pt": "Ciclista",
+        "fr": "Coureuse",
+        "en": "Rider",
+        "ar": "الدراجة"
+       },
+       {
+        "pt": "País",
+        "fr": "Pays",
+        "en": "Country",
+        "ar": "البلد"
+       },
+       {
+        "pt": "Tempo",
+        "fr": "Temps",
+        "en": "Time",
+        "ar": "الزمن"
+       }
+      ],
+      "num": [
+       true,
+       false,
+       false,
+       true
+      ],
+      "linhas": [
+       [
+        1,
+        "Magda Nieuwoudt",
+        {
+         "sel": "RSA"
+        },
+        "3:28:50"
+       ],
+       [
+        2,
+        "Lisa Bone",
+        {
+         "sel": "RSA"
+        },
+        "+5:52"
+       ],
+       [
+        3,
+        "Tiffany Keep",
+        {
+         "sel": "RSA"
+        },
+        "+12:09"
+       ],
+       [
+        4,
+        "Diane Ingabire",
+        {
+         "sel": "RWA"
+        },
+        "+12:09"
+       ],
+       [
+        5,
+        "Xaveline Nirere",
+        {
+         "sel": "RWA"
+        },
+        "+12:09"
+       ],
+       [
+        6,
+        "Lucy Young",
+        {
+         "sel": "RSA"
+        },
+        "+12:12"
+       ],
+       [
+        7,
+        "Claudette Nyirarukundo",
+        {
+         "sel": "RWA"
+        },
+        "+12:12"
+       ],
+       [
+        8,
+        "Lucie de Marigny-Lagesse",
+        {
+         "sel": "MRI"
+        },
+        "+16:02"
+       ]
+      ]
+     },
+     {
+      "titulo": {
+       "pt": "Contrarrelógio individual, elite (20,4 km)",
+       "fr": "Contre-la-montre individuel, élite (20,4 km)",
+       "en": "Individual time trial, elite (20.4 km)",
+       "ar": "سباق ضد الساعة الفردي، النخبة (20.4 كم)"
+      },
+      "id": "contrarrelogio",
+      "cols": [
+       {
+        "pt": "#",
+        "fr": "#",
+        "en": "#",
+        "ar": "#"
+       },
+       {
+        "pt": "Ciclista",
+        "fr": "Coureuse",
+        "en": "Rider",
+        "ar": "الدراجة"
+       },
+       {
+        "pt": "País",
+        "fr": "Pays",
+        "en": "Country",
+        "ar": "البلد"
+       },
+       {
+        "pt": "Tempo",
+        "fr": "Temps",
+        "en": "Time",
+        "ar": "الزمن"
+       }
+      ],
+      "num": [
+       true,
+       false,
+       false,
+       true
+      ],
+      "linhas": [
+       [
+        1,
+        "Diane Ingabire",
+        {
+         "sel": "RWA"
+        },
+        "31:02.74"
+       ],
+       [
+        2,
+        "Aurélie Halbwachs",
+        {
+         "sel": "MRI"
+        },
+        "31:04.28"
+       ],
+       [
+        3,
+        "Lucy Young",
+        {
+         "sel": "RSA"
+        },
+        "31:26.12"
+       ],
+       [
+        4,
+        "Tiffany Keep",
+        {
+         "sel": "RSA"
+        },
+        "31:33.34"
+       ],
+       [
+        5,
+        "Nesrine Houili",
+        {
+         "sel": "ALG"
+        },
+        "32:46.73"
+       ],
+       [
+        6,
+        "Dinna Kamonya",
+        {
+         "sel": "KEN"
+        },
+        "33:33.82"
+       ],
+       [
+        7,
+        "Kendra Tabu",
+        {
+         "sel": "KEN"
+        },
+        "33:39.74"
+       ],
+       [
+        8,
+        "Imene Maldji",
+        {
+         "sel": "ALG"
+        },
+        "33:56.50"
+       ]
+      ]
+     },
+     {
+      "titulo": {
+       "pt": "Campeãs sub-23",
+       "fr": "Championnes des moins de 23 ans",
+       "en": "Under-23 champions",
+       "ar": "بطلات تحت 23 عامًا"
+      },
+      "id": "sub23",
+      "cols": [
+       {
+        "pt": "Prova",
+        "fr": "Épreuve",
+        "en": "Event",
+        "ar": "السباق"
+       },
+       {
+        "pt": "Ciclista",
+        "fr": "Coureuse",
+        "en": "Rider",
+        "ar": "الدراجة"
+       },
+       {
+        "pt": "País",
+        "fr": "Pays",
+        "en": "Country",
+        "ar": "البلد"
+       },
+       {
+        "pt": "Tempo",
+        "fr": "Temps",
+        "en": "Time",
+        "ar": "الزمن"
+       }
+      ],
+      "num": [
+       false,
+       false,
+       false,
+       true
+      ],
+      "linhas": [
+       [
+        {
+         "t": {
+          "pt": "Estrada",
+          "fr": "Course en ligne",
+          "en": "Road race",
+          "ar": "سباق الطريق"
+         }
+        },
+        "Marzaan Mellett",
+        {
+         "sel": "RSA"
+        },
+        "3:40:59"
+       ],
+       [
+        {
+         "t": {
+          "pt": "Contrarrelógio",
+          "fr": "Contre-la-montre",
+          "en": "Time trial",
+          "ar": "ضد الساعة"
+         }
+        },
+        "Jazilla Mwamikazi",
+        {
+         "sel": "RWA"
+        },
+        "31:17.58"
+       ]
+      ]
+     },
+     {
+      "titulo": {
+       "pt": "Revezamento misto (elite e sub-23)",
+       "fr": "Relais mixte (élite et moins de 23 ans)",
+       "en": "Mixed relay (elite and under-23)",
+       "ar": "التتابع المختلط (النخبة وتحت 23 عامًا)"
+      },
+      "id": "revezamento",
+      "cols": [
+       {
+        "pt": "#",
+        "fr": "#",
+        "en": "#",
+        "ar": "#"
+       },
+       {
+        "pt": "País",
+        "fr": "Pays",
+        "en": "Country",
+        "ar": "البلد"
+       },
+       {
+        "pt": "Tempo",
+        "fr": "Temps",
+        "en": "Time",
+        "ar": "الزمن"
+       }
+      ],
+      "num": [
+       true,
+       false,
+       true
+      ],
+      "linhas": [
+       [
+        1,
+        {
+         "sel": "RSA"
+        },
+        "56:04.38"
+       ],
+       [
+        2,
+        {
+         "sel": "MRI"
+        },
+        "56:17.27"
+       ],
+       [
+        3,
+        {
+         "sel": "RWA"
+        },
+        "56:30.13"
+       ],
+       [
+        4,
+        {
+         "sel": "ALG"
+        },
+        "59:04.60"
+       ],
+       [
+        5,
+        {
+         "sel": "KEN"
+        },
+        "59:30.56"
+       ]
+      ],
+      "nota": {
+       "pt": "Equipes de três homens e três mulheres. Uganda não largou.",
+       "fr": "Équipes de trois hommes et trois femmes. L'Ouganda n'a pas pris le départ.",
+       "en": "Teams of three men and three women. Uganda did not start.",
+       "ar": "فرق من ثلاثة رجال وثلاث سيدات، ولم تنطلق أوغندا."
+      }
+     },
+     {
+      "titulo": {
+       "pt": "Quadro de medalhas",
+       "fr": "Tableau des médailles",
+       "en": "Medal table",
+       "ar": "جدول الميداليات"
+      },
+      "id": "medalhas",
+      "cols": [
+       {
+        "pt": "#",
+        "fr": "#",
+        "en": "#",
+        "ar": "#"
+       },
+       {
+        "pt": "País",
+        "fr": "Pays",
+        "en": "Country",
+        "ar": "البلد"
+       },
+       {
+        "pt": "Ouro",
+        "fr": "Or",
+        "en": "Gold",
+        "ar": "ذهب"
+       },
+       {
+        "pt": "Prata",
+        "fr": "Argent",
+        "en": "Silver",
+        "ar": "فضة"
+       },
+       {
+        "pt": "Bronze",
+        "fr": "Bronze",
+        "en": "Bronze",
+        "ar": "برونز"
+       },
+       {
+        "pt": "Total",
+        "fr": "Total",
+        "en": "Total",
+        "ar": "المجموع"
+       }
+      ],
+      "num": [
+       true,
+       false,
+       true,
+       true,
+       true,
+       true
+      ],
+      "linhas": [
+       [
+        1,
+        {
+         "sel": "RSA"
+        },
+        5,
+        5,
+        3,
+        13
+       ],
+       [
+        2,
+        {
+         "sel": "RWA"
+        },
+        3,
+        1,
+        2,
+        6
+       ],
+       [
+        3,
+        {
+         "sel": "MRI"
+        },
+        2,
+        3,
+        0,
+        5
+       ],
+       [
+        4,
+        {
+         "sel": "ZIM"
+        },
+        2,
+        0,
+        0,
+        2
+       ],
+       [
+        5,
+        {
+         "sel": "ALG"
+        },
+        1,
+        2,
+        2,
+        5
+       ],
+       [
+        6,
+        {
+         "sel": "ERI"
+        },
+        1,
+        1,
+        1,
+        3
+       ],
+       [
+        7,
+        {
+         "sel": "SEN"
+        },
+        1,
+        0,
+        0,
+        1
+       ],
+       [
+        8,
+        {
+         "sel": "EGY"
+        },
+        0,
+        2,
+        1,
+        3
+       ],
+       [
+        9,
+        {
+         "sel": "MAR"
+        },
+        0,
+        1,
+        0,
+        1
+       ],
+       [
+        10,
+        {
+         "sel": "ETH"
+        },
+        0,
+        0,
+        3,
+        3
+       ],
+       [
+        11,
+        {
+         "sel": "UGA"
+        },
+        0,
+        0,
+        2,
+        2
+       ],
+       [
+        12,
+        {
+         "sel": "KEN"
+        },
+        0,
+        0,
+        1,
+        1
+       ]
+      ],
+      "nota": {
+       "pt": "Todas as categorias, masculinas e femininas (elite, sub-23, júnior e juvenil), e o revezamento misto, como na tabela dos comunicados da CAC.",
+       "fr": "Toutes les catégories, hommes et femmes (élite, moins de 23 ans, juniors et cadets), et le relais mixte, comme dans le tableau des communiqués de la CAC.",
+       "en": "All categories, men and women (elite, under-23, junior and youth), plus the mixed relay, as in the CAC communiqués' table.",
+       "ar": "جميع الفئات للرجال والسيدات (النخبة وتحت 23 عامًا والناشئون والأشبال) والتتابع المختلط، كما في جدول بلاغات الاتحاد الأفريقي للدراجات."
+      }
+     }
+    ],
+    "fontes": [
+     [
+      "CAC (resultados oficiais)",
+      "https://cac-4africa.com/en/evenements/championnats-d-afrique-sur-route-2026"
+     ],
+     [
+      "Nation",
+      "https://nation.africa/kenya/sports/other-sports/south-africa-came-saw-and-conquered-2026-african-road-cycling-championships--5645574"
+     ],
+     [
+      "The New Times",
+      "https://www.newtimes.co.rw/article/39957/sports/cycling/ormiston-wins-african-road-race-title-as-rwandans-miss-podium"
+     ],
+     [
+      "The Standard",
+      "https://www.standardmedia.co.ke/sports/article/2001560680/south-africa-pedals-to-gold-powered-by-kenyan-ugali"
+     ],
+     [
+      "CyclingFlash",
+      "https://cyclingflash.com/race/cac-road-cycling-african-championships-we-2026"
+     ]
+    ]
+   }
+  ]
+ },
+ "volei": {
+  "conferido": "2026-12-22",
+  "substitui": [],
+  "competicoes": [
+   {
+    "slug": "campeonato-africano-volei-masculino-2026",
+    "genero": "masc",
+    "pais": "AFR",
+    "tipo": "selecoes",
+    "status": "encerrada",
+    "temporada": "2026",
+    "nome": {
+     "pt": "Campeonato Africano de Vôlei Masculino 2026",
+     "fr": "Championnat d'Afrique masculin de volley-ball 2026",
+     "en": "2026 Men's African Volleyball Championship",
+     "ar": "بطولة أفريقيا للكرة الطائرة للرجال 2026"
+    },
+    "local": {
+     "pt": "Túnis, Tunísia",
+     "fr": "Tunis, Tunisie",
+     "en": "Tunis, Tunisia",
+     "ar": "تونس العاصمة، تونس"
+    },
+    "datas": [
+     "2026-09-15",
+     "2026-09-25"
+    ],
+    "podio": [
+     "TUN",
+     "CMR",
+     "ALG"
+    ],
+    "classificacao": [
+     "TUN",
+     "CMR",
+     "ALG",
+     "MAR",
+     "EGY",
+     "RWA",
+     "GHA",
+     "NGA",
+     "KEN",
+     "COD",
+     "CHA",
+     "GAM",
+     "CTA"
+    ],
+    "mundial": {
+     "codes": [
+      "TUN",
+      "CMR",
+      "ALG"
+     ],
+     "texto": {
+      "pt": "Classificados para a Copa do Mundo de 2027 da FIVB. A Tunísia também garantiu vaga nos Jogos de Los Angeles 2028.",
+      "fr": "Qualifiés pour la Coupe du monde FIVB 2027. La Tunisie s'est aussi qualifiée pour les Jeux de Los Angeles 2028.",
+      "en": "Qualified for the 2027 FIVB World Cup. Tunisia also secured a place at the Los Angeles 2028 Games.",
+      "ar": "تأهلت إلى كأس العالم 2027 للاتحاد الدولي، كما ضمنت تونس مكانها في أولمبياد لوس أنجلوس 2028."
+     }
+    },
+    "destaque": {
+     "pt": "A Tunísia ganhou o 12º título africano, um recorde, sem perder um jogo, e garantiu vaga olímpica para Los Angeles 2028. O Egito, campeão de 2023, caiu nas quartas de final diante da Argélia e terminou em quinto.",
+     "fr": "La Tunisie a remporté son 12e titre africain, un record, sans perdre un match, et s'est qualifiée pour les Jeux de Los Angeles 2028. L'Égypte, championne en 2023, a été éliminée en quarts de finale par l'Algérie et termine cinquième.",
+     "en": "Tunisia won a record 12th African title without losing a match and qualified for the Los Angeles 2028 Olympics. Egypt, the 2023 champions, lost to Algeria in the quarter-finals and finished fifth.",
+     "ar": "أحرزت تونس لقبها الأفريقي الثاني عشر، وهو رقم قياسي، دون أي هزيمة، وتأهلت إلى أولمبياد لوس أنجلوس 2028، فيما خرجت مصر، بطلة 2023، من ربع النهائي أمام الجزائر واحتلت المركز الخامس."
+    },
+    "mata": [
+     {
+      "fase": {
+       "pt": "Final",
+       "fr": "Finale",
+       "en": "Final",
+       "ar": "النهائي"
+      },
+      "jogos": [
+       {
+        "d": "2026-09-25",
+        "c": "TUN",
+        "f": "CMR",
+        "gc": 3,
+        "gf": 0,
+        "local": "25-22, 25-18, 25-19"
+       }
+      ]
+     },
+     {
+      "fase": {
+       "pt": "Disputa do 3º lugar",
+       "fr": "Match pour la 3e place",
+       "en": "Third-place match",
+       "ar": "مباراة المركز الثالث"
+      },
+      "jogos": [
+       {
+        "d": "2026-09-25",
+        "c": "ALG",
+        "f": "MAR",
+        "gc": 3,
+        "gf": 0,
+        "local": "25-19, 25-21, 25-18"
+       }
+      ]
+     },
+     {
+      "fase": {
+       "pt": "Semifinais",
+       "fr": "Demi-finales",
+       "en": "Semi-finals",
+       "ar": "نصف النهائي"
+      },
+      "jogos": [
+       {
+        "d": "2026-09-23",
+        "c": "TUN",
+        "f": "MAR",
+        "gc": 3,
+        "gf": 1,
+        "local": "25-17, 20-25, 25-16, 25-12"
+       },
+       {
+        "d": "2026-09-23",
+        "c": "CMR",
+        "f": "ALG",
+        "gc": 3,
+        "gf": 1,
+        "local": "25-22, 25-16, 20-25, 25-23"
+       }
+      ]
+     },
+     {
+      "fase": {
+       "pt": "Quartas de final",
+       "fr": "Quarts de finale",
+       "en": "Quarter-finals",
+       "ar": "ربع النهائي"
+      },
+      "jogos": [
+       {
+        "d": "2026-09-21",
+        "c": "TUN",
+        "f": "RWA",
+        "gc": 3,
+        "gf": 0,
+        "local": "25-13, 25-18, 25-18"
+       },
+       {
+        "d": "2026-09-21",
+        "c": "MAR",
+        "f": "NGA",
+        "gc": 3,
+        "gf": 2,
+        "local": "20-25, 25-15, 25-21, 24-26, 15-12"
+       },
+       {
+        "d": "2026-09-21",
+        "c": "CMR",
+        "f": "GHA",
+        "gc": 3,
+        "gf": 2,
+        "local": "25-21, 19-25, 23-25, 25-23, 16-14"
+       },
+       {
+        "d": "2026-09-21",
+        "c": "ALG",
+        "f": "EGY",
+        "gc": 3,
+        "gf": 2,
+        "local": "25-17, 20-25, 19-25, 25-23, 15-13"
+       }
+      ]
+     },
+     {
+      "fase": {
+       "pt": "Oitavas de final",
+       "fr": "Huitièmes de finale",
+       "en": "Round of 16",
+       "ar": "دور الستة عشر"
+      },
+      "jogos": [
+       {
+        "d": "2026-09-19",
+        "c": "RWA",
+        "f": "GAM",
+        "gc": 3,
+        "gf": 0
+       },
+       {
+        "d": "2026-09-19",
+        "c": "GHA",
+        "f": "CHA",
+        "gc": 3,
+        "gf": 0
+       },
+       {
+        "d": "2026-09-19",
+        "c": "MAR",
+        "f": "COD",
+        "gc": 3,
+        "gf": 0
+       },
+       {
+        "d": "2026-09-20",
+        "c": "EGY",
+        "f": "CTA",
+        "gc": 3,
+        "gf": 0
+       },
+       {
+        "d": "2026-09-20",
+        "c": "ALG",
+        "f": "KEN",
+        "gc": 3,
+        "gf": 1
+       }
+      ]
+     },
+     {
+      "fase": {
+       "pt": "Disputa do 5º lugar",
+       "fr": "Match pour la 5e place",
+       "en": "Fifth-place match",
+       "ar": "مباراة المركز الخامس"
+      },
+      "classif": true,
+      "jogos": [
+       {
+        "d": "2026-09-24",
+        "c": "EGY",
+        "f": "RWA",
+        "gc": 3,
+        "gf": 0
+       }
+      ]
+     },
+     {
+      "fase": {
+       "pt": "Disputa do 7º lugar",
+       "fr": "Match pour la 7e place",
+       "en": "Seventh-place match",
+       "ar": "مباراة المركز السابع"
+      },
+      "classif": true,
+      "jogos": [
+       {
+        "d": "2026-09-24",
+        "c": "GHA",
+        "f": "NGA",
+        "gc": 3,
+        "gf": 0
+       }
+      ]
+     },
+     {
+      "fase": {
+       "pt": "Disputa do 9º lugar",
+       "fr": "Match pour la 9e place",
+       "en": "Ninth-place match",
+       "ar": "مباراة المركز التاسع"
+      },
+      "classif": true,
+      "jogos": [
+       {
+        "d": "2026-09-24",
+        "c": "KEN",
+        "f": "COD",
+        "gc": 3,
+        "gf": 1
+       }
+      ]
+     },
+     {
+      "fase": {
+       "pt": "Disputa do 11º lugar",
+       "fr": "Match pour la 11e place",
+       "en": "Eleventh-place match",
+       "ar": "مباراة المركز الحادي عشر"
+      },
+      "classif": true,
+      "jogos": [
+       {
+        "d": "2026-09-24",
+        "c": "CHA",
+        "f": "GAM",
+        "gc": 3,
+        "gf": 2
+       }
+      ]
+     }
+    ],
+    "notaMata": {
+     "pt": "Ao lado da data, as parciais de cada set.",
+     "fr": "À côté de la date, le score de chaque set.",
+     "en": "Set scores are shown next to the date.",
+     "ar": "نتائج الأشواط بجانب التاريخ."
+    },
+    "premios": [
+     [
+      {
+       "pt": "Melhor jogador (MVP)",
+       "fr": "Meilleur joueur (MVP)",
+       "en": "Most valuable player",
+       "ar": "أفضل لاعب"
+      },
+      "Oussama Ben Romdhane",
+      "TUN"
+     ],
+     [
+      {
+       "pt": "Melhor levantador",
+       "fr": "Meilleur passeur",
+       "en": "Best setter",
+       "ar": "أفضل معد"
+      },
+      "Khaled Ben Slimene",
+      "TUN"
+     ],
+     [
+      {
+       "pt": "Melhor líbero",
+       "fr": "Meilleur libéro",
+       "en": "Best libero",
+       "ar": "أفضل ليبرو"
+      },
+      "Tayeb Korbosli",
+      "TUN"
+     ]
+    ],
+    "fontes": [
+     [
+      "FIVB (final)",
+      "https://www.fivb.com/tunisia-crowned-african-champions-and-secure-la28-olympic-berth/"
+     ],
+     [
+      "FIVB (MVP)",
+      "https://www.fivb.com/oussama-ben-romdhane-celebrates-first-african-title-as-olympic-dream-draws-closer/"
+     ],
+     [
+      "Olympics.com",
+      "https://www.olympics.com/en/news/2026-african-volleyball-championship-tunisia-secures-quota-olympic-games-la-2028"
+     ],
+     [
+      "La Presse",
+      "https://www.lapresse.tn/2026/09/25/volley-championnat-dafrique-messieurs-la-tunisie-sacree-pour-la-12e-fois-se-qualifie-pour-les-jo-2028/"
+     ],
+     [
+      "Wikipedia (jogos e classificação)",
+      "https://en.wikipedia.org/wiki/2026_Men%27s_African_Nations_Volleyball_Championship"
+     ],
+     [
+      "Flashscore",
+      "https://www.flashscore.co.uk/volleyball/africa/african-championship/"
+     ]
+    ]
+   },
+   {
+    "slug": "campeonato-africano-volei-feminino-2026",
+    "genero": "fem",
+    "pais": "AFR",
+    "tipo": "selecoes",
+    "status": "encerrada",
+    "temporada": "2026",
+    "nome": {
+     "pt": "Campeonato Africano de Vôlei Feminino 2026",
+     "fr": "Championnat d'Afrique féminin de volley-ball 2026",
+     "en": "2026 Women's African Volleyball Championship",
+     "ar": "بطولة أفريقيا للكرة الطائرة للسيدات 2026"
+    },
+    "local": {
+     "pt": "Nairóbi, Quênia",
+     "fr": "Nairobi, Kenya",
+     "en": "Nairobi, Kenya",
+     "ar": "نيروبي، كينيا"
+    },
+    "datas": [
+     "2026-08-25",
+     "2026-09-04"
+    ],
+    "podio": [
+     "EGY",
+     "KEN",
+     "CMR"
+    ],
+    "classificacao": [
+     "EGY",
+     "KEN",
+     "CMR",
+     "RWA",
+     "TUN",
+     "ALG",
+     "GHA",
+     "UGA",
+     "NGA",
+     "MLI",
+     "COD",
+     "ZAM",
+     "SEN",
+     "BDI",
+     "BFA"
+    ],
+    "mundial": {
+     "codes": [
+      "EGY",
+      "KEN",
+      "CMR"
+     ],
+     "texto": {
+      "pt": "Classificadas para a Copa do Mundo de 2027 da FIVB. O Egito também garantiu vaga nos Jogos de Los Angeles 2028, a primeira participação olímpica da seleção feminina.",
+      "fr": "Qualifiées pour la Coupe du monde FIVB 2027. L'Égypte s'est aussi qualifiée pour les Jeux de Los Angeles 2028, une première pour la sélection féminine.",
+      "en": "Qualified for the 2027 FIVB World Cup. Egypt also secured a place at the Los Angeles 2028 Games, the women's team's first Olympics.",
+      "ar": "تأهلت إلى كأس العالم 2027 للاتحاد الدولي، كما ضمنت مصر مكانها في أولمبياد لوس أنجلوس 2028، وهي أول مشاركة أولمبية لمنتخب السيدات."
+     }
+    },
+    "destaque": {
+     "pt": "O Egito ganhou os sete jogos sem perder um set e conquistou o quarto título africano, o primeiro desde 2003. Na final, bateu o Quênia, anfitrião e dono de dez títulos, por 3 a 0.",
+     "fr": "L'Égypte a gagné ses sept matchs sans perdre un set et remporte son quatrième titre africain, le premier depuis 2003. En finale, elle a battu 3-0 le Kenya, pays hôte et décuple champion.",
+     "en": "Egypt won all seven matches without dropping a set to claim their fourth African title and first since 2003, beating hosts and ten-time champions Kenya 3-0 in the final.",
+     "ar": "فازت مصر بمبارياتها السبع دون أن تخسر أي شوط، وأحرزت لقبها الأفريقي الرابع والأول منذ 2003، بعدما تغلبت في النهائي على كينيا، البلد المضيف وصاحبة عشرة ألقاب، 3-0."
+    },
+    "mata": [
+     {
+      "fase": {
+       "pt": "Final",
+       "fr": "Finale",
+       "en": "Final",
+       "ar": "النهائي"
+      },
+      "jogos": [
+       {
+        "d": "2026-09-04",
+        "c": "EGY",
+        "f": "KEN",
+        "gc": 3,
+        "gf": 0,
+        "local": "25-22, 25-15, 25-15"
+       }
+      ]
+     },
+     {
+      "fase": {
+       "pt": "Disputa do 3º lugar",
+       "fr": "Match pour la 3e place",
+       "en": "Third-place match",
+       "ar": "مباراة المركز الثالث"
+      },
+      "jogos": [
+       {
+        "d": "2026-09-04",
+        "c": "CMR",
+        "f": "RWA",
+        "gc": 3,
+        "gf": 0,
+        "local": "25-17, 25-16, 25-19"
+       }
+      ]
+     },
+     {
+      "fase": {
+       "pt": "Semifinais",
+       "fr": "Demi-finales",
+       "en": "Semi-finals",
+       "ar": "نصف النهائي"
+      },
+      "jogos": [
+       {
+        "d": "2026-09-03",
+        "c": "EGY",
+        "f": "RWA",
+        "gc": 3,
+        "gf": 0
+       },
+       {
+        "d": "2026-09-03",
+        "c": "KEN",
+        "f": "CMR",
+        "gc": 3,
+        "gf": 0
+       }
+      ]
+     },
+     {
+      "fase": {
+       "pt": "Quartas de final",
+       "fr": "Quarts de finale",
+       "en": "Quarter-finals",
+       "ar": "ربع النهائي"
+      },
+      "jogos": [
+       {
+        "d": "2026-09-01",
+        "c": "EGY",
+        "f": "TUN",
+        "gc": 3,
+        "gf": 0
+       },
+       {
+        "d": "2026-09-01",
+        "c": "RWA",
+        "f": "GHA",
+        "gc": 3,
+        "gf": 1
+       },
+       {
+        "d": "2026-09-01",
+        "c": "KEN",
+        "f": "ALG",
+        "gc": 3,
+        "gf": 1
+       },
+       {
+        "d": "2026-09-01",
+        "c": "CMR",
+        "f": "UGA",
+        "gc": 3,
+        "gf": 0
+       }
+      ]
+     },
+     {
+      "fase": {
+       "pt": "Disputa do 5º lugar",
+       "fr": "Match pour la 5e place",
+       "en": "Fifth-place match",
+       "ar": "مباراة المركز الخامس"
+      },
+      "classif": true,
+      "jogos": [
+       {
+        "d": "2026-09-03",
+        "c": "TUN",
+        "f": "ALG",
+        "gc": 3,
+        "gf": 0
+       }
+      ]
+     },
+     {
+      "fase": {
+       "pt": "Disputa do 7º lugar",
+       "fr": "Match pour la 7e place",
+       "en": "Seventh-place match",
+       "ar": "مباراة المركز السابع"
+      },
+      "classif": true,
+      "jogos": [
+       {
+        "d": "2026-09-03",
+        "c": "GHA",
+        "f": "UGA",
+        "gc": 3,
+        "gf": 2
+       }
+      ]
+     }
+    ],
+    "notaMata": {
+     "pt": "Ao lado da data, as parciais de cada set. A parcial do primeiro set da final aparece como 25-21 no site da FIVB e como 25-22 no Standard e no Africanews.",
+     "fr": "À côté de la date, le score de chaque set. Le premier set de la finale est donné à 25-21 par la FIVB et à 25-22 par The Standard et Africanews.",
+     "en": "Set scores are shown next to the date. The FIVB gives the first set of the final as 25-21; The Standard and Africanews give 25-22.",
+     "ar": "نتائج الأشواط بجانب التاريخ. يذكر موقع الاتحاد الدولي نتيجة الشوط الأول من النهائي 25-21، فيما تذكرها ذا ستاندرد وأفريكانيوز 25-22."
+    },
+    "premios": [
+     [
+      {
+       "pt": "Melhor jogadora (MVP)",
+       "fr": "Meilleure joueuse (MVP)",
+       "en": "Most valuable player",
+       "ar": "أفضل لاعبة"
+      },
+      "Mariam Metwally",
+      "EGY"
+     ]
+    ],
+    "fontes": [
+     [
+      "FIVB",
+      "https://www.fivb.com/egypt-claim-african-title-to-secure-historic-first-olympic-berth-for-la28/"
+     ],
+     [
+      "Africanews",
+      "https://www.africanews.com/2026/09/06/african-womens-volleyball-a-new-era-of-competition/"
+     ],
+     [
+      "The Standard",
+      "https://www.standardmedia.co.ke/sports/amp/sports/2001557025/malkia-strikers-surrender-to-egypt-relinquishing-african-title"
+     ],
+     [
+      "Wikipedia (jogos e classificação)",
+      "https://en.wikipedia.org/wiki/2026_Women%27s_African_Nations_Volleyball_Championship"
+     ]
+    ]
+   }
+  ]
+ },
+ "rugbi": {
+  "conferido": "2026-12-22",
+  "selecoesExtra": {
+   "NZL": {
+    "pt": "Nova Zelândia",
+    "fr": "Nouvelle-Zélande",
+    "en": "New Zealand",
+    "ar": "نيوزيلندا"
+   },
+   "AUS": {
+    "pt": "Austrália",
+    "fr": "Australie",
+    "en": "Australia",
+    "ar": "أستراليا"
+   },
+   "ARG": {
+    "pt": "Argentina",
+    "fr": "Argentine",
+    "en": "Argentina",
+    "ar": "الأرجنتين"
+   },
+   "JPN": {
+    "pt": "Japão",
+    "fr": "Japon",
+    "en": "Japan",
+    "ar": "اليابان"
+   },
+   "FIJ": {
+    "pt": "Fiji",
+    "fr": "Fidji",
+    "en": "Fiji",
+    "ar": "فيجي"
+   },
+   "FRA": {
+    "pt": "França",
+    "fr": "France",
+    "en": "France",
+    "ar": "فرنسا"
+   },
+   "ENG": {
+    "pt": "Inglaterra",
+    "fr": "Angleterre",
+    "en": "England",
+    "ar": "إنجلترا"
+   },
+   "SCO": {
+    "pt": "Escócia",
+    "fr": "Écosse",
+    "en": "Scotland",
+    "ar": "اسكتلندا"
+   },
+   "WAL": {
+    "pt": "País de Gales",
+    "fr": "Pays de Galles",
+    "en": "Wales",
+    "ar": "ويلز"
+   },
+   "ITA": {
+    "pt": "Itália",
+    "fr": "Italie",
+    "en": "Italy",
+    "ar": "إيطاليا"
+   },
+   "IRL": {
+    "pt": "Irlanda",
+    "fr": "Irlande",
+    "en": "Ireland",
+    "ar": "أيرلندا"
+   }
+  },
+  "competicoes": [
+   {
+    "slug": "nations-championship-2026-rugbi",
+    "genero": "masc",
+    "pais": "AFR",
+    "tipo": "selecoes",
+    "status": "encerrada",
+    "temporada": "2026",
+    "nome": {
+     "pt": "Nations Championship 2026",
+     "fr": "Championnat des nations 2026",
+     "en": "2026 Nations Championship",
+     "ar": "بطولة الأمم 2026"
+    },
+    "local": {
+     "pt": "Final em Twickenham, Londres",
+     "fr": "Finale à Twickenham, Londres",
+     "en": "Final at Twickenham, London",
+     "ar": "النهائي في تويكنهام، لندن"
+    },
+    "datas": [
+     "2026-07-04",
+     "2026-11-29"
+    ],
+    "podio": [
+     "FRA",
+     "RSA"
+    ],
+    "destaque": {
+     "pt": "Primeira edição do torneio que reúne as seis seleções do Seis Nações e as seis do Hemisfério Sul. A África do Sul liderou a conferência sul pelo saldo de pontos e perdeu a final para a França por 40 a 34, com um try de Théo Attissogbe no último lance.",
+     "fr": "Première édition du tournoi qui réunit les six équipes du Tournoi des Six Nations et six sélections de l'hémisphère Sud. L'Afrique du Sud a terminé en tête de la conférence Sud à la différence de points et a perdu la finale 40-34 face à la France, sur un essai de Théo Attissogbe à la dernière action.",
+     "en": "The first edition of the tournament bringing together the Six Nations sides and six southern-hemisphere teams. South Africa topped the southern conference on points difference and lost the final 40-34 to France, to a Théo Attissogbe try with the last play.",
+     "ar": "النسخة الأولى من البطولة التي تجمع منتخبات الأمم الست وستة منتخبات من نصف الكرة الجنوبي. تصدرت جنوب أفريقيا المجموعة الجنوبية بفارق النقاط وخسرت النهائي أمام فرنسا 40-34 بمحاولة لتيو أتيسوغبي في اللعبة الأخيرة."
+    },
+    "fases": [
+     {
+      "titulo": {
+       "pt": "Conferência Sul",
+       "fr": "Conférence Sud",
+       "en": "Southern conference",
+       "ar": "المجموعة الجنوبية"
+      },
+      "tabela": [
+       {
+        "grupo": "",
+        "linhas": [
+         [
+          1,
+          "RSA",
+          6,
+          4,
+          0,
+          2,
+          135,
+          22
+         ],
+         [
+          2,
+          "NZL",
+          6,
+          4,
+          0,
+          2,
+          41,
+          22
+         ],
+         [
+          3,
+          "AUS",
+          6,
+          2,
+          0,
+          4,
+          6,
+          14
+         ],
+         [
+          4,
+          "ARG",
+          6,
+          2,
+          0,
+          4,
+          -55,
+          11
+         ],
+         [
+          5,
+          "JPN",
+          6,
+          1,
+          0,
+          5,
+          -158,
+          5
+         ],
+         [
+          6,
+          "FIJ",
+          6,
+          1,
+          0,
+          5,
+          -156,
+          4
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "notaFases": {
+     "pt": "Cada seleção do sul jogou contra as seis do norte, três vezes em julho e três em novembro. A pontuação inclui pontos de bônus. África do Sul e Nova Zelândia empataram com 22 pontos; os sul-africanos ficaram em primeiro pelo saldo (+135 contra +41).",
+     "fr": "Chaque équipe du Sud a affronté les six du Nord, trois fois en juillet et trois en novembre. Les points incluent les bonus. L'Afrique du Sud et la Nouvelle-Zélande ont fini à égalité avec 22 points ; les Sud-Africains passent devant à la différence (+135 contre +41).",
+     "en": "Each southern side played the six northern teams, three times in July and three in November. Points include bonus points. South Africa and New Zealand finished level on 22; South Africa went through on points difference (+135 to +41).",
+     "ar": "واجه كل منتخب جنوبي المنتخبات الشمالية الست، ثلاث مرات في يوليو وثلاثًا في نوفمبر، وتشمل النقاط نقاط المكافأة. وتعادلت جنوب أفريقيا ونيوزيلندا بـ22 نقطة، وتقدم الجنوب أفريقيون بفارق النقاط (+135 مقابل +41)."
+    },
+    "mata": [
+     {
+      "fase": {
+       "pt": "Final",
+       "fr": "Finale",
+       "en": "Final",
+       "ar": "النهائي"
+      },
+      "jogos": [
+       {
+        "d": "2026-11-29",
+        "c": "RSA",
+        "f": "FRA",
+        "gc": 34,
+        "gf": 40,
+        "local": "Twickenham"
+       }
+      ]
+     }
+    ],
+    "resultados": [
+     {
+      "d": "2026-11-21",
+      "c": "IRL",
+      "f": "RSA",
+      "gc": 20,
+      "gf": 17,
+      "local": "Dublin"
+     },
+     {
+      "d": "2026-11-13",
+      "c": "FRA",
+      "f": "RSA",
+      "gc": 21,
+      "gf": 19,
+      "local": "Saint-Denis"
+     },
+     {
+      "d": "2026-11-07",
+      "c": "ITA",
+      "f": "RSA",
+      "gc": 7,
+      "gf": 66,
+      "local": "Turim / Turin"
+     },
+     {
+      "d": "2026-07-18",
+      "c": "RSA",
+      "f": "WAL",
+      "gc": 43,
+      "gf": 0,
+      "local": "Durban"
+     },
+     {
+      "d": "2026-07-11",
+      "c": "RSA",
+      "f": "SCO",
+      "gc": 42,
+      "gf": 28,
+      "local": "Pretória / Pretoria"
+     },
+     {
+      "d": "2026-07-04",
+      "c": "RSA",
+      "f": "ENG",
+      "gc": 45,
+      "gf": 21,
+      "local": "Johannesburgo / Johannesburg"
+     }
+    ],
+    "fontes": [
+     [
+      "Wikipedia",
+      "https://en.wikipedia.org/wiki/2026_Nations_Championship"
+     ],
+     [
+      "Sky Sports",
+      "https://www.skysports.com/rugby-union/france-vs-south-africa/report/111705"
+     ],
+     [
+      "TSN / AP",
+      "https://www.tsn.ca/rugby/article/france-wins-rugbys-nations-championship-after-beating-south-africa-in-astonishing-finale/"
+     ],
+     [
+      "Washington Post / AP",
+      "https://www.washingtonpost.com/sports/2026/11/21/ireland-south-africa-springboks-nations-rugby/0905fe40-e5de-11f1-a99e-b3e3805c6b8b_story.html"
+     ]
+    ]
+   },
+   {
+    "slug": "copa-africa-rugbi-feminino-2026",
+    "genero": "fem",
+    "pais": "AFR",
+    "tipo": "selecoes",
+    "status": "encerrada",
+    "temporada": "2026",
+    "nome": {
+     "pt": "Copa da África de Rúgbi Feminino 2026",
+     "fr": "Rugby Africa Women's Cup 2026",
+     "en": "2026 Rugby Africa Women's Cup",
+     "ar": "كأس أفريقيا للرغبي للسيدات 2026"
+    },
+    "local": {
+     "pt": "RFUEA Ground, Nairóbi, Quênia",
+     "fr": "RFUEA Ground, Nairobi, Kenya",
+     "en": "RFUEA Ground, Nairobi, Kenya",
+     "ar": "ملعب RFUEA، نيروبي، كينيا"
+    },
+    "datas": [
+     "2026-05-23",
+     "2026-05-31"
+    ],
+    "podio": [
+     "RSA",
+     "KEN",
+     "UGA"
+    ],
+    "destaque": {
+     "pt": "A África do Sul ganhou o quinto título seguido ao vencer o Quênia por 35 a 20 no último jogo, depois de perder o primeiro tempo por 8 a 7. Madagascar foi rebaixado e dará lugar à Tunísia em 2027.",
+     "fr": "L'Afrique du Sud a remporté son cinquième titre consécutif en battant le Kenya 35-20 lors du dernier match, après avoir été menée 8-7 à la pause. Madagascar est relégué et sera remplacé par la Tunisie en 2027.",
+     "en": "South Africa won a fifth straight title by beating Kenya 35-20 in the last match after trailing 8-7 at half-time. Madagascar were relegated and will be replaced by Tunisia in 2027.",
+     "ar": "أحرزت جنوب أفريقيا لقبها الخامس على التوالي بفوزها على كينيا 35-20 في المباراة الأخيرة بعدما كانت متأخرة 8-7 بين الشوطين، وهبطت مدغشقر وستحل محلها تونس في 2027."
+    },
+    "fases": [
+     {
+      "titulo": {
+       "pt": "Classificação",
+       "fr": "Classement",
+       "en": "Standings",
+       "ar": "الترتيب"
+      },
+      "tabela": [
+       {
+        "grupo": "",
+        "linhas": [
+         [
+          1,
+          "RSA",
+          3,
+          3,
+          0,
+          0,
+          101,
+          15
+         ],
+         [
+          2,
+          "KEN",
+          3,
+          2,
+          0,
+          1,
+          75,
+          10
+         ],
+         [
+          3,
+          "UGA",
+          3,
+          1,
+          0,
+          2,
+          -26,
+          4
+         ],
+         [
+          4,
+          "MAD",
+          3,
+          0,
+          0,
+          3,
+          -150,
+          0
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "notaFases": {
+     "pt": "Pontos corridos em turno único; a pontuação inclui pontos de bônus.",
+     "fr": "Poule unique en matchs simples ; les points incluent les bonus.",
+     "en": "Single round robin; points include bonus points.",
+     "ar": "دوري من دور واحد، وتشمل النقاط نقاط المكافأة."
+    },
+    "resultados": [
+     {
+      "d": "2026-05-31",
+      "c": "RSA",
+      "f": "KEN",
+      "gc": 35,
+      "gf": 20
+     },
+     {
+      "d": "2026-05-31",
+      "c": "UGA",
+      "f": "MAD",
+      "gc": 46,
+      "gf": 12
+     },
+     {
+      "d": "2026-05-27",
+      "c": "KEN",
+      "f": "MAD",
+      "gc": 57,
+      "gf": 0
+     },
+     {
+      "d": "2026-05-27",
+      "c": "RSA",
+      "f": "UGA",
+      "gc": 47,
+      "gf": 20
+     },
+     {
+      "d": "2026-05-23",
+      "c": "KEN",
+      "f": "UGA",
+      "gc": 43,
+      "gf": 10
+     },
+     {
+      "d": "2026-05-23",
+      "c": "RSA",
+      "f": "MAD",
+      "gc": 64,
+      "gf": 5
+     }
+    ],
+    "fontes": [
+     [
+      "Rugby Africa",
+      "https://www.rugbyafrique.com/south-africa-crowned-champions-of-africa-for-a-record-fifth-time-as-kenya-and-uganda-survive-while-madagascar-relegated-in-nairobi/"
+     ],
+     [
+      "IOL",
+      "https://iol.co.za/sport/rugby/springboks/2026-05-31-springbok-women-overcome-fierce-kenya-challenge-to-retain-title/"
+     ],
+     [
+      "Kenya Rugby Union",
+      "https://www.kru.co.ke/news/kenya-successfully-hosts-2026-rugby-africa-women-s-cup-for-the-first-time"
+     ],
+     [
+      "Wikipedia",
+      "https://en.wikipedia.org/wiki/2026_Rugby_Africa_Women%27s_Cup"
+     ]
+    ]
+   }
+  ]
+ },
+ "tenis-de-mesa": {
+  "conferido": "2026-12-22",
+  "competicoes": [
+   {
+    "pais": "AFR",
+    "tipo": "quadro",
+    "status": "encerrada",
+    "temporada": "2026",
+    "local": {
+     "pt": "Tânger, Marrocos",
+     "fr": "Tanger, Maroc",
+     "en": "Tangier, Morocco",
+     "ar": "طنجة، المغرب"
+    },
+    "datas": [
+     "2026-10-18",
+     "2026-10-25"
+    ],
+    "slug": "campeonato-africano-tenis-de-mesa-2026",
+    "genero": "masc",
+    "nome": {
+     "pt": "Campeonato Africano de Tênis de Mesa 2026",
+     "fr": "Championnats d'Afrique de tennis de table 2026",
+     "en": "2026 ITTF-Africa Championships",
+     "ar": "بطولة أفريقيا لكرة الطاولة 2026"
+    },
+    "descricao": {
+     "pt": "Os campeões do Campeonato Africano de Tênis de Mesa de 2026, em Tânger, e a final por equipes masculina jogo a jogo.",
+     "fr": "Les champions des Championnats d'Afrique de tennis de table 2026 à Tanger et la finale par équipes masculine match par match.",
+     "en": "The champions of the 2026 ITTF-Africa Championships in Tangier and the men's team final match by match.",
+     "ar": "أبطال بطولة أفريقيا لكرة الطاولة 2026 في طنجة، ونهائي فرق الرجال مباراة بمباراة."
+    },
+    "destaque": {
+     "pt": "O Egito ganhou os sete títulos em disputa. Youssef Abdelaziz foi campeão de simples ao vencer Omar Assar por 4 a 1 na final, um ano depois de perder para ele na mesma decisão. Foi a primeira derrota de Assar num Campeonato Africano em quatro anos.",
+     "fr": "L'Égypte a remporté les sept titres en jeu. Youssef Abdelaziz a gagné le simple en battant Omar Assar 4-1 en finale, un an après avoir perdu contre lui au même stade. C'était la première défaite d'Assar aux Championnats d'Afrique depuis quatre ans.",
+     "en": "Egypt won all seven titles. Youssef Abdelaziz took the singles by beating Omar Assar 4-1 in the final, a year after losing to him at the same stage. It was Assar's first defeat at the African Championships in four years.",
+     "ar": "أحرزت مصر الألقاب السبعة، وتوج يوسف عبد العزيز بلقب الفردي بفوزه على عمر عصر 4-1 في النهائي، بعد عام من خسارته أمامه في الدور نفسه، وكانت أول خسارة لعصر في بطولة أفريقيا منذ أربع سنوات."
+    },
+    "quadros": [
+     {
+      "titulo": {
+       "pt": "Campeões",
+       "fr": "Champions",
+       "en": "Champions",
+       "ar": "الأبطال"
+      },
+      "id": "campeoes",
+      "cols": [
+       {
+        "pt": "Prova",
+        "fr": "Épreuve",
+        "en": "Event",
+        "ar": "المسابقة"
+       },
+       {
+        "pt": "Campeão",
+        "fr": "Champion",
+        "en": "Champion",
+        "ar": "البطل"
+       },
+       {
+        "pt": "País",
+        "fr": "Pays",
+        "en": "Country",
+        "ar": "البلد"
+       },
+       {
+        "pt": "Final",
+        "fr": "Finale",
+        "en": "Final",
+        "ar": "النهائي"
+       }
+      ],
+      "cartao": 3,
+      "linhas": [
+       [
+        {
+         "t": {
+          "pt": "Simples",
+          "fr": "Simple",
+          "en": "Singles",
+          "ar": "الفردي"
+         }
+        },
+        "Youssef Abdelaziz",
+        {
+         "sel": "EGY"
+        },
+        {
+         "t": {
+          "pt": "4-1 sobre Omar Assar (Egito)",
+          "fr": "4-1 contre Omar Assar (Égypte)",
+          "en": "4-1 over Omar Assar (Egypt)",
+          "ar": "4-1 على عمر عصر (مصر)"
+         }
+        }
+       ],
+       [
+        {
+         "t": {
+          "pt": "Duplas",
+          "fr": "Double",
+          "en": "Doubles",
+          "ar": "الزوجي"
+         }
+        },
+        "Mohamed El-Beiali e Youssef Abdelaziz",
+        {
+         "sel": "EGY"
+        },
+        ""
+       ],
+       [
+        {
+         "t": {
+          "pt": "Equipes",
+          "fr": "Par équipes",
+          "en": "Team",
+          "ar": "الفرق"
+         }
+        },
+        {
+         "t": {
+          "pt": "Egito (Youssef Abdelaziz, Omar Assar e Mohamed El-Beiali)",
+          "fr": "Égypte (Youssef Abdelaziz, Omar Assar et Mohamed El-Beiali)",
+          "en": "Egypt (Youssef Abdelaziz, Omar Assar and Mohamed El-Beiali)",
+          "ar": "مصر (يوسف عبد العزيز وعمر عصر ومحمد البيلي)"
+         }
+        },
+        {
+         "sel": "EGY"
+        },
+        {
+         "t": {
+          "pt": "3-2 sobre a Argélia",
+          "fr": "3-2 contre l'Algérie",
+          "en": "3-2 over Algeria",
+          "ar": "3-2 على الجزائر"
+         }
+        }
+       ],
+       [
+        {
+         "t": {
+          "pt": "Duplas mistas",
+          "fr": "Double mixte",
+          "en": "Mixed doubles",
+          "ar": "الزوجي المختلط"
+         }
+        },
+        "Youssef Abdelaziz e Mariam Al-Hodaby",
+        {
+         "sel": "EGY"
+        },
+        {
+         "t": {
+          "pt": "final só de egípcios",
+          "fr": "finale 100 % égyptienne",
+          "en": "all-Egyptian final",
+          "ar": "نهائي مصري خالص"
+         }
+        }
+       ]
+      ]
+     },
+     {
+      "titulo": {
+       "pt": "Final por equipes: Egito 3 x 2 Argélia",
+       "fr": "Finale par équipes : Égypte 3-2 Algérie",
+       "en": "Team final: Egypt 3-2 Algeria",
+       "ar": "نهائي الفرق: مصر 3-2 الجزائر"
+      },
+      "id": "final-equipes",
+      "cols": [
+       {
+        "pt": "Jogo",
+        "fr": "Match",
+        "en": "Match",
+        "ar": "المباراة"
+       },
+       {
+        "pt": "Egito",
+        "fr": "Égypte",
+        "en": "Egypt",
+        "ar": "مصر"
+       },
+       {
+        "pt": "Argélia",
+        "fr": "Algérie",
+        "en": "Algeria",
+        "ar": "الجزائر"
+       },
+       {
+        "pt": "Resultado",
+        "fr": "Résultat",
+        "en": "Result",
+        "ar": "النتيجة"
+       }
+      ],
+      "num": [
+       true,
+       false,
+       false,
+       false
+      ],
+      "linhas": [
+       [
+        1,
+        "Youssef Abdelaziz",
+        "Maheidine Bella",
+        {
+         "t": {
+          "pt": "Bella, 3-2",
+          "fr": "Bella, 3-2",
+          "en": "Bella, 3-2",
+          "ar": "بلة 3-2"
+         }
+        }
+       ],
+       [
+        2,
+        "Omar Assar",
+        "Stéphane Ouaiche",
+        {
+         "t": {
+          "pt": "Assar, 3-0",
+          "fr": "Assar, 3-0",
+          "en": "Assar, 3-0",
+          "ar": "عصر 3-0"
+         }
+        }
+       ],
+       [
+        3,
+        "Mohamed El-Beiali",
+        "Sami Kherouf",
+        {
+         "t": {
+          "pt": "El-Beiali, 3-2",
+          "fr": "El-Beiali, 3-2",
+          "en": "El-Beiali, 3-2",
+          "ar": "البيلي 3-2"
+         }
+        }
+       ],
+       [
+        4,
+        "Youssef Abdelaziz",
+        "Stéphane Ouaiche",
+        {
+         "t": {
+          "pt": "Ouaiche, 3-1",
+          "fr": "Ouaiche, 3-1",
+          "en": "Ouaiche, 3-1",
+          "ar": "واش 3-1"
+         }
+        }
+       ],
+       [
+        5,
+        "Omar Assar",
+        "Maheidine Bella",
+        {
+         "t": {
+          "pt": "Assar, 3-2 (17-15 no último game)",
+          "fr": "Assar, 3-2 (17-15 dans la dernière manche)",
+          "en": "Assar, 3-2 (17-15 in the last game)",
+          "ar": "عصر 3-2 (17-15 في الشوط الأخير)"
+         }
+        }
+       ]
+      ]
+     }
+    ],
+    "fontes": [
+     [
+      "Egyptian Streets",
+      "https://egyptianstreets.com/2026/10/28/egypt-sweeps-all-seven-golds-at-african-table-tennis-championships/"
+     ],
+     [
+      "Ahram Online",
+      "https://english.ahram.org.eg/News/581092.aspx"
+     ],
+     [
+      "ITTF",
+      "https://www.ittf.com/2026/10/26/road-to-astana-champions-crowned-in-tangier-lima-and-tashkent/"
+     ],
+     [
+      "Middle East Observer",
+      "https://meobserver.news/sports-2/2026/10/27/egypt-sweeps-african-table-tennis-team-titles-in-morocco/"
+     ],
+     [
+      "Morocco World News",
+      "https://www.moroccoworldnews.com/2026/10/343235/morocco-womens-table-tennis-team-win-bronze-at-african-championships/"
+     ],
+     [
+      "EWN",
+      "https://www.ewn.co.za/the-quest-for-africas-first-olympic-table-tennis-medal"
+     ]
+    ]
+   },
+   {
+    "pais": "AFR",
+    "tipo": "quadro",
+    "status": "encerrada",
+    "temporada": "2026",
+    "local": {
+     "pt": "Tânger, Marrocos",
+     "fr": "Tanger, Maroc",
+     "en": "Tangier, Morocco",
+     "ar": "طنجة، المغرب"
+    },
+    "datas": [
+     "2026-10-18",
+     "2026-10-25"
+    ],
+    "slug": "campeonato-africano-tenis-de-mesa-2026-feminino",
+    "genero": "fem",
+    "nome": {
+     "pt": "Campeonato Africano de Tênis de Mesa 2026 (feminino)",
+     "fr": "Championnats d'Afrique de tennis de table 2026 (femmes)",
+     "en": "2026 ITTF-Africa Championships (women)",
+     "ar": "بطولة أفريقيا لكرة الطاولة 2026 (سيدات)"
+    },
+    "descricao": {
+     "pt": "As campeãs do Campeonato Africano de Tênis de Mesa de 2026, em Tânger.",
+     "fr": "Les championnes des Championnats d'Afrique de tennis de table 2026 à Tanger.",
+     "en": "The women's champions at the 2026 ITTF-Africa Championships in Tangier.",
+     "ar": "بطلات بطولة أفريقيا لكرة الطاولة 2026 في طنجة."
+    },
+    "destaque": {
+     "pt": "Hana Goda ganhou o quarto título africano seguido de simples ao vencer Dina Meshref por 4 a 1. O Egito conquistou o décimo título continental seguido por equipes, com 3 a 0 sobre a Tunísia na final; o Marrocos, anfitrião, ficou com o bronze.",
+     "fr": "Hana Goda a remporté son quatrième titre africain consécutif en simple en battant Dina Meshref 4-1. L'Égypte a décroché son dixième titre continental consécutif par équipes, 3-0 contre la Tunisie en finale ; le Maroc, pays hôte, a pris le bronze.",
+     "en": "Hana Goda won a fourth straight African singles title, beating Dina Meshref 4-1. Egypt won a tenth straight continental team title, 3-0 over Tunisia in the final; hosts Morocco took bronze.",
+     "ar": "أحرزت هنا جودة لقبها الأفريقي الرابع على التوالي في الفردي بفوزها على دينا مشرف 4-1، ونالت مصر لقب الفرق القاري العاشر على التوالي بالفوز على تونس 3-0 في النهائي، فيما نال المغرب، البلد المضيف، البرونزية."
+    },
+    "quadros": [
+     {
+      "titulo": {
+       "pt": "Campeãs",
+       "fr": "Championnes",
+       "en": "Champions",
+       "ar": "البطلات"
+      },
+      "id": "campeas",
+      "cols": [
+       {
+        "pt": "Prova",
+        "fr": "Épreuve",
+        "en": "Event",
+        "ar": "المسابقة"
+       },
+       {
+        "pt": "Campeã",
+        "fr": "Championne",
+        "en": "Champion",
+        "ar": "البطلة"
+       },
+       {
+        "pt": "País",
+        "fr": "Pays",
+        "en": "Country",
+        "ar": "البلد"
+       },
+       {
+        "pt": "Final",
+        "fr": "Finale",
+        "en": "Final",
+        "ar": "النهائي"
+       }
+      ],
+      "cartao": 3,
+      "linhas": [
+       [
+        {
+         "t": {
+          "pt": "Simples",
+          "fr": "Simple",
+          "en": "Singles",
+          "ar": "الفردي"
+         }
+        },
+        "Hana Goda",
+        {
+         "sel": "EGY"
+        },
+        {
+         "t": {
+          "pt": "4-1 sobre Dina Meshref (Egito)",
+          "fr": "4-1 contre Dina Meshref (Égypte)",
+          "en": "4-1 over Dina Meshref (Egypt)",
+          "ar": "4-1 على دينا مشرف (مصر)"
+         }
+        }
+       ],
+       [
+        {
+         "t": {
+          "pt": "Duplas",
+          "fr": "Double",
+          "en": "Doubles",
+          "ar": "الزوجي"
+         }
+        },
+        "Hana Goda e Dina Meshref",
+        {
+         "sel": "EGY"
+        },
+        ""
+       ],
+       [
+        {
+         "t": {
+          "pt": "Equipes",
+          "fr": "Par équipes",
+          "en": "Team",
+          "ar": "الفرق"
+         }
+        },
+        {
+         "t": {
+          "pt": "Egito",
+          "fr": "Égypte",
+          "en": "Egypt",
+          "ar": "مصر"
+         }
+        },
+        {
+         "sel": "EGY"
+        },
+        {
+         "t": {
+          "pt": "3-0 sobre a Tunísia",
+          "fr": "3-0 contre la Tunisie",
+          "en": "3-0 over Tunisia",
+          "ar": "3-0 على تونس"
+         }
+        }
+       ],
+       [
+        {
+         "t": {
+          "pt": "Duplas mistas",
+          "fr": "Double mixte",
+          "en": "Mixed doubles",
+          "ar": "الزوجي المختلط"
+         }
+        },
+        "Youssef Abdelaziz e Mariam Al-Hodaby",
+        {
+         "sel": "EGY"
+        },
+        {
+         "t": {
+          "pt": "final só de egípcios",
+          "fr": "finale 100 % égyptienne",
+          "en": "all-Egyptian final",
+          "ar": "نهائي مصري خالص"
+         }
+        }
+       ]
+      ],
+      "nota": {
+       "pt": "A seleção egípcia campeã por equipes teve Dina Meshref, Hana Goda, Mariam Al-Hodaby, Farida Badawi e Hend Fathi.",
+       "fr": "L'équipe d'Égypte championne était composée de Dina Meshref, Hana Goda, Mariam Al-Hodaby, Farida Badawi et Hend Fathi.",
+       "en": "Egypt's title-winning team was Dina Meshref, Hana Goda, Mariam Al-Hodaby, Farida Badawi and Hend Fathi.",
+       "ar": "ضم منتخب مصر البطل دينا مشرف وهنا جودة ومريم الهودابي وفريدة بدوي وهند فتحي."
+      }
+     }
+    ],
+    "fontes": [
+     [
+      "Egyptian Streets",
+      "https://egyptianstreets.com/2026/10/28/egypt-sweeps-all-seven-golds-at-african-table-tennis-championships/"
+     ],
+     [
+      "Ahram Online",
+      "https://english.ahram.org.eg/News/581092.aspx"
+     ],
+     [
+      "ITTF",
+      "https://www.ittf.com/2026/10/26/road-to-astana-champions-crowned-in-tangier-lima-and-tashkent/"
+     ],
+     [
+      "Middle East Observer",
+      "https://meobserver.news/sports-2/2026/10/27/egypt-sweeps-african-table-tennis-team-titles-in-morocco/"
+     ],
+     [
+      "Morocco World News",
+      "https://www.moroccoworldnews.com/2026/10/343235/morocco-womens-table-tennis-team-win-bronze-at-african-championships/"
+     ],
+     [
+      "EWN",
+      "https://www.ewn.co.za/the-quest-for-africas-first-olympic-table-tennis-medal"
+     ]
+    ]
+   }
+  ]
  }
 };
