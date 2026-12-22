@@ -29,7 +29,7 @@ module.exports = function (h) {
   const MANC = {};
   for (const [esp, bloco] of Object.entries(MANU)) {
     MANC[esp] = (bloco.competicoes || []).map((x) => {
-      const c = { ...x, manual: true, manual2: true, atualizado: bloco.conferido + "T12:00:00Z", extra: bloco.selecoesExtra || {} };
+      const c = { ...x, esp, manual: true, manual2: true, atualizado: (x.conferido || bloco.conferido) + "T12:00:00Z", extra: bloco.selecoesExtra || {} };
       const nomeI = x.nome;
       Object.defineProperty(c, "nome", { get: () => (typeof nomeI === "string" ? nomeI : L(nomeI)), enumerable: true });
       return c;
@@ -83,9 +83,27 @@ module.exports = function (h) {
     hbMundial: { pt: "Mundial", fr: "Mondial", en: "World Championship", ar: "كأس العالم" },
     hbSelecoes: { pt: "Seleções", fr: "Sélections", en: "National teams", ar: "المنتخبات" },
     hbClubes: { pt: "Clubes", fr: "Clubs", en: "Clubs", ar: "الأندية" },
+    bbArtM: { pt: "Cestinhas", fr: "Meilleurs marqueurs", en: "Top scorers", ar: "أفضل المسجلين" },
+    bbArtF: { pt: "Cestinhas", fr: "Meilleures marqueuses", en: "Top scorers", ar: "أفضل المسجلات" },
+    bbPts: { pt: "Pontos", fr: "Points", en: "Points", ar: "النقاط" },
+    bbArtNota: { pt: "Pontos segundo a estatística oficial da FIBA.", fr: "Points selon les statistiques officielles de la FIBA.", en: "Points from FIBA official statistics.", ar: "النقاط حسب الإحصاءات الرسمية للاتحاد الدولي لكرة السلة." },
+    bbAltura: { pt: "Altura", fr: "Taille", en: "Height", ar: "الطول" },
+    bbElNota: { pt: "Jogadores inscritos na última janela, com idade e altura dos perfis da FIBA e jogos e pontos de toda a competição. Conferido em {d}.", fr: "Joueurs inscrits lors de la dernière fenêtre, âge et taille selon les profils FIBA, matchs et points sur toute la compétition. Vérifié le {d}.", en: "Players registered for the latest window, with age and height from FIBA profiles and games and points for the whole competition. Checked on {d}.", ar: "اللاعبون المسجلون في آخر نافذة، مع العمر والطول من ملفات الاتحاد الدولي، والمباريات والنقاط في كامل المسابقة. رُوجع في {d}." },
+    thDiff: { pt: "Saldo|Saldo de pontos", fr: "Diff.|Différence de points", en: "Diff|Points difference", ar: "الفارق|فارق النقاط" },
+    hbPremios: { pt: "Prêmios", fr: "Distinctions", en: "Awards", ar: "الجوائز" },
+    hbClassif: { pt: "Classificados", fr: "Qualifiés", en: "Qualified", ar: "المتأهلون" },
     hbColoc: { pt: "Jogos de classificação", fr: "Matchs de classement", en: "Placement matches", ar: "مباريات تحديد المراكز" }
   });
   /* posições do handebol, com forma masculina e feminina */
+  const POS_BB = {
+    PG: [{ pt: "Armador", fr: "Meneur", en: "Point guard", ar: "صانع ألعاب" }],
+    SG: [{ pt: "Ala-armador", fr: "Arrière", en: "Shooting guard", ar: "مدافع مسدد" }],
+    G: [{ pt: "Armador", fr: "Arrière", en: "Guard", ar: "مدافع" }],
+    SF: [{ pt: "Ala", fr: "Ailier", en: "Small forward", ar: "جناح صغير" }],
+    F: [{ pt: "Ala", fr: "Ailier", en: "Forward", ar: "جناح" }],
+    PF: [{ pt: "Ala-pivô", fr: "Ailier fort", en: "Power forward", ar: "جناح قوي" }],
+    C: [{ pt: "Pivô", fr: "Pivot", en: "Center", ar: "لاعب ارتكاز" }]
+  };
   const POS_HB = {
     GK: [{ pt: "Goleiro", fr: "Gardien", en: "Goalkeeper", ar: "حارس مرمى" }, { pt: "Goleira", fr: "Gardienne", en: "Goalkeeper", ar: "حارسة مرمى" }],
     LW: [{ pt: "Ponta-esquerda", fr: "Ailier gauche", en: "Left wing", ar: "جناح أيسر" }, { pt: "Ponta-esquerda", fr: "Ailière gauche", en: "Left wing", ar: "جناح أيسر" }],
@@ -165,12 +183,12 @@ module.exports = function (h) {
 
   /* ---------- competições preenchidas à mão (outros esportes) ---------- */
   const ESC_WIKI = (() => { try { return require("./conteudo/escudos-wiki.js"); } catch (e) { return {}; } })();
-  const isSel = (n) => /^[A-Z]{3}$/.test(String(n));
+  const isSel = (n, c) => /^[A-Z]{3}$/.test(String(n)) && (CAMP.some((x) => x.code === n) || !!((c && c.extra) || {})[n]);
   const selNome = (c, code) => { const p = CAMP.find((x) => x.code === code); if (p) return L(p.nome); const x = (c.extra || {})[code]; return x ? L(x) : code; };
   const selFlag = (code) => (bandeira && CAMP.find((x) => x.code === code) ? bandeira(code) : "");
   /* seleção: bandeira e nome; clube: escudo (só quando é o mesmo clube do futebol, com chave em "escudos"), nome e, nas competições africanas, a bandeira do país depois */
   function tmM(c, n, curto) {
-    if (isSel(n)) return `${selFlag(n)}${esc(selNome(c, n))}`;
+    if (isSel(n, c)) return `${selFlag(n)}${esc(selNome(c, n))}`;
     const chave = (c.escudos || {})[n];
     let esq = "";
     if (chave && ESC_WIKI[chave] && escudo) { const i = chave.indexOf(":"); esq = escudo(chave.slice(0, i), chave.slice(i + 1)); }
@@ -183,9 +201,10 @@ module.exports = function (h) {
   function tabelaM(c, grupos) {
     return grupos.map((g) => {
       const cols = COLS.filter(([i]) => g.linhas.some((r) => r[i] !== null && r[i] !== undefined && r[i] !== ""));
-      return `${g.grupo ? `<h3 class="camp-grupo">${esc(textoL(g.grupo))}</h3>` : ""}<div class="table-wrap"><table${cols.length === COLS.length ? ' class="classif"' : ""}>
-      <thead><tr><th class="num">#</th><th>${esc(T("thTeam"))}</th>${cols.map(([, k]) => th(k)).join("")}</tr></thead>
-      <tbody>${g.linhas.map((r) => `<tr><td class="num">${esc(r[0])}</td><td>${tmM(c, r[1])}</td>${cols.map(([i]) => `<td class="num">${i === 7 ? `<b>${esc(r[i])}</b>` : esc(i === 6 ? fmtSg(r[i]) : r[i])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      const thC = (k) => th(k === "thGD" && c.esp === "basquete" ? "thDiff" : k).replace('<th class="num">', `<th class="num c-${k}">`);
+      return `${g.grupo ? `<h3 class="camp-grupo">${esc(textoL(g.grupo))}</h3>` : ""}<div class="table-wrap"><table class="${cols.length === COLS.length ? "classif" : "classif-m"}">
+      <thead><tr><th class="num">#</th><th>${esc(T("thTeam"))}</th>${cols.map(([, k]) => thC(k)).join("")}</tr></thead>
+      <tbody>${g.linhas.map((r) => `<tr><td class="num">${esc(r[0])}</td><td>${tmM(c, r[1])}</td>${cols.map(([i, k]) => `<td class="num c-${k}">${i === 7 ? `<b>${esc(r[i])}</b>` : esc(i === 6 ? fmtSg(r[i]) : r[i])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     }).join("");
   }
   function jogosM(c, lista, feitos, semData) {
@@ -193,7 +212,7 @@ module.exports = function (h) {
       const dia = semData ? "" : (String(g.d).length <= 10 ? esc(dataLonga(g.d)) : timeTag(g.d, "day", fmtDay(g.d)));
       return `<div class="fx ${feitos ? "done" : ""}">
       <span class="teams">${tmM(c, g.c)} × ${tmM(c, g.f)}</span>
-      <span class="when">${feitos ? esc(`${g.gc ?? ""}–${g.gf ?? ""}`) : timeTag(g.d, "time", fmtTime(g.d))}</span>
+      <span class="when">${feitos ? esc(`${g.gc ?? ""}–${g.gf ?? ""}`) : String(g.d).length <= 10 ? "" : timeTag(g.d, "time", fmtTime(g.d))}</span>
       <span class="comp">${g.rotulo ? `${esc(g.rotulo)}${dia ? " · " : ""}` : ""}${dia}${g.local ? ` · ${esc(g.local)}` : ""}</span></div>`;
     }).join("");
   }
@@ -211,22 +230,37 @@ module.exports = function (h) {
     const comJogos = c.artilharia.some((r) => r[3] != null);
     let pos = 0, ant = null;
     const linhas = c.artilharia.map((r, i) => { if (r[2] !== ant) { pos = i + 1; ant = r[2]; } return `<tr><td class="num">${pos}</td><td>${esc(r[0])}</td><td>${tmM(c, r[1], true)}</td><td class="num"><b>${esc(r[2])}</b></td>${comJogos ? `<td class="num">${r[3] == null ? "" : esc(r[3])}</td>` : ""}</tr>`; }).join("");
-    return `<section class="section" id="artilharia">${sectionHead(T(fem ? "hbArtF" : "hbArtM"))}<div class="table-wrap"><table class="artilharia">
-      <thead><tr><th class="num">#</th><th>${esc(T(fem ? "hbJogF" : "hbJogM"))}</th><th>${esc(T("hbTime"))}</th><th class="num">${esc(T("hbGols"))}</th>${comJogos ? th("thP") : ""}</tr></thead>
-      <tbody>${linhas}</tbody></table></div>${c.tipo === "selecoes" ? `<p class="note">${esc(T("hbArtNota"))}</p>` : ""}</section>`;
+    const bb = c.esp === "basquete";
+    return `<section class="section" id="artilharia">${sectionHead(T(bb ? (fem ? "bbArtF" : "bbArtM") : (fem ? "hbArtF" : "hbArtM")))}<div class="table-wrap"><table class="artilharia">
+      <thead><tr><th class="num">#</th><th>${esc(T(fem ? "hbJogF" : "hbJogM"))}</th><th>${esc(T("hbTime"))}</th><th class="num">${esc(T(bb ? "bbPts" : "hbGols"))}</th>${comJogos ? th("thP") : ""}</tr></thead>
+      <tbody>${linhas}</tbody></table></div>${c.notaArt ? `<p class="note">${esc(textoL(c.notaArt))}</p>` : c.tipo === "selecoes" ? `<p class="note">${esc(T(bb ? "bbArtNota" : "hbArtNota"))}</p>` : ""}</section>`;
   }
   function elencosM(c) {
     if (!c.elencos) return "";
     const fem = c.genero === "fem" ? 1 : 0;
+    const bb = c.esp === "basquete";
+    const POS = bb ? POS_BB : POS_HB;
+    const posTxt = (p) => (p && POS[p] ? L(POS[p][Math.min(fem, POS[p].length - 1)]) : "");
     const ordem = (c.classificacao || Object.keys(c.elencos)).filter((k) => c.elencos[k]);
     const det = ordem.map((code) => {
       const rows = c.elencos[code];
+      const comClube = rows.some((r) => r[3]);
+      const comAlt = rows.some((r) => r[6]);
       return `<details class="hb-elenco"><summary>${selFlag(code)}<b>${esc(selNome(c, code))}</b><span>${esc(T(fem ? "hbAtletasF" : "hbAtletas", { n: rows.length }))}</span></summary>
-      <div class="table-wrap"><table><thead><tr><th>${esc(T(fem ? "hbJogF" : "hbJogM"))}</th><th>${esc(T("hbPos"))}</th><th class="num">${esc(T("hbIdade"))}</th><th>${esc(T("hbClube"))}</th>${th("thP")}<th class="num">${esc(T("hbGols"))}</th></tr></thead>
-      <tbody>${rows.map(([nome, pos, idade, clube, j, gols]) => `<tr><td>${esc(nome)}</td><td>${pos && POS_HB[pos] ? esc(L(POS_HB[pos][fem])) : ""}</td><td class="num">${idade == null ? "" : esc(idade)}</td><td>${esc(clube || "")}</td><td class="num">${esc(j)}</td><td class="num">${esc(gols)}</td></tr>`).join("")}</tbody></table></div></details>`;
+      <div class="table-wrap"><table><thead><tr><th>${esc(T(fem ? "hbJogF" : "hbJogM"))}</th><th>${esc(T("hbPos"))}</th><th class="num">${esc(T("hbIdade"))}</th>${comAlt ? `<th class="num">${esc(T("bbAltura"))}</th>` : ""}${comClube ? `<th>${esc(T("hbClube"))}</th>` : ""}${th("thP")}<th class="num">${esc(T(bb ? "bbPts" : "hbGols"))}</th></tr></thead>
+      <tbody>${rows.map(([nome, pos, idade, clube, j, gols, alt]) => `<tr><td>${esc(nome)}</td><td>${esc(posTxt(pos))}</td><td class="num">${idade == null ? "" : esc(idade)}</td>${comAlt ? `<td class="num">${alt ? esc(fmtAlt(alt)) : ""}</td>` : ""}${comClube ? `<td>${esc(clube || "")}</td>` : ""}<td class="num">${j == null ? "" : esc(j)}</td><td class="num">${gols == null ? "" : esc(gols)}</td></tr>`).join("")}</tbody></table></div></details>`;
     }).join("");
-    return `<section class="section" id="elencos">${sectionHead(T("hbElencos"))}${det}<p class="note">${esc(T("hbElNota", { d: dataLonga(c.atualizado) }))}</p></section>`;
+    return `<section class="section" id="elencos">${sectionHead(T("hbElencos"))}${det}<p class="note">${esc(c.notaElenco ? textoL(c.notaElenco) : T(bb ? "bbElNota" : "hbElNota", { d: dataLonga(c.atualizado) }))}</p></section>`;
   }
+  const fmtAlt = (cm) => (Number(cm) / 100).toFixed(2).replace(".", (h.getLang() === "en" ? "." : ",")) + " m";
+  function premiosM(c) {
+    if (!c.premios || !c.premios.length) return "";
+    return `<section class="section">${sectionHead(T("hbPremios"))}<ul class="hb-premios">${c.premios.map(([rot, nome, time]) => `<li><span>${esc(textoL(rot))}</span><b>${esc(nome)}</b>${time ? ` <span class="tm">${tmM(c, time, true)}</span>` : ""}</li>`).join("")}</ul></section>`;
+  }
+  /* fases do mata-mata: as marcadas como classificação (ou, sem marca, da quarta em diante) vão juntas num quadro só */
+  const ehClassif = (c, m, i) => (c.mata.some((x) => "classif" in x) ? !!m.classif : i >= 3 && !c.mataTodas);
+  const mataPrinc = (c) => c.mata.filter((m, i) => !ehClassif(c, m, i));
+  const mataClassif = (c) => c.mata.filter((m, i) => ehClassif(c, m, i));
   function blocoManual(c) {
     const quando = dataLonga(c.atualizado);
     const fontes = c.fontes || [];
@@ -236,10 +270,10 @@ module.exports = function (h) {
       ${(c.fases || []).map((f) => `<section class="section">${sectionHead(textoL(f.titulo))}${tabelaM(c, f.tabela)}</section>`).join("")}
       ${c.notaFases ? `<p class="note">${esc(textoL(c.notaFases))}</p>` : ""}
       ${ad("meio")}
-      ${c.mata && c.mata.length ? `<section class="section">${sectionHead(T("hbMata"))}${c.mata.slice(0, 3).map((m) => `<h3 class="camp-grupo">${esc(textoL(m.fase))}</h3><div class="panel">${jogosM(c, m.jogos, true, c.semDataMata)}</div>`).join("")}${c.mata.length > 3 ? `<h3 class="camp-grupo">${esc(T("hbColoc"))}</h3><div class="panel">${jogosM(c, c.mata.slice(3).flatMap((m) => m.jogos.map((g) => ({ ...g, rotulo: textoL(m.fase) }))), true, c.semDataMata)}</div>` : ""}${c.notaMata ? `<p class="note">${esc(textoL(c.notaMata))}</p>` : ""}</section>` : ""}
+      ${c.mata && c.mata.length ? `<section class="section">${sectionHead(T("hbMata"))}${mataPrinc(c).map((m) => `<h3 class="camp-grupo">${esc(textoL(m.fase))}</h3><div class="panel">${jogosM(c, m.jogos, true, c.semDataMata)}</div>`).join("")}${mataClassif(c).length ? `<h3 class="camp-grupo">${esc(T("hbColoc"))}</h3><div class="panel">${jogosM(c, mataClassif(c).flatMap((m) => m.jogos.map((g) => ({ ...g, rotulo: textoL(m.fase) }))), true, c.semDataMata)}</div>` : ""}${c.notaMata ? `<p class="note">${esc(textoL(c.notaMata))}</p>` : ""}</section>` : ""}
       ${c.resultados && c.resultados.length ? `<section class="section">${sectionHead(T("resultsT"))}<div class="panel">${jogosM(c, c.resultados, true)}</div></section>` : ""}
       ${c.classificacao && c.classificacao.length > 4 ? `<section class="section">${sectionHead(T("hbFinalCl"))}<ol class="hb-final">${c.classificacao.map((n) => `<li>${tmM(c, n)}</li>`).join("")}</ol></section>` : ""}
-      ${artM(c)}${elencosM(c)}
+      ${premiosM(c)}${artM(c)}${elencosM(c)}
       ${fontes.length ? `<p class="note">${esc(T(fontes.length > 1 ? "campManualN" : "campManual", { d: quando }))} ${fontes.map(([nome, href]) => `<a href="${esc(href)}">${esc(nome)}</a>`).join(", ")}</p>` : ""}`;
   }
   /* cartão de uma competição manual na página do esporte */
