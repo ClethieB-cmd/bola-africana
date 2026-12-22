@@ -79,9 +79,15 @@ module.exports = {
             "títulos seguidos da Nigéria na AfroBasket Feminina (2017, 2019, 2021, 2023 e 2025), um feito inédito",
             "titres consécutifs du Nigeria à l'AfroBasket féminin (2017, 2019, 2021, 2023 et 2025), une première",
             "consecutive Women's AfroBasket titles for Nigeria (2017, 2019, 2021, 2023 and 2025), a first",
-            "ألقاب متتالية لنيجيريا في بطولة أفريقيا لكرة السلة للسيدات (2017 و2019 و2021 و2023 و2025)، وهو إنجاز غير مسبوق")]
+            "ألقاب متتالية لنيجيريا في بطولة أفريقيا لكرة السلة للسيدات (2017 و2019 و2021 و2023 و2025)، وهو إنجاز غير مسبوق")],
+          [2, t(
+            "títulos seguidos do Al Ahly na Liga Africana de Basquete Feminino (WBLA); o de 2026, no Cairo, com 111 a 82 sobre o Ferroviário de Maputo na final",
+            "titres consécutifs d'Al Ahly dans la Ligue africaine de basket féminin (WBLA) ; celui de 2026, au Caire, 111-82 contre Ferroviário de Maputo en finale",
+            "straight Women's Basketball League Africa titles for Al Ahly; the 2026 title came in Cairo, 111-82 over Ferroviário de Maputo in the final",
+            "لقبان متتاليان للأهلي في دوري كرة السلة الأفريقي للسيدات؛ لقب 2026 في القاهرة بالفوز على فيروفياريو دي مابوتو 111-82 في النهائي")]
         ],
-        fontes: [W("Women%27s_AfroBasket"), ["Africabasket", "https://www.africabasket.net/articles/nigeria-makes-history-dtigress-clinch-fifth-straight-afrobasket-title"], ["TheCable", "https://www.thecable.ng/breaking-nigeria-becomes-the-first-country-to-win-five-consecutive-womens-afrobasket-title"]]
+        fontes: [W("Women%27s_AfroBasket"), ["Africabasket", "https://www.africabasket.net/articles/nigeria-makes-history-dtigress-clinch-fifth-straight-afrobasket-title"], ["TheCable", "https://www.thecable.ng/breaking-nigeria-becomes-the-first-country-to-win-five-consecutive-womens-afrobasket-title"], ["The New Times (WBLA)", "https://www.newtimes.co.rw/article/41357/sports/basketball/al-ahly-retain-wbla-title-after-blowout-win-over-ferroviario"], ["FIBA (WBLA)", "https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2026/games"]],
+        conferido: "2026-12-22"
       }
     },
     handebol: {
