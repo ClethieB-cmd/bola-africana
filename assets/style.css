@@ -891,3 +891,9 @@ table.elenco td.pais .bandeira { margin-inline-end: 6px; vertical-align: -2px; }
   table.classif-m .c-thW, table.classif-m .c-thD, table.classif-m .c-thL { display: none; }
   table.classif-m th:first-child, table.classif-m td:first-child { width: 24px; }
 }
+/* quadros livres (campeões, rankings, resultados de prova) */
+table.quadro td { line-height: 1.4; overflow-wrap: normal; word-break: normal; }
+table.quadro td .bandeira { margin-inline-end: 6px; vertical-align: -2px; }
+table.quadro td:not(.num) { min-width: 7em; }
+table.quadro td:last-child:not(.num) { min-width: 15em; }
+.camp table.quadro { table-layout: auto; min-width: 560px; }
