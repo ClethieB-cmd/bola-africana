@@ -201,7 +201,7 @@ module.exports = function (h) {
   function tabelaM(c, grupos) {
     return grupos.map((g) => {
       const cols = COLS.filter(([i]) => g.linhas.some((r) => r[i] !== null && r[i] !== undefined && r[i] !== ""));
-      const thC = (k) => th(k === "thGD" && c.esp === "basquete" ? "thDiff" : k).replace('<th class="num">', `<th class="num c-${k}">`);
+      const thC = (k) => th(k === "thGD" && ["basquete", "rugbi"].includes(c.esp) ? "thDiff" : k).replace('<th class="num">', `<th class="num c-${k}">`);
       return `${g.grupo ? `<h3 class="camp-grupo">${esc(textoL(g.grupo))}</h3>` : ""}<div class="table-wrap"><table class="${cols.length === COLS.length ? "classif" : "classif-m"}">
       <thead><tr><th class="num">#</th><th>${esc(T("thTeam"))}</th>${cols.map(([, k]) => thC(k)).join("")}</tr></thead>
       <tbody>${g.linhas.map((r) => `<tr><td class="num">${esc(r[0])}</td><td>${tmM(c, r[1])}</td>${cols.map(([i, k]) => `<td class="num c-${k}">${i === 7 ? `<b>${esc(r[i])}</b>` : esc(i === 6 ? fmtSg(r[i]) : r[i])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -253,6 +253,28 @@ module.exports = function (h) {
     return `<section class="section" id="elencos">${sectionHead(T("hbElencos"))}${det}<p class="note">${esc(c.notaElenco ? textoL(c.notaElenco) : T(bb ? "bbElNota" : "hbElNota", { d: dataLonga(c.atualizado) }))}</p></section>`;
   }
   const fmtAlt = (cm) => (Number(cm) / 100).toFixed(2).replace(".", (h.getLang() === "en" ? "." : ",")) + " m";
+  /* quadros livres (campeões, rankings, resultados de prova): colunas e linhas definidas nos dados.
+     Célula: texto, número, {sel: "NGA"} (bandeira e nome do país), {t: {pt, fr, en, ar}} ou {clube: "Nome"} */
+  function celM(c, x) {
+    if (x == null) return "";
+    if (typeof x === "object") {
+      if (x.sel) return `${selFlag(x.sel)}${esc(selNome(c, x.sel))}`;
+      if (x.t) return esc(L(x.t));
+      if (x.clube) return tmM(c, x.clube);
+    }
+    return esc(x);
+  }
+  /* cols: só as colunas pedidas (o cartão da página do esporte mostra as primeiras) */
+  function quadroTab(c, q, max, ncols) {
+    const num = q.num || [];
+    const cols = q.cols.slice(0, ncols || q.cols.length);
+    return `<div class="table-wrap"><table class="quadro">
+        <thead><tr>${cols.map((k, i) => `<th${num[i] ? ' class="num"' : ""}>${esc(textoL(k))}</th>`).join("")}</tr></thead>
+        <tbody>${q.linhas.slice(0, max || q.linhas.length).map((r) => `<tr>${r.slice(0, cols.length).map((x, i) => `<td${num[i] ? ' class="num"' : ""}>${celM(c, x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  }
+  function quadrosM(c) {
+    return (c.quadros || []).map((q) => `<section class="section"${q.id ? ` id="${esc(q.id)}"` : ""}>${sectionHead(textoL(q.titulo))}${q.intro ? `<p class="hb-destaque curto">${esc(textoL(q.intro))}</p>` : ""}${quadroTab(c, q)}${q.nota ? `<p class="note">${esc(textoL(q.nota))}</p>` : ""}</section>`).join("");
+  }
   function premiosM(c) {
     if (!c.premios || !c.premios.length) return "";
     return `<section class="section">${sectionHead(T("hbPremios"))}<ul class="hb-premios">${c.premios.map(([rot, nome, time]) => `<li><span>${esc(textoL(rot))}</span><b>${esc(nome)}</b>${time ? ` <span class="tm">${tmM(c, time, true)}</span>` : ""}</li>`).join("")}</ul></section>`;
@@ -273,7 +295,7 @@ module.exports = function (h) {
       ${c.mata && c.mata.length ? `<section class="section">${sectionHead(T("hbMata"))}${mataPrinc(c).map((m) => `<h3 class="camp-grupo">${esc(textoL(m.fase))}</h3><div class="panel">${jogosM(c, m.jogos, true, c.semDataMata)}</div>`).join("")}${mataClassif(c).length ? `<h3 class="camp-grupo">${esc(T("hbColoc"))}</h3><div class="panel">${jogosM(c, mataClassif(c).flatMap((m) => m.jogos.map((g) => ({ ...g, rotulo: textoL(m.fase) }))), true, c.semDataMata)}</div>` : ""}${c.notaMata ? `<p class="note">${esc(textoL(c.notaMata))}</p>` : ""}</section>` : ""}
       ${c.resultados && c.resultados.length ? `<section class="section">${sectionHead(T("resultsT"))}<div class="panel">${jogosM(c, c.resultados, true)}</div></section>` : ""}
       ${c.classificacao && c.classificacao.length > 4 ? `<section class="section">${sectionHead(T("hbFinalCl"))}<ol class="hb-final">${c.classificacao.map((n) => `<li>${tmM(c, n)}</li>`).join("")}</ol></section>` : ""}
-      ${premiosM(c)}${artM(c)}${elencosM(c)}
+      ${quadrosM(c)}${premiosM(c)}${artM(c)}${elencosM(c)}
       ${fontes.length ? `<p class="note">${esc(T(fontes.length > 1 ? "campManualN" : "campManual", { d: quando }))} ${fontes.map(([nome, href]) => `<a href="${esc(href)}">${esc(nome)}</a>`).join(", ")}</p>` : ""}`;
   }
   /* cartão de uma competição manual na página do esporte */
@@ -282,6 +304,7 @@ module.exports = function (h) {
     if (c.podio) corpo = podioM(c);
     else if (c.proximos && c.proximos.length) corpo = `<div class="panel">${jogosM(c, c.proximos.slice(0, 4), false)}</div>`;
     else if (c.fases && c.fases.length) corpo = gruposCardsM(c, c.fases[0].tabela);
+    else if (c.quadros && c.quadros.length) { const q = c.quadros[0]; corpo = quadroTab(c, q, 6, q.cartao || q.cols.length); }
     return `<section class="section"><div class="section-head"><h2>${esc(c.nome)}</h2><a href="${compUrl(e, c)}">${esc(T("hbVerTudo"))}</a></div>${c.destaque ? `<p class="hb-destaque curto">${esc(textoL(c.destaque))}</p>` : ""}${corpo}</section>`;
   }
   function gruposCardsM(c, grupos) {
@@ -335,6 +358,8 @@ module.exports = function (h) {
     const p = paisDe(c.pais);
     return T("compTitleNat", { esporte: L(e.nome), esporteMin: L(e.nome).toLowerCase(), de: L(p.de), pays: L(p.nome), nome: c.nome });
   }
+  /* descrição da página: a do dado (quadros de campeões, rankings) ou a padrão de competição */
+  const compDescM = (c) => (c.descricao ? textoL(c.descricao) : T("compDesc", { nome: c.nome }));
   const newsDe = (e) => sorted.filter((n) => n.esporte === e.id || (Array.isArray(n.esporte) && n.esporte.includes(e.id)));
   const espIndexavel = (e) => comps(e).length > 0 || newsDe(e).length > 0;
 
@@ -384,7 +409,7 @@ module.exports = function (h) {
     };
     return ABAS.pagina({
       cabeca: `<a class="back" href="${espUrl(e)}">‹ ${esc(L(e.nome))}</a>
-        <div class="page-head"><h1>${esc(compTitle(e, c))}</h1><p>${esc(T("compDesc", { nome: c.nome }))}</p></div>
+        <div class="page-head"><h1>${esc(compTitle(e, c))}</h1><p>${esc(compDescM(c))}</p></div>
         <div class="cover banner esp sp-${e.id}" aria-hidden="true"></div>`,
       classe: `camp cor-${e.id}`, corpo, lado: lados(e), inicial: g, ad: ad("lateral")
     });
@@ -400,7 +425,7 @@ module.exports = function (h) {
       const idx = espIndexavel(e);
       const p = emit("esportes/" + e.id, { title: L(e.nome), desc: L(e.desc), body: () => espPage(e), active: "esportes", noindex: !idx });
       if (idx) pages.push(p);
-      for (const c of comps(e)) pages.push(emit(`esportes/${e.id}/${compSlug(c)}`, { title: compTitle(e, c), desc: T("compDesc", { nome: c.nome }), body: () => compPage(e, c), active: generoComp(c) === "fem" ? "feminino" : "masculino" }));
+      for (const c of comps(e)) pages.push(emit(`esportes/${e.id}/${compSlug(c)}`, { title: compTitle(e, c), desc: compDescM(c), body: () => compPage(e, c), active: generoComp(c) === "fem" ? "feminino" : "masculino" }));
     }
   }
 
