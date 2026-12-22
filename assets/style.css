@@ -875,3 +875,19 @@ table.elenco td.pais .bandeira { margin-inline-end: 6px; vertical-align: -2px; }
 @media (max-width: 480px) {
   .hb-elenco th:nth-child(4), .hb-elenco td:nth-child(4) { display: none; }
 }
+.hb-premios { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+.hb-premios li { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; font-size: 14px; }
+.hb-premios li > span:first-child { display: block; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
+.hb-premios .tm { color: var(--muted); font-size: 13px; }
+/* tabelas das competições de outros esportes com colunas a menos (sem empates ou sem saldo): mesmo ajuste no celular */
+@media (max-width: 640px) {
+  table.classif-m { font-size: 13.5px; }
+  table.classif-m th, table.classif-m td { padding-left: 6px; padding-right: 6px; overflow-wrap: normal; }
+  table.classif-m th.num, table.classif-m td.num { width: 34px; padding-left: 3px; padding-right: 3px; }
+  table.classif-m td .clube { gap: 5px; }
+  table.classif-m td .escudo-mini { width: 16px; height: 16px; }
+}
+@media (max-width: 480px) {
+  table.classif-m .c-thW, table.classif-m .c-thD, table.classif-m .c-thL { display: none; }
+  table.classif-m th:first-child, table.classif-m td:first-child { width: 24px; }
+}
