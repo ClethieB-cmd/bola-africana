@@ -17,6 +17,149 @@
    sources: [nome do veículo, link] — sempre cite de onde veio a informação */
 module.exports = [
   {
+    slug: "al-ahly-bicampeao-wbla-basquete-feminino-2026", cat: "ligas", esporte: "basquete", genero: "fem", paises: ["EGY", "MOZ", "RWA", "CMR"], tags: ["basquete"], date: "2026-12-22T16:00",
+    cover: { big: "111–82", small: { pt: "Al Ahly x Ferroviário de Maputo, final da WBLA", fr: "Al Ahly-Ferroviário de Maputo, finale de la WBLA", en: "Al Ahly v Ferroviário de Maputo, WBLA final", ar: "الأهلي وفيروفياريو دي مابوتو، نهائي دوري السيدات" } },
+    title: {
+      pt: "Al Ahly atropela o Ferroviário de Maputo e é bicampeão da Liga Africana de basquete feminino",
+      fr: "Al Ahly écrase Ferroviário de Maputo et conserve son titre de la Ligue africaine de basket féminin",
+      en: "Al Ahly rout Ferroviário de Maputo to retain the Women's Basketball League Africa title",
+      ar: "الأهلي يكتسح فيروفياريو دي مابوتو ويحتفظ بلقب دوري كرة السلة الأفريقي للسيدات"
+    },
+    lead: {
+      pt: "As egípcias venceram a final por 111 a 82, no Cairo, e terminaram o torneio invictas. O REG, de Ruanda, ficou com o bronze.",
+      fr: "Les Égyptiennes ont remporté la finale 111-82 au Caire et terminent le tournoi invaincues. Le REG (Rwanda) a pris le bronze.",
+      en: "The Egyptians won the final 111-82 in Cairo and finished the tournament unbeaten. Rwanda's REG took bronze.",
+      ar: "فازت المصريات بالنهائي 111-82 في القاهرة وأنهين البطولة دون هزيمة، ونال فريق ريغ الرواندي البرونزية."
+    },
+    body: {
+      pt: [
+        "O Al Ahly ganhou pela segunda vez seguida a Liga Africana de Basquete Feminino (WBLA). Na final de domingo (20), no Cairo, o time da casa venceu o Ferroviário de Maputo, de Moçambique, por 111 a 82. O primeiro quarto terminou empatado em 25 a 25, mas as egípcias abriram vantagem a partir do segundo.",
+        "Os 111 pontos foram a maior pontuação de um time no torneio. O Al Ahly venceu os cinco jogos que disputou. Na semifinal, tinha batido o FAP, de Camarões, por 108 a 68.",
+        "O Ferroviário chegou à final ao vencer o REG, de Ruanda, por 93 a 87. O REG ficou com o bronze ao derrotar o FAP por 90 a 72, uma medalha que o jornal ruandês The New Times chamou de histórica.",
+        "O torneio foi disputado de 11 a 20 de dezembro com 11 clubes. O Bravehearts, sorteado no grupo do Al Ahly, não participou. A tabela completa, com todos os jogos, está na página da competição."
+      ],
+      fr: [
+        "Al Ahly a remporté pour la deuxième année de suite la Ligue africaine de basket féminin (WBLA). En finale, dimanche 20 décembre au Caire, l'équipe locale a battu Ferroviário de Maputo (Mozambique) 111-82. Le premier quart-temps s'est terminé à 25-25, puis les Égyptiennes ont pris le large.",
+        "Ses 111 points constituent le score le plus élevé d'une équipe dans le tournoi. Al Ahly a gagné ses cinq matchs. En demi-finale, il avait battu le FAP (Cameroun) 108-68.",
+        "Ferroviário s'était qualifié pour la finale en battant le REG (Rwanda) 93-87. Le REG a pris le bronze en battant le FAP 90-72, une médaille qualifiée d'historique par le journal rwandais The New Times.",
+        "Le tournoi s'est disputé du 11 au 20 décembre avec 11 clubs. Bravehearts, tiré dans le groupe d'Al Ahly, n'a pas participé. Le tableau complet, avec tous les matchs, est sur la page de la compétition."
+      ],
+      en: [
+        "Al Ahly won the Women's Basketball League Africa (WBLA) for the second year running. In Sunday's final (20 December) in Cairo, the hosts beat Mozambique's Ferroviário de Maputo 111-82. The first quarter ended 25-25 before the Egyptians pulled clear.",
+        "Their 111 points were the highest team score of the tournament. Al Ahly won all five of their games, having beaten Cameroon's FAP 108-68 in the semi-finals.",
+        "Ferroviário reached the final by beating Rwanda's REG 93-87. REG took bronze by beating FAP 90-72, a medal Rwanda's New Times newspaper described as historic.",
+        "The tournament ran from 11 to 20 December with 11 clubs. Bravehearts, drawn in Al Ahly's group, did not take part. Every result is on the competition page."
+      ],
+      ar: [
+        "أحرز الأهلي لقب دوري كرة السلة الأفريقي للسيدات للعام الثاني على التوالي، بعدما تغلب صاحب الأرض على فيروفياريو دي مابوتو الموزمبيقي 111-82 في النهائي يوم الأحد 20 ديسمبر بالقاهرة. وانتهى الربع الأول بالتعادل 25-25 قبل أن تبتعد المصريات بالنتيجة.",
+        "وكانت النقاط الـ111 أعلى رصيد لفريق في البطولة. وفاز الأهلي بمبارياته الخمس، وكان قد تغلب على فاب الكاميروني 108-68 في نصف النهائي.",
+        "وبلغ فيروفياريو النهائي بفوزه على ريغ الرواندي 93-87. ونال ريغ البرونزية بفوزه على فاب 90-72، وهي ميدالية وصفتها صحيفة نيو تايمز الرواندية بالتاريخية.",
+        "وأقيمت البطولة من 11 إلى 20 ديسمبر بمشاركة 11 ناديًا، إذ لم يشارك فريق بريفهارتس الذي وقع في مجموعة الأهلي. وجميع النتائج في صفحة المسابقة."
+      ]
+    },
+    sources: [
+      ["FIBA (jogos)", "https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2026/games"],
+      ["The New Times", "https://www.newtimes.co.rw/article/41357/sports/basketball/al-ahly-retain-wbla-title-after-blowout-win-over-ferroviario"],
+      ["allAfrica", "https://allafrica.com/stories/202612210464.html"]
+    ]
+  },
+  {
+    slug: "patriots-dar-city-al-ittihad-jca-kings-garantem-vaga-bal-2027", cat: "ligas", esporte: "basquete", paises: ["SSD", "TAN", "LBA", "CIV", "RWA"], tags: ["basquete"], date: "2026-12-22T15:00",
+    cover: { big: "4", small: { pt: "clubes garantidos na BAL 2027", fr: "clubs qualifiés pour la BAL 2027", en: "clubs through to the 2027 BAL", ar: "أندية تأهلت إلى دوري 2027" } },
+    title: {
+      pt: "Patriots, Dar City, Al Ittihad e JCA Kings garantem vaga na BAL 2027",
+      fr: "Les Patriots, Dar City, Al Ittihad et les JCA Kings qualifiés pour la BAL 2027",
+      en: "Patriots, Dar City, Al Ittihad and JCA Kings book places in the 2027 BAL",
+      ar: "باتريوتس ودار سيتي والاتحاد وجي سي إيه كينغز يضمنون مقاعدهم في دوري 2027"
+    },
+    lead: {
+      pt: "Os quatro clubes chegaram às finais das eliminatórias, em Abidjan e Nairóbi. O RSSB Tigers, de Ruanda, defende o título conquistado em maio.",
+      fr: "Les quatre clubs ont atteint les finales des qualifications, à Abidjan et Nairobi. Les RSSB Tigers (Rwanda) défendront le titre gagné en mai.",
+      en: "The four clubs reached the qualifying finals in Abidjan and Nairobi. Rwanda's RSSB Tigers will defend the title they won in May.",
+      ar: "بلغت الأندية الأربعة نهائيات التصفيات في أبيدجان ونيروبي، فيما يدافع آر إس إس بي تايغرز الرواندي عن اللقب الذي أحرزه في مايو."
+    },
+    body: {
+      pt: [
+        "Segundo a FIBA, Patriots, do Sudão do Sul, e Dar City, da Tanzânia, garantiram vaga na temporada 2027 da Basketball Africa League pela Divisão Leste, e Al Ittihad, da Líbia, e JCA Kings, da Costa do Marfim, pela Divisão Oeste.",
+        "Em Nairóbi, os Patriots venceram a final da Divisão Leste por 111 a 99 sobre o Dar City, em 29 de novembro. Os dois chegaram à decisão invictos. O Nairobi City Thunder, dono da casa, caiu na fase de grupos.",
+        "Em Abidjan, o Al Ittihad bateu os JCA Kings por 92 a 80 na final da Divisão Oeste, em 15 de novembro. O Stade Malien ficou em terceiro ao vencer o Nadi Basket Staoueli, da Argélia, por 82 a 60.",
+        "A BAL 2026 terminou em 31 de maio com o primeiro título de um clube ruandês: o RSSB Tigers venceu o Petro de Luanda por 90 a 88 na final, em Kigali. Craig Randall II foi eleito o melhor jogador da temporada. A liga anunciou que a fase de grupos de 2027 será disputada na África do Sul e em Ruanda."
+      ],
+      fr: [
+        "Selon la FIBA, les Patriots (Soudan du Sud) et Dar City (Tanzanie) ont validé leur place pour la saison 2027 de la Basketball Africa League via la Division Est, et Al Ittihad (Libye) et les JCA Kings (Côte d'Ivoire) via la Division Ouest.",
+        "À Nairobi, les Patriots ont battu Dar City 111-99 en finale de la Division Est, le 29 novembre. Les deux équipes étaient invaincues avant la finale. Le Nairobi City Thunder, à domicile, a été éliminé en phase de groupes.",
+        "À Abidjan, Al Ittihad a battu les JCA Kings 92-80 en finale de la Division Ouest, le 15 novembre. Le Stade Malien a pris la troisième place en battant le Nadi Basket Staoueli (Algérie) 82-60.",
+        "La BAL 2026 s'est achevée le 31 mai avec le premier titre d'un club rwandais : les RSSB Tigers ont battu Petro de Luanda 90-88 en finale à Kigali. Craig Randall II a été élu meilleur joueur de la saison. La ligue a annoncé que la phase de groupes 2027 se disputera en Afrique du Sud et au Rwanda."
+      ],
+      en: [
+        "According to FIBA, South Sudan's Patriots and Tanzania's Dar City secured places in the 2027 Basketball Africa League season through the East Division, with Libya's Al Ittihad and Côte d'Ivoire's JCA Kings qualifying through the West Division.",
+        "In Nairobi, the Patriots beat Dar City 111-99 in the East Division final on 29 November. Both teams were unbeaten going into the final. Hosts Nairobi City Thunder went out in the group phase.",
+        "In Abidjan, Al Ittihad beat JCA Kings 92-80 in the West Division final on 15 November. Stade Malien finished third by beating Algeria's Nadi Basket Staoueli 82-60.",
+        "The 2026 BAL ended on 31 May with Rwanda's first title: RSSB Tigers beat Petro de Luanda 90-88 in the final in Kigali, and Craig Randall II was named the season's MVP. The league has announced that the 2027 group phase will be played in South Africa and Rwanda."
+      ],
+      ar: [
+        "بحسب الاتحاد الدولي لكرة السلة، ضمن باتريوتس من جنوب السودان ودار سيتي من تنزانيا مقعديهما في موسم 2027 من دوري كرة السلة الأفريقي عن القسم الشرقي، والاتحاد الليبي وجي سي إيه كينغز الإيفواري عن القسم الغربي.",
+        "وفي نيروبي، تغلب باتريوتس على دار سيتي 111-99 في نهائي القسم الشرقي يوم 29 نوفمبر، وكان الفريقان قد بلغا النهائي دون هزيمة. وخرج نيروبي سيتي ثاندر، صاحب الأرض، من دور المجموعات.",
+        "وفي أبيدجان، فاز الاتحاد على جي سي إيه كينغز 92-80 في نهائي القسم الغربي يوم 15 نوفمبر، وحل الملعب المالي ثالثًا بفوزه على نادي سطاوالي الجزائري 82-60.",
+        "وكان موسم 2026 قد انتهى في 31 مايو بأول لقب لنادٍ رواندي، إذ فاز آر إس إس بي تايغرز على بترو دي لواندا 90-88 في النهائي بكيغالي، ونال كريغ راندال الثاني جائزة أفضل لاعب. وأعلن الدوري أن دور مجموعات 2027 سيقام في جنوب أفريقيا ورواندا."
+      ]
+    },
+    sources: [
+      ["FIBA (classificados)", "https://www.fiba.basketball/en/news/fiba-confirm-the-four-automatic-tickets-for-the-2027-bal"],
+      ["FIBA (jogos)", "https://www.fiba.basketball/en/events/fiba-africa-champions-clubs-road-to-bal-2027/games"],
+      ["Citizen Digital", "https://citizen.digital/article/patriots-crowned-2027-road-to-bal-east-division-champions-n394823"],
+      ["BAL", "https://bal.nba.com/news/2026-bal-semi-final-lineup-set"],
+      ["NBA", "https://www.nba.com/news/2026-bal-champions"]
+    ]
+  },
+  {
+    slug: "pro-a-tunisia-club-africain-us-monastir-lideram-basquete", cat: "ligas", esporte: "basquete", paises: ["TUN"], tags: ["basquete"], date: "2026-12-22T14:00",
+    cover: { big: "38", cx: "70%", small: { pt: "pontos de Club Africain e US Monastir", fr: "points pour le Club Africain et l'US Monastir", en: "points for Club Africain and US Monastir", ar: "نقطة للنادي الإفريقي والاتحاد المنستيري" } },
+    title: {
+      pt: "Basquete: Club Africain e US Monastir dividem a liderança da Pro A da Tunísia",
+      fr: "Basket : le Club Africain et l'US Monastir partagent la tête de la Pro A",
+      en: "Basketball: Club Africain and US Monastir share the lead in Tunisia's Pro A",
+      ar: "كرة السلة: النادي الإفريقي والاتحاد المنستيري يتقاسمان صدارة الدوري التونسي"
+    },
+    lead: {
+      pt: "Os dois venceram na 20ª rodada e somam 38 pontos, um a mais que a JS Kairouan. As equipes voltam à quadra nesta quarta-feira (23).",
+      fr: "Les deux équipes ont gagné lors de la 20e journée et comptent 38 points, un de plus que la JS Kairouan. Elles rejouent ce mercredi 23 décembre.",
+      en: "Both won in round 20 and have 38 points, one more than JS Kairouan. They are back in action on Wednesday 23 December.",
+      ar: "فاز الفريقان في الجولة العشرين ويملك كل منهما 38 نقطة، بفارق نقطة عن شبيبة القيروان، ويعودان إلى الملعب يوم الأربعاء 23 ديسمبر."
+    },
+    body: {
+      pt: [
+        "Na 20ª rodada da Pro A, o Club Africain venceu o ES Radès por 103 a 59, fora de casa, e o US Monastir bateu o Stade Nabeulien por 91 a 70. Os dois têm 18 vitórias e 2 derrotas. A JS Kairouan, que venceu o CS Hammam-Sousse por 85 a 44, é a terceira, com 37 pontos.",
+        "Na liga tunisiana, a vitória vale 2 pontos e a derrota, 1. Na parte de baixo da tabela, US Ansar e CS Hammam-Sousse têm 22 e 21 pontos.",
+        "A 21ª rodada é nesta quarta-feira (23). O Club Africain recebe o DS Grombalia, quarto colocado, e o US Monastir visita a JS El Menzah.",
+        "A tabela completa, os resultados e os próximos jogos estão na página do campeonato."
+      ],
+      fr: [
+        "Lors de la 20e journée de la Pro A, le Club Africain s'est imposé 103-59 chez l'ES Radès et l'US Monastir a battu le Stade Nabeulien 91-70. Les deux équipes comptent 18 victoires et 2 défaites. La JS Kairouan, victorieuse du CS Hammam-Sousse 85-44, est troisième avec 37 points.",
+        "Dans le championnat tunisien, la victoire vaut 2 points et la défaite 1. En bas du classement, l'US Ansar et le CS Hammam-Sousse comptent 22 et 21 points.",
+        "La 21e journée se joue ce mercredi 23 décembre. Le Club Africain reçoit le DS Grombalia, quatrième, et l'US Monastir se déplace chez la JS El Menzah.",
+        "Le classement complet, les résultats et les prochains matchs sont sur la page du championnat."
+      ],
+      en: [
+        "In round 20 of the Pro A, Club Africain won 103-59 away to ES Radès and US Monastir beat Stade Nabeulien 91-70. Both teams are 18-2. JS Kairouan, who beat CS Hammam-Sousse 85-44, are third on 37 points.",
+        "In the Tunisian league a win is worth 2 points and a defeat 1. At the bottom, US Ansar and CS Hammam-Sousse have 22 and 21 points.",
+        "Round 21 is on Wednesday 23 December. Club Africain host fourth-placed DS Grombalia and US Monastir visit JS El Menzah.",
+        "The full table, results and upcoming fixtures are on the league page."
+      ],
+      ar: [
+        "في الجولة العشرين من الدوري التونسي الممتاز، فاز النادي الإفريقي على النجم الرياضي الرادسي 103-59 خارج أرضه، وتغلب الاتحاد المنستيري على الملعب النابلي 91-70. ولكل من الفريقين 18 فوزًا وخسارتان. وتحل شبيبة القيروان، الفائزة على النادي الرياضي بحمام سوسة 85-44، ثالثة بـ37 نقطة.",
+        "وفي الدوري التونسي يمنح الفوز نقطتين والخسارة نقطة. وفي أسفل الترتيب يملك يو إس أنصار والنادي الرياضي بحمام سوسة 22 و21 نقطة.",
+        "وتقام الجولة الحادية والعشرون يوم الأربعاء 23 ديسمبر، إذ يستقبل النادي الإفريقي الدالية الرياضية بقرمبالية صاحب المركز الرابع، ويحل الاتحاد المنستيري ضيفًا على شبيبة المنزه.",
+        "الترتيب الكامل والنتائج والمباريات المقبلة في صفحة البطولة."
+      ]
+    },
+    sources: [
+      ["La Presse (classificação)", "https://www.lapresse.tn/2026/12/20/basketball-pro-a-le-club-africain-et-lus-monastir-en-tete-du-classement-apres-20-journees/"],
+      ["La Presse (resultados)", "https://www.lapresse.tn/2026/12/20/pro-a-le-club-africain-et-lus-monastir-simposent-largement/"],
+      ["Sofascore", "https://www.sofascore.com/tournament/basketball/tunisia/tunisia-national-a-league/14574"]
+    ]
+  },
+  {
     slug: "congo-campeao-can-handebol-feminino-2026-angola", cat: "ligas", esporte: "handebol", genero: "fem", paises: ["CGO", "ANG", "GUI", "COD", "TUN", "CMR"], tags: ["handebol"], date: "2026-12-17T15:00",
     cover: { big: "26–25", small: { pt: "Congo x Angola, final da CAN feminina", fr: "Congo-Angola, finale de la CAN féminine", en: "Congo v Angola, women's AFCON final", ar: "الكونغو وأنغولا، نهائي كأس أمم أفريقيا للسيدات" } },
     title: {
