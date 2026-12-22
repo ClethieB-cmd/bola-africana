@@ -187,9 +187,15 @@ module.exports = {
             "a África do Sul ficou entre as oito melhores da Copa do Mundo feminina pela primeira vez, em 2025",
             "l'Afrique du Sud a atteint pour la première fois les quarts de finale de la Coupe du monde féminine, en 2025",
             "South Africa reached the last eight of the Women's World Cup for the first time in 2025",
-            "بلغت جنوب أفريقيا ربع نهائي كأس العالم للسيدات لأول مرة عام 2025")]
+            "بلغت جنوب أفريقيا ربع نهائي كأس العالم للسيدات لأول مرة عام 2025")],
+          [5, t(
+            "Copas da África seguidas da África do Sul; a quinta em maio de 2026, em Nairóbi, com 35 a 20 sobre o Quênia no jogo decisivo",
+            "Rugby Africa Women's Cups consécutives pour l'Afrique du Sud ; la cinquième en mai 2026 à Nairobi, 35-20 contre le Kenya lors du match décisif",
+            "straight Rugby Africa Women's Cups for South Africa; the fifth in May 2026 in Nairobi, 35-20 over Kenya in the decider",
+            "ألقاب متتالية لجنوب أفريقيا في كأس أفريقيا للسيدات؛ الخامس في مايو 2026 في نيروبي بالفوز على كينيا 35-20 في المباراة الحاسمة")]
         ],
-        fontes: [["Fox Sports", "https://www.foxsports.com/articles/soccer/south-africa-stuns-italy-and-reaches-first-womens-rugby-world-cup-quarterfinals"], ["SA Rugby Magazine", "https://www.sarugbymag.co.za/bok-women-make-world-cup-history/"]]
+        fontes: [["Fox Sports", "https://www.foxsports.com/articles/soccer/south-africa-stuns-italy-and-reaches-first-womens-rugby-world-cup-quarterfinals"], ["SA Rugby Magazine", "https://www.sarugbymag.co.za/bok-women-make-world-cup-history/"], ["Rugby Africa", "https://www.rugbyafrique.com/south-africa-crowned-champions-of-africa-for-a-record-fifth-time-as-kenya-and-uganda-survive-while-madagascar-relegated-in-nairobi/"], ["IOL", "https://iol.co.za/sport/rugby/springboks/2026-05-31-springbok-women-overcome-fierce-kenya-challenge-to-retain-title/"]],
+        conferido: "2026-12-22"
       }
     },
     judo: {
@@ -246,9 +252,15 @@ module.exports = {
             "medalhas do Quênia, anfitrião e primeiro colocado no 1º Campeonato Africano da World Boxing, em Nairóbi, em outubro de 2026: 5 ouros, 3 pratas e 6 bronzes, somando homens e mulheres",
             "médailles pour le Kenya, pays hôte et premier des 1ers Championnats d'Afrique de World Boxing, à Nairobi, en octobre 2026 : 5 or, 3 argent et 6 bronze, hommes et femmes confondus",
             "medals for hosts Kenya, top of the first World Boxing African Championships in Nairobi, October 2026: 5 gold, 3 silver and 6 bronze, men and women combined",
-            "ميدالية لكينيا، البلد المضيف ومتصدر أول بطولة أفريقية لاتحاد World Boxing في نيروبي في أكتوبر 2026: 5 ذهبيات و3 فضيات و6 برونزيات للرجال والسيدات معًا")]
+            "ميدالية لكينيا، البلد المضيف ومتصدر أول بطولة أفريقية لاتحاد World Boxing في نيروبي في أكتوبر 2026: 5 ذهبيات و3 فضيات و6 برونزيات للرجال والسيدات معًا")],
+          [3, t(
+            "campeões mundiais do WBC ao mesmo tempo na África do Sul, pela primeira vez, em 2026: Siyakholwa Kuse, Ricardo Malajika e Bernice Ferreira",
+            "champions du monde WBC en même temps en Afrique du Sud, une première, en 2026 : Siyakholwa Kuse, Ricardo Malajika et Bernice Ferreira",
+            "WBC world champions at the same time for South Africa, a first, in 2026: Siyakholwa Kuse, Ricardo Malajika and Bernice Ferreira",
+            "أبطال عالم في WBC في وقت واحد لجنوب أفريقيا للمرة الأولى في 2026: سياخولوا كوسي وريكاردو مالاجيكا وبرنيس فيريرا")]
         ],
-        fontes: [["Olympics.com", "https://olympics.com/en/news/paris-2024-boxing-yunior-alcantara-david-de-pina-win-bronze"], ["Citizen Digital", "https://citizen.digital/article/kenya-crowned-african-boxing-champions-with-14-medals-n392582"]]
+        fontes: [["Olympics.com", "https://olympics.com/en/news/paris-2024-boxing-yunior-alcantara-david-de-pina-win-bronze"], ["Citizen Digital", "https://citizen.digital/article/kenya-crowned-african-boxing-champions-with-14-medals-n392582"], ["BusinessDay", "https://www.businessday.co.za/sport/2026-09-27-ricardo-malajika-wins-wbc-crown-by-split-decision-in-tokyo/"], ["TimesLIVE", "https://www.timeslive.co.za/sport/2026-12-19-boxing-wrap-sa-boxers-target-more-history-in-2027/"]],
+        conferido: "2026-12-22"
       },
       feminino: {
         itens: [
@@ -257,13 +269,92 @@ module.exports = {
             "titre olympique d'Imane Khelif (Algérie) à Paris en 2024, victoire sur la Chinoise Yang Liu en finale",
             "Olympic gold for Algeria's Imane Khelif at Paris 2024, beating China's Yang Liu in the final",
             "ذهبية أولمبية للجزائرية إيمان خليف في باريس 2024، بفوزها على الصينية يانغ ليو في النهائي")],
+          ["WBC", t(
+            "Bernice Ferreira, primeira sul-africana campeã mundial do WBC, nos superpenas, desde agosto de 2026",
+            "Bernice Ferreira, première Sud-Africaine championne du monde WBC, chez les super-plumes, depuis août 2026",
+            "Bernice Ferreira, South Africa's first female WBC world champion, at super featherweight since August 2026",
+            "برنيس فيريرا، أول جنوب أفريقية تحرز لقب العالم في WBC، في وزن الريشة الممتاز منذ أغسطس 2026")],
           [14, t(
             "medalhas do Quênia, anfitrião e primeiro colocado no 1º Campeonato Africano da World Boxing, em Nairóbi, em outubro de 2026: 5 ouros, 3 pratas e 6 bronzes, somando homens e mulheres",
             "médailles pour le Kenya, pays hôte et premier des 1ers Championnats d'Afrique de World Boxing, à Nairobi, en octobre 2026 : 5 or, 3 argent et 6 bronze, hommes et femmes confondus",
             "medals for hosts Kenya, top of the first World Boxing African Championships in Nairobi, October 2026: 5 gold, 3 silver and 6 bronze, men and women combined",
             "ميدالية لكينيا، البلد المضيف ومتصدر أول بطولة أفريقية لاتحاد World Boxing في نيروبي في أكتوبر 2026: 5 ذهبيات و3 فضيات و6 برونزيات للرجال والسيدات معًا")]
         ],
-        fontes: [W("Imane_Khelif"), ["Citizen Digital", "https://citizen.digital/article/kenya-crowned-african-boxing-champions-with-14-medals-n392582"]]
+        fontes: [W("Imane_Khelif"), ["Citizen Digital", "https://citizen.digital/article/kenya-crowned-african-boxing-champions-with-14-medals-n392582"], ["TimesLIVE", "https://www.timeslive.co.za/sport/2026-08-16-sas-bernice-ferreira-lifts-wbc-super-featherweight-title-on-dq-in-us/"], ["Nova News", "https://novanews.co.za/bernice-ferreira-south-africa-first-female-wbc-boxing-champion/"]],
+        conferido: "2026-12-22"
+      }
+    },
+    tenis: {
+      masculino: {
+        itens: [
+          [105, t(
+            "posição de Lloyd Harris, da África do Sul, o africano mais bem colocado no ranking de simples da ATP de 21 de dezembro de 2026",
+            "rang de Lloyd Harris (Afrique du Sud), l'Africain le mieux classé au classement ATP en simple du 21 décembre 2026",
+            "Lloyd Harris's place in the ATP singles ranking of 21 December 2026, the best of any African man",
+            "مركز الجنوب أفريقي لويد هاريس، أفضل لاعب أفريقي في تصنيف ATP للفردي بتاريخ 21 ديسمبر 2026")],
+          [3, t(
+            "tunisianos entre os dez africanos mais bem colocados da ATP: Moez Echargui, Aziz Dougaz e Aziz Ouakaa",
+            "Tunisiens parmi les dix Africains les mieux classés à l'ATP : Moez Echargui, Aziz Dougaz et Aziz Ouakaa",
+            "Tunisians among the ten highest-ranked African men: Moez Echargui, Aziz Dougaz and Aziz Ouakaa",
+            "تونسيون بين أفضل عشرة لاعبين أفارقة في تصنيف ATP: معز الشرقي وعزيز دوقاز وعزيز واكع")]
+        ],
+        fontes: [["ATP", "https://www.atptour.com/en/rankings/singles?rankRange=0-1000"]],
+        conferido: "2026-12-22"
+      },
+      feminino: {
+        itens: [
+          [75, t(
+            "posição de Mayar Sherif, do Egito, a africana mais bem colocada no ranking de simples da WTA de 21 de dezembro de 2026",
+            "rang de Mayar Sherif (Égypte), l'Africaine la mieux classée au classement WTA en simple du 21 décembre 2026",
+            "Mayar Sherif's place in the WTA singles ranking of 21 December 2026, the best of any African woman",
+            "مركز المصرية ميار شريف، أفضل لاعبة أفريقية في تصنيف WTA للفردي بتاريخ 21 ديسمبر 2026")],
+          [2, t(
+            "títulos da WTA na carreira de Mayar Sherif: Parma, em 2022, e Iasi, na Romênia, em julho de 2026",
+            "titres WTA dans la carrière de Mayar Sherif : Parme en 2022 et Iasi (Roumanie) en juillet 2026",
+            "WTA titles in Mayar Sherif's career: Parma in 2022 and Iasi, Romania, in July 2026",
+            "لقبان في مسيرة ميار شريف في WTA: بارما عام 2022 وياش في رومانيا في يوليو 2026")],
+          [2, t(
+            "melhor ranking de Ons Jabeur, da Tunísia, o mais alto já alcançado por uma tenista africana; ela planeja voltar ao circuito em 2027",
+            "meilleur classement d'Ons Jabeur (Tunisie), le plus haut jamais atteint par une joueuse africaine ; elle prévoit de revenir sur le circuit en 2027",
+            "Ons Jabeur's career-high ranking, the highest ever by an African player; the Tunisian plans to return to the tour in 2027",
+            "أفضل تصنيف للتونسية أنس جابر، وهو الأعلى للاعبة أفريقية، وتخطط للعودة إلى المنافسات في 2027")]
+        ],
+        fontes: [["WTA", "https://www.wtatennis.com/rankings/singles"], ["WTA (Iasi)", "https://www.wtatennis.com/news/4539118/sherif-claims-second-wta-title-after-badosa-retires-in-iasi-final"], ["The National", "https://www.thenationalnews.com/sport/tennis/2026/04/22/a-tiny-miracle-ons-jabeur-gives-birth-to-first-child/"], ["New Straits Times / Reuters", "https://www.nst.com.my/amp/sports/racquet-sports/2026/11/1575992/tunisian-jabeur-targeting-wta-tour-return-2027"]],
+        conferido: "2026-12-22"
+      }
+    },
+    "tenis-de-mesa": {
+      masculino: {
+        itens: [
+          [7, t(
+            "títulos do Egito em sete provas no Campeonato Africano de Tânger, em outubro de 2026",
+            "titres pour l'Égypte dans les sept épreuves des Championnats d'Afrique de Tanger, en octobre 2026",
+            "titles for Egypt in all seven events at the African Championships in Tangier, October 2026",
+            "ألقاب لمصر في المسابقات السبع لبطولة أفريقيا في طنجة في أكتوبر 2026")],
+          ["4-1", t(
+            "placar da final de simples em que Youssef Abdelaziz derrotou Omar Assar, que não perdia num Campeonato Africano havia quatro anos",
+            "score de la finale du simple où Youssef Abdelaziz a battu Omar Assar, invaincu aux Championnats d'Afrique depuis quatre ans",
+            "score of the singles final in which Youssef Abdelaziz beat Omar Assar, unbeaten at the African Championships for four years",
+            "نتيجة نهائي الفردي الذي فاز فيه يوسف عبد العزيز على عمر عصر، الذي لم يخسر في بطولة أفريقيا منذ أربع سنوات")]
+        ],
+        fontes: [["Egyptian Streets", "https://egyptianstreets.com/2026/10/28/egypt-sweeps-all-seven-golds-at-african-table-tennis-championships/"], ["Ahram Online", "https://english.ahram.org.eg/News/581092.aspx"], ["ITTF", "https://www.ittf.com/2026/10/26/road-to-astana-champions-crowned-in-tangier-lima-and-tashkent/"]],
+        conferido: "2026-12-22"
+      },
+      feminino: {
+        itens: [
+          [4, t(
+            "títulos africanos seguidos de Hana Goda, do Egito, em simples; o quarto em Tânger, em 2026, com 4 a 1 sobre Dina Meshref",
+            "titres africains consécutifs en simple pour l'Égyptienne Hana Goda ; le quatrième à Tanger en 2026, 4-1 contre Dina Meshref",
+            "straight African singles titles for Egypt's Hana Goda; the fourth in Tangier in 2026, 4-1 over Dina Meshref",
+            "ألقاب أفريقية متتالية في الفردي للمصرية هنا جودة؛ الرابع في طنجة عام 2026 بالفوز على دينا مشرف 4-1")],
+          [10, t(
+            "títulos continentais seguidos da seleção feminina do Egito por equipes; o décimo em Tânger, com 3 a 0 sobre a Tunísia",
+            "titres continentaux consécutifs par équipes pour l'Égypte chez les femmes ; le dixième à Tanger, 3-0 contre la Tunisie",
+            "straight continental team titles for Egypt's women; the tenth in Tangier, 3-0 over Tunisia",
+            "ألقاب قارية متتالية لمنتخب سيدات مصر في مسابقة الفرق؛ العاشر في طنجة بالفوز على تونس 3-0")]
+        ],
+        fontes: [["Egyptian Streets", "https://egyptianstreets.com/2026/10/28/egypt-sweeps-all-seven-golds-at-african-table-tennis-championships/"], ["EWN", "https://www.ewn.co.za/the-quest-for-africas-first-olympic-table-tennis-medal"], ["Middle East Observer", "https://meobserver.news/middle-east/egypt/2026/10/27/egypt-sweeps-african-table-tennis-team-titles-in-morocco/"]],
+        conferido: "2026-12-22"
       }
     },
     ciclismo: {
