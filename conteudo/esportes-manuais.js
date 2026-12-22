@@ -7684,5 +7684,4072 @@ module.exports = {
     ]
    }
   ]
+ },
+ "basquete": {
+  "conferido": "2026-12-22",
+  "substitui": [
+   324,
+   412
+  ],
+  "selecoesExtra": {
+   "USA": {
+    "pt": "Estados Unidos",
+    "fr": "États-Unis",
+    "en": "United States",
+    "ar": "الولايات المتحدة"
+   },
+   "FRA": {
+    "pt": "França",
+    "fr": "France",
+    "en": "France",
+    "ar": "فرنسا"
+   },
+   "ESP": {
+    "pt": "Espanha",
+    "fr": "Espagne",
+    "en": "Spain",
+    "ar": "إسبانيا"
+   },
+   "GER": {
+    "pt": "Alemanha",
+    "fr": "Allemagne",
+    "en": "Germany",
+    "ar": "ألمانيا"
+   },
+   "JPN": {
+    "pt": "Japão",
+    "fr": "Japon",
+    "en": "Japan",
+    "ar": "اليابان"
+   },
+   "HUN": {
+    "pt": "Hungria",
+    "fr": "Hongrie",
+    "en": "Hungary",
+    "ar": "المجر"
+   },
+   "KOR": {
+    "pt": "Coreia do Sul",
+    "fr": "Corée du Sud",
+    "en": "South Korea",
+    "ar": "كوريا الجنوبية"
+   }
+  },
+  "competicoes": [
+   {
+    "slug": "eliminatorias-mundial-2027-basquete",
+    "genero": "masc",
+    "pais": "AFR",
+    "tipo": "selecoes",
+    "status": "andamento",
+    "nome": {
+     "pt": "Eliminatórias africanas do Mundial de basquete 2027",
+     "fr": "Éliminatoires africaines de la Coupe du monde de basket 2027",
+     "en": "FIBA Basketball World Cup 2027 African Qualifiers",
+     "ar": "التصفيات الأفريقية لكأس العالم لكرة السلة 2027"
+    },
+    "temporada": "2025-2027",
+    "datas": [
+     "2025-11-27",
+     "2027-02-28"
+    ],
+    "destaque": {
+     "pt": "Cinco seleções africanas vão ao Mundial de 2027, no Catar: as duas primeiras de cada grupo da segunda fase e o melhor terceiro colocado. A última janela é de 25 a 28 de fevereiro de 2027.",
+     "fr": "Cinq sélections africaines iront à la Coupe du monde 2027 au Qatar : les deux premières de chaque groupe du second tour et le meilleur troisième. La dernière fenêtre a lieu du 25 au 28 février 2027.",
+     "en": "Five African teams will go to the 2027 World Cup in Qatar: the top two in each second-round group and the best third-placed team. The final window runs from 25 to 28 February 2027.",
+     "ar": "تتأهل خمسة منتخبات أفريقية إلى كأس العالم 2027 في قطر: صاحبا المركزين الأولين في كل مجموعة من الدور الثاني وأفضل ثالث. وتقام النافذة الأخيرة من 25 إلى 28 فبراير 2027."
+    },
+    "fases": [
+     {
+      "titulo": {
+       "pt": "Segunda fase",
+       "fr": "Second tour",
+       "en": "Second round",
+       "ar": "الدور الثاني"
+      },
+      "tabela": [
+       {
+        "grupo": {
+         "pt": "Grupo E",
+         "fr": "Groupe E",
+         "en": "Group E",
+         "ar": "المجموعة هـ"
+        },
+        "linhas": [
+         [
+          1,
+          "CMR",
+          9,
+          7,
+          null,
+          2,
+          44,
+          16
+         ],
+         [
+          2,
+          "SSD",
+          9,
+          7,
+          null,
+          2,
+          121,
+          16
+         ],
+         [
+          3,
+          "GUI",
+          9,
+          6,
+          null,
+          3,
+          82,
+          15
+         ],
+         [
+          4,
+          "TUN",
+          9,
+          5,
+          null,
+          4,
+          16,
+          14
+         ],
+         [
+          5,
+          "NGA",
+          9,
+          5,
+          null,
+          4,
+          27,
+          14
+         ],
+         [
+          6,
+          "CPV",
+          9,
+          3,
+          null,
+          6,
+          -52,
+          12
+         ]
+        ]
+       },
+       {
+        "grupo": {
+         "pt": "Grupo F",
+         "fr": "Groupe F",
+         "en": "Group F",
+         "ar": "المجموعة و"
+        },
+        "linhas": [
+         [
+          1,
+          "SEN",
+          9,
+          7,
+          null,
+          2,
+          142,
+          16
+         ],
+         [
+          2,
+          "CIV",
+          9,
+          7,
+          null,
+          2,
+          109,
+          16
+         ],
+         [
+          3,
+          "ANG",
+          9,
+          6,
+          null,
+          3,
+          124,
+          15
+         ],
+         [
+          4,
+          "MLI",
+          9,
+          6,
+          null,
+          3,
+          31,
+          15
+         ],
+         [
+          5,
+          "EGY",
+          9,
+          4,
+          null,
+          5,
+          25,
+          13
+         ],
+         [
+          6,
+          "COD",
+          9,
+          3,
+          null,
+          6,
+          -152,
+          12
+         ]
+        ]
+       }
+      ]
+     },
+     {
+      "titulo": {
+       "pt": "Primeira fase",
+       "fr": "Premier tour",
+       "en": "First round",
+       "ar": "الدور الأول"
+      },
+      "tabela": [
+       {
+        "grupo": {
+         "pt": "Grupo A",
+         "fr": "Groupe A",
+         "en": "Group A",
+         "ar": "المجموعة أ"
+        },
+        "linhas": [
+         [
+          1,
+          "CMR",
+          6,
+          5,
+          null,
+          1,
+          29,
+          11
+         ],
+         [
+          2,
+          "SSD",
+          6,
+          4,
+          null,
+          2,
+          104,
+          10
+         ],
+         [
+          3,
+          "CPV",
+          6,
+          3,
+          null,
+          3,
+          -12,
+          9
+         ],
+         [
+          4,
+          "LBA",
+          6,
+          0,
+          null,
+          6,
+          -121,
+          6
+         ]
+        ]
+       },
+       {
+        "grupo": {
+         "pt": "Grupo B",
+         "fr": "Groupe B",
+         "en": "Group B",
+         "ar": "المجموعة ب"
+        },
+        "linhas": [
+         [
+          1,
+          "SEN",
+          6,
+          5,
+          null,
+          1,
+          123,
+          11
+         ],
+         [
+          2,
+          "CIV",
+          6,
+          5,
+          null,
+          1,
+          118,
+          11
+         ],
+         [
+          3,
+          "COD",
+          6,
+          2,
+          null,
+          4,
+          -97,
+          8
+         ],
+         [
+          4,
+          "MAD",
+          6,
+          0,
+          null,
+          6,
+          -144,
+          6
+         ]
+        ]
+       },
+       {
+        "grupo": {
+         "pt": "Grupo C",
+         "fr": "Groupe C",
+         "en": "Group C",
+         "ar": "المجموعة ج"
+        },
+        "linhas": [
+         [
+          1,
+          "GUI",
+          6,
+          4,
+          null,
+          2,
+          49,
+          10
+         ],
+         [
+          2,
+          "TUN",
+          6,
+          4,
+          null,
+          2,
+          38,
+          10
+         ],
+         [
+          3,
+          "NGA",
+          6,
+          4,
+          null,
+          2,
+          30,
+          10
+         ],
+         [
+          4,
+          "RWA",
+          6,
+          0,
+          null,
+          6,
+          -117,
+          6
+         ]
+        ]
+       },
+       {
+        "grupo": {
+         "pt": "Grupo D",
+         "fr": "Groupe D",
+         "en": "Group D",
+         "ar": "المجموعة د"
+        },
+        "linhas": [
+         [
+          1,
+          "MLI",
+          6,
+          5,
+          null,
+          1,
+          38,
+          11
+         ],
+         [
+          2,
+          "ANG",
+          6,
+          4,
+          null,
+          2,
+          73,
+          10
+         ],
+         [
+          3,
+          "EGY",
+          6,
+          3,
+          null,
+          3,
+          24,
+          9
+         ],
+         [
+          4,
+          "UGA",
+          6,
+          0,
+          null,
+          6,
+          -135,
+          6
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "notaFases": {
+     "pt": "Vitória vale 2 pontos e derrota 1. Na segunda fase contam todos os jogos da primeira. Em caso de empate, vale o confronto direto.",
+     "fr": "Victoire 2 points, défaite 1. Au second tour, tous les matchs du premier tour comptent. En cas d'égalité, la confrontation directe départage.",
+     "en": "A win is worth 2 points and a defeat 1. All first-round games carry over to the second round. Ties are broken by head-to-head results.",
+     "ar": "الفوز بنقطتين والخسارة بنقطة. تُحتسب في الدور الثاني جميع مباريات الدور الأول، وعند التساوي يُحتكم إلى المواجهات المباشرة."
+    },
+    "resultados": [
+     {
+      "d": "2026-08-30T19:00:00",
+      "c": "TUN",
+      "f": "SSD",
+      "gc": 75,
+      "gf": 79,
+      "local": "Radès"
+     },
+     {
+      "d": "2026-08-30T18:30:00",
+      "c": "MLI",
+      "f": "SEN",
+      "gc": 71,
+      "gf": 97,
+      "local": "Dakar"
+     },
+     {
+      "d": "2026-08-30T16:00:00",
+      "c": "GUI",
+      "f": "CMR",
+      "gc": 90,
+      "gf": 67,
+      "local": "Radès"
+     },
+     {
+      "d": "2026-08-30T15:30:00",
+      "c": "ANG",
+      "f": "CIV",
+      "gc": 91,
+      "gf": 70,
+      "local": "Dakar"
+     },
+     {
+      "d": "2026-08-30T13:00:00",
+      "c": "NGA",
+      "f": "CPV",
+      "gc": 100,
+      "gf": 84,
+      "local": "Radès"
+     },
+     {
+      "d": "2026-08-30T12:30:00",
+      "c": "EGY",
+      "f": "COD",
+      "gc": 75,
+      "gf": 77,
+      "local": "Dakar"
+     },
+     {
+      "d": "2026-08-29T18:30:00",
+      "c": "SEN",
+      "f": "ANG",
+      "gc": 84,
+      "gf": 82,
+      "local": "Dakar"
+     },
+     {
+      "d": "2026-08-29T15:30:00",
+      "c": "COD",
+      "f": "MLI",
+      "gc": 76,
+      "gf": 101,
+      "local": "Dakar"
+     },
+     {
+      "d": "2026-08-29T12:30:00",
+      "c": "CIV",
+      "f": "EGY",
+      "gc": 72,
+      "gf": 66,
+      "local": "Dakar"
+     },
+     {
+      "d": "2026-08-28T19:00:00",
+      "c": "CMR",
+      "f": "TUN",
+      "gc": 83,
+      "gf": 61,
+      "local": "Radès"
+     },
+     {
+      "d": "2026-08-28T16:00:00",
+      "c": "CPV",
+      "f": "GUI",
+      "gc": 61,
+      "gf": 81,
+      "local": "Radès"
+     },
+     {
+      "d": "2026-08-28T13:00:00",
+      "c": "SSD",
+      "f": "NGA",
+      "gc": 82,
+      "gf": 79,
+      "local": "Radès"
+     },
+     {
+      "d": "2026-08-27T19:00:00",
+      "c": "TUN",
+      "f": "CPV",
+      "gc": 60,
+      "gf": 56,
+      "local": "Radès"
+     },
+     {
+      "d": "2026-08-27T18:30:00",
+      "c": "EGY",
+      "f": "SEN",
+      "gc": 76,
+      "gf": 67,
+      "local": "Dakar"
+     },
+     {
+      "d": "2026-08-27T16:00:00",
+      "c": "NGA",
+      "f": "CMR",
+      "gc": 62,
+      "gf": 78,
+      "local": "Radès"
+     },
+     {
+      "d": "2026-08-27T15:30:00",
+      "c": "MLI",
+      "f": "CIV",
+      "gc": 77,
+      "gf": 83,
+      "local": "Dakar"
+     },
+     {
+      "d": "2026-08-27T13:00:00",
+      "c": "GUI",
+      "f": "SSD",
+      "gc": 71,
+      "gf": 81,
+      "local": "Radès"
+     },
+     {
+      "d": "2026-08-27T12:30:00",
+      "c": "ANG",
+      "f": "COD",
+      "gc": 100,
+      "gf": 68,
+      "local": "Dakar"
+     }
+    ],
+    "proximos": [
+     {
+      "d": "2027-02-25",
+      "c": "CIV",
+      "f": "MLI"
+     },
+     {
+      "d": "2027-02-25",
+      "c": "CMR",
+      "f": "NGA"
+     },
+     {
+      "d": "2027-02-25",
+      "c": "COD",
+      "f": "ANG"
+     },
+     {
+      "d": "2027-02-25",
+      "c": "CPV",
+      "f": "TUN"
+     },
+     {
+      "d": "2027-02-25",
+      "c": "SEN",
+      "f": "EGY"
+     },
+     {
+      "d": "2027-02-25",
+      "c": "SSD",
+      "f": "GUI"
+     },
+     {
+      "d": "2027-02-26",
+      "c": "ANG",
+      "f": "SEN"
+     },
+     {
+      "d": "2027-02-26",
+      "c": "EGY",
+      "f": "CIV"
+     },
+     {
+      "d": "2027-02-26",
+      "c": "GUI",
+      "f": "CPV"
+     },
+     {
+      "d": "2027-02-26",
+      "c": "MLI",
+      "f": "COD"
+     },
+     {
+      "d": "2027-02-26",
+      "c": "NGA",
+      "f": "SSD"
+     },
+     {
+      "d": "2027-02-26",
+      "c": "TUN",
+      "f": "CMR"
+     },
+     {
+      "d": "2027-02-28",
+      "c": "CIV",
+      "f": "ANG"
+     },
+     {
+      "d": "2027-02-28",
+      "c": "CMR",
+      "f": "GUI"
+     },
+     {
+      "d": "2027-02-28",
+      "c": "COD",
+      "f": "EGY"
+     },
+     {
+      "d": "2027-02-28",
+      "c": "CPV",
+      "f": "NGA"
+     },
+     {
+      "d": "2027-02-28",
+      "c": "SEN",
+      "f": "MLI"
+     },
+     {
+      "d": "2027-02-28",
+      "c": "SSD",
+      "f": "TUN"
+     }
+    ],
+    "notaProx": {
+     "pt": "Jogos da sexta janela, de 25 a 28 de fevereiro de 2027. A FIBA ainda não divulgou sedes nem horários.",
+     "fr": "Matchs de la sixième fenêtre, du 25 au 28 février 2027. La FIBA n'a pas encore annoncé les sites ni les horaires.",
+     "en": "Games in the sixth window, 25 to 28 February 2027. FIBA has not yet announced venues or tip-off times.",
+     "ar": "مباريات النافذة السادسة من 25 إلى 28 فبراير 2027. لم يعلن الاتحاد الدولي بعد عن الملاعب والمواعيد."
+    },
+    "classificacao": [
+     "CMR",
+     "SSD",
+     "GUI",
+     "TUN",
+     "NGA",
+     "CPV",
+     "SEN",
+     "CIV",
+     "ANG",
+     "MLI",
+     "EGY",
+     "COD"
+    ],
+    "artilharia": [
+     [
+      "Omar Abada",
+      "TUN",
+      164,
+      9
+     ],
+     [
+      "Ivan Almeida",
+      "CPV",
+      161,
+      9
+     ],
+     [
+      "Siriman Kanoute",
+      "MLI",
+      159,
+      9
+     ],
+     [
+      "Souleymane Boum Jr",
+      "GUI",
+      158,
+      9
+     ],
+     [
+      "Brancou Badio",
+      "SEN",
+      156,
+      8
+     ],
+     [
+      "Selton Miguel",
+      "ANG",
+      151,
+      9
+     ],
+     [
+      "Childe Dundao",
+      "ANG",
+      147,
+      9
+     ],
+     [
+      "Shannon Evans",
+      "GUI",
+      134,
+      9
+     ],
+     [
+      "Firas Lahiani",
+      "TUN",
+      126,
+      9
+     ],
+     [
+      "Jeremiah Hill",
+      "CMR",
+      117,
+      9
+     ],
+     [
+      "Amr Abdelhalim",
+      "EGY",
+      117,
+      9
+     ],
+     [
+      "Jean Jacques Boissy",
+      "SEN",
+      115,
+      9
+     ]
+    ],
+    "notaArt": {
+     "pt": "Total de pontos nas eliminatórias, entre jogadores das 12 seleções da segunda fase, segundo a FIBA.",
+     "fr": "Total de points dans les éliminatoires, parmi les joueurs des 12 sélections du second tour, selon la FIBA.",
+     "en": "Total points in the qualifiers among players from the 12 second-round teams, according to FIBA.",
+     "ar": "مجموع النقاط في التصفيات بين لاعبي منتخبات الدور الثاني الاثني عشر، حسب الاتحاد الدولي."
+    },
+    "elencos": {
+     "CMR": [
+      [
+       "Jeremiah Hill",
+       "SG",
+       31,
+       "",
+       9,
+       117,
+       188
+      ],
+      [
+       "Jordan Bayehe",
+       "F",
+       27,
+       "",
+       9,
+       84,
+       206
+      ],
+      [
+       "Fabien Ateba",
+       "SG",
+       35,
+       "",
+       6,
+       81,
+       195
+      ],
+      [
+       "Tamenang Choh",
+       "F",
+       28,
+       "",
+       9,
+       62,
+       198
+      ],
+      [
+       "Landry Nnoko",
+       "C",
+       32,
+       "",
+       9,
+       59,
+       209
+      ],
+      [
+       "Aristide Mouaha",
+       "G",
+       26,
+       "",
+       9,
+       57,
+       193
+      ],
+      [
+       "Yves Missi",
+       "PF",
+       22,
+       "",
+       3,
+       54,
+       208
+      ],
+      [
+       "Samir Gbetkom",
+       "PG",
+       28,
+       "",
+       5,
+       41,
+       191
+      ],
+      [
+       "Roger Moute A Bidias",
+       "F",
+       31,
+       "",
+       5,
+       35,
+       199
+      ],
+      [
+       "Brice Eyaga",
+       "F",
+       28,
+       "",
+       9,
+       31,
+       205
+      ],
+      [
+       "Christian Koloko",
+       "C",
+       26,
+       "",
+       3,
+       13,
+       216
+      ],
+      [
+       "Gaston Abega",
+       "G",
+       22,
+       "",
+       5,
+       12,
+       192
+      ]
+     ],
+     "SSD": [
+      [
+       "Both Tut Gach",
+       "G",
+       27,
+       "",
+       6,
+       77,
+       201
+      ],
+      [
+       "Lok Wur",
+       "F",
+       26,
+       "",
+       9,
+       77,
+       206
+      ],
+      [
+       "JT Thor",
+       "PF",
+       24,
+       "",
+       6,
+       57,
+       206
+      ],
+      [
+       "Carlik Jones",
+       "PG",
+       28,
+       "",
+       3,
+       49,
+       183
+      ],
+      [
+       "Kur Kuath",
+       "PF",
+       28,
+       "",
+       9,
+       48,
+       208
+      ],
+      [
+       "Jackson Makoi",
+       "PG",
+       26,
+       "",
+       6,
+       40,
+       193
+      ],
+      [
+       "Majok Deng",
+       "PF",
+       33,
+       "",
+       3,
+       30,
+       205
+      ],
+      [
+       "Nuni Omot",
+       "SF",
+       32,
+       "",
+       3,
+       29,
+       206
+      ],
+      [
+       "Marial Shayok",
+       "PG",
+       31,
+       "",
+       3,
+       27,
+       198
+      ],
+      [
+       "Peter Jok",
+       "SG",
+       32,
+       "",
+       3,
+       25,
+       198
+      ],
+      [
+       "Wenyen Gabriel",
+       "PF",
+       29,
+       "",
+       3,
+       22,
+       208
+      ],
+      [
+       "Mangok Mathiang",
+       "C",
+       34,
+       "",
+       3,
+       15,
+       208
+      ]
+     ],
+     "GUI": [
+      [
+       "Souleymane Boum Jr",
+       "PG",
+       27,
+       "",
+       9,
+       158,
+       190
+      ],
+      [
+       "Shannon Evans",
+       "PG",
+       32,
+       "",
+       9,
+       134,
+       185
+      ],
+      [
+       "Ousmane Drame",
+       "PF",
+       35,
+       "",
+       9,
+       84,
+       204
+      ],
+      [
+       "Sekou Doumbouya",
+       "C",
+       25,
+       "",
+       6,
+       80,
+       202
+      ],
+      [
+       "Tidjan Keita",
+       "PF",
+       30,
+       "",
+       6,
+       44,
+       205
+      ],
+      [
+       "Mamadi Diakite",
+       "C",
+       29,
+       "",
+       3,
+       37,
+       206
+      ],
+      [
+       "Abdoulaye Sy",
+       "SG",
+       31,
+       "",
+       9,
+       34,
+       201
+      ],
+      [
+       "Ousmane Kaba",
+       "SF",
+       24,
+       "",
+       9,
+       24,
+       191
+      ],
+      [
+       "Mohamed Queta",
+       "PF",
+       31,
+       "",
+       6,
+       23,
+       204
+      ],
+      [
+       "Ahmed Doumbia",
+       "PG",
+       37,
+       "",
+       6,
+       19,
+       195
+      ],
+      [
+       "Cheick Conde",
+       "PF",
+       34,
+       "",
+       9,
+       16,
+       204
+      ]
+     ],
+     "TUN": [
+      [
+       "Omar Abada",
+       "PG",
+       33,
+       "",
+       9,
+       164,
+       189
+      ],
+      [
+       "Firas Lahiani",
+       "PF",
+       35,
+       "",
+       9,
+       126,
+       202
+      ],
+      [
+       "Yacine Toumi",
+       "PF",
+       26,
+       "",
+       6,
+       76,
+       204
+      ],
+      [
+       "Mohamed Mnafedh",
+       "SG",
+       25,
+       "",
+       6,
+       47,
+       185
+      ],
+      [
+       "Jawhar Jawadi",
+       "SG",
+       29,
+       "",
+       9,
+       45,
+       192
+      ],
+      [
+       "Wassef Methnani",
+       "F",
+       28,
+       "",
+       6,
+       26,
+       200
+      ],
+      [
+       "Bechir Ben Yahia",
+       "C",
+       28,
+       "",
+       9,
+       24,
+       205
+      ],
+      [
+       "Ziyed Chennoufi",
+       "SG",
+       38,
+       "",
+       6,
+       23,
+       201
+      ],
+      [
+       "Ahmed Addami",
+       "PF",
+       29,
+       "",
+       6,
+       20,
+       203
+      ],
+      [
+       "Mokhtar Ghyaza",
+       "C",
+       40,
+       "",
+       9,
+       16,
+       204
+      ],
+      [
+       "Bilel Jaziri",
+       "PG",
+       28,
+       "",
+       5,
+       11,
+       192
+      ],
+      [
+       "Youssef Dhif",
+       "PG",
+       24,
+       "",
+       6,
+       7,
+       178
+      ]
+     ],
+     "NGA": [
+      [
+       "Caleb Agada",
+       "G",
+       32,
+       "",
+       6,
+       86,
+       196
+      ],
+      [
+       "Chimezie Metu",
+       "C",
+       29,
+       "",
+       6,
+       65,
+       211
+      ],
+      [
+       "Ike Nwamu",
+       "G",
+       33,
+       "",
+       6,
+       56,
+       196
+      ],
+      [
+       "Stan Okoye",
+       "SF",
+       35,
+       "",
+       9,
+       54,
+       198
+      ],
+      [
+       "Josh Okogie",
+       "G",
+       28,
+       "",
+       3,
+       36,
+       193
+      ],
+      [
+       "Jordan Ogundiran",
+       "PG",
+       30,
+       "",
+       5,
+       25,
+       180
+      ],
+      [
+       "Efe Abogidi",
+       "C",
+       25,
+       "",
+       3,
+       23,
+       208
+      ],
+      [
+       "Ebuka Izundu",
+       "C",
+       30,
+       "",
+       3,
+       20,
+       208
+      ],
+      [
+       "Manny Obaseki",
+       "PG",
+       24,
+       "",
+       3,
+       19,
+       193
+      ],
+      [
+       "Chima Moneke",
+       "PF",
+       30,
+       "",
+       3,
+       18,
+       198
+      ],
+      [
+       "Paul Solomon Dibal",
+       "G",
+       21,
+       "",
+       4,
+       11,
+       198
+      ],
+      [
+       "Udoka Azubuike",
+       "F",
+       27,
+       "",
+       2,
+       10,
+       201
+      ]
+     ],
+     "CPV": [
+      [
+       "Ivan Almeida",
+       "F",
+       37,
+       "",
+       9,
+       161,
+       197
+      ],
+      [
+       "Joel Almeida",
+       "SF",
+       41,
+       "",
+       9,
+       85,
+       192
+      ],
+      [
+       "Anderson Correia",
+       "SG",
+       29,
+       "",
+       9,
+       80,
+       195
+      ],
+      [
+       "Patrick Lima",
+       "SG",
+       31,
+       "",
+       9,
+       65,
+       190
+      ],
+      [
+       "Kenneti Mendes",
+       "PF",
+       36,
+       "",
+       9,
+       61,
+       203
+      ],
+      [
+       "Patrick Spencer",
+       "SF",
+       24,
+       "",
+       5,
+       51,
+       207
+      ],
+      [
+       "Anim Delgado",
+       "SG",
+       27,
+       "",
+       9,
+       47,
+       190
+      ],
+      [
+       "Marcus Santos Silva",
+       "PF",
+       29,
+       "",
+       2,
+       25,
+       201
+      ],
+      [
+       "Davide Buccilli",
+       "PG",
+       23,
+       "",
+       9,
+       19,
+       186
+      ],
+      [
+       "Roesley Mendes",
+       "PF",
+       24,
+       "",
+       5,
+       11,
+       203
+      ],
+      [
+       "Ailton Lopes",
+       "C",
+       31,
+       "",
+       6,
+       10,
+       205
+      ],
+      [
+       "Betinho Gomes",
+       "SF",
+       41,
+       "",
+       2,
+       8,
+       203
+      ]
+     ],
+     "SEN": [
+      [
+       "Brancou Badio",
+       "SG",
+       27,
+       "",
+       8,
+       156,
+       188
+      ],
+      [
+       "Jean Jacques Boissy",
+       "G",
+       26,
+       "",
+       9,
+       115,
+       183
+      ],
+      [
+       "Ibrahima Faye",
+       "PF",
+       29,
+       "",
+       9,
+       97,
+       209
+      ],
+      [
+       "Mbaye Ndiaye",
+       "F",
+       27,
+       "",
+       6,
+       66,
+       203
+      ],
+      [
+       "Moustapha Diop",
+       "F",
+       30,
+       "",
+       9,
+       60,
+       202
+      ],
+      [
+       "Ibou Badji",
+       "C",
+       24,
+       "",
+       9,
+       55,
+       211
+      ],
+      [
+       "Mouhamadou Gueye",
+       "C",
+       28,
+       "",
+       3,
+       26,
+       200
+      ],
+      [
+       "Atoumane Diagne",
+       "C",
+       27,
+       "",
+       3,
+       24,
+       202
+      ],
+      [
+       "Amadou Wade",
+       "C",
+       23,
+       "",
+       1,
+       8,
+       205
+      ],
+      [
+       "Pape Ibrahima Ndiaye",
+       "SG",
+       28,
+       "",
+       3,
+       3,
+       190
+      ],
+      [
+       "Babacar Cisse Diallo",
+       "SG",
+       25,
+       "",
+       2,
+       3,
+       200
+      ],
+      [
+       "Mouhamed Faye",
+       "C",
+       21,
+       "",
+       1,
+       1,
+       209
+      ]
+     ],
+     "CIV": [
+      [
+       "Jean Philippe Dally",
+       "SF",
+       30,
+       "",
+       9,
+       93,
+       201
+      ],
+      [
+       "Nisre Zouzoua",
+       "SG",
+       30,
+       "",
+       9,
+       89,
+       187
+      ],
+      [
+       "Jonathan Cisse",
+       "G",
+       26,
+       "",
+       9,
+       75,
+       185
+      ],
+      [
+       "David Elie Gassaud",
+       "F",
+       25,
+       "",
+       6,
+       63,
+       200
+      ],
+      [
+       "Aboubacar Traoré",
+       "F",
+       25,
+       "",
+       6,
+       43,
+       196
+      ],
+      [
+       "Moussa Kone",
+       "SF",
+       26,
+       "",
+       9,
+       38,
+       203
+      ],
+      [
+       "Kobi Simmons",
+       "PG",
+       29,
+       "",
+       3,
+       35,
+       196
+      ],
+      [
+       "Pacome Dadiet",
+       "SG",
+       21,
+       "",
+       3,
+       32,
+       200
+      ],
+      [
+       "Amadou Sidibe",
+       "PF",
+       32,
+       "",
+       6,
+       22,
+       183
+      ],
+      [
+       "Patrick Tape",
+       "SF",
+       28,
+       "",
+       6,
+       19,
+       214
+      ],
+      [
+       "Solo Diabate",
+       "PG",
+       39,
+       "",
+       3,
+       13,
+       183
+      ],
+      [
+       "Maxence Dadiet",
+       "SG",
+       27,
+       "",
+       3,
+       2,
+       192
+      ]
+     ],
+     "ANG": [
+      [
+       "Selton Miguel",
+       "G",
+       26,
+       "",
+       9,
+       151,
+       194
+      ],
+      [
+       "Childe Dundao",
+       "PG",
+       28,
+       "",
+       9,
+       147,
+       167
+      ],
+      [
+       "Abou Gakou",
+       "PF",
+       29,
+       "",
+       9,
+       97,
+       201
+      ],
+      [
+       "Gerson Goncalves",
+       "G",
+       30,
+       "",
+       9,
+       69,
+       194
+      ],
+      [
+       "Braz Machi",
+       "PF",
+       25,
+       "",
+       9,
+       44,
+       202
+      ],
+      [
+       "Bamba Joao Cisse",
+       "F",
+       24,
+       "",
+       9,
+       37,
+       199
+      ],
+      [
+       "Dimitri Maconda",
+       "PG",
+       25,
+       "",
+       3,
+       21,
+       187
+      ],
+      [
+       "Clesio Castro",
+       "PF",
+       29,
+       "",
+       6,
+       19,
+       200
+      ],
+      [
+       "Eduardo Francisco",
+       "F",
+       23,
+       "",
+       6,
+       18,
+       201
+      ],
+      [
+       "Teotonio Dò",
+       "C",
+       32,
+       "",
+       6,
+       14,
+       205
+      ],
+      [
+       "Rene Buanda Kingidi",
+       "SF",
+       21,
+       "",
+       3,
+       5,
+       200
+      ],
+      [
+       "Joao Fernandes",
+       "SF",
+       34,
+       "",
+       6,
+       3,
+       201
+      ]
+     ],
+     "MLI": [
+      [
+       "Siriman Kanoute",
+       "PG",
+       25,
+       "",
+       9,
+       159,
+       176
+      ],
+      [
+       "Oumar Ballo",
+       "C",
+       24,
+       "",
+       8,
+       94,
+       208
+      ],
+      [
+       "Mahamane Coulibaly",
+       "PF",
+       25,
+       "",
+       9,
+       90,
+       190
+      ],
+      [
+       "Mamoudou Diarra",
+       "PF",
+       29,
+       "",
+       9,
+       77,
+       195
+      ],
+      [
+       "Aliou Fadiala Diarra",
+       "C",
+       24,
+       "",
+       6,
+       68,
+       208
+      ],
+      [
+       "Ibrahima Cherif Haidara",
+       "SF",
+       34,
+       "",
+       9,
+       52,
+       205
+      ],
+      [
+       "Fousseyni Drame",
+       "SF",
+       26,
+       "",
+       9,
+       49,
+       200
+      ],
+      [
+       "Adama Sanogo",
+       "PF",
+       24,
+       "",
+       3,
+       35,
+       202
+      ],
+      [
+       "Hassan Drame",
+       "SG",
+       26,
+       "",
+       9,
+       26,
+       200
+      ],
+      [
+       "Mamadou Keita",
+       "SG",
+       33,
+       "",
+       9,
+       16,
+       190
+      ],
+      [
+       "Allaye Togo",
+       "PG",
+       23,
+       "",
+       5,
+       11,
+       183
+      ],
+      [
+       "Tamandjan dit Youba Konate",
+       "F",
+       24,
+       "",
+       7,
+       9,
+       199
+      ]
+     ],
+     "EGY": [
+      [
+       "Amr Abdelhalim",
+       "PF",
+       35,
+       "",
+       9,
+       117,
+       193
+      ],
+      [
+       "Ehab Amin",
+       "G",
+       31,
+       "",
+       9,
+       89,
+       185
+      ],
+      [
+       "Anas Mahmoud",
+       "PF",
+       31,
+       "",
+       9,
+       81,
+       214
+      ],
+      [
+       "Omar Oraby",
+       "C",
+       35,
+       "",
+       9,
+       69,
+       218
+      ],
+      [
+       "Adam Moussa",
+       "G",
+       24,
+       "",
+       9,
+       63,
+       190
+      ],
+      [
+       "Abdelrahman Mohamed",
+       "SF",
+       30,
+       "",
+       6,
+       42,
+       179
+      ],
+      [
+       "Patrick Gardner",
+       "C",
+       27,
+       "",
+       6,
+       37,
+       211
+      ],
+      [
+       "Ibrahim Zahran",
+       "SF",
+       22,
+       "",
+       9,
+       32,
+       194
+      ],
+      [
+       "Khaled Abdelgawad",
+       "PF",
+       27,
+       "",
+       7,
+       28,
+       204
+      ],
+      [
+       "Omar Elsheikh",
+       "PF",
+       28,
+       "",
+       3,
+       16,
+       205
+      ],
+      [
+       "Hamad Abouelrish",
+       "C",
+       35,
+       "",
+       5,
+       12,
+       235
+      ],
+      [
+       "Aly Omar",
+       "PG",
+       27,
+       "",
+       1,
+       0,
+       187
+      ]
+     ],
+     "COD": [
+      [
+       "Shekinah Munanga",
+       "PF",
+       29,
+       "",
+       6,
+       69,
+       202
+      ],
+      [
+       "Florent Thamba",
+       "C",
+       27,
+       "",
+       6,
+       60,
+       208
+      ],
+      [
+       "Rolly Fula",
+       "F",
+       33,
+       "",
+       9,
+       53,
+       201
+      ],
+      [
+       "Patrick Mwamba",
+       "SG",
+       27,
+       "",
+       6,
+       50,
+       201
+      ],
+      [
+       "Damion Baugh",
+       "G",
+       26,
+       "",
+       3,
+       43,
+       193
+      ],
+      [
+       "Mathieu Kamba",
+       "G",
+       31,
+       "",
+       3,
+       41,
+       195
+      ],
+      [
+       "Franck Nyembo",
+       "F",
+       20,
+       "",
+       8,
+       41,
+       200
+      ],
+      [
+       "Jonathan Kasibabu",
+       "PF",
+       30,
+       "",
+       3,
+       25,
+       204
+      ],
+      [
+       "Noe Toto Cuma",
+       "PG",
+       19,
+       "",
+       5,
+       19,
+       186
+      ],
+      [
+       "Elijah Lufile",
+       "F",
+       29,
+       "",
+       3,
+       11,
+       201
+      ],
+      [
+       "Kevin Keliki",
+       "C",
+       26,
+       "",
+       4,
+       8,
+       208
+      ],
+      [
+       "Prospère Kabongo",
+       "G",
+       22,
+       "",
+       0,
+       null,
+       196
+      ]
+     ]
+    },
+    "fontes": [
+     [
+      "FIBA (jogos)",
+      "https://www.fiba.basketball/en/events/fiba-basketball-world-cup-2027-african-qualifiers/games"
+     ],
+     [
+      "FIBA (classificação)",
+      "https://www.fiba.basketball/en/events/fiba-basketball-world-cup-2027-african-qualifiers/standings"
+     ],
+     [
+      "Wikipedia",
+      "https://en.wikipedia.org/wiki/2027_FIBA_Basketball_World_Cup_qualification_(Africa)"
+     ]
+    ],
+    "mataTodas": true
+   },
+   {
+    "slug": "bal-2026",
+    "genero": "masc",
+    "pais": "AFR",
+    "tipo": "clubes",
+    "status": "encerrada",
+    "nome": {
+     "pt": "Basketball Africa League 2026",
+     "fr": "Basketball Africa League 2026",
+     "en": "Basketball Africa League 2026",
+     "ar": "دوري كرة السلة الأفريقي 2026"
+    },
+    "temporada": "2026",
+    "local": {
+     "pt": "Pretória, Rabat e Kigali",
+     "fr": "Pretoria, Rabat et Kigali",
+     "en": "Pretoria, Rabat and Kigali",
+     "ar": "بريتوريا والرباط وكيغالي"
+    },
+    "datas": [
+     "2026-03-27",
+     "2026-05-31"
+    ],
+    "podio": [
+     "RSSB Tigers",
+     "Petro de Luanda",
+     "Al Ahly Ly"
+    ],
+    "destaque": {
+     "pt": "O RSSB Tigers, estreante na liga, ganhou o primeiro título de um clube de Ruanda: 90 a 88 sobre o Petro de Luanda na final, em Kigali. Craig Randall II fez 33 pontos e foi o melhor jogador da temporada.",
+     "fr": "Les RSSB Tigers, débutants dans la ligue, ont offert au Rwanda son premier titre : 90-88 contre Petro de Luanda en finale, à Kigali. Craig Randall II a marqué 33 points et a été élu meilleur joueur de la saison.",
+     "en": "Debutants RSSB Tigers won Rwanda's first BAL title, beating Petro de Luanda 90-88 in the final in Kigali. Craig Randall II scored 33 points and was named the season's MVP.",
+     "ar": "توج نادي آر إس إس بي تايغرز، في أول مشاركة له، بأول لقب لنادٍ رواندي بفوزه على بترو دي لواندا 90-88 في النهائي بكيغالي. وسجل كريغ راندال الثاني 33 نقطة ونال جائزة أفضل لاعب في الموسم."
+    },
+    "fases": [
+     {
+      "titulo": {
+       "pt": "Fase de grupos",
+       "fr": "Phase de groupes",
+       "en": "Group phase",
+       "ar": "دور المجموعات"
+      },
+      "tabela": [
+       {
+        "grupo": {
+         "pt": "Conferência Kalahari (Pretória)",
+         "fr": "Conférence Kalahari (Pretoria)",
+         "en": "Kalahari Conference (Pretoria)",
+         "ar": "مؤتمر كالاهاري (بريتوريا)"
+        },
+        "linhas": [
+         [
+          1,
+          "RSSB Tigers",
+          5,
+          4,
+          null,
+          1,
+          28,
+          9
+         ],
+         [
+          2,
+          "Petro de Luanda",
+          5,
+          4,
+          null,
+          1,
+          106,
+          9
+         ],
+         [
+          3,
+          "Al Ahly Ly",
+          5,
+          3,
+          null,
+          2,
+          64,
+          8
+         ],
+         [
+          4,
+          "Dar City",
+          5,
+          2,
+          null,
+          3,
+          -23,
+          7
+         ],
+         [
+          5,
+          "Nairobi City Thunder",
+          5,
+          2,
+          null,
+          3,
+          -44,
+          7
+         ],
+         [
+          6,
+          "Joburg Giants",
+          5,
+          0,
+          null,
+          5,
+          -131,
+          5
+         ]
+        ]
+       },
+       {
+        "grupo": {
+         "pt": "Conferência Sahara (Rabat)",
+         "fr": "Conférence Sahara (Rabat)",
+         "en": "Sahara Conference (Rabat)",
+         "ar": "مؤتمر الصحراء (الرباط)"
+        },
+        "linhas": [
+         [
+          1,
+          "Club Africain",
+          5,
+          4,
+          null,
+          1,
+          18,
+          9
+         ],
+         [
+          2,
+          "Al Ahly",
+          5,
+          4,
+          null,
+          1,
+          38,
+          9
+         ],
+         [
+          3,
+          "ASC Ville de Dakar",
+          5,
+          3,
+          null,
+          2,
+          16,
+          8
+         ],
+         [
+          4,
+          "FUS Rabat",
+          5,
+          3,
+          null,
+          2,
+          51,
+          8
+         ],
+         [
+          5,
+          "Maktown Flyers",
+          5,
+          1,
+          null,
+          4,
+          -52,
+          6
+         ],
+         [
+          6,
+          "JCA Kings",
+          5,
+          0,
+          null,
+          5,
+          -71,
+          5
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "notaFases": {
+     "pt": "Os quatro primeiros de cada conferência foram aos playoffs em Kigali. As quartas foram em dois jogos, decididas pela soma dos pontos.",
+     "fr": "Les quatre premiers de chaque conférence ont disputé les playoffs à Kigali. Les quarts se jouaient en deux matchs, au cumul des points.",
+     "en": "The top four in each conference reached the playoffs in Kigali. The quarter-finals were two-game series decided on aggregate points.",
+     "ar": "تأهل الأربعة الأوائل في كل مؤتمر إلى الأدوار الإقصائية في كيغالي. وأقيم ربع النهائي من مباراتين بمجموع النقاط."
+    },
+    "mata": [
+     {
+      "fase": {
+       "pt": "Final",
+       "fr": "Finale",
+       "en": "Final",
+       "ar": "النهائي"
+      },
+      "jogos": [
+       {
+        "d": "2026-05-31",
+        "c": "RSSB Tigers",
+        "f": "Petro de Luanda",
+        "gc": 90,
+        "gf": 88
+       }
+      ]
+     },
+     {
+      "fase": {
+       "pt": "Disputa do 3º lugar",
+       "fr": "Match pour la 3e place",
+       "en": "Third-place game",
+       "ar": "مباراة المركز الثالث"
+      },
+      "jogos": [
+       {
+        "d": "2026-05-31",
+        "c": "Al Ahly",
+        "f": "Al Ahly Ly",
+        "gc": 98,
+        "gf": 106
+       }
+      ]
+     },
+     {
+      "fase": {
+       "pt": "Semifinais",
+       "fr": "Demi-finales",
+       "en": "Semi-finals",
+       "ar": "نصف النهائي"
+      },
+      "jogos": [
+       {
+        "d": "2026-05-27",
+        "c": "RSSB Tigers",
+        "f": "Al Ahly",
+        "gc": 106,
+        "gf": 97
+       },
+       {
+        "d": "2026-05-28",
+        "c": "Al Ahly Ly",
+        "f": "Petro de Luanda",
+        "gc": 88,
+        "gf": 94
+       }
+      ]
+     },
+     {
+      "fase": {
+       "pt": "Quartas de final, jogo 2",
+       "fr": "Quarts de finale, match 2",
+       "en": "Quarter-finals, game 2",
+       "ar": "ربع النهائي، المباراة الثانية"
+      },
+      "jogos": [
+       {
+        "d": "2026-05-24",
+        "c": "Al Ahly",
+        "f": "ASC Ville de Dakar",
+        "gc": 87,
+        "gf": 76
+       },
+       {
+        "d": "2026-05-24",
+        "c": "RSSB Tigers",
+        "f": "FUS Rabat",
+        "gc": 98,
+        "gf": 99
+       },
+       {
+        "d": "2026-05-25",
+        "c": "Club Africain",
+        "f": "Al Ahly Ly",
+        "gc": 80,
+        "gf": 98
+       },
+       {
+        "d": "2026-05-25",
+        "c": "Petro de Luanda",
+        "f": "Dar City",
+        "gc": 83,
+        "gf": 69
+       }
+      ]
+     },
+     {
+      "fase": {
+       "pt": "Quartas de final, jogo 1",
+       "fr": "Quarts de finale, match 1",
+       "en": "Quarter-finals, game 1",
+       "ar": "ربع النهائي، المباراة الأولى"
+      },
+      "jogos": [
+       {
+        "d": "2026-05-22",
+        "c": "ASC Ville de Dakar",
+        "f": "Al Ahly",
+        "gc": 93,
+        "gf": 90
+       },
+       {
+        "d": "2026-05-22",
+        "c": "FUS Rabat",
+        "f": "RSSB Tigers",
+        "gc": 72,
+        "gf": 95
+       },
+       {
+        "d": "2026-05-23",
+        "c": "Al Ahly Ly",
+        "f": "Club Africain",
+        "gc": 88,
+        "gf": 87
+       },
+       {
+        "d": "2026-05-23",
+        "c": "Dar City",
+        "f": "Petro de Luanda",
+        "gc": 88,
+        "gf": 82
+       }
+      ]
+     }
+    ],
+    "premios": [
+     [
+      {
+       "pt": "Melhor jogador (MVP)",
+       "fr": "Meilleur joueur (MVP)",
+       "en": "Most Valuable Player",
+       "ar": "أفضل لاعب"
+      },
+      "Craig Randall II",
+      "RSSB Tigers"
+     ],
+     [
+      {
+       "pt": "Técnico do ano",
+       "fr": "Entraîneur de l'année",
+       "en": "Coach of the Year",
+       "ar": "أفضل مدرب"
+      },
+      "Henry Mwinuka",
+      "RSSB Tigers"
+     ],
+     [
+      {
+       "pt": "Defensor do ano",
+       "fr": "Défenseur de l'année",
+       "en": "Defensive Player of the Year",
+       "ar": "أفضل مدافع"
+      },
+      "Mangok Mathiang",
+      "RSSB Tigers"
+     ],
+     [
+      {
+       "pt": "Prêmio de esportividade",
+       "fr": "Prix du fair-play",
+       "en": "Sportsmanship Award",
+       "ar": "جائزة الروح الرياضية"
+      },
+      "Mohamed Sadi",
+      "Al Ahly Ly"
+     ],
+     [
+      {
+       "pt": "Seleção do campeonato",
+       "fr": "Équipe type",
+       "en": "All-BAL First Team",
+       "ar": "التشكيلة المثالية"
+      },
+      "Childe Dundão, Craig Randall II, Donovan Williams, Majok Deng, Mangok Mathiang",
+      ""
+     ]
+    ],
+    "paises": {
+     "RSSB Tigers": "RWA",
+     "Petro de Luanda": "ANG",
+     "Al Ahly Ly": "LBA",
+     "Dar City": "TAN",
+     "Nairobi City Thunder": "KEN",
+     "Joburg Giants": "RSA",
+     "Club Africain": "TUN",
+     "Al Ahly": "EGY",
+     "ASC Ville de Dakar": "SEN",
+     "FUS Rabat": "MAR",
+     "Maktown Flyers": "NGA",
+     "JCA Kings": "CIV"
+    },
+    "escudos": {
+     "Petro de Luanda": "ANG:Petro de Luanda",
+     "Club Africain": "TUN:Club Africain",
+     "Al Ahly": "EGY:Al Ahly",
+     "FUS Rabat": "MAR:FUS Rabat"
+    },
+    "fontes": [
+     [
+      "BAL (jogos)",
+      "https://bal.nba.com/schedule"
+     ],
+     [
+      "BAL (classificação)",
+      "https://bal.nba.com/standings"
+     ],
+     [
+      "NBA (campeão e prêmios)",
+      "https://www.nba.com/news/2026-bal-champions"
+     ],
+     [
+      "FIBA",
+      "https://about.fiba.basketball/en/regions/africa/news/rssb-tigers-are-the-2026-bal-champions"
+     ]
+    ],
+    "mataTodas": true
+   },
+   {
+    "slug": "road-to-bal-2027",
+    "genero": "masc",
+    "pais": "AFR",
+    "tipo": "clubes",
+    "status": "encerrada",
+    "nome": {
+     "pt": "Eliminatórias da BAL 2027 (Road to BAL)",
+     "fr": "Qualifications BAL 2027 (Road to BAL)",
+     "en": "Road to BAL 2027",
+     "ar": "تصفيات دوري كرة السلة الأفريقي 2027"
+    },
+    "temporada": "2027",
+    "local": {
+     "pt": "Abidjan e Nairóbi (Elite 16)",
+     "fr": "Abidjan et Nairobi (Elite 16)",
+     "en": "Abidjan and Nairobi (Elite 16)",
+     "ar": "أبيدجان ونيروبي (دور الستة عشر)"
+    },
+    "datas": [
+     "2026-10-21",
+     "2026-11-29"
+    ],
+    "destaque": {
+     "pt": "Patriots, do Sudão do Sul, Dar City, da Tanzânia, Al Ittihad, da Líbia, e JCA Kings, da Costa do Marfim, garantiram vaga na BAL 2027. Os Patriots venceram a final da Divisão Leste por 111 a 99, e o Al Ittihad, a da Oeste, por 92 a 80.",
+     "fr": "Les Patriots (Soudan du Sud), Dar City (Tanzanie), Al Ittihad (Libye) et les JCA Kings (Côte d'Ivoire) ont validé leur place pour la BAL 2027. Les Patriots ont remporté la finale de la Division Est 111-99 et Al Ittihad celle de l'Ouest 92-80.",
+     "en": "South Sudan's Patriots, Tanzania's Dar City, Libya's Al Ittihad and Côte d'Ivoire's JCA Kings secured places in the 2027 BAL. The Patriots won the East Division final 111-99 and Al Ittihad took the West final 92-80.",
+     "ar": "ضمنت فرق باتريوتس من جنوب السودان ودار سيتي من تنزانيا والاتحاد من ليبيا وجي سي إيه كينغز من كوت ديفوار مقاعدها في دوري 2027. وفاز باتريوتس بنهائي القسم الشرقي 111-99 والاتحاد بنهائي القسم الغربي 92-80."
+    },
+    "mundial": {
+     "codes": [
+      "Patriots",
+      "Dar City",
+      "Al Ittihad",
+      "JCA Kings"
+     ],
+     "texto": {
+      "pt": "Classificados para a BAL 2027",
+      "fr": "Qualifiés pour la BAL 2027",
+      "en": "Qualified for the 2027 BAL",
+      "ar": "المتأهلون إلى دوري 2027"
+     }
+    },
+    "fases": [
+     {
+      "titulo": {
+       "pt": "Elite 16, fase de grupos",
+       "fr": "Elite 16, phase de groupes",
+       "en": "Elite 16, group phase",
+       "ar": "دور الستة عشر، المجموعات"
+      },
+      "tabela": [
+       {
+        "grupo": {
+         "pt": "Oeste, grupo A",
+         "fr": "Ouest, groupe A",
+         "en": "West, group A",
+         "ar": "القسم الغربي، المجموعة أ"
+        },
+        "linhas": [
+         [
+          1,
+          "JCA Kings",
+          3,
+          3,
+          null,
+          0,
+          33,
+          6
+         ],
+         [
+          2,
+          "Stade Malien",
+          3,
+          2,
+          null,
+          1,
+          6,
+          5
+         ],
+         [
+          3,
+          "BC Avenir du Rail",
+          3,
+          1,
+          null,
+          2,
+          -1,
+          4
+         ],
+         [
+          4,
+          "Spintex Knights",
+          3,
+          0,
+          null,
+          3,
+          -38,
+          3
+         ]
+        ]
+       },
+       {
+        "grupo": {
+         "pt": "Oeste, grupo B",
+         "fr": "Ouest, groupe B",
+         "en": "West, group B",
+         "ar": "القسم الغربي، المجموعة ب"
+        },
+        "linhas": [
+         [
+          1,
+          "Al Ittihad",
+          3,
+          3,
+          null,
+          0,
+          70,
+          6
+         ],
+         [
+          2,
+          "Nadi Basket Staoueli",
+          3,
+          2,
+          null,
+          1,
+          -3,
+          5
+         ],
+         [
+          3,
+          "Espoir Basket Club",
+          3,
+          1,
+          null,
+          2,
+          -26,
+          4
+         ],
+         [
+          4,
+          "Nabaya Sofas",
+          3,
+          0,
+          null,
+          3,
+          -41,
+          3
+         ]
+        ]
+       },
+       {
+        "grupo": {
+         "pt": "Leste, grupo A",
+         "fr": "Est, groupe A",
+         "en": "East, group A",
+         "ar": "القسم الشرقي، المجموعة أ"
+        },
+        "linhas": [
+         [
+          1,
+          "Patriots",
+          3,
+          3,
+          null,
+          0,
+          14,
+          6
+         ],
+         [
+          2,
+          "Munali Suns",
+          3,
+          2,
+          null,
+          1,
+          16,
+          5
+         ],
+         [
+          3,
+          "Nairobi City Thunder",
+          3,
+          1,
+          null,
+          2,
+          -18,
+          4
+         ],
+         [
+          4,
+          "Urunani",
+          3,
+          0,
+          null,
+          3,
+          -12,
+          3
+         ]
+        ]
+       },
+       {
+        "grupo": {
+         "pt": "Leste, grupo B",
+         "fr": "Est, groupe B",
+         "en": "East, group B",
+         "ar": "القسم الشرقي، المجموعة ب"
+        },
+        "linhas": [
+         [
+          1,
+          "Dar City",
+          3,
+          3,
+          null,
+          0,
+          55,
+          6
+         ],
+         [
+          2,
+          "Namuwongo Blazers",
+          3,
+          2,
+          null,
+          1,
+          33,
+          5
+         ],
+         [
+          3,
+          "Ferroviário da Beira",
+          3,
+          1,
+          null,
+          2,
+          -17,
+          4
+         ],
+         [
+          4,
+          "Dolphins",
+          3,
+          0,
+          null,
+          3,
+          -71,
+          3
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "mata": [
+     {
+      "fase": {
+       "pt": "Final (Oeste)",
+       "fr": "Finale (Ouest)",
+       "en": "Final (West)",
+       "ar": "النهائي (القسم الغربي)"
+      },
+      "jogos": [
+       {
+        "d": "2026-11-15T19:00:00",
+        "c": "JCA Kings",
+        "f": "Al Ittihad",
+        "gc": 80,
+        "gf": 92
+       }
+      ]
+     },
+     {
+      "fase": {
+       "pt": "Final (Leste)",
+       "fr": "Finale (Est)",
+       "en": "Final (East)",
+       "ar": "النهائي (القسم الشرقي)"
+      },
+      "jogos": [
+       {
+        "d": "2026-11-29T18:00:00",
+        "c": "Patriots",
+        "f": "Dar City",
+        "gc": 111,
+        "gf": 99
+       }
+      ]
+     },
+     {
+      "fase": {
+       "pt": "Disputa do 3º lugar (Oeste)",
+       "fr": "Match pour la 3e place (Ouest)",
+       "en": "Third-place game (West)",
+       "ar": "مباراة المركز الثالث (القسم الغربي)"
+      },
+      "jogos": [
+       {
+        "d": "2026-11-15T16:30:00",
+        "c": "Nadi Basket Staoueli",
+        "f": "Stade Malien",
+        "gc": 60,
+        "gf": 82
+       }
+      ]
+     },
+     {
+      "fase": {
+       "pt": "Disputa do 3º lugar (Leste)",
+       "fr": "Match pour la 3e place (Est)",
+       "en": "Third-place game (East)",
+       "ar": "مباراة المركز الثالث (القسم الشرقي)"
+      },
+      "jogos": [
+       {
+        "d": "2026-11-29T15:30:00",
+        "c": "Namuwongo Blazers",
+        "f": "Munali Suns",
+        "gc": 94,
+        "gf": 83
+       }
+      ]
+     },
+     {
+      "fase": {
+       "pt": "Semifinais (Oeste)",
+       "fr": "Demi-finales (Ouest)",
+       "en": "Semi-finals (West)",
+       "ar": "نصف النهائي (القسم الغربي)"
+      },
+      "jogos": [
+       {
+        "d": "2026-11-14T16:30:00",
+        "c": "Al Ittihad",
+        "f": "Stade Malien",
+        "gc": 90,
+        "gf": 71
+       },
+       {
+        "d": "2026-11-14T19:00:00",
+        "c": "JCA Kings",
+        "f": "Nadi Basket Staoueli",
+        "gc": 76,
+        "gf": 63
+       }
+      ]
+     },
+     {
+      "fase": {
+       "pt": "Semifinais (Leste)",
+       "fr": "Demi-finales (Est)",
+       "en": "Semi-finals (East)",
+       "ar": "نصف النهائي (القسم الشرقي)"
+      },
+      "jogos": [
+       {
+        "d": "2026-11-28T15:30:00",
+        "c": "Dar City",
+        "f": "Munali Suns",
+        "gc": 102,
+        "gf": 99
+       },
+       {
+        "d": "2026-11-28T18:00:00",
+        "c": "Patriots",
+        "f": "Namuwongo Blazers",
+        "gc": 98,
+        "gf": 80
+       }
+      ]
+     }
+    ],
+    "paises": {
+     "Patriots": "SSD",
+     "Dar City": "TAN",
+     "Al Ittihad": "LBA",
+     "JCA Kings": "CIV",
+     "Stade Malien": "MLI",
+     "Nadi Basket Staoueli": "ALG",
+     "Spintex Knights": "GHA",
+     "Nabaya Sofas": "GUI",
+     "BC Avenir du Rail": "CGO",
+     "Espoir Basket Club": "GAB",
+     "Nairobi City Thunder": "KEN",
+     "Urunani": "BDI",
+     "Munali Suns": "ZAM",
+     "Namuwongo Blazers": "UGA",
+     "Ferroviário da Beira": "MOZ",
+     "Dolphins": "BOT"
+    },
+    "escudos": {
+     "Stade Malien": "MLI:Stade Malien",
+     "Ferroviário da Beira": "MOZ:Ferroviário da Beira"
+    },
+    "fontes": [
+     [
+      "FIBA (jogos)",
+      "https://www.fiba.basketball/en/events/fiba-africa-champions-clubs-road-to-bal-2027/games"
+     ],
+     [
+      "FIBA (classificados)",
+      "https://www.fiba.basketball/en/news/fiba-confirm-the-four-automatic-tickets-for-the-2027-bal"
+     ],
+     [
+      "Citizen Digital",
+      "https://citizen.digital/article/patriots-crowned-2027-road-to-bal-east-division-champions-n394823"
+     ]
+    ],
+    "mataTodas": true
+   },
+   {
+    "slug": "afrobasket-2025",
+    "genero": "masc",
+    "pais": "AFR",
+    "tipo": "selecoes",
+    "status": "encerrada",
+    "nome": {
+     "pt": "AfroBasket 2025",
+     "fr": "AfroBasket 2025",
+     "en": "FIBA AfroBasket 2025",
+     "ar": "البطولة الأفريقية لكرة السلة 2025"
+    },
+    "temporada": "2025",
+    "local": {
+     "pt": "Angola",
+     "fr": "Angola",
+     "en": "Angola",
+     "ar": "أنغولا"
+    },
+    "datas": [
+     "2025-08-12",
+     "2025-08-24"
+    ],
+    "podio": [
+     "ANG",
+     "MLI",
+     "SEN"
+    ],
+    "destaque": {
+     "pt": "Angola ganhou o 12º título, recorde na competição, com 70 a 43 sobre o Mali na final, em Luanda. Foi o primeiro título angolano desde 2013, com seis vitórias em seis jogos.",
+     "fr": "L'Angola a remporté son 12e titre, record de la compétition, en battant le Mali 70-43 en finale à Luanda. C'est son premier sacre depuis 2013, avec six victoires en six matchs.",
+     "en": "Angola won a record 12th title, beating Mali 70-43 in the final in Luanda. It was their first title since 2013, with six wins from six games.",
+     "ar": "أحرزت أنغولا لقبها الثاني عشر، وهو رقم قياسي، بفوزها على مالي 70-43 في النهائي بلواندا. وهو أول لقب لها منذ 2013، بستة انتصارات في ست مباريات."
+    },
+    "mata": [
+     {
+      "fase": {
+       "pt": "Final",
+       "fr": "Finale",
+       "en": "Final",
+       "ar": "النهائي"
+      },
+      "jogos": [
+       {
+        "d": "2025-08-24",
+        "c": "ANG",
+        "f": "MLI",
+        "gc": 70,
+        "gf": 43
+       }
+      ]
+     },
+     {
+      "fase": {
+       "pt": "Disputa do 3º lugar",
+       "fr": "Match pour la 3e place",
+       "en": "Third-place game",
+       "ar": "مباراة المركز الثالث"
+      },
+      "jogos": [
+       {
+        "d": "2025-08-24",
+        "c": "SEN",
+        "f": "CMR",
+        "gc": 98,
+        "gf": 72
+       }
+      ]
+     }
+    ],
+    "classificacao": [
+     "ANG",
+     "MLI",
+     "SEN",
+     "CMR",
+     "NGA",
+     "EGY",
+     "CIV",
+     "CPV",
+     "GUI",
+     "SSD",
+     "COD",
+     "TUN",
+     "RWA",
+     "MAD",
+     "UGA",
+     "LBA"
+    ],
+    "premios": [
+     [
+      {
+       "pt": "Melhor jogador (MVP)",
+       "fr": "Meilleur joueur (MVP)",
+       "en": "Most Valuable Player",
+       "ar": "أفضل لاعب"
+      },
+      "Childe Dundão",
+      "ANG"
+     ],
+     [
+      {
+       "pt": "Cestinha",
+       "fr": "Meilleur marqueur",
+       "en": "Top scorer",
+       "ar": "الهداف"
+      },
+      "Brancou Badio",
+      "SEN"
+     ],
+     [
+      {
+       "pt": "Seleção do torneio",
+       "fr": "Équipe type",
+       "en": "All-Tournament Team",
+       "ar": "التشكيلة المثالية"
+      },
+      "Childe Dundão, Bruno Fernando, Mahamane Coulibaly, Aliou Diarra, Brancou Badio",
+      ""
+     ]
+    ],
+    "fontes": [
+     [
+      "FIBA",
+      "https://www.fiba.basketball/en/news/angola-are-the-2025-fiba-afrobasket-champions"
+     ],
+     [
+      "Wikipedia",
+      "https://en.wikipedia.org/wiki/FIBA_AfroBasket_2025"
+     ]
+    ],
+    "mataTodas": true
+   },
+   {
+    "slug": "wbla-2026",
+    "genero": "fem",
+    "pais": "AFR",
+    "tipo": "clubes",
+    "status": "encerrada",
+    "nome": {
+     "pt": "Liga Africana de Basquete Feminino 2026 (WBLA)",
+     "fr": "Ligue africaine de basket féminin 2026 (WBLA)",
+     "en": "Women's Basketball League Africa 2026",
+     "ar": "دوري كرة السلة الأفريقي للسيدات 2026"
+    },
+    "temporada": "2026",
+    "local": {
+     "pt": "Cairo, Egito",
+     "fr": "Le Caire, Égypte",
+     "en": "Cairo, Egypt",
+     "ar": "القاهرة، مصر"
+    },
+    "datas": [
+     "2026-12-11",
+     "2026-12-20"
+    ],
+    "podio": [
+     "Al Ahly",
+     "Ferroviário de Maputo",
+     "REG"
+    ],
+    "destaque": {
+     "pt": "O Al Ahly, dono da casa, ganhou o segundo título seguido: 111 a 82 sobre o Ferroviário de Maputo na final. O REG, de Ruanda, ficou com o bronze ao vencer o FAP, de Camarões, por 90 a 72.",
+     "fr": "Al Ahly, à domicile, a remporté son deuxième titre d'affilée : 111-82 contre Ferroviário de Maputo en finale. Le REG (Rwanda) a pris le bronze en battant le FAP (Cameroun) 90-72.",
+     "en": "Hosts Al Ahly won their second straight title, beating Ferroviário de Maputo 111-82 in the final. Rwanda's REG took bronze by beating Cameroon's FAP 90-72.",
+     "ar": "أحرز الأهلي، صاحب الأرض، لقبه الثاني على التوالي بفوزه على فيروفياريو دي مابوتو 111-82 في النهائي. ونال ريغ الرواندي البرونزية بفوزه على فاب الكاميروني 90-72."
+    },
+    "fases": [
+     {
+      "titulo": {
+       "pt": "Fase de grupos",
+       "fr": "Phase de groupes",
+       "en": "Group phase",
+       "ar": "دور المجموعات"
+      },
+      "tabela": [
+       {
+        "grupo": {
+         "pt": "Grupo A",
+         "fr": "Groupe A",
+         "en": "Group A",
+         "ar": "المجموعة أ"
+        },
+        "linhas": [
+         [
+          1,
+          "Al Ahly",
+          2,
+          2,
+          null,
+          0,
+          46,
+          4
+         ],
+         [
+          2,
+          "FBA",
+          2,
+          1,
+          null,
+          1,
+          -2,
+          3
+         ],
+         [
+          3,
+          "CNSS",
+          2,
+          0,
+          null,
+          2,
+          -44,
+          2
+         ]
+        ]
+       },
+       {
+        "grupo": {
+         "pt": "Grupo B",
+         "fr": "Groupe B",
+         "en": "Group B",
+         "ar": "المجموعة ب"
+        },
+        "linhas": [
+         [
+          1,
+          "REG",
+          3,
+          3,
+          null,
+          0,
+          115,
+          6
+         ],
+         [
+          2,
+          "Ferroviário de Maputo",
+          3,
+          2,
+          null,
+          1,
+          41,
+          5
+         ],
+         [
+          3,
+          "KPA",
+          3,
+          1,
+          null,
+          2,
+          -22,
+          4
+         ],
+         [
+          4,
+          "Fireball",
+          3,
+          0,
+          null,
+          3,
+          -134,
+          3
+         ]
+        ]
+       },
+       {
+        "grupo": {
+         "pt": "Grupo C",
+         "fr": "Groupe C",
+         "en": "Group C",
+         "ar": "المجموعة ج"
+        },
+        "linhas": [
+         [
+          1,
+          "APR",
+          3,
+          3,
+          null,
+          0,
+          60,
+          6
+         ],
+         [
+          2,
+          "FAP",
+          3,
+          1,
+          null,
+          2,
+          20,
+          4
+         ],
+         [
+          3,
+          "Primeiro de Agosto",
+          3,
+          1,
+          null,
+          2,
+          -20,
+          4
+         ],
+         [
+          4,
+          "MFM",
+          3,
+          1,
+          null,
+          2,
+          -60,
+          4
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "notaFases": {
+     "pt": "Vitória vale 2 pontos e derrota 1. O Bravehearts, sorteado no grupo A, não disputou o torneio, e a classificação final da FIBA tem 11 clubes.",
+     "fr": "Victoire 2 points, défaite 1. Bravehearts, tiré dans le groupe A, n'a pas disputé le tournoi ; le classement final de la FIBA compte 11 clubs.",
+     "en": "A win is worth 2 points and a defeat 1. Bravehearts, drawn in Group A, did not take part, and FIBA's final standings list 11 clubs.",
+     "ar": "الفوز بنقطتين والخسارة بنقطة. لم يشارك فريق بريفهارتس الذي وقع في المجموعة الأولى، ويضم الترتيب النهائي للاتحاد الدولي 11 ناديًا."
+    },
+    "classificacao": [
+     "Al Ahly",
+     "Ferroviário de Maputo",
+     "REG",
+     "FAP",
+     "CNSS",
+     "Primeiro de Agosto",
+     "FBA",
+     "APR",
+     "KPA",
+     "MFM",
+     "Fireball"
+    ],
+    "mata": [
+     {
+      "fase": {
+       "pt": "Final",
+       "fr": "Finale",
+       "en": "Final",
+       "ar": "النهائي"
+      },
+      "jogos": [
+       {
+        "d": "2026-12-20T20:00:00",
+        "c": "Ferroviário de Maputo",
+        "f": "Al Ahly",
+        "gc": 82,
+        "gf": 111
+       }
+      ],
+      "classif": false
+     },
+     {
+      "fase": {
+       "pt": "Disputa do 3º lugar",
+       "fr": "Match pour la 3e place",
+       "en": "Third-place game",
+       "ar": "مباراة المركز الثالث"
+      },
+      "jogos": [
+       {
+        "d": "2026-12-20T17:30:00",
+        "c": "REG",
+        "f": "FAP",
+        "gc": 90,
+        "gf": 72
+       }
+      ],
+      "classif": false
+     },
+     {
+      "fase": {
+       "pt": "Semifinais",
+       "fr": "Demi-finales",
+       "en": "Semi-finals",
+       "ar": "نصف النهائي"
+      },
+      "jogos": [
+       {
+        "d": "2026-12-19T17:30:00",
+        "c": "REG",
+        "f": "Ferroviário de Maputo",
+        "gc": 87,
+        "gf": 93
+       },
+       {
+        "d": "2026-12-19T20:00:00",
+        "c": "Al Ahly",
+        "f": "FAP",
+        "gc": 108,
+        "gf": 68
+       }
+      ],
+      "classif": false
+     },
+     {
+      "fase": {
+       "pt": "Quartas de final",
+       "fr": "Quarts de finale",
+       "en": "Quarter-finals",
+       "ar": "ربع النهائي"
+      },
+      "jogos": [
+       {
+        "d": "2026-12-18T12:30:00",
+        "c": "REG",
+        "f": "CNSS",
+        "gc": 70,
+        "gf": 60
+       },
+       {
+        "d": "2026-12-18T15:00:00",
+        "c": "APR",
+        "f": "FAP",
+        "gc": 58,
+        "gf": 86
+       },
+       {
+        "d": "2026-12-18T17:30:00",
+        "c": "FBA",
+        "f": "Ferroviário de Maputo",
+        "gc": 68,
+        "gf": 70
+       },
+       {
+        "d": "2026-12-18T20:00:00",
+        "c": "Al Ahly",
+        "f": "Primeiro de Agosto",
+        "gc": 92,
+        "gf": 53
+       }
+      ],
+      "classif": false
+     },
+     {
+      "fase": {
+       "pt": "Disputa do 5º lugar",
+       "fr": "Match pour la 5e place",
+       "en": "Fifth-place game",
+       "ar": "مباراة المركز الخامس"
+      },
+      "jogos": [
+       {
+        "d": "2026-12-20T15:00:00",
+        "c": "CNSS",
+        "f": "Primeiro de Agosto",
+        "gc": 58,
+        "gf": 44
+       }
+      ],
+      "classif": true
+     },
+     {
+      "fase": {
+       "pt": "Disputa do 7º lugar",
+       "fr": "Match pour la 7e place",
+       "en": "Seventh-place game",
+       "ar": "مباراة المركز السابع"
+      },
+      "jogos": [
+       {
+        "d": "2026-12-20T12:30:00",
+        "c": "FBA",
+        "f": "APR",
+        "gc": 60,
+        "gf": 56
+       }
+      ],
+      "classif": true
+     },
+     {
+      "fase": {
+       "pt": "Classificação do 5º ao 8º lugar",
+       "fr": "Classement 5e-8e place",
+       "en": "5th-8th place games",
+       "ar": "تحديد المراكز 5-8"
+      },
+      "jogos": [
+       {
+        "d": "2026-12-19T12:30:00",
+        "c": "CNSS",
+        "f": "FBA",
+        "gc": 59,
+        "gf": 48
+       },
+       {
+        "d": "2026-12-19T15:00:00",
+        "c": "Primeiro de Agosto",
+        "f": "APR",
+        "gc": 47,
+        "gf": 45
+       }
+      ],
+      "classif": true
+     },
+     {
+      "fase": {
+       "pt": "Disputa do 9º lugar",
+       "fr": "Match pour la 9e place",
+       "en": "Ninth-place game",
+       "ar": "مباراة المركز التاسع"
+      },
+      "jogos": [
+       {
+        "d": "2026-12-17T12:30:00",
+        "c": "KPA",
+        "f": "MFM",
+        "gc": 69,
+        "gf": 59
+       }
+      ],
+      "classif": true
+     }
+    ],
+    "paises": {
+     "Al Ahly": "EGY",
+     "Ferroviário de Maputo": "MOZ",
+     "REG": "RWA",
+     "FAP": "CMR",
+     "CNSS": "COD",
+     "MFM": "NGA",
+     "APR": "RWA",
+     "Primeiro de Agosto": "ANG",
+     "KPA": "KEN"
+    },
+    "escudos": {
+     "Al Ahly": "EGY:Al Ahly",
+     "Ferroviário de Maputo": "MOZ:Ferroviário de Maputo",
+     "APR": "RWA:APR FC",
+     "Primeiro de Agosto": "ANG:Primeiro de Agosto"
+    },
+    "fontes": [
+     [
+      "FIBA (jogos)",
+      "https://www.fiba.basketball/en/events/fiba-womens-basketball-league-africa-2026/games"
+     ],
+     [
+      "The New Times",
+      "https://www.newtimes.co.rw/article/41357/sports/basketball/al-ahly-retain-wbla-title-after-blowout-win-over-ferroviario"
+     ],
+     [
+      "allAfrica",
+      "https://allafrica.com/stories/202612210464.html"
+     ]
+    ],
+    "mataTodas": true
+   },
+   {
+    "slug": "afrobasket-feminino-2025",
+    "genero": "fem",
+    "pais": "AFR",
+    "tipo": "selecoes",
+    "status": "encerrada",
+    "nome": {
+     "pt": "AfroBasket feminino 2025",
+     "fr": "AfroBasket féminin 2025",
+     "en": "FIBA Women's AfroBasket 2025",
+     "ar": "البطولة الأفريقية لكرة السلة للسيدات 2025"
+    },
+    "temporada": "2025",
+    "local": {
+     "pt": "Abidjan, Costa do Marfim",
+     "fr": "Abidjan, Côte d'Ivoire",
+     "en": "Abidjan, Côte d'Ivoire",
+     "ar": "أبيدجان، كوت ديفوار"
+    },
+    "datas": [
+     "2025-07-26",
+     "2025-08-03"
+    ],
+    "podio": [
+     "NGA",
+     "MLI",
+     "SSD"
+    ],
+    "destaque": {
+     "pt": "A Nigéria venceu o Mali por 78 a 64 na final e se tornou a primeira seleção a ganhar cinco títulos seguidos da competição. O Sudão do Sul, convidado, ganhou a primeira medalha ao bater o Senegal por 66 a 65.",
+     "fr": "Le Nigeria a battu le Mali 78-64 en finale et devient la première sélection à remporter cinq titres d'affilée. Le Soudan du Sud, invité, a décroché sa première médaille en battant le Sénégal 66-65.",
+     "en": "Nigeria beat Mali 78-64 in the final to become the first team to win five straight titles. Wild-card entrant South Sudan won their first medal by beating Senegal 66-65.",
+     "ar": "فازت نيجيريا على مالي 78-64 في النهائي لتصبح أول منتخب يحرز خمسة ألقاب متتالية. ونال جنوب السودان، المشارك ببطاقة دعوة، أول ميدالية بفوزه على السنغال 66-65."
+    },
+    "mata": [
+     {
+      "fase": {
+       "pt": "Final",
+       "fr": "Finale",
+       "en": "Final",
+       "ar": "النهائي"
+      },
+      "jogos": [
+       {
+        "d": "2025-08-03",
+        "c": "NGA",
+        "f": "MLI",
+        "gc": 78,
+        "gf": 64
+       }
+      ]
+     },
+     {
+      "fase": {
+       "pt": "Disputa do 3º lugar",
+       "fr": "Match pour la 3e place",
+       "en": "Third-place game",
+       "ar": "مباراة المركز الثالث"
+      },
+      "jogos": [
+       {
+        "d": "2025-08-03",
+        "c": "SSD",
+        "f": "SEN",
+        "gc": 66,
+        "gf": 65
+       }
+      ]
+     }
+    ],
+    "classificacao": [
+     "NGA",
+     "MLI",
+     "SSD",
+     "SEN",
+     "CMR",
+     "MOZ",
+     "CIV",
+     "UGA",
+     "EGY",
+     "ANG",
+     "RWA",
+     "GUI"
+    ],
+    "premios": [
+     [
+      {
+       "pt": "Melhor jogadora (MVP)",
+       "fr": "Meilleure joueuse (MVP)",
+       "en": "Most Valuable Player",
+       "ar": "أفضل لاعبة"
+      },
+      "Amy Okonkwo",
+      "NGA"
+     ]
+    ],
+    "fontes": [
+     [
+      "FIBA",
+      "https://www.fiba.basketball/en/news/nigeria-are-the-2025-womens-afrobasket-champions"
+     ],
+     [
+      "The New Times",
+      "https://www.newtimes.co.rw/article/28590/sports/basketball/nigeria-win-fifth-womens-afrobasket-title-in-a-row"
+     ]
+    ],
+    "mataTodas": true
+   },
+   {
+    "slug": "mundial-feminino-basquete-2026",
+    "genero": "fem",
+    "pais": "AFR",
+    "tipo": "selecoes",
+    "status": "encerrada",
+    "nome": {
+     "pt": "Mundial de basquete feminino 2026: as seleções africanas",
+     "fr": "Coupe du monde féminine de basket 2026 : les sélections africaines",
+     "en": "FIBA Women's Basketball World Cup 2026: the African teams",
+     "ar": "كأس العالم لكرة السلة للسيدات 2026: المنتخبات الأفريقية"
+    },
+    "temporada": "2026",
+    "local": {
+     "pt": "Berlim, Alemanha",
+     "fr": "Berlin, Allemagne",
+     "en": "Berlin, Germany",
+     "ar": "برلين، ألمانيا"
+    },
+    "datas": [
+     "2026-09-04",
+     "2026-09-13"
+    ],
+    "podio": [
+     "USA",
+     "FRA",
+     "ESP"
+    ],
+    "destaque": {
+     "pt": "O Mali venceu a Espanha por 82 a 73, a primeira vitória de uma seleção africana sobre uma europeia na história do Mundial feminino, mas caiu na primeira fase. A Nigéria perdeu os três jogos. Os Estados Unidos foram campeões ao bater a França por 97 a 79.",
+     "fr": "Le Mali a battu l'Espagne 82-73, sa première victoire contre une sélection européenne, mais a été éliminé au premier tour. Le Nigeria a perdu ses trois matchs. Les États-Unis ont été sacrés en battant la France 97-79.",
+     "en": "Mali beat Spain 82-73, their first win over a European team, but went out in the group phase. Nigeria lost all three games. The United States won the title by beating France 97-79.",
+     "ar": "فازت مالي على إسبانيا 82-73، وهو أول فوز لها على منتخب أوروبي، لكنها خرجت من دور المجموعات. وخسرت نيجيريا مبارياتها الثلاث. وتوجت الولايات المتحدة باللقب بفوزها على فرنسا 97-79."
+    },
+    "fases": [
+     {
+      "titulo": {
+       "pt": "Fase de grupos",
+       "fr": "Phase de groupes",
+       "en": "Group phase",
+       "ar": "دور المجموعات"
+      },
+      "tabela": [
+       {
+        "grupo": {
+         "pt": "Grupo A",
+         "fr": "Groupe A",
+         "en": "Group A",
+         "ar": "المجموعة أ"
+        },
+        "linhas": [
+         [
+          1,
+          "ESP",
+          3,
+          2,
+          null,
+          1,
+          41,
+          5
+         ],
+         [
+          2,
+          "GER",
+          3,
+          2,
+          null,
+          1,
+          11,
+          5
+         ],
+         [
+          3,
+          "JPN",
+          3,
+          1,
+          null,
+          2,
+          -31,
+          4
+         ],
+         [
+          4,
+          "MLI",
+          3,
+          1,
+          null,
+          2,
+          -21,
+          4
+         ]
+        ]
+       },
+       {
+        "grupo": {
+         "pt": "Grupo B",
+         "fr": "Groupe B",
+         "en": "Group B",
+         "ar": "المجموعة ب"
+        },
+        "linhas": [
+         [
+          1,
+          "FRA",
+          3,
+          3,
+          null,
+          0,
+          127,
+          6
+         ],
+         [
+          2,
+          "HUN",
+          3,
+          2,
+          null,
+          1,
+          -33,
+          5
+         ],
+         [
+          3,
+          "KOR",
+          3,
+          1,
+          null,
+          2,
+          -17,
+          4
+         ],
+         [
+          4,
+          "NGA",
+          3,
+          0,
+          null,
+          3,
+          -77,
+          3
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "notaFases": {
+     "pt": "Vitória vale 2 pontos e derrota 1. Em caso de empate, vale o confronto direto.",
+     "fr": "Victoire 2 points, défaite 1. En cas d'égalité, la confrontation directe départage.",
+     "en": "A win is worth 2 points and a defeat 1. Ties are broken by head-to-head results.",
+     "ar": "الفوز بنقطتين والخسارة بنقطة، وعند التساوي يُحتكم إلى المواجهات المباشرة."
+    },
+    "resultados": [
+     {
+      "d": "2026-09-07",
+      "c": "GER",
+      "f": "MLI",
+      "gc": 83,
+      "gf": 58
+     },
+     {
+      "d": "2026-09-07",
+      "c": "NGA",
+      "f": "FRA",
+      "gc": 56,
+      "gf": 111
+     },
+     {
+      "d": "2026-09-05",
+      "c": "MLI",
+      "f": "ESP",
+      "gc": 82,
+      "gf": 73
+     },
+     {
+      "d": "2026-09-05",
+      "c": "NGA",
+      "f": "HUN",
+      "gc": 67,
+      "gf": 71
+     },
+     {
+      "d": "2026-09-04",
+      "c": "JPN",
+      "f": "MLI",
+      "gc": 102,
+      "gf": 97
+     },
+     {
+      "d": "2026-09-04",
+      "c": "KOR",
+      "f": "NGA",
+      "gc": 99,
+      "gf": 81
+     }
+    ],
+    "fontes": [
+     [
+      "FIBA (jogos)",
+      "https://www.fiba.basketball/en/events/fiba-womens-basketball-world-cup-2026/games"
+     ],
+     [
+      "FIBA (Mali x Espanha)",
+      "https://www.fiba.basketball/en/news/epic-upset-as-magical-mali-sink-spain"
+     ],
+     [
+      "NBC Sports",
+      "https://www.nbcsports.com/olympics/news/fiba-womens-basketball-world-cup-2026-full-game-schedule-start-times"
+     ]
+    ],
+    "mataTodas": true
+   },
+   {
+    "slug": "tunisia-pro-a-basquete-2026-27",
+    "genero": "masc",
+    "pais": "TUN",
+    "tipo": "liga",
+    "status": "andamento",
+    "nome": {
+     "pt": "Pro A da Tunísia 2026/27",
+     "fr": "Pro A tunisienne 2026-2027",
+     "en": "Tunisian Pro A 2026/27",
+     "ar": "الدوري التونسي الممتاز لكرة السلة 2026/27"
+    },
+    "temporada": "2026/27",
+    "fases": [
+     {
+      "titulo": {
+       "pt": "Classificação após 20 rodadas",
+       "fr": "Classement après 20 journées",
+       "en": "Table after 20 rounds",
+       "ar": "الترتيب بعد 20 جولة"
+      },
+      "tabela": [
+       {
+        "grupo": null,
+        "linhas": [
+         [
+          1,
+          "Club Africain",
+          20,
+          18,
+          null,
+          2,
+          null,
+          38
+         ],
+         [
+          2,
+          "US Monastir",
+          20,
+          18,
+          null,
+          2,
+          null,
+          38
+         ],
+         [
+          3,
+          "JS Kairouan",
+          20,
+          17,
+          null,
+          3,
+          null,
+          37
+         ],
+         [
+          4,
+          "DS Grombalia",
+          20,
+          14,
+          null,
+          6,
+          null,
+          34
+         ],
+         [
+          5,
+          "Étoile du Sahel",
+          20,
+          12,
+          null,
+          8,
+          null,
+          32
+         ],
+         [
+          6,
+          "ES Goulette",
+          20,
+          10,
+          null,
+          10,
+          null,
+          30
+         ],
+         [
+          7,
+          "JS El Menzah",
+          20,
+          8,
+          null,
+          12,
+          null,
+          28
+         ],
+         [
+          8,
+          "CS Sfaxien",
+          20,
+          8,
+          null,
+          12,
+          null,
+          28
+         ],
+         [
+          9,
+          "Stade Nabeulien",
+          20,
+          6,
+          null,
+          14,
+          null,
+          26
+         ],
+         [
+          10,
+          "ES Radès",
+          20,
+          6,
+          null,
+          14,
+          null,
+          26
+         ],
+         [
+          11,
+          "US Ansar",
+          20,
+          2,
+          null,
+          18,
+          null,
+          22
+         ],
+         [
+          12,
+          "CS Hammam-Sousse",
+          20,
+          1,
+          null,
+          19,
+          null,
+          21
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "notaFases": {
+     "pt": "Vitória vale 2 pontos e derrota 1.",
+     "fr": "Victoire 2 points, défaite 1.",
+     "en": "A win is worth 2 points and a defeat 1.",
+     "ar": "الفوز بنقطتين والخسارة بنقطة."
+    },
+    "resultados": [
+     {
+      "d": "2026-12-20",
+      "c": "ES Radès",
+      "f": "Club Africain",
+      "gc": 59,
+      "gf": 103
+     },
+     {
+      "d": "2026-12-20",
+      "c": "JS Kairouan",
+      "f": "CS Hammam-Sousse",
+      "gc": 85,
+      "gf": 44
+     },
+     {
+      "d": "2026-12-20",
+      "c": "US Monastir",
+      "f": "Stade Nabeulien",
+      "gc": 91,
+      "gf": 70
+     },
+     {
+      "d": "2026-12-19",
+      "c": "CS Sfaxien",
+      "f": "US Ansar",
+      "gc": 80,
+      "gf": 68
+     },
+     {
+      "d": "2026-12-19",
+      "c": "DS Grombalia",
+      "f": "ES Goulette",
+      "gc": 73,
+      "gf": 67
+     },
+     {
+      "d": "2026-12-19",
+      "c": "JS El Menzah",
+      "f": "Étoile du Sahel",
+      "gc": 86,
+      "gf": 82
+     }
+    ],
+    "proximos": [
+     {
+      "d": "2026-12-23T14:00:00Z",
+      "c": "Club Africain",
+      "f": "DS Grombalia"
+     },
+     {
+      "d": "2026-12-23T16:00:00Z",
+      "c": "ES Radès",
+      "f": "Stade Nabeulien"
+     },
+     {
+      "d": "2026-12-23T17:00:00Z",
+      "c": "Étoile du Sahel",
+      "f": "CS Hammam-Sousse"
+     },
+     {
+      "d": "2026-12-23T17:00:00Z",
+      "c": "JS El Menzah",
+      "f": "US Monastir"
+     },
+     {
+      "d": "2026-12-23T17:00:00Z",
+      "c": "JS Kairouan",
+      "f": "CS Sfaxien"
+     },
+     {
+      "d": "2026-12-23T17:00:00Z",
+      "c": "US Ansar",
+      "f": "ES Goulette"
+     }
+    ],
+    "escudos": {
+     "Club Africain": "TUN:Club Africain",
+     "US Monastir": "TUN:US Monastir",
+     "CS Sfaxien": "TUN:CS Sfaxien",
+     "Étoile du Sahel": "TUN:Etoile Sportive du Sahel"
+    },
+    "fontes": [
+     [
+      "La Presse",
+      "https://www.lapresse.tn/2026/12/20/basketball-pro-a-le-club-africain-et-lus-monastir-en-tete-du-classement-apres-20-journees/"
+     ],
+     [
+      "Afrobasket",
+      "https://www.afrobasket.com/Tunisia/basketball-Pro-A.aspx"
+     ],
+     [
+      "Sofascore",
+      "https://www.sofascore.com/tournament/basketball/tunisia/tunisia-national-a-league/14574"
+     ]
+    ],
+    "mataTodas": true
+   }
+  ]
  }
 };
