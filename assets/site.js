@@ -78,7 +78,7 @@
 })();
 
 /* Cabeçalho: o botão MENU abre o menu lateral; o botão PAÍSES abre a janela de países.
-   Na janela, o visitante escolhe o país, depois masculino ou feminino, depois o esporte.
+   Na janela, o visitante escolhe o país, depois o esporte, e em cada esporte masculino ou feminino.
    Sem JavaScript, MENU abre o menu pelo endereço #menu e PAÍSES leva à página dos países. */
 (function () {
   var raiz = document.documentElement;
@@ -114,7 +114,6 @@
 
   /* janela Países */
   var passos = janela ? janela.querySelectorAll(".pp-passo") : [];
-  var escolha = { link: null, g: null };
   function passo(n) {
     for (var i = 0; i < passos.length; i++) passos[i].hidden = passos[i].getAttribute("data-passo") !== String(n);
     var h = janela.querySelector('.pp-passo[data-passo="' + n + '"] .pp-h');
@@ -162,34 +161,40 @@
         aba(n); n.focus(); e.preventDefault();
       });
     });
-    /* passo 2: o país escolhido */
+    /* passo 2: o país escolhido e os 15 esportes, cada um com masculino e feminino.
+       Os esportes com dados do país vêm primeiro; os botões sem dados ficam mais claros, mas levam à seção do país,
+       que diz o que ainda falta e aponta a página do esporte. */
+    var lista = janela.querySelector(".pp-esp");
+    var itens = lista ? Array.prototype.slice.call(lista.children) : [];
+    var semTxt = janela.getAttribute("data-sem") || "";
     janela.querySelectorAll(".pp-grid a").forEach(function (a) {
       a.addEventListener("click", function (e) {
         e.preventDefault();
-        escolha.link = a;
         var img = a.querySelector("img");
+        var m = (a.getAttribute("data-m") || "").split(" ").filter(Boolean);
+        var f = (a.getAttribute("data-f") || "").split(" ").filter(Boolean);
+        var base = a.href.split("#")[0];
         preencher("[data-pp-flag]", function (el) { el.innerHTML = img ? img.outerHTML : ""; });
         preencher("[data-pp-nome]", function (el) { el.textContent = a.textContent; });
         preencher("[data-pp-pagina]", function (el) { el.href = a.href; });
-        passo(2);
-      });
-    });
-    /* passo 3: os esportes do país no gênero escolhido */
-    janela.querySelectorAll(".pp-gen button").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var g = b.getAttribute("data-g"), a = escolha.link;
-        var ids = (a.getAttribute(g === "masculino" ? "data-m" : "data-f") || "").split(" ").filter(Boolean);
-        preencher("[data-pp-gen]", function (el) { el.textContent = b.textContent; });
-        janela.querySelectorAll(".pp-esp li").forEach(function (li) {
+        function tem(id) { return m.indexOf(id) > -1 || f.indexOf(id) > -1; }
+        function peso(li) { var id = li.getAttribute("data-esp"); return id === "futebol" ? 0 : tem(id) ? 1 : 2; }
+        itens.sort(function (x, y) { return peso(x) - peso(y) || x.getAttribute("data-i") - y.getAttribute("data-i"); });
+        itens.forEach(function (li) {
           var id = li.getAttribute("data-esp");
-          li.hidden = ids.indexOf(id) === -1;
-          li.querySelector("a").href = a.href.split("#")[0] + "#" + g + "-" + id;
+          var g0 = m.indexOf(id) > -1 || f.indexOf(id) === -1 ? "masculino" : "feminino";
+          li.classList.toggle("sem", !tem(id));
+          li.querySelector(".pp-et-a").href = base + "#" + g0 + "-" + id;
+          li.querySelectorAll(".pp-mf a").forEach(function (b) {
+            var g = b.getAttribute("data-g");
+            var ok = (g === "masculino" ? m : f).indexOf(id) > -1;
+            b.href = base + "#" + g + "-" + id;
+            b.classList.toggle("sem", !ok);
+            if (ok) b.removeAttribute("title"); else b.title = semTxt;
+          });
+          lista.appendChild(li);
         });
-        var vazio = janela.querySelector("[data-pp-vazio]");
-        vazio.hidden = ids.length > 0;
-        janela.querySelector("[data-pp-pick]").hidden = !ids.length;
-        if (!ids.length) vazio.textContent = janela.getAttribute("data-vazio-" + g).replace("{de}", a.getAttribute("data-de")).replace("{pais}", a.textContent);
-        passo(3);
+        passo(2);
       });
     });
     janela.querySelectorAll("[data-voltar]").forEach(function (b) {
@@ -210,37 +215,33 @@
   });
 })();
 
-/* Página do país: uma seção por vez (gênero e esporte), escolhida pelas abas ou pelo endereço (#feminino-futebol).
-   Sem JavaScript, todas as seções aparecem em sequência e as abas são atalhos. */
+/* Página do país: um esporte por vez, e nele masculino ou feminino. O endereço escolhe a seção (#feminino-handebol);
+   os botões de esporte ficam em cima, e os de masculino e feminino, ao lado do nome do esporte.
+   Sem JavaScript, todas as seções aparecem em sequência e os botões são atalhos. */
 (function () {
   var pg = document.querySelector("[data-pais-pg]");
   if (!pg) return;
   var secoes = pg.querySelectorAll(".pais-sec");
-  var abas = pg.querySelectorAll(".pg-g");
   var chips = pg.querySelectorAll(".pg-e");
   pg.classList.add("js");
   function mostrar(id, rolar) {
     var alvo = document.getElementById(id);
     if (!alvo || !alvo.classList.contains("pais-sec")) alvo = secoes[0];
-    var g = alvo.getAttribute("data-g");
+    var esp = alvo.getAttribute("data-esp");
     for (var i = 0; i < secoes.length; i++) secoes[i].hidden = secoes[i] !== alvo;
-    for (i = 0; i < abas.length; i++) {
-      if (abas[i].getAttribute("data-g") === g) abas[i].setAttribute("aria-current", "true"); else abas[i].removeAttribute("aria-current");
-    }
     for (i = 0; i < chips.length; i++) {
-      chips[i].hidden = chips[i].getAttribute("data-g") !== g;
-      if (chips[i].getAttribute("href") === "#" + alvo.id) chips[i].setAttribute("aria-current", "true"); else chips[i].removeAttribute("aria-current");
+      if (chips[i].getAttribute("data-esp") === esp) chips[i].setAttribute("aria-current", "true"); else chips[i].removeAttribute("aria-current");
     }
     if (rolar) pg.querySelector(".pg-nav").scrollIntoView({ block: "start" });
   }
   function doEndereco(rolar) { mostrar(location.hash.slice(1), rolar); }
-  pg.querySelectorAll(".pg-g, .pg-e").forEach(function (a) {
-    a.addEventListener("click", function (e) {
-      e.preventDefault();
-      var id = a.getAttribute("href").slice(1);
-      history.replaceState(null, "", "#" + id);
-      mostrar(id, false);
-    });
+  pg.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a.pg-e, a.pg-m") : null;
+    if (!a) return;
+    e.preventDefault();
+    var id = a.getAttribute("href").slice(1);
+    history.replaceState(null, "", "#" + id);
+    mostrar(id, false);
   });
   window.addEventListener("hashchange", function () { doEndereco(true); });
   doEndereco(false);
