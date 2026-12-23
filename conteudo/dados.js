@@ -193,16 +193,17 @@ const QUAL_LEADERS = [
 ];
 const AND = { pt: " e ", fr: " et ", en: " and " };
 
+/* factLiga: false quando a frase fala de outra competição (Liga dos Campeões): aparece na capa, não na página do campeonato */
 const LEAGUES = [
   { country: "EGY", name: "Premier League", champ: "Zamalek", src: "https://africasoccer.com/?p=610725",
     fact: { pt: "20 clubes em 2026/27. O Pyramids venceu os dez primeiros jogos.", fr: "20 clubs en 2026/27. Le Pyramids a remporté ses dix premiers matchs.", en: "20 clubs in 2026/27. Pyramids won their first ten games.", ar: "20 ناديًا في موسم 2026/27. فاز بيراميدز في مبارياته العشر الأولى." } },
   { country: "MAR", name: "Botola Pro", champ: "MAS Fès", src: "https://www.maxifoot.fr/resultat-maroc.htm",
     fact: { pt: "Primeiro título em 41 anos, com 59 pontos. Nova temporada desde 23/9.", fr: "Premier titre en 41 ans, avec 59 points. Nouvelle saison depuis le 23/9.", en: "First title in 41 years, with 59 points. New season under way since 23 September." } },
-  { country: "RSA", name: "Betway Premiership", champ: "Orlando Pirates", src: "https://supersport.com/football/news/69751433-7837-4f90-9361-9f9b09291942/pirates-chiefs-usuthu-in-three-way-tie-after-the-weekend-s-action",
+  { factLiga: false, country: "RSA", name: "Betway Premiership", champ: "Orlando Pirates", src: "https://supersport.com/football/news/69751433-7837-4f90-9361-9f9b09291942/pirates-chiefs-usuthu-in-three-way-tie-after-the-weekend-s-action",
     fact: { pt: "O Sundowns, campeão africano, caiu nas preliminares da Champions.", fr: "Le Sundowns, champion d'Afrique, a été éliminé en tours préliminaires de la Ligue des champions.", en: "African champions Sundowns went out in Champions League qualifying." } },
   { country: "ALG", name: "Ligue 1 Mobilis", champ: "MC Alger", src: "https://dailysports.net/fr/news/le-mc-alger-sacre-champion-dalgerie-pour-la-troisieme-saison-consecutive/",
     fact: { pt: "Tricampeão seguido e 10º título, igualando o CR Belouizdad.", fr: "Troisième titre de suite et 10e au total, à égalité avec le CR Belouizdad.", en: "Third title in a row and 10th overall, level with CR Belouizdad." } },
-  { country: "TUN", name: "Ligue 1 Pro", champ: "Club Africain", src: "https://foot-africa.com/ligues/tunisia/ligue-i/statistiques/",
+  { factLiga: false, country: "TUN", name: "Ligue 1 Pro", champ: "Club Africain", src: "https://foot-africa.com/ligues/tunisia/ligue-i/statistiques/",
     fact: { pt: "Está no Grupo B da Liga dos Campeões, com Zamalek e MC Alger.", fr: "Dans le groupe B de la Ligue des champions, avec le Zamalek et le MC Alger.", en: "In Champions League Group B with Zamalek and MC Alger." } }
 ];
 const RADAR = [["ANG", "Girabola"], ["NGA", "NPFL"], ["COD", "Linafoot"], ["TAN", "Premier League"], ["GHA", "Premier League"], ["SEN", "Ligue 1"], ["CGO", "Ligue 1"], ["MOZ", "Moçambola"], ["CIV", "Ligue 1"]];
