@@ -1202,3 +1202,20 @@ html[dir="rtl"] .cl-tab tr.zona td:first-child { box-shadow: inset -3px 0 0 var(
   .pb-liga-tab .vd { display: none; }
   .pb { padding: 16px 14px; }
 }
+
+/* seletor de países na aba Países da página Seleções */
+.pp-inline { position: static; z-index: auto; max-height: none; overflow: visible; background: none; border-top: 0; box-shadow: none; }
+.pp-inline .pp-in { padding: 0; }
+.pp-inline .pp-top { padding-inline-end: 0; }
+.pp-inline .pp-h { font-size: 26px; }
+.pp-inline .pp-grid { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 10px; }
+.pp-inline .pp-grid a { background: var(--surface); }
+.pp-inline .pp-grid a:hover { background: var(--surface); box-shadow: 0 6px 16px rgba(20, 33, 27, .08); }
+.pp-inline .pp-passo[data-passo="2"] { padding: 18px 20px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.pp-regioes li b { min-width: 34px; }
+@media (max-width: 560px) {
+  .pp-inline .pp-tabs { justify-content: space-between; }
+  .pp-inline .pp-tabs button { padding: 10px 6px 9px; font-size: 12px; letter-spacing: .04em; }
+  .pp-inline .pp-grid { grid-template-columns: repeat(2, 1fr); }
+  .pp-inline .pp-passo[data-passo="2"] { padding: 14px 12px 16px; }
+}
