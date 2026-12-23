@@ -283,8 +283,7 @@ function drawerHtml(active, editionLabel) {
       <li><details class="dr-sub"${aberto ? " open" : ""}><summary>${esc(T("pComps"))}${CHEV}</summary>
         <p class="dr-g">${esc(T("gFut"))}</p><ul>${fut.map((x) => (x[2] === CATS.sel.route ? itemSel(x) : item(x))).join("")}</ul>
         <p class="dr-g">${esc(T("gOther"))}</p><ul class="dr-2">${outros.map(item).join("")}</ul></details></li>
-      <li><a href="${u("paises")}" data-pp-abrir${active === "paises" ? ' aria-current="page"' : ""}>${esc(T("paises"))}</a></li>
-      ${item(pag("especiais", T("especiais")))}</ul>
+      <li><a href="${u("paises")}" data-pp-abrir${active === "paises" ? ' aria-current="page"' : ""}>${esc(T("paises"))}</a></li></ul>
     <ul class="dr-l dr-serv">${[pag("noticias", T("news")), pag("agenda", T("agenda")), pag("tabelas", T("tables")), pag("onde-assistir", T("watch"))].map(item).join("")}</ul>
     <ul class="dr-l dr-inst">${[pag("sobre", T("about")), pag("contato", T("contact")), pag("editorial", T("editorial")), pag("privacidade", T("privacy"))].map(item).join("")}</ul>
   </nav>
@@ -364,7 +363,7 @@ ${central || EX.central()}
   <div class="wrap foot">
     <div class="foot-brand"><div class="logo">${logoHtml()}</div><p>${esc(T("foot1"))}</p></div>
     <nav class="foot-col" aria-labelledby="f-fut"><h2 id="f-fut">${esc(T("gFut"))}</h2>${["can", "cl", "cc", "sel", "ligas"].map((k) => `<a href="${u(CATS[k].route)}">${esc(catName(k))}</a>`).join("")}</nav>
-    <nav class="foot-col" aria-labelledby="f-esp"><h2 id="f-esp">${esc(T("footSports"))}</h2><a href="${u(CATS.fem.route)}">${esc(T("pFutFem"))}</a><a href="${u("esportes")}">${esc(T("moreSports"))}</a><a href="${u("paises")}">${esc(T("paises"))}</a><a href="${u("especiais")}">${esc(T("especiais"))}</a></nav>
+    <nav class="foot-col" aria-labelledby="f-esp"><h2 id="f-esp">${esc(T("footSports"))}</h2><a href="${u(CATS.fem.route)}">${esc(T("pFutFem"))}</a><a href="${u("esportes")}">${esc(T("moreSports"))}</a><a href="${u("paises")}">${esc(T("paises"))}</a></nav>
     <nav class="foot-col" aria-labelledby="f-serv"><h2 id="f-serv">${esc(T("footServ"))}</h2><a href="${u("noticias")}">${esc(T("news"))}</a><a href="${u("agenda")}">${esc(T("agenda"))}</a><a href="${u("tabelas")}">${esc(T("tables"))}</a><a href="${u("onde-assistir")}">${esc(T("watch"))}</a></nav>
     <nav class="foot-col" aria-labelledby="f-inst"><h2 id="f-inst">${esc(T("footNav"))}</h2><a href="${u("sobre")}">${esc(T("about"))}</a><a href="${u("contato")}">${esc(T("contact"))}</a><a href="${u("editorial")}">${esc(T("editorial"))}</a><a href="${u("privacidade")}">${esc(T("privacy"))}</a><a href="${rel(PREFIX[lang] + "feed.xml")}">${esc(T("rss"))}</a></nav>
     <p class="foot-meta">© ${HOJE.slice(0, 4)} ${esc(brand())}. ${esc(T("foot2"))}</p>
@@ -1209,7 +1208,8 @@ function clJogadores() {
   }).join("");
   return `<section class="section cat-cl" id="elencos">${sectionHead(T("laJogadores"))}<p class="note la-topo">${esc(T("clJogNota", { n: els.length, t: Object.keys(CLM.paises).length }))}</p>${fichas}</section>`;
 }
-const clNoticias = (fem) => sorted.filter((n) => esporteDe(n) === "futebol" && (fem ? (n.tags || []).includes("clf") : n.cat === "cl" || (n.tags || []).includes("cl"))).slice(0, 6);
+/* só matérias da própria competição: as da seção Liga dos Campeões (masculino) e as marcadas com clf (feminino) */
+const clNoticias = (fem) => sorted.filter((n) => esporteDe(n) === "futebol" && (fem ? (n.tags || []).includes("clf") : n.cat === "cl")).slice(0, 6);
 function clMasc() {
   const { prox, conf, feitos, todosProx } = clDados();
   const lt = clTimes();
@@ -1322,14 +1322,13 @@ if (semAr) console.log(`Árabe: ${semAr} textos sem tradução, mostrados em fra
 
 /* ---------- páginas ---------- */
 function homePage() {
-  /* início: só notícias, da mais nova para a mais antiga. Tabelas, grupos e agenda ficam nas próprias páginas */
-  const [lead, ...resto] = sorted.filter((n) => !n.especial);
+  /* início: só notícias, da mais nova para a mais antiga (as reportagens entram junto). Tabelas, grupos e agenda ficam nas próprias páginas */
+  const [lead, ...resto] = sorted;
   const destaques = resto.slice(0, 3);
   const demais = resto.slice(3);
   return `<div class="home">
     <div class="home-top">${leadCard(lead)}<div class="side-stories">${destaques.map(storyCard).join("")}</div></div>
     ${ad("topo")}
-    ${EX.homeEspeciais()}
     ${demais.length ? `<section class="section" aria-labelledby="sec-ultimas">${sectionHead(T("latestNews"), null, null, "sec-ultimas")}
       <div class="grid-stories">${demais.map(storyCard).join("")}</div></section>` : ""}
   </div>`;
@@ -1432,7 +1431,7 @@ function articlePage(n) {
   const related = sorted.filter((x) => x.slug !== n.slug && x.tags.some((t) => n.tags.includes(t))).slice(0, 3);
   return `<div class="layout"><article class="article">
     <a class="back" href="${u(secaoRota(n))}">‹ ${esc(secaoNome(n))}</a>
-    ${n.especial ? `<div class="meta"><span class="tag tag-esp">${esc(T("especial"))}</span>${tagN(n)}<span>${esc(dateLabel(n))}</span></div>` : meta(n)}
+    ${meta(n)}
     <h1>${esc(L(n.title))}</h1><p class="lead">${esc(L(n.lead))}</p>
     ${EX.assinatura(n)}
     ${cover(n)}
@@ -1479,7 +1478,8 @@ for (const l of LANGS) {
   setLang(l);
   pages.push(emit("index", { title: brand(), desc: T("foot1"), body: () => homePage(), active: "index", jsonld: EX.ldHome() }));
   pages.push(emit("paises", { title: T("paisesTitle"), desc: T("paisesDesc"), body: () => EX.paginaPaises(), active: "paises" }));
-  pages.push(emit("especiais", { title: T("especiais"), desc: T("especiaisDesc"), body: () => EX.paginaEspeciais(), active: "especiais" }));
+  /* a antiga página Especiais leva para Notícias: as reportagens ficam junto com as outras notícias */
+  write(PREFIX[l] + "especiais.html", `<!DOCTYPE html><html lang="${l}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="${absUrl(pathOf("noticias"))}"><meta http-equiv="refresh" content="0; url=noticias.html"><title>${esc(T("news"))}</title></head><body><a href="noticias.html">${esc(T("news"))}</a></body></html>`);
   write(PREFIX[l] + "feed.xml", EX.rss(sorted));
   for (const [k, c] of Object.entries(CATS)) {
     if (k === "fem") continue; /* a página Feminino é feita pelo build-generos.js */
