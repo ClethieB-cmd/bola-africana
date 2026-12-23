@@ -362,5 +362,14 @@ module.exports = function (h) {
   const total = () => CAMP.reduce((n, c) => n + timesDe(c).length, 0);
   /* os times de um campeonato com página própria, para a página do país (build-paises.js) */
   const lista = (c) => timesDe(c).map((t) => ({ nome: t.nome, href: u(idPagina(c, t.nome)), logo: t.logo, escudo: escudo(c.code, t.nome, t.logo) }));
-  return { link, emitir, total, lista, escudo, timeHtml, acharLogo };
+  /* elencos de todos os times de um campeonato, na ordem da tabela (aba Jogadores da página do campeonato) */
+  function elencosLiga(c) {
+    const out = [];
+    for (const t of timesDe(c)) {
+      const el = elencoDe(c, t, info(c, t));
+      if (el && el.lista.length) out.push({ nome: t.nome, logo: t.logo, href: u(idPagina(c, t.nome)), manual: !!ELENCOS[`${c.code}:${t.nome}`], ...el });
+    }
+    return out;
+  }
+  return { link, emitir, total, lista, escudo, timeHtml, acharLogo, elencosLiga, paisHtml, idade };
 };
