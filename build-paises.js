@@ -50,6 +50,26 @@ module.exports = function (h) {
     pRes: { pt: "Últimos resultados", fr: "Derniers résultats", en: "Latest results", ar: "آخر النتائج" },
     pApi: { pt: "Dados: API-Sports.", fr: "Données : API-Sports.", en: "Data: API-Sports.", ar: "البيانات: API-Sports." },
     pNews: { pt: "Notícias", fr: "Actualité", en: "News", ar: "الأخبار" },
+    pHist: { pt: "História", fr: "Histoire", en: "History", ar: "التاريخ" },
+    pCopaMasc: { pt: "Copa do Mundo", fr: "Coupe du monde", en: "World Cup", ar: "كأس العالم" },
+    pCopaFem: { pt: "Copa do Mundo Feminina", fr: "Coupe du monde féminine", en: "Women's World Cup", ar: "كأس العالم للسيدات" },
+    pCopaPart: { pt: "Participações", fr: "Participations", en: "Appearances", ar: "المشاركات" },
+    pCopaNunca: { pt: "A seleção ainda não disputou a fase final.", fr: "La sélection n'a pas encore disputé la phase finale.", en: "The team has not yet played at the finals.", ar: "لم يشارك المنتخب بعد في النهائيات." },
+    pCopaMelhor: { pt: "Melhor campanha", fr: "Meilleur parcours", en: "Best result", ar: "أفضل نتيجة" },
+    pCopaProx: { pt: "Próxima Copa", fr: "Prochaine Coupe du monde", en: "Next World Cup", ar: "كأس العالم المقبلة" },
+    pCopaClassif: { pt: "Classificada para a Copa de {a}", fr: "Qualifiée pour la Coupe du monde {a}", en: "Qualified for the {a} World Cup", ar: "متأهل إلى كأس العالم {a}" },
+    pZaire: { pt: "(em 1974, como Zaire)", fr: "(en 1974, sous le nom de Zaïre)", en: "(in 1974, as Zaire)", ar: "(عام 1974 باسم زائير)" },
+    pFaseGs: { pt: "fase de grupos", fr: "phase de groupes", en: "group stage", ar: "دور المجموعات" },
+    pFaseR32: { pt: "16 avos de final", fr: "seizièmes de finale", en: "round of 32", ar: "دور الـ32" },
+    pFaseR16: { pt: "oitavas de final", fr: "huitièmes de finale", en: "round of 16", ar: "دور الـ16" },
+    pFaseQf: { pt: "quartas de final", fr: "quarts de finale", en: "quarter-finals", ar: "ربع النهائي" },
+    pFaseQ4: { pt: "4º lugar", fr: "4e place", en: "fourth place", ar: "المركز الرابع" },
+    pSemFinal: { pt: "Ainda não chegou a uma final.", fr: "Pas encore de finale.", en: "No final reached yet.", ar: "لم يبلغ النهائي بعد." },
+    pTabLiga: { pt: "Classificação · temporada {s}", fr: "Classement · saison {s}", en: "Standings · {s} season", ar: "الترتيب · موسم {s}" },
+    pTabLigaFim: { pt: "Classificação final · temporada {s}", fr: "Classement final · saison {s}", en: "Final standings · {s} season", ar: "الترتيب النهائي · موسم {s}" },
+    pTabNota: { pt: "Dados atualizados em {d}.", fr: "Données mises à jour le {d}.", en: "Data updated {d}.", ar: "حُدّثت البيانات في {d}." },
+    pPaginaLiga: { pt: "Página do campeonato", fr: "Page du championnat", en: "League page", ar: "صفحة الدوري" },
+    pNewsVer: { pt: "Todas as notícias", fr: "Toute l'actualité", en: "All news", ar: "كل الأخبار" },
     pFutFem: { pt: "Futebol feminino", fr: "Football féminin", en: "Women's football", ar: "كرة القدم النسائية" },
     pSeloT: { pt: "Título africano {a}", fr: "Titre africain {a}", en: "African title {a}", ar: "لقب أفريقي {a}" },
     pSeloP: { pt: "Pódio africano {a}", fr: "Podium africain {a}", en: "African podium {a}", ar: "منصة تتويج أفريقية {a}" },
@@ -124,6 +144,7 @@ module.exports = function (h) {
     const cl = H.clClubes.filter((r) => r[1] === code), cc = H.ccClubes.filter((r) => r[1] === code);
     return { grupo, jogos, can, poty, cl, cc, news: noticias(code, "masculino", "futebol") };
   }
+  const COPAS_F = require("./conteudo/copas.js").fem;
   /* CAN Feminina 2026 (conteudo/selecoes-fem.js): grupo, jogos e situação na Copa do Mundo de 2027 */
   const SELF = require("./conteudo/selecoes-fem.js");
   function canf26(code) {
@@ -147,7 +168,7 @@ module.exports = function (h) {
       }
     }
     const news = noticias(code, "feminino", "futebol");
-    const tem = c26 || can.tit.length || can.vice.length || poty.length || clubes.length || news.length;
+    const tem = c26 || can.tit.length || can.vice.length || poty.length || clubes.length || news.length || COPAS_F[code];
     return tem ? { c26, can, poty, clubes, news } : null;
   }
   /* outros esportes: competição nacional do país ou competição africana em que o país aparece: a seleção (tabela, jogos,
@@ -227,27 +248,64 @@ module.exports = function (h) {
     return `<h4>${esc(T(chave))}</h4><ul class="pb-tit">${por.map((k) => `<li><b>${k.anos.length}</b> <span class="n">${esc(k.nome)}</span> <span>${esc(k.anos.join(", "))}</span></li>`).join("")}</ul>`;
   }
 
-  function secFutM(c) {
-    const d = futM(c.code);
-    const fontesSel = [...(d.grupo ? H.canq.fontes : []), ...(d.can.tit.length || d.can.vice.length ? H.canFontes : []), ...(d.poty.length ? [H.potyFontes[0]] : [])];
-    const ladoA = d.grupo ? qualHtml(c.code, d.grupo) : "";
-    const ladoB = [
-      d.jogos.length ? `<h4>${esc(T("pJogos"))}</h4>${tzHint()}<div class="panel">${agendaList(0, d.jogos)}</div>` : "",
-      tituloSel(T("pCan"), d.can, d.can.nota ? H.canNotas.final2025 : null),
-      potyHtml("hPotyM", d.poty)
-    ].join("");
-    const sel = (ladoA && ladoB ? `<div class="pb-cols"><div>${ladoA}</div><div>${ladoB}</div></div>` : ladoA + ladoB) + (fontesSel.length ? U.fontes(fontesSel) : "");
-    const liga = `<p class="pb-liga">${bandeira(c.code)}<b>${esc(c.liga)}</b></p>${HI.linhasLiga(c)}${mais(u("campeonatos/" + c.slug), T("pVerLiga"))}`;
-    const times = TM.lista(c);
-    const a = (AUTO.ligas || {})[c.code];
-    const clubes = times.length ? `<ul class="pb-chips">${times.map((t) => `<li><a href="${t.href}">${t.escudo}${esc(t.nome)}</a></li>`).join("")}</ul>${a && a.temporada ? `<p class="note">${esc(T("pClubesNota", { s: a.temporada }))}</p>` : ""}` : "";
+  /* ---------- história do futebol do país: texto (quando há), Copa do Mundo, CAN, prêmios e clubes ---------- */
+  const COPAS = require("./conteudo/copas.js");
+  let HP = {};
+  try { HP = require("./conteudo/historia-paises.js"); } catch (e) { /* sem textos */ }
+  const FASE = { gs: "pFaseGs", r32: "pFaseR32", r16: "pFaseR16", qf: "pFaseQf", q4: "pFaseQ4" };
+  function copaHtml(code, fem) {
+    const x = (fem ? COPAS.fem : COPAS.masc)[code];
+    const rows = [];
+    if (x && x.anos.length) {
+      rows.push([T("pCopaPart"), `${qt(x.anos)}${x.nota === "zaire" ? ` <span>${esc(T("pZaire"))}</span>` : ""}`]);
+      if (x.melhor) rows.push([T("pCopaMelhor"), esc(T(FASE[x.melhor[0]])) + (x.melhor[1].length ? ` <span>(${esc(x.melhor[1].join(", "))})</span>` : "")]);
+    }
+    if (x && x.classificada) rows.push([T("pCopaProx"), esc(T("pCopaClassif", { a: x.classificada }))]);
+    return `<h4>${esc(T(fem ? "pCopaFem" : "pCopaMasc"))}</h4>${rows.length ? dl(rows) : `<p class="pb-nada">${esc(T("pCopaNunca"))}</p>`}`;
+  }
+  const canHtml = (nome, can) => (can.tit.length || can.vice.length ? tituloSel(nome, can) : `<h4>${esc(nome)}</h4><p class="pb-nada">${esc(T("pSemFinal"))}</p>`);
+  const textoHist = (code, g) => {
+    const h = HP[code] && HP[code][g === "feminino" ? "fem" : "masc"];
+    return h ? `<div class="pb-texto">${L(h).map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : "";
+  };
+  function histM(c, d) {
     const caf = [[ESP.NOMES_FUT.cl, d.cl], [ESP.NOMES_FUT.cc, d.cc]].filter(([, l]) => l.length)
       .map(([nome, l]) => `<h4>${esc(L(nome))}</h4><ul class="pb-tit">${l.map(([cl, , n, as]) => `<li><b>${n}</b> <span class="n">${esc(cl)}</span> <span>${esc(as.join(", "))}</span></li>`).join("")}</ul>`).join("");
+    const esq = copaHtml(c.code, false) + canHtml(T("pCan"), d.can) + (d.can.nota ? `<p class="note">${esc(L(H.canNotas.final2025))}</p>` : "");
+    const dir = potyHtml("hPotyM", d.poty) + caf;
+    const fontes = [...(HP[c.code] ? HP[c.code].fontes : []), ...COPAS.fontes, ...H.canFontes, ...(d.poty.length ? [H.potyFontes[0]] : []), ...(d.cl.length ? H.clFontes : []), ...(d.cc.length ? H.ccFontes : [])];
+    return `${textoHist(c.code, "masculino")}${dir ? `<div class="pb-cols"><div>${esq}</div><div>${dir}</div></div>` : esq}${U.fontes(fontes)}`;
+  }
+  function histF(c, d) {
+    const clubes = d.clubes.length ? `<h4>${esc(L(ESP.NOMES_FUT.clf))}</h4><ul class="pb-tit">${d.clubes.map((k) => `<li><span class="n">${esc(k.nome)}</span> <span>${esc([k.tit.length && T("pCampAnos", { a: k.tit.join(", ") }), k.vice.length && T("pViceAnos", { a: k.vice.join(", ") })].filter(Boolean).join("; "))}</span></li>`).join("")}</ul>` : "";
+    const esq = copaHtml(c.code, true) + canHtml(T("pCanf"), d.can) + (d.can.tit.length && c.code === H.canfTitulos[0][0] ? `<p class="note">${esc(L(H.canfNota))}</p>` : "");
+    const dir = potyHtml("hPotyF", d.poty) + clubes;
+    const fontes = [...(HP[c.code] ? HP[c.code].fontes : []), ...COPAS.fontesF, ...H.canfFontes, ...(d.poty.length ? [H.potyFontes[1]] : []), ...(d.clubes.length ? H.clfFontes : [])];
+    return `${textoHist(c.code, "feminino")}${dir ? `<div class="pb-cols"><div>${esq}</div><div>${dir}</div></div>` : esq}${U.fontes(fontes)}`;
+  }
+  /* tabela do campeonato nacional, com escudos e link para a página de cada time */
+  function ligaTabela(c) {
+    const a = (AUTO.ligas || {})[c.code];
+    if (!a || !a.tabela || !a.tabela.length) return "";
+    /* V, E e D somem na tela estreita (classe vd), para o nome do clube caber */
+    const cab = `<th class="num">#</th>${U.th("thClub")}${U.thAbbr("thP")}${U.thAbbr("thW", "num vd")}${U.thAbbr("thD", "num vd")}${U.thAbbr("thL", "num vd")}${U.thAbbr("thGD")}${U.thAbbr("thPts")}`;
+    const grupos = a.tabela.map((g) => `${a.tabela.length > 1 && g.grupo ? `<h4>${esc(g.grupo)}</h4>` : ""}${U.tabela(cab, g.linhas.map(([pos, nome, j, v, e, dd, sg, pts, , logo]) =>
+      `<tr><td class="num">${esc(pos)}</td><td>${TM.timeHtml(c, nome, logo)}</td><td class="num">${esc(j)}</td><td class="num vd">${esc(v)}</td><td class="num vd">${esc(e)}</td><td class="num vd">${esc(dd)}</td><td class="num">${esc(sg > 0 ? "+" + sg : sg)}</td><td class="num"><b>${esc(pts)}</b></td></tr>`), "compacta pb-liga-tab")}`).join("");
+    const quando = a.atualizado ? fmt({ day: "numeric", month: "long", year: "numeric" }).format(new Date(a.atualizado)) : "";
+    return `<h4>${esc(T(a.anterior ? "pTabLigaFim" : "pTabLiga", { s: a.temporada || "" }))}</h4>${grupos}${quando ? `<p class="note">${esc(T("pTabNota", { d: quando }))}</p>` : ""}`;
+  }
+
+  function secFutM(c) {
+    const d = futM(c.code);
+    const tab = ligaTabela(c);
+    const liga = `<p class="pb-liga">${bandeira(c.code)}<b>${esc(c.liga)}</b></p>${tab}${HI.linhasLiga(c)}${mais(u("campeonatos/" + c.slug), T(tab ? "pPaginaLiga" : "pVerLiga"))}`;
+    const ladoA = d.grupo ? qualHtml(c.code, d.grupo) : "";
+    const ladoB = d.jogos.length ? `<h4>${esc(T("pJogos"))}</h4>${tzHint()}<div class="panel">${agendaList(0, d.jogos)}</div>` : "";
+    const sel = (ladoA && ladoB ? `<div class="pb-cols"><div>${ladoA}</div><div>${ladoB}</div></div>` : ladoA + ladoB) + (d.grupo ? U.fontes(H.canq.fontes) : "");
     return blocos([
+      bloco(T("pLiga"), liga, " pb-larga"),
       bloco(T("pSel"), sel, " pb-larga"),
-      bloco(T("pLiga"), liga),
-      bloco(T("pCaf"), caf ? caf + U.fontes([...(d.cl.length ? H.clFontes : []), ...(d.cc.length ? H.ccFontes : [])]) : ""),
-      bloco(T("pClubes"), clubes, " pb-larga")
+      bloco(T("pHist"), histM(c, d), " pb-larga")
     ]);
   }
   const timeSel = (k, code) => `<span class="tm${k === code ? " eu" : ""}">${bandeira(k)}${esc(C(k))}</span>`;
@@ -262,13 +320,9 @@ module.exports = function (h) {
   }
   function secFutF(c) {
     const d = futF(c.code);
-    const sel = tituloSel(T("pCanf"), d.can, d.can.tit.length && c.code === H.canfTitulos[0][0] ? H.canfNota : null) + potyHtml("hPotyF", d.poty);
-    const clubes = d.clubes.length ? `<h4>${esc(L(ESP.NOMES_FUT.clf))}</h4><ul class="pb-tit">${d.clubes.map((k) => `<li><span class="n">${esc(k.nome)}</span> <span>${esc([k.tit.length && T("pCampAnos", { a: k.tit.join(", ") }), k.vice.length && T("pViceAnos", { a: k.vice.join(", ") })].filter(Boolean).join("; "))}</span></li>`).join("")}</ul>${U.fontes(H.clfFontes)}` : "";
-    const fontesSel = [...(d.can.tit.length || d.can.vice.length ? H.canfFontes : []), ...(d.poty.length ? [H.potyFontes[1]] : [])];
     return blocos([
       bloco(T("pCanf26"), d.c26 ? canf26Html(c.code, d.c26) : "", " pb-larga"),
-      bloco(T("pSel"), sel ? sel + U.fontes(fontesSel) : ""),
-      bloco(T("pCaf"), clubes)
+      bloco(T("pHist"), histF(c, d), " pb-larga")
     ]) + `<p class="pb-rodape">${mais(u(CATS.fem.route) + "#historia", T("hHistFem"))}</p>`;
   }
   function secOutro(c, e, g) {
@@ -370,13 +424,13 @@ module.exports = function (h) {
     const d = outro(c.code, ESP.ESPORTES.find((e) => e.id === id), g);
     return d ? d.news : [];
   }
-  function newsTopo(c, id, g) {
-    const lista = newsDe(c, id, g).slice(0, 4);
-    if (!lista.length) {
-      const esp = nomeEsp(id).toLocaleLowerCase(LOCALE[getLang()]);
-      return `<p class="pais-news-vazio">${esc(T(g === "feminino" ? "pSemNoticiaF" : "pSemNoticiaM", { pais: L(c.nome), de: L(c.de), esp }))}</p>`;
-    }
-    return `<section class="pais-news"><h3 class="pais-news-h">${esc(T("pNews"))}</h3><div class="grid-stories">${lista.map(storyCard).join("")}</div></section>`;
+  /* notícias do país naquele esporte e gênero, na coluna ao lado */
+  function newsLado(c, id, g) {
+    const lista = newsDe(c, id, g).slice(0, 6);
+    const esp = nomeEsp(id).toLocaleLowerCase(LOCALE[getLang()]);
+    const corpo = lista.length ? `<div class="pl-news">${lista.map(storyCard).join("")}</div>`
+      : `<p class="pais-news-vazio">${esc(T(g === "feminino" ? "pSemNoticiaF" : "pSemNoticiaM", { pais: L(c.nome), de: L(c.de), esp }))}</p>`;
+    return `<aside class="pais-lado"><section class="pais-news"><h3 class="pais-news-h">${esc(T("pNews"))}</h3>${corpo}${mais(u("noticias"), T("pNewsVer"))}</section></aside>`;
   }
   function paginaPais(c) {
     const ids = esportesDe(c.code), reg = regiaoDe[c.code];
@@ -387,7 +441,7 @@ module.exports = function (h) {
       for (const g of ["masculino", "feminino"]) {
         const tem = ids[g].includes(id);
         const corpo = !tem ? vazioEsp(c, id, g)
-          : `${newsTopo(c, id, g)}<div class="pais-blocos">${id === "futebol" ? (g === "masculino" ? secFutM(c) : secFutF(c)) : secOutro(c, ESP.ESPORTES.find((e) => e.id === id), g)}</div>`;
+          : `<div class="pais-cols"><div class="pais-blocos">${id === "futebol" ? (g === "masculino" ? secFutM(c) : secFutF(c)) : secOutro(c, ESP.ESPORTES.find((e) => e.id === id), g)}</div>${newsLado(c, id, g)}</div>`;
         const mf = ["masculino", "feminino"].map((x) => `<a class="pg-m${ids[x].includes(id) ? "" : " sem"}" href="#${x}-${id}" data-g="${x}"${x === g ? ' aria-current="true"' : ""}>${esc(T(GEN[x]))}</a>`).join("");
         secoes.push(`<section class="pais-sec${tem ? "" : " pais-sec-vazia"}" id="${g}-${id}" data-g="${g}" data-esp="${id}" aria-labelledby="h-${g}-${id}">
           <div class="pais-sec-top"><div><h2 id="h-${g}-${id}" class="pais-sec-h">${esc(nomeEsp(id))}<span class="sr-only"> · ${esc(T(GEN[g]))}</span></h2>${selosG[id] && selosG[id][g] ? `<p class="pais-selo">${esc(seloTxt(selosG[id][g], true))}</p>` : ""}</div>
