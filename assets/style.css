@@ -1277,3 +1277,14 @@ html[dir="rtl"] .cl-tab tr.zona td:first-child { box-shadow: inset -3px 0 0 var(
   .nt-c { flex: none; min-height: 38px; padding: 0 14px; font-size: 13.5px; }
   .nt-g { flex: 1; text-align: center; padding: 12px 8px 11px; }
 }
+
+/* ditado do cabeçalho, ao lado da marca: só onde há espaço (no celular, a faixa fica com menu, marca, busca e idioma) */
+.mh-dit { display: none; margin: 0; padding-inline-start: 16px; border-inline-start: 1px solid rgba(255, 255, 255, .16); line-height: 1.1; white-space: nowrap; }
+.mh-dit span { font-family: var(--font-display); font-weight: 800; font-size: 20px; letter-spacing: .02em; color: var(--gold); }
+.mh-dit small { font-size: 12px; font-weight: 600; color: #A9BBB0; }
+@media (min-width: 1000px) {
+  .mh-dit { display: flex; flex-direction: column; gap: 4px; }
+}
+
+/* página Seleções: o seletor de países é o conteúdo principal */
+.sel-paises { scroll-margin-top: 84px; margin-top: 6px; }
