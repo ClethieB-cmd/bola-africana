@@ -295,7 +295,7 @@ function drawerHtml(active, editionLabel) {
 /* linha das seções, logo abaixo do cabeçalho: as páginas principais sempre à vista. No celular ela rola para o lado
    (site.js deixa a seção atual à vista); o menu lateral continua com a lista completa */
 function secoesHtml(active) {
-  const itens = [["index", T("home")], ["noticias", T("news")], ...["can", "cl", "sel", "ligas", "fem"].map((k) => [CATS[k].route, catName(k)]),
+  const itens = [["index", T("home")], ["noticias", T("news")], ...["can", "cl", "sel", "ligas"].map((k) => [CATS[k].route, catName(k)]),
     ["esportes", T("moreSports")], ["agenda", T("agenda")], ["tabelas", T("tables")]];
   return `<nav class="secoes" aria-label="${esc(T("navLabel"))}"><div class="wrap"><ul class="sec-l" data-secoes>${itens.map(([id, texto]) =>
     `<li><a href="${u(id)}"${id === active ? ' aria-current="page"' : ""}>${esc(texto)}</a></li>`).join("")}</ul></div></nav>`;
@@ -1364,7 +1364,7 @@ function categoryPage(k) {
   const masc = `<p class="gen-desc">${esc(L(CATS[k].desc))}</p>
     ${temNoticias ? `<p class="page-links"><a href="${u("noticias")}#${k}">${esc(T("newsOf", { x: catName(k) }))} ›</a></p>` : ""}${corpo}`;
   /* aba Feminino: o equivalente feminino da competição, quando existe */
-  const noticiasF = sorted.some((n) => n.cat === "fem") ? `<p class="page-links"><a href="${u("noticias")}#fem">${esc(T("gFemNews"))} ›</a></p>` : "";
+  const noticiasF = ntTem(k, "f") ? `<p class="page-links"><a href="${u("noticias")}#${k}-feminino">${esc(T("newsOf", { x: k === "can" ? L(ESP.NOMES_FUT.canf) : k === "cl" ? T("verClf") : `${catName(k)} · ${T("gFem")}` }))} ›</a></p>` : "";
   const jogosF = D.FIXTURES.filter((f) => f.cat === "fem" && (k === "cl" ? f.club : !f.club));
   const agendaF = jogosF.length ? `<section class="section">${sectionHead(T("agenda"))}${tzHint()}<div class="panel">${agendaList(0, jogosF)}</div></section>` : "";
   const linkClf = `<p class="page-links"><a href="${u(CATS.cl.route)}#feminino">${esc(T("verClf"))} ›</a></p>`;
@@ -1387,19 +1387,48 @@ function categoryPage(k) {
 }
 
 /* página Notícias: todas as notícias, separadas por competição e por esporte */
+/* página Notícias: uma aba por competição ou esporte, e em cada uma Masculino ou Feminino. Cada aba mostra só as
+   notícias daquela competição; "Todas" junta tudo. Cada matéria entra numa competição só (ntComp) e num gênero
+   ou nos dois (ntGen). O script troca as abas; sem JavaScript, a lista inteira aparece. */
+Object.assign(D.UI, {
+  ntTodas: { pt: "Todas", fr: "Toutes", en: "All", ar: "الكل" },
+  ntComps: { pt: "Competições e esportes", fr: "Compétitions et sports", en: "Competitions and sports", ar: "البطولات والرياضات" },
+  ntGenero: { pt: "Masculino ou feminino", fr: "Masculin ou féminin", en: "Men or women", ar: "الرجال أو السيدات" },
+  ntVazioM: { pt: "Ainda não publicamos notícias de {x} no masculino.", fr: "Pas encore d'actualité {x} chez les hommes.", en: "No men's {x} stories yet.", ar: "لم ننشر بعد أخبارًا عن {x} للرجال." },
+  ntVazioF: { pt: "Ainda não publicamos notícias de {x} no feminino.", fr: "Pas encore d'actualité {x} chez les femmes.", en: "No women's {x} stories yet.", ar: "لم ننشر بعد أخبارًا عن {x} للسيدات." },
+  newsPageDesc: { pt: "Escolha a competição ou o esporte e depois masculino ou feminino. As notícias aparecem da mais nova para a mais antiga.", fr: "Choisissez la compétition ou le sport, puis masculin ou féminin. Les articles sont classés du plus récent au plus ancien.", en: "Pick a competition or a sport, then men or women. Stories are listed newest first.", ar: "اختر البطولة أو الرياضة ثم الرجال أو السيدات. تظهر الأخبار من الأحدث إلى الأقدم." }
+});
+/* a competição da matéria: o esporte, fora do futebol; no futebol feminino, a marca da competição (clf, canf) */
+const ntComp = (n) => {
+  if (esporteDe(n) !== "futebol") return esporteDe(n);
+  if (n.cat !== "fem") return n.cat;
+  const t = n.tags || [];
+  return t.includes("clf") ? "cl" : t.includes("canf") ? "can" : "sel";
+};
+const ntGen = (n) => (n.genero === "misto" ? ["m", "f"] : n.genero === "fem" || n.cat === "fem" ? ["f"] : ["m"]);
+const ntTem = (k, g) => sorted.some((n) => ntComp(n) === k && ntGen(n).includes(g));
 function noticiasPage() {
-  const secoes = [];
-  for (const k of ["can", "cl", "cc", "fem", "ligas", "sel"]) {
-    const lista = sorted.filter((n) => n.cat === k && esporteDe(n) === "futebol");
-    if (lista.length) secoes.push([k, catName(k), lista]);
+  const gm = T("gMasc"), gf = T("gFem");
+  const abas = [["todas", T("ntTodas"), `${T("ntTodas")} · ${gm}`, `${T("ntTodas")} · ${gf}`]];
+  for (const k of ["can", "cl", "cc", "ligas", "sel"]) {
+    if (!ntTem(k, "m") && !ntTem(k, "f")) continue;
+    const nome = catName(k);
+    const nf = k === "can" ? L(ESP.NOMES_FUT.canf) : k === "cl" ? T("verClf") : `${nome} · ${gf}`;
+    abas.push([k, nome, k === "can" || k === "cl" || k === "cc" ? nome : `${nome} · ${gm}`, nf]);
   }
-  for (const e of ESP.ESPORTES) {
-    const lista = sorted.filter((n) => esporteDe(n) === e.id);
-    if (lista.length) secoes.push([e.id, L(e.nome), lista]);
-  }
+  for (const e of ESP.ESPORTES) if (ntTem(e.id, "m") || ntTem(e.id, "f")) abas.push([e.id, L(e.nome), `${L(e.nome)} · ${gm}`, `${L(e.nome)} · ${gf}`]);
+  const vazio = (k, nome, g) => (k === "cc" && g === "f" ? T("semCcF") : T(g === "f" ? "ntVazioF" : "ntVazioM", { x: nome }));
+  const chips = abas.map(([k, nome, nm, nf], i) => `<a class="nt-c" role="tab" href="#${k}" data-nt-k="${k}" aria-selected="${!i}" data-nm="${esc(nm)}" data-nf="${esc(nf)}" data-vm="${esc(vazio(k, nome, "m"))}" data-vf="${esc(vazio(k, nome, "f"))}">${esc(nome)}</a>`).join("");
+  const generos = [["masculino", gm], ["feminino", gf]].map(([g, t], i) => `<a class="nt-g" role="tab" href="#todas${i ? "-feminino" : ""}" data-nt-g="${g}" aria-selected="${!i}">${esc(t)}</a>`).join("");
+  const cartoes = sorted.map((n) => storyCard(n).replace('<a class="story"', `<a class="story" data-k="${esc(ntComp(n))}" data-g="${ntGen(n).join(" ")}"`)).join("");
   return `<div class="page-head"><h1>${esc(T("news"))}</h1><p>${esc(T("newsPageDesc"))}</p></div>
-    <nav class="atalhos" aria-label="${esc(T("news"))}">${secoes.map(([id, nome]) => `<a href="#${id}">${esc(nome)}</a>`).join("")}</nav>
-    ${secoes.map(([id, nome, lista]) => `<section class="section" id="${id}" aria-labelledby="h-n-${id}">${sectionHead(nome, null, null, "h-n-" + id)}<div class="grid-stories">${lista.map(storyCard).join("")}</div></section>`).join("")}`;
+    <div class="nt" data-nt data-n1="${esc(T("gNews1"))}" data-n2="${esc(T("gNews2"))}" data-nn="${esc(T("gNewsN", { n: "{n}" }))}">
+      <div class="nt-cs" role="tablist" aria-label="${esc(T("ntComps"))}" data-nt-cs>${chips}</div>
+      <div class="nt-gs" role="tablist" aria-label="${esc(T("ntGenero"))}">${generos}</div>
+      <p class="nt-info" data-nt-info aria-live="polite"></p>
+      <div class="grid-stories nt-lista" role="tabpanel">${cartoes}</div>
+      <p class="nt-vazio" data-nt-vazio hidden></p>
+    </div>`;
 }
 
 function agendaPage() {
