@@ -1070,6 +1070,213 @@ function compSelPage(k) {
     ${GENS.map(([g, kk, x]) => `<section class="gen-painel" data-gen="${g}" id="${g}" role="tabpanel" aria-labelledby="gb-${g}"><h2 class="gen-h">${esc(T(kk))}</h2>${x.corpo}</section>`).join("")}
   </div><aside class="sidebar">${GENS.map(([g, , x]) => `<div class="gen-painel" data-gen="${g}">${x.lado}</div>`).join("")}${ad("lateral")}</aside></div>`;
 }
+/* ---------- Liga dos Campeões da CAF: abas Masculino e Feminino, cada uma com as abas da página do campeonato ----------
+   Dados da temporada em conteudo/continentais-manuais.js (cl); história em conteudo/historia.js. */
+const CLM = require("./conteudo/continentais-manuais.js").cl;
+const CL_HOJE = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
+Object.assign(D.UI, {
+  clKicker: { pt: "CAF · Clubes", fr: "CAF · Clubs", en: "CAF · Clubs", ar: "الكاف · الأندية" },
+  clNomeM: { pt: "Liga dos Campeões da CAF", fr: "Ligue des champions de la CAF", en: "CAF Champions League", ar: "دوري أبطال أفريقيا" },
+  clNomeF: { pt: "Liga dos Campeões Feminina da CAF", fr: "Ligue des champions féminine de la CAF", en: "CAF Women's Champions League", ar: "دوري أبطال أفريقيا للسيدات" },
+  clSub: { pt: "Temporada {s} · {n} clubes · fase de grupos, {r} de {t} rodadas", fr: "Saison {s} · {n} clubs · phase de groupes, {r} journées sur {t}", en: "{s} season · {n} clubs · group stage, {r} of {t} matchdays", ar: "موسم {s} · {n} نادياً · دور المجموعات، {r} من {t} جولات" },
+  clRegra: { pt: "Dezesseis clubes em quatro grupos, com jogos de ida e volta. Os dois primeiros de cada grupo vão às quartas de final.", fr: "Seize clubs répartis en quatre groupes, en matchs aller et retour. Les deux premiers de chaque groupe vont en quarts de finale.", en: "Sixteen clubs in four groups, playing home and away. The top two in each group reach the quarter-finals.", ar: "ستة عشر نادياً في أربع مجموعات، بنظام الذهاب والإياب. يتأهل الأول والثاني من كل مجموعة إلى ربع النهائي." },
+  clHoraDef: { pt: "Horário a definir", fr: "Horaire à confirmer", en: "Kick-off TBC", ar: "التوقيت لم يحدد" },
+  clHoraNota: { pt: "Datas iguais no Sofascore e no Flashscore. Os horários ainda não foram confirmados nas duas fontes.", fr: "Dates identiques sur Sofascore et Flashscore. Les horaires ne sont pas encore confirmés par les deux sources.", en: "Dates match on Sofascore and Flashscore. Kick-off times are not yet confirmed by both sources.", ar: "التواريخ متطابقة في Sofascore وFlashscore، ولم يتأكد التوقيت بعد في المصدرين." },
+  clConfNota: { pt: "Data ainda não confirmada nas duas fontes.", fr: "Date pas encore confirmée par les deux sources.", en: "Date not yet confirmed by both sources.", ar: "لم يتأكد الموعد بعد في المصدرين." },
+  clRodadaX: { pt: "Rodada {x}", fr: "Journée {x}", en: "Matchday {x}", ar: "الجولة {x}" },
+  clGrupo: { pt: "Grupo", fr: "Groupe", en: "Group", ar: "المجموعة" },
+  clGP: { pt: "GP|Gols marcados", fr: "BP|Buts pour", en: "GF|Goals for", ar: "له|الأهداف المسجلة" },
+  clGC: { pt: "GC|Gols sofridos", fr: "BC|Buts contre", en: "GA|Goals against", ar: "عليه|الأهداف المستقبلة" },
+  clForma: { pt: "Forma|Resultados dos jogos, do mais antigo ao mais recente", fr: "Forme|Résultats des matchs, du plus ancien au plus récent", en: "Form|Results, oldest to most recent", ar: "النتائج|نتائج المباريات من الأقدم إلى الأحدث" },
+  clJogNota: { pt: "Elencos de {n} dos {t} clubes. A fonte de cada elenco está abaixo da lista, e o nome do clube leva à página dele no campeonato nacional.", fr: "Effectifs de {n} des {t} clubs. La source de chaque effectif figure sous la liste, et le nom du club mène à sa page dans le championnat national.", en: "Squads for {n} of the {t} clubs. Each squad's source is listed below it, and the club name links to its page in the national league.", ar: "قوائم {n} من أصل {t} نادياً. مصدر كل قائمة أسفلها، ويقود اسم النادي إلى صفحته في الدوري المحلي." },
+  clHist: { pt: "História", fr: "Histoire", en: "History", ar: "التاريخ" },
+  clFinalF: { pt: "Final de {a}", fr: "Finale {a}", en: "{a} final", ar: "نهائي {a}" },
+  clFinalFNota: { pt: "Jogo único no Estádio do Canal de Suez, em Ismailia, no Egito, em 15 de novembro de 2026.", fr: "Match unique au stade du Canal de Suez, à Ismaïlia, en Égypte, le 15 novembre 2026.", en: "Single match at the Suez Canal Stadium in Ismailia, Egypt, on 15 November 2026.", ar: "مباراة واحدة على ملعب قناة السويس في الإسماعيلية بمصر، يوم 15 نوفمبر 2026." },
+  clfDesc: { pt: "A edição de 2026 foi disputada no Egito. Na final, o AS FAR venceu o Mamelodi Sundowns e chegou ao terceiro título, recorde da competição.", fr: "L'édition 2026 s'est disputée en Égypte. En finale, l'AS FAR a battu Mamelodi Sundowns et décroché un troisième titre, record de la compétition.", en: "The 2026 edition was played in Egypt. In the final, AS FAR beat Mamelodi Sundowns to win a record third title.", ar: "أقيمت نسخة 2026 في مصر. وفي النهائي فاز الجيش الملكي على صن داونز وأحرز لقبه الثالث، وهو رقم قياسي في المسابقة." }
+});
+/* clube da Liga dos Campeões com nome diferente no campeonato nacional (página do time e elenco) */
+const CL_LIGA = { "Espérance": "Espérance Sportive de Tunis", "Zamalek": "Zamalek SC", "RS Berkane": "Renaissance Berkane", "Pyramids": "Pyramids FC", "MAS Fès": "Maghreb Fès" };
+const clCache = new Map();
+function clClube(nome) {
+  if (clCache.has(nome)) return clCache.get(nome);
+  const code = CLM.paises[nome];
+  const c = CAMP.find((x) => x.code === code);
+  const liga = CL_LIGA[nome] || nome;
+  const t = c ? TM.lista(c).find((x) => x.nome === liga) : null;
+  const r = { code, c, liga: t ? liga : null, href: t ? t.href : null };
+  clCache.set(nome, r);
+  return r;
+}
+const clEscudo = (nome) => TM.escudo(CLM.paises[nome], nome);
+const clNomeLink = (nome) => { const x = clClube(nome); return x.href ? `<a class="time-link" href="${x.href}">${esc(nome)}</a>` : esc(nome); };
+const clBandeira = (nome) => (CLM.paises[nome] ? bandeira(CLM.paises[nome]).replace('class="bandeira"', 'class="bandeira depois"') : "");
+const clTime = (nome) => `<span class="clube">${clEscudo(nome)}${clNomeLink(nome)}${clBandeira(nome)}</span>`;
+const clDia = (d) => fmtDay(String(d).slice(0, 10) + "T12:00:00Z");
+function clCartao(g) {
+  const fim = g.gc != null && g.gf != null;
+  const cls = (meu, deles) => (!fim ? "" : meu > deles ? " w" : meu < deles ? " l" : "");
+  const linha = (nome, meu, deles) => `<div class="lm-r${cls(meu, deles)}">${clEscudo(nome)}<span class="n">${clNomeLink(nome)}</span>${fim ? `<b class="s">${esc(meu)}</b>` : ""}</div>`;
+  const st = fim ? `<span class="ft">${esc(T("laFim"))}</span><span class="dt">${timeTag(g.d, "day", fmtDay(g.d))}</span>`
+    : !g.d ? `<span class="ft">${esc(T("selDataConf"))}</span>`
+    : g.semHora ? `<span class="ft">${esc(clDia(g.d))}</span><span class="dt">${esc(T("clHoraDef"))}</span>`
+    : `<span class="ft">${timeTag(g.d, "time", fmtTime(g.d))}</span><span class="dt">${timeTag(g.d, "day", fmtDay(g.d))}</span>`;
+  const fase = g.g ? `<span class="lm-fase">${esc(T("selGrupoX", { x: g.g }))}</span>` : "";
+  return `<div class="lm">${fase}<div class="lm-t">${linha(g.c, g.gc, g.gf)}${linha(g.f, g.gf, g.gc)}</div><div class="lm-st">${st}</div></div>`;
+}
+const clGrade = (lista) => `<div class="lm-grid">${lista.map(clCartao).join("")}</div>`;
+/* dados da temporada: próximos jogos com data passada saem sozinhos */
+function clDados() {
+  const prox = (CLM.proximos || []).filter((g) => String(g.d).slice(0, 10) >= CL_HOJE).sort((x, y) => (x.r - y.r) || String(x.d).localeCompare(String(y.d)) || x.g.localeCompare(y.g));
+  const conf = (CLM.aConfirmar || []).map((g) => ({ ...g, d: null, gc: null, gf: null }));
+  const feitos = (CLM.resultados || []).slice().sort((x, y) => String(y.d).localeCompare(String(x.d)) || x.g.localeCompare(y.g));
+  return { prox, conf, feitos, todosProx: [...prox, ...conf].sort((x, y) => (x.r - y.r) || (x.d ? 0 : 1) - (y.d ? 0 : 1) || String(x.d).localeCompare(String(y.d)) || x.g.localeCompare(y.g)) };
+}
+/* números de cada clube a partir dos jogos (gols marcados e sofridos, forma); só valem se fecham com a tabela */
+function clTimes() {
+  const t = {};
+  const jogos = (CLM.resultados || []).slice().sort((x, y) => String(x.d).localeCompare(String(y.d)));
+  for (const g of jogos) for (const [n, m, s, casa] of [[g.c, g.gc, g.gf, true], [g.f, g.gf, g.gc, false]]) {
+    const x = (t[n] = t[n] || { j: 0, gm: 0, gs: 0, zero: 0, casa: 0, fora: 0, forma: [] });
+    x.j++; x.gm += m; x.gs += s; if (!s) x.zero++;
+    const pts = m > s ? 3 : m === s ? 1 : 0;
+    if (casa) x.casa += pts; else x.fora += pts;
+    x.forma.push(m > s ? "v" : m === s ? "e" : "d");
+  }
+  const linhas = CLM.tabela.flatMap((g) => g.linhas);
+  const ok = linhas.every((r) => t[r[1]] && t[r[1]].j === r[2] && t[r[1]].gm - t[r[1]].gs === r[6]);
+  return { t, ok, linhas };
+}
+function clTabela(lt) {
+  const [V, E, Dr] = T("tRes").split("|");
+  const rot = { v: V, e: E, d: Dr };
+  return CLM.tabela.map((g) => {
+    const x = g.grupo.slice(-1);
+    return `<h3 class="camp-grupo" id="grupo-${x.toLowerCase()}">${esc(T("selGrupoX", { x }))}</h3><div class="table-wrap"><table class="classif cl-tab${lt.ok ? " com-forma" : ""}">
+    <thead><tr><th class="num">#</th><th>${esc(T("thClub"))}</th>${th("thP", "num")}${th("thW", "num")}${th("thD", "num")}${th("thL", "num")}${lt.ok ? th("clGP", "num") + th("clGC", "num") : ""}${th("thGD", "num")}${th("thPts", "num")}${lt.ok ? th("clForma", "forma-c") : ""}</tr></thead>
+    <tbody>${g.linhas.map(([pos, nome, j, v, e, d, sg, pts]) => { const y = lt.t[nome] || {}; return `<tr${pos <= 2 ? ' class="zona"' : ""}><td class="num">${esc(pos)}</td><td>${clTime(nome)}</td><td class="num">${esc(j)}</td><td class="num">${esc(v)}</td><td class="num">${esc(e)}</td><td class="num">${esc(d)}</td>${lt.ok ? `<td class="num">${esc(y.gm)}</td><td class="num">${esc(y.gs)}</td>` : ""}<td class="num">${esc(sg > 0 ? "+" + sg : sg)}</td><td class="num"><b>${esc(pts)}</b></td>${lt.ok ? `<td class="forma-c"><span class="forma">${y.forma.map((f) => `<b class="res ${f}">${esc(rot[f])}</b>`).join("")}</span></td>` : ""}</tr>`; }).join("")}</tbody></table></div>`;
+  }).join("") + `<p class="note">${esc(T("clRegra"))}</p>`;
+}
+function clLideres() {
+  return `<section class="la-card la-lado"><a class="la-card-h" href="#tabela"><h2>${esc(T("selLideres"))}</h2><span aria-hidden="true">›</span></a>
+    <table class="la-mini"><thead><tr><th>${esc(T("clGrupo"))}</th><th>${esc(T("thClub"))}</th>${th("thP", "num")}${th("thPts", "num")}</tr></thead>
+    <tbody>${CLM.tabela.map((g) => { const r = g.linhas[0]; return `<tr><td class="gr">${esc(g.grupo.slice(-1))}</td><td><div class="cl">${clEscudo(r[1])}<span class="n">${clNomeLink(r[1])}</span></div></td><td class="num">${esc(r[2])}</td><td class="num"><b>${esc(r[7])}</b></td></tr>`; }).join("")}</tbody></table></section>`;
+}
+function clStTabela(lista, col, max) {
+  let pos = 0;
+  return `<table class="st-tab"><thead><tr><th class="p"><span class="sr-only">#</span></th><th>${esc(T("artJog"))}</th><th class="v">${esc(col)}</th></tr></thead><tbody>${lista.slice(0, max || lista.length).map(([nome, time, n], i, l) => {
+    if (!i || l[i - 1][2] !== n) pos = i + 1;
+    return `<tr><td class="p">${pos}</td><td><div class="sj"><span class="av" aria-hidden="true">${esc(iniciais(nome))}</span><span class="q"><b>${esc(nome)}</b><span class="tm">${clEscudo(time)}${clNomeLink(time)}</span></span></div></td><td class="v">${esc(n)}</td></tr>`;
+  }).join("")}</tbody></table>`;
+}
+function clStats(lt) {
+  const dia = fmt({ day: "numeric", month: "long", year: "numeric" }).format(new Date(CLM.statsEm));
+  const nota = `<p class="note">${esc(T("laStNota", { d: dia }))} ${linksFonte(CLM.statsFontes)}.</p>`;
+  const subs = [["artilharia", "artilharia", "laStGols", "artGols"], ["assistencias", "st-assistencias", "laStAssist", "laStColAssist"], ["amarelos", "st-amarelos", "laStAmar", "laStColAmar"], ["vermelhos", "st-vermelhos", "laStVerm", "laStColVerm"]]
+    .filter(([campo]) => CLM[campo] && CLM[campo].length).map(([campo, id, k, col]) => ({ id, k, html: clStTabela(CLM[campo], T(col)) + nota }));
+  /* rankings dos clubes, pela tabela e pelos jogos */
+  const L5 = (lista, val, asc) => {
+    const ord = lista.slice().sort((x, y) => (asc ? val(x) - val(y) : val(y) - val(x)));
+    const corte = val(ord[Math.min(4, ord.length - 1)]);
+    return ord.filter((x, i) => i < 5 || val(x) === corte).slice(0, 8);
+  };
+  const card = (k, itens, val, fv) => `<div class="rk"><h3>${esc(T(k))}</h3><ol>${itens.map((x) => `<li><span class="tm">${clTime(x.n)}</span><b>${esc(fv ? fv(val(x)) : val(x))}</b></li>`).join("")}</ol></div>`;
+  const ts = lt.linhas.map((r) => ({ n: r[1], v: r[3], e: r[4], d: r[5], sg: r[6], ...(lt.t[r[1]] || {}) }));
+  const cards = [card("laMaisV", L5(ts, (x) => x.v), (x) => x.v), card("laSaldo", L5(ts, (x) => x.sg), (x) => x.sg, (v) => (v > 0 ? "+" + v : v))];
+  if (lt.ok) cards.push(card("laAtaque", L5(ts, (x) => x.gm), (x) => x.gm), card("laDefesa", L5(ts, (x) => x.gs, true), (x) => x.gs), card("laZero", L5(ts, (x) => x.zero), (x) => x.zero), card("laCasa", L5(ts, (x) => x.casa), (x) => x.casa), card("laFora", L5(ts, (x) => x.fora), (x) => x.fora));
+  subs.push({ id: "st-times", k: "laStTimes", html: `<div class="rk-grid">${cards.join("")}</div><p class="note">${esc(T("laStatsNota"))}</p>` });
+  const barra = `<div class="st-bar" role="tablist" aria-label="${esc(T("laStAria"))}">${subs.map((x, i) => `<button type="button" class="sb" role="tab" id="sb-${x.id}" aria-controls="${x.id}" aria-selected="${i ? "false" : "true"}"${i ? ' tabindex="-1"' : ""}>${esc(T(x.k))}</button>`).join("")}</div>`;
+  return `<section class="section cat-cl la-st" data-st>${sectionHead(T("laStats"))}<p class="la-card-sub">${esc(T("campSeason", { s: CLM.temporada }))}</p>${barra}
+    ${subs.map((x, i) => `<div class="st-p" id="${x.id}" role="tabpanel" aria-labelledby="sb-${x.id}"${i ? " data-fora" : ""}><h3 class="st-h">${esc(T(x.k))}</h3>${x.html}</div>`).join("")}</section>`;
+}
+function clJogadores() {
+  const ordem = { G: 0, D: 1, M: 2, A: 3 };
+  const els = [];
+  for (const g of CLM.tabela) for (const r of g.linhas) {
+    const x = clClube(r[1]);
+    if (!x.c || !x.liga) continue;
+    const e = TM.elencosLiga(x.c).find((y) => y.nome === x.liga);
+    if (e && e.lista.length) els.push({ ...e, nome: r[1], grupo: g.grupo.slice(-1) });
+  }
+  if (!els.length) return "";
+  const fichas = els.map((e, i) => {
+    const temPais = e.lista.some((p) => p[3]);
+    const temIdade = e.lista.some((p) => p[4] || p[5] != null);
+    const lista = e.lista.slice().sort((x, y) => (ordem[x[2]] ?? 4) - (ordem[y[2]] ?? 4) || (x[1] ?? 999) - (y[1] ?? 999) || String(x[0]).localeCompare(String(y[0])));
+    return `<details class="hb-elenco la-elenco"${i ? "" : " open"}><summary>${clEscudo(e.nome)}<b>${esc(e.nome)}</b>${clBandeira(e.nome)}<span>${esc(T("selGrupoX", { x: e.grupo }))} · ${esc(T("laJogQt", { n: e.lista.length }))}</span></summary>
+      <div class="table-wrap"><table class="elenco"><thead><tr><th class="num">${esc(T("thNum"))}</th><th>${esc(T("thPlayer"))}</th><th>${esc(T("laPos"))}</th>${temPais ? `<th>${esc(T("thNat"))}</th>` : ""}${temIdade ? `<th class="num">${esc(T("thAge"))}</th>` : ""}</tr></thead>
+      <tbody>${lista.map((p) => `<tr><td class="num">${esc(p[1] ?? "")}</td><td class="nome">${esc(p[0])}</td><td>${LA_POS[p[2]] ? esc(T(LA_POS[p[2]])) : ""}</td>${temPais ? `<td class="pais">${TM.paisHtml(p[3])}</td>` : ""}${temIdade ? `<td class="num">${esc(TM.idade(p[4], p[5]))}</td>` : ""}</tr>`).join("")}</tbody></table>
+      <p class="note">${esc(e.nota)}${e.fontes ? ` ${e.fontes.map(([n, h]) => `<a href="${esc(h)}">${esc(n)}</a>`).join(", ")}` : ""} <a href="${e.href}">${esc(T("laPaginaTime"))} ›</a></p></div></details>`;
+  }).join("");
+  return `<section class="section cat-cl" id="elencos">${sectionHead(T("laJogadores"))}<p class="note la-topo">${esc(T("clJogNota", { n: els.length, t: Object.keys(CLM.paises).length }))}</p>${fichas}</section>`;
+}
+const clNoticias = (fem) => sorted.filter((n) => esporteDe(n) === "futebol" && (fem ? (n.tags || []).includes("clf") : n.cat === "cl" || (n.tags || []).includes("cl"))).slice(0, 6);
+function clMasc() {
+  const { prox, conf, feitos, todosProx } = clDados();
+  const lt = clTimes();
+  const quando = fmt({ day: "numeric", month: "long", year: "numeric" }).format(new Date(CLM.atualizado));
+  const fonte = `<p class="note la-fonte">${esc(T("campManualN", { d: quando }))} ${linksFonte(CLM.fontes)}</p>`;
+  const ultRodada = feitos.length ? Math.max(...feitos.map((g) => g.r)) : 0;
+  const proxRodada = todosProx.length ? todosProx[0].r : 0;
+  const notaHora = prox.some((g) => g.semHora) ? `<p class="note">${esc(T("clHoraNota"))}</p>` : "";
+  const campeao = `<p class="camp-champ">${esc(T("champ"))} ${clEscudoHist("RSA", "Mamelodi Sundowns")}<b>Mamelodi Sundowns</b> (2025/26).</p>`;
+  const visao = `${campeao}
+    ${proxRodada ? laCard(`${esc(T("campNext"))} <span>· ${esc(T("clRodadaX", { x: proxRodada }))}</span>`, "jogos", clGrade(todosProx.filter((g) => g.r === proxRodada)), notaHora) : ""}
+    ${ultRodada ? laCard(`${esc(T("laJogos"))} <span>· ${esc(T("clRodadaX", { x: ultRodada }))}</span>`, "jogos", clGrade(feitos.filter((g) => g.r === ultRodada))) : ""}
+    ${CLM.artilharia && CLM.artilharia.length ? laCard(esc(T("laArtTop")), "estatisticas", clStTabela(CLM.artilharia, T("artGols"), 5)) : ""}
+    ${ad("meio")}
+    ${selNoticiasHtml(clNoticias(false), T("clNomeM"), "")}`;
+  /* jogos: próximas rodadas e resultados, por rodada */
+  const rodadas = (lista) => [...new Set(lista.map((g) => g.r))];
+  const jogos = `${todosProx.length ? `<section class="section cat-cl" id="proximos">${sectionHead(T("campNext"))}${notaHora}
+      ${rodadas(todosProx).map((r) => { const l = todosProx.filter((g) => g.r === r); return `<h3 class="camp-grupo">${esc(T("clRodadaX", { x: r }))}</h3>${clGrade(l)}${l.some((g) => !g.d) ? `<p class="note">${esc(T("clConfNota"))}</p>` : ""}`; }).join("")}</section>` : ""}
+    ${feitos.length ? `<section class="section cat-cl" id="resultados">${sectionHead(T("laResTodos"))}
+      ${rodadas(feitos).map((r, i) => { const l = feitos.filter((g) => g.r === r); return `<details class="la-mes"${i ? "" : " open"}><summary>${esc(T("clRodadaX", { x: r }))} <span>${esc(T("laJogosQt", { n: l.length }))}</span></summary>${clGrade(l)}</details>`; }).join("")}</section>` : ""}`;
+  const corpo = selAbas([
+    ["visao-geral", "laVisao", visao],
+    ["jogos", "laJogos", jogos],
+    ["tabela", "laTabela", `<section class="section cat-cl">${sectionHead(T("laTabela") + " · " + T("campSeason", { s: CLM.temporada }))}${clTabela(lt)}</section>`],
+    ["estatisticas", "laStats", clStats(lt)],
+    ["jogadores", "laJogadores", clJogadores()],
+    ["historia", "clHist", HI.clHist(clEscudoHist)]
+  ], "", fonte);
+  return { corpo, lado: `${clLideres()}${HI.painel("cl")}` };
+}
+/* escudo de um clube da história (pelo país e pelo nome; sem escudo conhecido, círculo com as iniciais) */
+const clEscudoHist = (code, nome) => TM.escudo(code, nome, null, 32);
+function clFem() {
+  const px = "f-";
+  const H = HI.util.H;
+  const [ano, c, cp, p, v, vp] = H.clfFinais[0];
+  const [gc, gf] = p.split("–").map(Number);
+  const linha = (nome, code, meu, deles) => `<div class="lm-r${meu > deles ? " w" : meu < deles ? " l" : ""}">${TM.escudo(code, nome)}<span class="n">${esc(nome)}</span><b class="s">${esc(meu)}</b></div>`;
+  const final = `<div class="lm-grid"><div class="lm"><div class="lm-t">${linha(c, cp, gc, gf)}${linha(v, vp, gf, gc)}</div><div class="lm-st"><span class="ft">${esc(T("laFim"))}</span><span class="dt">${esc(clDia("2026-11-15"))}</span></div></div></div>`;
+  const jogosF = D.FIXTURES.filter((f) => f.cat === "fem" && f.club);
+  const visao = `<p class="camp-champ">${esc(T("fAtualF", { x: "§" })).replace("§", `${clEscudoHist(cp, c)}<b>${esc(c)}</b>`)} (${ano}).</p>
+    <p class="gen-desc">${esc(T("clfDesc"))}</p>
+    ${laCard(esc(T("clFinalF", { a: ano })), px + "historia", final, `<p class="note">${esc(T("clFinalFNota"))}</p>`)}
+    ${jogosF.length ? `<section class="section">${sectionHead(T("agenda"))}${tzHint()}<div class="panel">${agendaList(0, jogosF)}</div></section>` : ""}
+    ${ad("meio")}
+    ${selNoticiasHtml(clNoticias(true), T("clNomeF"), px)}`;
+  const fonte = `<p class="note la-fonte">${esc(T("sources"))}: ${linksFonte(H.clfFontes2026)}.</p>`;
+  const corpo = selAbas([["visao-geral", "laVisao", visao], ["historia", "clHist", HI.clfHist()]], px, fonte);
+  return { corpo, lado: HI.painel("clFem") };
+}
+function clPage() {
+  const M = clMasc(), F = clFem();
+  const GENS = [["masculino", "gMasc", M], ["feminino", "gFem", F]];
+  const tit = (nome, g) => `<span data-gen-t="${g}"${nome.length > 24 ? ' class="t-longo"' : ""}${g === "feminino" ? " hidden" : ""}>${esc(nome)}</span>`;
+  const barra = `<nav class="gen-bar gen-seg" role="tablist" aria-label="${esc(T("abasLabel"))}">${GENS.map(([g, kk], i) => `<a class="gb" role="tab" href="#${g}" data-gen="${g}" id="gb-${g}" aria-controls="${g}" aria-selected="${!i}">${esc(T(kk))}</a>`).join("")}</nav>`;
+  const feitos = (CLM.resultados || []);
+  const rodadas = feitos.length ? Math.max(...feitos.map((g) => g.r)) : 0;
+  const sub = T("clSub", { s: CLM.temporada, n: Object.keys(CLM.paises).length, r: rodadas, t: 6 });
+  return `<div class="layout sel-pg cl-pg" data-gen-abas data-inicial="masculino"><div class="article camp">
+    <header class="la-head"><span class="la-logo la-trofeu" aria-hidden="true">${TROFEU}</span>
+      <div class="la-head-t"><h1><span class="la-kicker">${esc(T("clKicker"))}</span> ${tit(T("clNomeM"), "masculino")}${tit(T("clNomeF"), "feminino")}</h1>
+        <p class="la-sub" data-gen-t="masculino">${esc(sub)}</p></div>
+      ${barra}</header>
+    ${GENS.map(([g, kk, x]) => `<section class="gen-painel" data-gen="${g}" id="${g}" role="tabpanel" aria-labelledby="gb-${g}"><h2 class="gen-h">${esc(T(kk))}</h2>${x.corpo}</section>`).join("")}
+  </div><aside class="sidebar">${GENS.map(([g, , x]) => `<div class="gen-painel" data-gen="${g}">${x.lado}</div>`).join("")}${ad("lateral")}</aside></div>`;
+}
 /* página Seleções: atalhos para as três competições de seleções */
 function selCompsHtml() {
   const itens = [[u(CATS.can.route), catName("can"), "can"], ...["chan", "mundq"].filter((k) => ESP.temFut(k)).map((k) => [ESP.futUrl(k), L(ESP.NOMES_FUT[k]), k])];
@@ -1276,7 +1483,7 @@ for (const l of LANGS) {
   write(PREFIX[l] + "feed.xml", EX.rss(sorted));
   for (const [k, c] of Object.entries(CATS)) {
     if (k === "fem") continue; /* a página Feminino é feita pelo build-generos.js */
-    pages.push(emit(c.route, { title: catName(k), desc: L(c.desc), body: () => (k === "can" ? compSelPage("can") : categoryPage(k)), active: c.route }));
+    pages.push(emit(c.route, { title: catName(k), desc: L(c.desc), body: () => (k === "can" ? compSelPage("can") : k === "cl" ? clPage() : categoryPage(k)), active: c.route }));
   }
   pages.push(emit("noticias", { title: T("news"), desc: T("newsPageDesc"), body: () => noticiasPage(), active: "noticias" }));
   pages.push(emit("agenda", { title: T("agenda"), desc: T("agendaDesc"), body: () => agendaPage(), active: "agenda" }));
