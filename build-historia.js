@@ -78,7 +78,34 @@ module.exports = function (h) {
     lMelhor: { pt: "Melhor jogador {s}", fr: "Meilleur joueur {s}", en: "Player of the season {s}", ar: "أفضل لاعب {s}" },
     lConferido: { pt: "Conferido em {d}.", fr: "Vérifié le {d}.", en: "Checked on {d}.", ar: "تم التحقق في {d}." },
     fAtual: { pt: "Atual campeão: {x}", fr: "Tenant du titre : {x}", en: "Current champion: {x}", ar: "حامل اللقب: {x}" },
-    fAtualF: { pt: "Atual campeã: {x}", fr: "Tenante du titre : {x}", en: "Current champion: {x}", ar: "حاملة اللقب: {x}" }
+    fAtualF: { pt: "Atual campeã: {x}", fr: "Tenante du titre : {x}", en: "Current champion: {x}", ar: "حاملة اللقب: {x}" },
+    fClClubes: { pt: "clubes diferentes campeões em {n} finais", fr: "clubs différents sacrés en {n} finales", en: "different winners in {n} finals", ar: "نادياً مختلفاً توجوا في {n} نهائياً" },
+    fClf1: { pt: "{x}: maior campeã da Liga dos Campeões Feminina", fr: "{x} : le club le plus titré de la Ligue des champions féminine", en: "{x}: most Women's Champions League titles", ar: "{x}: الأكثر تتويجاً بدوري أبطال أفريقيا للسيدات" },
+    pPen0: { pt: "nos pênaltis", fr: "aux t.a.b.", en: "on penalties", ar: "بركلات الترجيح" },
+    pFora: { pt: "gols fora de casa", fr: "buts à l'extérieur", en: "away goals", ar: "الأهداف خارج الأرض" },
+    pWo: { pt: "o adversário não foi ao jogo extra", fr: "l'adversaire ne s'est pas présenté au match d'appui", en: "opponents did not turn up for the replay", ar: "لم يحضر المنافس المباراة الفاصلة" },
+    pUnico: { pt: "jogo único", fr: "match unique", en: "single match", ar: "مباراة واحدة" },
+    hClA: { pt: "A competição", fr: "La compétition", en: "The competition", ar: "المسابقة" },
+    hClIntro: {
+      pt: ["A Liga dos Campeões da CAF é a principal competição de clubes da África. Foi criada em 1964 como Copa Africana dos Clubes Campeões, e a primeira final, em 1965, deu o título ao Oryx Douala, de Camarões, que venceu o Stade Malien por 2 a 1.", "Em 1997 a competição ganhou o nome atual e uma fase de grupos. Hoje entram os campeões nacionais e, nos países mais bem colocados no ranking da CAF, também os vice-campeões.", "Em {n} finais, {c} clubes diferentes foram campeões. O Al Ahly, do Egito, é o maior vencedor, com {t} títulos em {f} finais."],
+      fr: ["La Ligue des champions de la CAF est la principale compétition de clubs d'Afrique. Créée en 1964 sous le nom de Coupe d'Afrique des clubs champions, elle a couronné l'Oryx Douala, au Cameroun, lors de la première finale, en 1965, gagnée 2-1 face au Stade Malien.", "En 1997, la compétition a pris son nom actuel et adopté une phase de groupes. Elle réunit aujourd'hui les champions nationaux et, dans les pays les mieux placés au classement de la CAF, les vice-champions.", "En {n} finales, {c} clubs différents ont été sacrés. Al Ahly, en Égypte, est le plus titré, avec {t} titres en {f} finales."],
+      en: ["The CAF Champions League is Africa's top club competition. It was created in 1964 as the African Cup of Champions Clubs, and the first final, in 1965, went to Cameroon's Oryx Douala, who beat Stade Malien 2-1.", "In 1997 the competition took its current name and added a group stage. Today it brings together the national champions and, in the countries ranked highest by CAF, the runners-up too.", "Across {n} finals, {c} different clubs have won the title. Egypt's Al Ahly are the most successful, with {t} titles from {f} finals."],
+      ar: ["دوري أبطال أفريقيا هو أبرز مسابقات الأندية في القارة. أُنشئ عام 1964 باسم كأس أفريقيا للأندية البطلة، وفي النهائي الأول عام 1965 توج أوريكس دوالا الكاميروني بعد فوزه على ستاد ماليان 2-1.", "في عام 1997 حملت المسابقة اسمها الحالي وأضيف إليها دور المجموعات. ويشارك فيها اليوم أبطال الدوريات المحلية، ومعهم الوصفاء في البلدان الأعلى تصنيفاً لدى الكاف.", "في {n} نهائياً، توج {c} نادياً مختلفاً باللقب. والأهلي المصري هو الأكثر تتويجاً، بـ{t} لقباً من {f} نهائياً."]
+    },
+    hClMaiores: { pt: "Os maiores campeões", fr: "Les clubs les plus titrés", en: "The most successful clubs", ar: "الأندية الأكثر تتويجاً" },
+    hClTodas: { pt: "Todas as finais", fr: "Toutes les finales", en: "Every final", ar: "جميع النهائيات" },
+    hFund: { pt: "Fundado em {a}", fr: "Fondé en {a}", en: "Founded {a}", ar: "تأسس عام {a}" },
+    hTitulosN: { pt: "títulos", fr: "titres", en: "titles", ar: "ألقاب" },
+    hFinaisN: { pt: "{n} finais · {v} vices", fr: "{n} finales · {v} perdues", en: "{n} finals · {v} lost", ar: "{n} نهائيات · {v} خسارة" },
+    hPrimUlt: { pt: "Primeiro título em {a}, último em {b}", fr: "Premier titre en {a}, dernier en {b}", en: "First title {a}, latest {b}", ar: "أول لقب عام {a}، وآخره عام {b}" },
+    hComo: { pt: "como {x}", fr: "sous le nom de {x}", en: "as {x}", ar: "باسم {x}" },
+    hNotaPlacar: { pt: "Placar do campeão, somando ida e volta. Jogo único em 1965 e de 2020 a 2022. Em 1976 as fontes divergem no placar dos pênaltis.", fr: "Score du vainqueur, matchs aller et retour cumulés. Match unique en 1965 et de 2020 à 2022. En 1976, les sources divergent sur la séance de tirs au but.", en: "Winner's score, first and second legs combined. Single match in 1965 and from 2020 to 2022. For 1976, sources disagree on the shoot-out score.", ar: "نتيجة البطل بمجموع مباراتي الذهاب والإياب. مباراة واحدة في 1965 ومن 2020 إلى 2022. وتختلف المصادر في نتيجة ركلات الترجيح عام 1976." },
+    hFinaisN1: { pt: "{n} finais · 1 vice", fr: "{n} finales · 1 perdue", en: "{n} finals · 1 lost", ar: "{n} نهائيات · خسارة واحدة" },
+    hFinaisQt: { pt: "{n} finais", fr: "{n} finales", en: "{n} finals", ar: "{n} نهائيات" },
+    hDecada: { pt: "{a} a {b}", fr: "{a} à {b}", en: "{a} to {b}", ar: "{a} إلى {b}" },
+    hClfTit: { pt: "Clubes campeões", fr: "Clubs titrés", en: "Winning clubs", ar: "الأندية المتوجة" },
+    hClfFinais: { pt: "Todas as finais", fr: "Toutes les finales", en: "Every final", ar: "جميع النهائيات" },
+    hClfNota: { pt: "A primeira edição foi disputada em 2021.", fr: "La première édition s'est disputée en 2021.", en: "The first edition was played in 2021.", ar: "أقيمت النسخة الأولى عام 2021." }
   });
 
   const AND = () => L({ pt: " e ", fr: " et ", en: " and ", ar: " و" });
@@ -91,7 +118,7 @@ module.exports = function (h) {
   const data = (iso) => fmt({ day: "numeric", month: "long", year: "numeric" }).format(new Date(iso + "T12:00:00Z"));
   const placar = (p) => {
     if (p.tu) return `<span class="pl-nota">${esc(T("pTurno"))}</span>`;
-    const extras = [p.pr && T("pProrr"), p.pen && T("pPen", { s: p.pen }), p.extra && T("pExtra", { s: p.extra }), p.interrompida && T("pInterr")].filter(Boolean);
+    const extras = [p.pr && T("pProrr"), p.pen === true && T("pPen0"), p.pen && p.pen !== true && T("pPen", { s: p.pen }), p.fora && T("pFora"), p.wo && T("pWo"), p.extra && T("pExtra", { s: p.extra }), p.interrompida && T("pInterr")].filter(Boolean);
     return `<b>${esc(p.p)}</b>${p.nota ? "*" : ""}${extras.length ? ` <span class="pl-nota">${esc(extras.join(", "))}</span>` : ""}`;
   };
   const anosDe = (finais, code) => finais.filter((f) => f[2] === code).map((f) => f[0]);
@@ -188,10 +215,11 @@ module.exports = function (h) {
     can: () => item(7, T("fCan", { x: ex(C("EGY")) }), u(CATS.can.route) + "#historia"),
     cl: () => item(12, T("fCl", { x: "Al Ahly" }), u(CATS.cl.route) + "#historia"),
     clPais: () => item(19, T("fClPais", { x: ex(C("EGY")) }), null),
+    clClubes: () => item(new Set(H.clFinaisTodas.map((f) => f[1])).size, T("fClClubes", { n: H.clFinaisTodas.length }), u(CATS.cl.route) + "#historia"),
     cc: () => item(3, T("fCc", { x: `RS Berkane${ex(AND())}CS Sfaxien` }), u(CATS.cc.route) + "#historia"),
     ccPais: () => item(8, T("fCcPais", { x: ex(C("MAR")) }), null),
     canf: () => item(10, T("fCanf", { x: ex(C("NGA")) }), u(CATS.fem.route) + "#historia"),
-    clf: () => item(2, T("fClf", { x: `AS FAR${ex(AND())}Mamelodi Sundowns` }), u(CATS.fem.route) + "#historia"),
+    clf: () => item(3, T("fClf1", { x: "AS FAR" }), u(CATS.cl.route) + "#f-historia"),
     potyM: () => item(4, T("fPotyM", { x: `Samuel Eto'o${ex(AND())}Yaya Touré` }), u(CATS.sel.route) + "#h-poty"),
     potyF: () => item(6, T("fPotyF", { x: "Asisat Oshoala" }), u(CATS.fem.route) + "#historia"),
     art: () => item(18, T("fArt", { x: "Samuel Eto'o" }), null),
@@ -203,12 +231,12 @@ module.exports = function (h) {
     cc: () => `<p class="atual">${T("fAtual", { x: `${clube("USM Alger", "ALG")} (2026)` })}</p>`,
     fem: () => `<p class="atual">${T("fAtualF", { x: `${sel("CMR")} (CAN 2026)` })}</p>`,
     canFem: () => `<p class="atual">${T("fAtualF", { x: `${sel("CMR")} (2026)` })}</p>`,
-    clFem: () => `<p class="atual">${T("fAtualF", { x: `${clube("AS FAR", "MAR")} (2025)` })}</p>`
+    clFem: () => `<p class="atual">${T("fAtualF", { x: `${clube("AS FAR", "MAR")} (2026)` })}</p>`
   };
   const LISTAS = {
     geral: ["can", "cl", "cc", "canf", "potyM", "potyF"],
     can: ["can", "art", "jogos"],
-    cl: ["cl", "clPais"],
+    cl: ["cl", "clClubes"],
     cc: ["cc", "ccPais"],
     sel: ["can", "potyM", "art"],
     fem: ["canf", "clf", "potyF"],
@@ -280,6 +308,64 @@ module.exports = function (h) {
       <section class="section" aria-labelledby="h-potyf">${sectionHead(T("hPotyF"), null, null, "h-potyf")}${potyHtml(H.potyF, true)}${fontes([...H.canfFontes.slice(0, 1), H.potyFontes[1]])}</section>`;
   }
 
-  return { qualHtml, qualCards, canqGrupos, canHtml, clHtml, ccHtml, selHtml, femHtml, canfHtml, clfHtml, selFemHtml, fatos, painel, fatosLiga, temLiga, linhasLiga,
+  /* ---------- aba História da Liga dos Campeões (masculina e feminina) ----------
+     esc2(code, nome): escudo do clube (vem do build.js); sem ele, fica a bandeira do país */
+  function clContagem(finais) {
+    const t = {};
+    for (const f of finais) {
+      const [ano, c, cp, , v, vp] = f;
+      (t[c] = t[c] || { nome: c, code: cp, tit: [], vices: [] }).tit.push(ano);
+      (t[v] = t[v] || { nome: v, code: vp, tit: [], vices: [] }).vices.push(ano);
+    }
+    return t;
+  }
+  const nomeEpoca = (nome, antes) => (antes ? ` <span class="pl-nota">${esc(T("hComo", { x: antes }))}</span>` : "");
+  function clHist(esc2, px = "") {
+    const F = H.clFinaisTodas;
+    const cont = clContagem(F);
+    const campeoes = Object.values(cont).filter((x) => x.tit.length);
+    const ahly = cont["Al Ahly"];
+    const intro = L(D.UI.hClIntro).map((t) => `<p>${esc(t.replace("{n}", F.length).replace("{c}", campeoes.length).replace("{t}", ahly.tit.length).replace("{f}", ahly.tit.length + ahly.vices.length))}</p>`).join("");
+    const escudoDe = (code, nome) => (esc2 ? esc2(code, nome) : "");
+    const cards = H.clPerfis.map(([nome, code, fund, cidade, nota]) => {
+      const x = cont[nome];
+      return `<article class="cm-card"><header class="cm-h">${escudoDe(code, nome)}<div class="cm-n"><h3>${esc(nome)}</h3><p>${bandeira(code)}${esc(C(code))} · ${esc(L(cidade))}</p></div>
+        <div class="cm-t"><b>${x.tit.length}</b><span>${esc(T("hTitulosN"))}</span></div></header>
+        <p class="cm-m">${esc(T("hFund", { a: fund }))} · ${esc(x.vices.length > 1 ? T("hFinaisN", { n: x.tit.length + x.vices.length, v: x.vices.length }) : x.vices.length ? T("hFinaisN1", { n: x.tit.length + 1 }) : T("hFinaisQt", { n: x.tit.length }))}</p>
+        <p class="cm-anos">${x.tit.map((a) => `<span>${a}</span>`).join("")}</p>
+        ${nota ? `<p class="cm-nota">${esc(L(nota))}</p>` : ""}</article>`;
+    }).join("");
+    const ord = campeoes.slice().sort((a, b) => b.tit.length - a.tit.length || b.vices.length - a.vices.length || a.tit[0] - b.tit[0]);
+    let pos = 0;
+    const titulos = tabela(`<th class="num">#</th>${th("thClub")}${th("thTitulos", "num")}${th("thVices", "num")}${th("thAnos")}`,
+      ord.map((x, i) => { if (!i || ord[i - 1].tit.length !== x.tit.length || ord[i - 1].vices.length !== x.vices.length) pos = i + 1; return `<tr><td class="num">${pos}</td><td>${clube(x.nome, x.code)}</td><td class="num"><b>${x.tit.length}</b></td><td class="num">${x.vices.length}</td><td class="anos">${x.tit.join(", ")}</td></tr>`; }));
+    /* finais por década, da mais recente para a mais antiga */
+    const dec = [];
+    for (const f of F.slice().reverse()) {
+      const d = Math.floor(f[0] / 10) * 10;
+      if (!dec.length || dec[dec.length - 1].d !== d) dec.push({ d, l: [] });
+      dec[dec.length - 1].l.push(f);
+    }
+    const finais = dec.map((g, i) => {
+      const a = g.l[g.l.length - 1][0], b = g.l[0][0];
+      return `<details class="la-mes"${i ? "" : " open"}><summary>${esc(T("hDecada", { a, b }))} <span>${esc(T("hFinaisQt", { n: g.l.length }))}</span></summary>
+        ${tabela(`${th("thAno", "num")}${th("thCampeao")}${th("thPlacar")}${th("thVice")}`, g.l.map(([ano, c, cp, p, v, vp, ca, va]) => `<tr><td class="num">${ano}</td><td>${clube(c, cp)}${nomeEpoca(c, ca)}</td><td>${placar(p)}</td><td>${clube(v, vp)}${nomeEpoca(v, va)}</td></tr>`), "finais")}</details>`;
+    }).join("");
+    return `<section class="section cat-cl" id="${px}a-competicao">${sectionHead(T("hClA"))}<div class="prose cl-intro">${intro}</div></section>
+      <section class="section cat-cl" id="${px}maiores">${sectionHead(T("hClMaiores"))}<div class="cm-grid">${cards}</div></section>
+      <section class="section cat-cl" id="${px}titulos">${sectionHead(T("hClTit"))}${titulos}</section>
+      <section class="section cat-cl" id="${px}finais">${sectionHead(T("hClTodas"))}${finais}<p class="note">${esc(T("hNotaPlacar"))}</p>${fontes(H.clFontesHist)}</section>`;
+  }
+  function clfHist() {
+    const F = H.clfFinais.map(([ano, c, cp, p, v, vp]) => [ano, c, cp, p, v, vp]);
+    const cont = clContagem(F);
+    const ord = Object.values(cont).filter((x) => x.tit.length).sort((a, b) => b.tit.length - a.tit.length || b.vices.length - a.vices.length || a.tit[0] - b.tit[0]);
+    const titulos = tabela(`<th class="num">#</th>${th("thClub")}${th("thTitulos", "num")}${th("thVices", "num")}${th("thAnos")}`,
+      ord.map((x, i) => `<tr><td class="num">${i + 1}</td><td>${clube(x.nome, x.code)}</td><td class="num"><b>${x.tit.length}</b></td><td class="num">${x.vices.length}</td><td class="anos">${x.tit.slice().sort().join(", ")}</td></tr>`));
+    return `<section class="section" id="f-campeas">${sectionHead(T("hClfTit"))}${titulos}</section>
+      <section class="section" id="f-finais">${sectionHead(T("hClfFinais"))}${clfTabela()}<p class="note">${esc(T("hClfNota"))}</p>${fontes([...H.clfFontes, ...H.clfFontes2026])}</section>`;
+  }
+
+  return { qualHtml, qualCards, canqGrupos, canHtml, clHtml, ccHtml, clHist, clfHist, selHtml, femHtml, canfHtml, clfHtml, selFemHtml, fatos, painel, fatosLiga, temLiga, linhasLiga,
     util: { H, sel, clube, tabela, th, thAbbr, fontes, data, zona, AND } };
 };
