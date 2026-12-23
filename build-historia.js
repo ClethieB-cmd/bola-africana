@@ -111,6 +111,8 @@ module.exports = function (h) {
           linhas.map((r, i) => `<tr${vai.includes(r[0]) ? ' class="zona"' : ""}><td class="num">${i + 1}</td><td>${sel(r[0])}${q.sedes.includes(r[0]) ? ` <span class="host">${esc(T("hSede"))}</span>` : (q.classificados || []).includes(r[0]) ? ` <span class="host">${esc(T("hClassif"))}</span>` : ""}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td><td class="num">${r[4]}</td><td class="num">${r[5] > 0 ? "+" + r[5] : r[5]}</td><td class="num"><b>${r[6]}</b></td></tr>`), "compacta")}</div>`; }).join("")}</div>
       ${fontes(q.fontes)}</section>`;
   }
+  /* grupos das eliminatórias no formato da página de seleções (build.js): [posição, seleção, J, V, E, D, SG, Pts] */
+  const canqGrupos = () => H.canq.grupos.map(([g, linhas]) => ({ nome: T("selGrupoX", { x: g }), linhas: linhas.map((r, i) => [i + 1, ...r]) }));
   /* versão curta, para a página Tabelas: cada grupo com os pontos */
   function qualCards() {
     const q = H.canq;
@@ -278,6 +280,6 @@ module.exports = function (h) {
       <section class="section" aria-labelledby="h-potyf">${sectionHead(T("hPotyF"), null, null, "h-potyf")}${potyHtml(H.potyF, true)}${fontes([...H.canfFontes.slice(0, 1), H.potyFontes[1]])}</section>`;
   }
 
-  return { qualHtml, qualCards, canHtml, clHtml, ccHtml, selHtml, femHtml, canfHtml, clfHtml, selFemHtml, fatos, painel, fatosLiga, temLiga, linhasLiga,
+  return { qualHtml, qualCards, canqGrupos, canHtml, clHtml, ccHtml, selHtml, femHtml, canfHtml, clfHtml, selFemHtml, fatos, painel, fatosLiga, temLiga, linhasLiga,
     util: { H, sel, clube, tabela, th, thAbbr, fontes, data, zona, AND } };
 };
