@@ -219,10 +219,12 @@ module.exports = function (h) {
   const LHD = require("./conteudo/ligas-historia.js");
   const LH = LHD.ligas;
   const temLiga = (code) => !!LH[code];
+  const COPA_RE = /cup|coupe|copa|ta[cç]a|troph/i;
   const linha = (dt, dd) => `<div><dt>${esc(dt)}</dt><dd>${dd}</dd></div>`;
   const lista = (nomes) => nomes.length < 2 ? nomes.join("") : nomes.slice(0, -1).join(", ") + ex(AND()) + nomes[nomes.length - 1];
   /* linhas do quadro (usadas também na página do país, build-paises.js) */
-  function linhasLiga(c) {
+  /* soLiga: só o que é do campeonato (sem copa nacional nem notas de outras competições), para a página do campeonato */
+  function linhasLiga(c, soLiga) {
     const f = LH[c.code];
     if (!f) return "";
     const rows = [];
@@ -232,7 +234,7 @@ module.exports = function (h) {
       const qt = n == null ? "" : ` <span>${esc(T(clubes.length > 1 ? "lTitCada" : "lTit", { n }))}</span>`;
       rows.push(linha(T("lMaior"), `<b>${lista(clubes.map(esc))}</b>${qt}`));
     }
-    if (f.copa) {
+    if (f.copa && !soLiga) {
       const [nome, camp, temp, vice] = f.copa;
       rows.push(linha(nome || T("lCopa"), `<b>${esc(camp)}</b> <span>${esc(temp)}${vice ? ", " + esc(T("lVice", { x: vice })) : ""}</span>`));
     }
@@ -244,12 +246,12 @@ module.exports = function (h) {
     }
     if (f.melhor) rows.push(linha(T("lMelhor", { s: f.melhor[0] }), `<b>${esc(f.melhor[1])}</b> (${esc(f.melhor[2])})`));
     return `<dl>${rows.join("")}</dl>
-      ${f.nota ? `<p class="note">${esc(L(f.nota))}</p>` : ""}${fontes(f.fontes)}<p class="note">${esc(T("lConferido", { d: data(LHD.conferido) }))}</p>`;
+      ${f.nota ? `<p class="note">${esc(L(f.nota))}</p>` : ""}${f.notaPais && !soLiga ? `<p class="note">${esc(L(f.notaPais))}</p>` : ""}${fontes(soLiga && f.fontes.some(([t]) => !COPA_RE.test(t)) ? f.fontes.filter(([t]) => !COPA_RE.test(t)) : f.fontes)}<p class="note">${esc(T("lConferido", { d: data(LHD.conferido) }))}</p>`;
   }
   function fatosLiga(c, ad) {
     if (!LH[c.code]) return "";
     return `<aside class="sidebar"><section class="panel fatos liga" aria-labelledby="fatos-h"><h2 id="fatos-h">${esc(T("fTitulo"))}</h2>
-      <p class="liga-nome">${bandeira(c.code)}${esc(c.liga)}</p>${linhasLiga(c)}</section>${ad || ""}</aside>`;
+      <p class="liga-nome">${bandeira(c.code)}${esc(c.liga)}</p>${linhasLiga(c, true)}</section>${ad || ""}</aside>`;
   }
 
   /* o quadro sozinho (as páginas com abas Masculino e Feminino mostram um por aba) */
