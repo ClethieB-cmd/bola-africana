@@ -292,6 +292,14 @@ function drawerHtml(active, editionLabel) {
 </div>
 <a class="dr-fundo" href="#" tabindex="-1" aria-hidden="true" data-drawer-fechar></a>`;
 }
+/* linha das seções, logo abaixo do cabeçalho: as páginas principais sempre à vista. No celular ela rola para o lado
+   (site.js deixa a seção atual à vista); o menu lateral continua com a lista completa */
+function secoesHtml(active) {
+  const itens = [["index", T("home")], ["noticias", T("news")], ...["can", "cl", "sel", "ligas", "fem"].map((k) => [CATS[k].route, catName(k)]),
+    ["esportes", T("moreSports")], ["agenda", T("agenda")], ["tabelas", T("tables")]];
+  return `<nav class="secoes" aria-label="${esc(T("navLabel"))}"><div class="wrap"><ul class="sec-l" data-secoes>${itens.map(([id, texto]) =>
+    `<li><a href="${u(id)}"${id === active ? ' aria-current="page"' : ""}>${esc(texto)}</a></li>`).join("")}</ul></div></nav>`;
+}
 function logoHtml(cls = "logo") {
   const w = L(X.BRAND).split(" ");
   return `${esc(w[0])}<span class="dot" aria-hidden="true"></span>${esc(w.slice(1).join(" "))}`;
@@ -339,20 +347,21 @@ ${adsHead}${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld
 <header class="masthead">
   <div class="wrap mh">
     <div class="mh-l">
-      <a class="hb" href="#menu" data-drawer aria-controls="menu" aria-expanded="false">${MENU_ICON}<span>${esc(T("mMenu"))}</span></a>
+      <a class="hb hb-menu" href="#menu" data-drawer aria-controls="menu" aria-expanded="false">${MENU_ICON}<span class="hb-t">${esc(T("mMenu"))}</span></a>
+      <a class="logo" href="${u("index")}" aria-label="${esc(brand())}">${logoHtml()}</a>
     </div>
-    <a class="logo" href="${u("index")}" aria-label="${esc(brand())}">${logoHtml()}</a>
     <div class="mh-r">
       <form class="search" role="search" action="${u("busca")}" method="get">
         <label for="search-input" class="sr-only">${esc(T("searchLabel"))}</label>
         ${SEARCH_ICON}
         <input id="search-input" name="q" type="search" placeholder="${esc(T("searchPh"))}" autocomplete="off">
       </form>
-      <a class="hb hb-busca" href="${u("busca")}">${LUPA_ICON}<span>${esc(T("mBuscar"))}</span></a>
+      <a class="hb hb-busca" href="${u("busca")}">${LUPA_ICON}<span class="hb-t">${esc(T("mBuscar"))}</span></a>
       ${langMenu(id)}
     </div>
   </div>
 </header>
+${secoesHtml(active)}
 ${drawerHtml(active, editionLabel)}
 ${central || EX.central()}
 <main id="conteudo">
