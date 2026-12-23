@@ -220,13 +220,21 @@ const datesList = () => `<ul class="dates">${D.KEY_DATES.map(([d, t]) => `<li><s
 function sidebar() {
   return HI.fatos("geral", ad("lateral"));
 }
-function sidebarNoticias(semSlug) {
-  const lista = sorted.filter((n) => n.slug !== semSlug).slice(0, 6);
-  return `<aside class="sidebar">
-    <section class="rail" aria-labelledby="rail-h"><h2 id="rail-h">${esc(T("latestNews"))}</h2>
-      <ol class="rail-list">${lista.map((n) => `<li><a href="${newsUrl(n)}">${kicker(n)}<span class="t">${esc(L(n.title))}</span></a></li>`).join("")}</ol></section>
-    ${ad("lateral")}
-  </aside>`;
+/* coluna da matéria: mais notícias da mesma competição (e do mesmo gênero), primeiro as dos mesmos países.
+   Sem nenhuma, a coluna fica só com o anúncio */
+function sidebarNoticias(n) {
+  const k = ntComp(n), gs = ntGen(n), so = gs.length === 1 ? gs[0] : "m";
+  const foco = new Set(PA.focoDe(n).map((x) => x.split("/")[0]));
+  const comum = (x) => (PA.focoDe(x).some((y) => foco.has(y.split("/")[0])) ? 1 : 0);
+  /* nas ligas nacionais, cada país é um campeonato: só entram as do mesmo país (o resumo de várias ligas vê todas) */
+  const lista = sorted.filter((x) => x.slug !== n.slug && ntComp(x) === k && ntGen(x).some((g) => gs.includes(g)) && (k !== "ligas" || !foco.size || comum(x)))
+    .sort((a, b) => comum(b) - comum(a)).slice(0, 6);
+  const e = ESP.ESPORTES.find((x) => x.id === k);
+  const nome = k === "can" && so === "f" ? L(ESP.NOMES_FUT.canf) : k === "cl" && so === "f" ? T("verClf") : CATS[k] ? catName(k) : e ? L(e.nome) : "";
+  const rail = lista.length ? `<section class="rail" aria-labelledby="rail-h"><h2 id="rail-h">${esc(T("ntMais", { x: nome }))}</h2>
+      <ol class="rail-list">${lista.map((x) => `<li><a href="${newsUrl(x)}">${kicker(x)}<span class="t">${esc(L(x.title))}</span></a></li>`).join("")}</ol>
+      <p class="rail-mais"><a href="${u("noticias")}#${k}${so === "f" ? "-feminino" : ""}">${esc(T("pNewsVer"))} ›</a></p></section>` : "";
+  return `<aside class="sidebar">${rail}${ad("lateral")}</aside>`;
 }
 
 function groupsHtml(groups, k) {
@@ -1399,6 +1407,7 @@ function selPage() {
 Object.assign(D.UI, {
   ntComps: { pt: "Competições e esportes", fr: "Compétitions et sports", en: "Competitions and sports", ar: "البطولات والرياضات" },
   ntGenero: { pt: "Masculino ou feminino", fr: "Masculin ou féminin", en: "Men or women", ar: "الرجال أو السيدات" },
+  ntMais: { pt: "Mais notícias · {x}", fr: "Plus d'actualité · {x}", en: "More news · {x}", ar: "المزيد من الأخبار · {x}" },
   ntVazioM: { pt: "Ainda não publicamos notícias de {x} no masculino.", fr: "Pas encore d'actualité {x} chez les hommes.", en: "No men's {x} stories yet.", ar: "لم ننشر بعد أخبارًا عن {x} للرجال." },
   ntVazioF: { pt: "Ainda não publicamos notícias de {x} no feminino.", fr: "Pas encore d'actualité {x} chez les femmes.", en: "No women's {x} stories yet.", ar: "لم ننشر بعد أخبارًا عن {x} للسيدات." },
   newsPageDesc: { pt: "Escolha a competição ou o esporte e depois masculino ou feminino. As notícias aparecem da mais nova para a mais antiga.", fr: "Choisissez la compétition ou le sport, puis masculin ou féminin. Les articles sont classés du plus récent au plus ancien.", en: "Pick a competition or a sport, then men or women. Stories are listed newest first.", ar: "اختر البطولة أو الرياضة ثم الرجال أو السيدات. تظهر الأخبار من الأحدث إلى الأقدم." }
@@ -1485,21 +1494,53 @@ function articlePage(n) {
     ${EX.compartilhar(n)}
     <div class="sources"><h2>${esc(T("sources"))}</h2><ul>${n.sources.map(([t, href]) => `<li><a href="${href}">${esc(t)}</a></li>`).join("")}</ul></div>
     ${related.length ? `<section class="section cat-${n.cat}">${sectionHead(T("related"))}<div class="grid-stories">${related.map(storyCard).join("")}</div></section>` : ""}
-  </article>${sidebarNoticias(n.slug)}</div>`;
+  </article>${sidebarNoticias(n)}</div>`;
 }
 
+/* busca: primeiro as páginas (campeonatos, países, competições), depois as notícias. Cada notícia é achada pelo título,
+   pela linha fina, pela competição e pelos países de que trata (data-q); o texto inteiro (data-b) só entra quando nada
+   mais combina, para achar um nome citado no meio da matéria. O script entende "liga/campeonato de um país" e aí só
+   mostra o campeonato e as notícias das ligas nacionais (assets/site.js) */
 function searchPage() {
-  const norm = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  const rows = sorted.map((n) => rowCard(n, ` data-q="${esc(norm([L(n.title), L(n.lead), L(n.body).join(" ")].join(" ")))}"`)).join("")
-    + CAMP.map((c) => `<a class="row-story camp-row" href="${campUrl(c)}" data-q="${esc(norm(["campeonato championnat league liga", c.liga, ...LANGS.map((l) => c.nome[l] + " " + c.de[l])].join(" ")))}">
+  /* sem acentos, minúsculas, e pontuação vira espaço: a busca compara o começo das palavras */
+  const norm = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g, " ").trim();
+  const campDe = Object.fromEntries(CAMP.map((c) => [c.code, c]));
+  /* nomes das competições: quando a busca cita uma delas, só entram as notícias dela */
+  const sem = (x) => (x ? String(x).replace(/\([^)]*\)/g, " ") : "");
+  const comps = {};
+  const addComp = (k, xs) => { comps[k] = [...new Set(xs.map(sem).map(norm).filter(Boolean))]; };
+  const de = (o) => (o ? LANGS.map((l) => o[l]) : []);
+  /* "can:m" e "cl:m": o torneio masculino pelo nome; "can:f" e "cl:f": o feminino; "can" sozinho vale os dois */
+  addComp("can", ["can", "afcon"]);
+  addComp("can:m", [...de(CATS.can.name), ...de(ESP.NOMES_FUT.can)]);
+  addComp("can:f", de(ESP.NOMES_FUT.canf));
+  addComp("cl:m", [...de(CATS.cl.name), ...de(ESP.NOMES_FUT.cl)]);
+  addComp("cl:f", de(ESP.NOMES_FUT.clf));
+  addComp("cc", [...de(CATS.cc.name), ...de(ESP.NOMES_FUT.cc)]);
+  for (const e of ESP.ESPORTES) addComp(e.id, de(e.nome));
+  const nomesPais = (n) => PA.focoDe(n).map((x) => campDe[x.split("/")[0]]).filter(Boolean).flatMap((c) => LANGS.map((l) => c.nome[l] || ""));
+  const EXTRA = { ligas: "liga ligas campeonato campeonatos nacional championnat league", can: "can afcon copa africana nacoes eliminatorias", sel: "selecao selecoes" };
+  const palavras = (n) => {
+    const k = ntComp(n), e = ESP.ESPORTES.find((x) => x.id === k);
+    const nomes = CATS[k] ? LANGS.map((l) => CATS[k].name[l] || "") : e ? LANGS.map((l) => e.nome[l] || "") : [];
+    const so = ntGen(n).length === 1 && ntGen(n)[0] === "f" ? "feminino feminina femmes feminine women" : "";
+    return [...nomes, EXTRA[k] || "", so, esporteDe(n) === "futebol" ? "futebol football" : ""].join(" ");
+  };
+  /* a página CAN 2027 (com a aba da CAN Feminina) */
+  const canRow = `<a class="row-story camp-row" data-k="esp" href="${u(CATS.can.route)}" data-q="${esc(norm([...de(CATS.can.name), ...de(ESP.NOMES_FUT.can), ...de(ESP.NOMES_FUT.canf), "can afcon eliminatorias"].map(sem).join(" ")))}">
+      <div class="meta">${tag("can")}</div><h3>${esc(catName("can"))}</h3></a>`;
+  const clRow = `<a class="row-story camp-row" data-k="esp" href="${u(CATS.cl.route)}" data-q="${esc(norm([...de(CATS.cl.name), ...de(ESP.NOMES_FUT.cl), ...de(ESP.NOMES_FUT.clf)].map(sem).join(" ")))}">
+      <div class="meta">${tag("cl")}</div><h3>${esc(catName("cl"))}</h3></a>`;
+  const rows = canRow + clRow + CAMP.map((c) => `<a class="row-story camp-row" href="${campUrl(c)}" data-k="camp" data-q="${esc(norm(["campeonato championnat league liga", c.liga, ...LANGS.map((l) => c.nome[l] + " " + c.de[l])].join(" ")))}">
       <div class="meta">${tag("ligas")}</div><h3>${esc(campTitle(c))}</h3></a>`).join("")
     + PA.linhasBusca(norm, tag("sel"))
-    + ESP.linhasBusca(norm);
+    + ESP.linhasBusca(norm).replace(/<a class="row-story camp-row"/g, '<a class="row-story camp-row" data-k="esp"')
+    + sorted.map((n) => rowCard(n, ` data-k="n" data-c="${esc(ntComp(n))}" data-g="${ntGen(n).join(" ")}" data-q="${esc(norm([L(n.title), L(n.lead), palavras(n), ...nomesPais(n)].join(" ")))}" data-t="${esc(norm([L(n.title), ...nomesPais(n)].join(" ")))}" data-b="${esc(norm(L(n.body).join(" ")))}"`)).join("");
   return `<div class="search-page">
     <div class="page-head"><h1>${esc(T("searchTitle"))}</h1><p id="busca-msg" data-hits="${esc(L(D.UI.hits))}" data-nohits="${esc(L(D.UI.noHits))}" data-intro="${esc(T("searchIntro"))}">${esc(T("searchIntro"))}</p></div>
     <label for="busca-q" class="sr-only">${esc(T("searchLabel"))}</label>
     <input id="busca-q" type="search" placeholder="${esc(T("searchPh"))}" autocomplete="off">
-    <div class="search-list" id="busca-lista">${rows}</div>
+    <div class="search-list" id="busca-lista" data-comps="${esc(JSON.stringify(comps))}">${rows}</div>
   </div>`;
 }
 
