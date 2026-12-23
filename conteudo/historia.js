@@ -7,7 +7,7 @@
 const W = (pag) => [`Wikipedia (${decodeURIComponent(pag).replace(/_/g, " ")})`, "https://en.wikipedia.org/wiki/" + pag];
 
 module.exports = {
-  conferido: "2026-11-13",
+  conferido: "2026-12-23",
 
   /* Eliminatórias da CAN 2027: [seleção, jogos, vitórias, empates, derrotas, saldo, pontos] */
   canq: {
@@ -73,17 +73,17 @@ module.exports = {
     [2019, ["EGY"], "ALG", { p: "1–0" }, "SEN"],
     [2021, ["CMR"], "SEN", { p: "0–0", pen: "4–2" }, "EGY"],
     [2023, ["CIV"], "CIV", { p: "2–1" }, "NGA"],
-    [2025, ["MAR"], "MAR", { p: "3–0", nota: true }, "SEN"]
+    [2025, ["MAR"], "SEN", { p: "1–0", pr: true, nota: true }, "MAR"]
   ],
   /* [seleção, títulos, vices] */
-  canTitulos: [["EGY", 7, 3], ["CMR", 5, 2], ["GHA", 4, 5], ["NGA", 3, 5], ["CIV", 3, 2], ["ALG", 2, 1], ["MAR", 2, 1], ["COD", 2, 0],
-    ["SEN", 1, 3], ["ZAM", 1, 2], ["TUN", 1, 2], ["SDN", 1, 2], ["RSA", 1, 1], ["ETH", 1, 1], ["CGO", 1, 0]],
+  canTitulos: [["EGY", 7, 3], ["CMR", 5, 2], ["GHA", 4, 5], ["NGA", 3, 5], ["CIV", 3, 2], ["SEN", 2, 2], ["ALG", 2, 1], ["COD", 2, 0],
+    ["MAR", 1, 2], ["ZAM", 1, 2], ["TUN", 1, 2], ["SDN", 1, 2], ["RSA", 1, 1], ["ETH", 1, 1], ["CGO", 1, 0]],
   canNotas: {
     final2025: {
-      pt: "Final de 2025: em campo, o Senegal venceu por 1 a 0. Em março de 2026, a Comissão de Apelação da CAF deu a vitória a Marrocos por 3 a 0, porque a seleção senegalesa deixou o campo durante a final. O Senegal recorreu à CAS.",
-      fr: "Finale 2025 : sur le terrain, le Sénégal s'est imposé 1-0. En mars 2026, le Jury d'appel de la CAF a donné la victoire au Maroc sur tapis vert (3-0), car l'équipe sénégalaise avait quitté la pelouse pendant la finale. Le Sénégal a saisi le TAS.",
-      en: "2025 final: Senegal won 1–0 on the pitch. In March 2026 the CAF Appeal Board awarded the match 3–0 to Morocco because the Senegal team left the pitch during the final. Senegal has appealed to CAS.",
-      ar: "نهائي 2025: فاز السنغال في الملعب 1-0. وفي مارس 2026 منحت لجنة الاستئناف في الكاف الفوز للمغرب 3-0 لأن منتخب السنغال غادر الملعب خلال النهائي. واستأنف السنغال أمام محكمة التحكيم الرياضي."
+      pt: "Final de 2025: o Senegal venceu o Marrocos por 1 a 0, na prorrogação. Em março de 2026, a Comissão de Apelação da CAF deu o título ao Marrocos (3 a 0), porque a seleção senegalesa deixou o campo durante a final. Em 24 de novembro de 2026, a Corte Arbitral do Esporte (CAS) anulou essa decisão e confirmou o título do Senegal.",
+      fr: "Finale 2025 : le Sénégal a battu le Maroc 1-0 après prolongation. En mars 2026, le Jury d'appel de la CAF a attribué le titre au Maroc (3-0 sur tapis vert), car l'équipe sénégalaise avait quitté la pelouse pendant la finale. Le 24 novembre 2026, le Tribunal arbitral du sport (TAS) a annulé cette décision et confirmé le titre du Sénégal.",
+      en: "2025 final: Senegal beat Morocco 1–0 after extra time. In March 2026 the CAF Appeal Board awarded the title to Morocco (3–0) because the Senegal team left the pitch during the final. On 24 November 2026 the Court of Arbitration for Sport (CAS) set that decision aside and confirmed Senegal's title.",
+      ar: "نهائي 2025: فاز السنغال على المغرب 1-0 بعد التمديد. وفي مارس 2026 منحت لجنة الاستئناف في الكاف اللقب للمغرب (3-0) لأن منتخب السنغال غادر الملعب خلال النهائي. وفي 24 نوفمبر 2026 ألغت محكمة التحكيم الرياضي هذا القرار وثبّتت لقب السنغال."
     },
     nomes: {
       pt: "O Egito venceu em 1959 com o nome de República Árabe Unida. A RD Congo venceu em 1968 como Congo-Kinshasa e em 1974 como Zaire.",
@@ -98,7 +98,9 @@ module.exports = {
     maisJogos: [["Rigobert Song", "CMR"], ["André Ayew", "GHA"], 36]
   },
   canFontes: [W("Africa_Cup_of_Nations"), W("Africa_Cup_of_Nations_records_and_statistics"),
-    ["beIN Sports", "https://www.beinsports.com/en-us/soccer/africa-cup-of-nations/articles/caf-appeals-board-declares-morocco-afcon-2025-champions-2026-03-17"]],
+    ["beIN Sports", "https://www.beinsports.com/en-us/soccer/africa-cup-of-nations/articles/caf-appeals-board-declares-morocco-afcon-2025-champions-2026-03-17"],
+    ["Al Jazeera (CAS, 24/11/2026)", "https://www.aljazeera.com/sports/2026/11/24/senegal-reinstated-as-2025-africa-cup-of-nations-winners-over-morocco"],
+    ["AllAfrica (CAS)", "https://allafrica.com/stories/202611250080.html"]],
 
   /* Liga dos Campeões da CAF: [clube, país, títulos, anos] */
   clClubes: [
