@@ -1655,7 +1655,7 @@ module.exports = [
     ]
   },
   {
-    slug: "camaroes-campeao-can-feminina", cat: "fem", tags: ["fem", "sel"], date: "2026-08-16T20:00",
+    slug: "camaroes-campeao-can-feminina", cat: "fem", tags: ["fem", "sel", "canf"], date: "2026-08-16T20:00",
     cover: { big: "3–0", cx: "26%", small: { pt: "Final da CAN Feminina · Rabat", fr: "Finale de la CAN féminine · Rabat", en: "WAFCON final · Rabat" } },
     title: { pt: "Camarões conquista a primeira CAN Feminina da sua história", fr: "Le Cameroun remporte la première CAN féminine de son histoire", en: "Cameroon win their first Women's Africa Cup of Nations" },
     lead: { pt: "As Leoas Indomáveis venceram a estreante Malawi por 3 a 0 na final em Rabat.", fr: "Les Lionnes Indomptables ont battu le Malawi, novice, 3-0 en finale à Rabat.", en: "The Indomitable Lionesses beat debutants Malawi 3-0 in the final in Rabat." },
