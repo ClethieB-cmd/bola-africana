@@ -381,13 +381,6 @@ const campAuto = (c) => {
 const campIndexavel = (c) => !!(campAuto(c) || c.texto || HI.temLiga(c.code));
 const campTitle = (c) => T("campTitle", { de: L(c.de), liga: c.liga });
 const normTxt = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-function mencionaPais(n, c) {
-  if ((n.paises || []).includes(c.code)) return true;
-  const nome = normTxt(L(c.nome));
-  let txt = normTxt([L(n.title), L(n.lead)].join(" "));
-  for (const o of CAMP) { const on = normTxt(L(o.nome)); if (on !== nome && on.includes(nome)) txt = txt.split(on).join(" "); }
-  return new RegExp("(^|[^a-z])" + nome.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "([^a-z]|$)").test(txt);
-}
 function campDirHtml() {
   const lista = CAMP.slice().sort((a, b) => L(a.nome).localeCompare(L(b.nome), LOCALE[lang]));
   return `<section class="section cat-ligas" aria-labelledby="sec-camp">${sectionHead(T("campDir"), null, null, "sec-camp")}
@@ -461,9 +454,11 @@ function centralLiga(c) {
       <a class="central-tit" href="${campUrl(c)}">${esc(T("ligaJogos"))}<span>${esc(c.liga)} ›</span></a>
       <div class="central-jogos" data-central>${feitos.map((g) => chip(g, true)).join("")}${prox.map((g) => chip(g, false)).join("")}</div></div></section>`;
 }
-/* notícias de futebol de clubes que citam o país (campeonatos nacionais e competições africanas de clubes) */
+/* notícias da página do campeonato: só as que tratam deste campeonato (categoria ligas, futebol, ligadas a este país e a
+   nenhum outro). Resumos de várias ligas e notícias de competições continentais ficam de fora. */
 function campNoticias(c) {
-  const lista = sorted.filter((n) => ["ligas", "cl", "cc"].includes(n.cat) && (!n.esporte || n.esporte === "futebol") && mencionaPais(n, c)).slice(0, 6);
+  const paisesDe = (n) => [...new Set((n.paises || []).map((p) => String(p).split("/")[0]))];
+  const lista = sorted.filter((n) => n.cat === "ligas" && (!n.esporte || n.esporte === "futebol") && paisesDe(n).length === 1 && paisesDe(n)[0] === c.code).slice(0, 6);
   if (!lista.length) return "";
   return `<section class="section cat-ligas" id="noticias">${sectionHead(T("campNoticias", { de: L(c.de), pais: C(c.code) }))}<div class="grid-stories">${lista.map(storyCard).join("")}</div></section>`;
 }
@@ -635,7 +630,7 @@ function laVisao(c, a, lt, lg) {
       partes.push(laCard(esc(T("laArtTop")), "estatisticas", laStTabela(c, a.artilharia, T("artGols"), 5)));
     }
   }
-  return `${lg ? `<p class="camp-champ">${esc(T("champ"))} <b>${esc(lg.champ)}</b>. ${esc(L(lg.fact))} <a href="${lg.src}">${esc(T("source"))}</a></p>` : ""}
+  return `${lg ? `<p class="camp-champ">${esc(T("champ"))} <b>${esc(lg.champ)}</b>.${lg.factLiga === false ? "" : " " + esc(L(lg.fact))} <a href="${lg.src}">${esc(T("source"))}</a></p>` : ""}
     ${c.texto ? `<div class="prose">${L(c.texto).map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
     ${a ? `${a.anterior ? `<p class="note camp-old">${esc(T("campOld", { s: a.temporada }))}</p>` : ""}
       ${a.nota ? `<p class="note">${esc(L(a.nota.texto))} ${esc(T("source"))}: <a href="${esc(a.nota.fonte[1])}">${esc(a.nota.fonte[0])}</a>.</p>` : ""}` : `<p class="note">${esc(T("campNoData"))}</p>`}
@@ -740,7 +735,7 @@ function laNumeros(c, a, lt) {
         ${maisGols && maisGols !== maior ? `<div><dt>${esc(T("laNMaisGols"))}</dt><dd>${jogo(maisGols)}</dd></div>` : ""}</dl>
       <p class="note">${esc(T(completo ? "laNNotaC" : "laNNotaP", { n: num(n) }))}</p></section>`);
   }
-  const hist = HI.linhasLiga(c);
+  const hist = HI.linhasLiga(c, true);
   if (hist) partes.push(`<section class="section cat-ligas">${sectionHead(T("laHist"))}<div class="panel fatos liga la-hist">${hist}</div></section>`);
   return partes.join("");
 }
