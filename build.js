@@ -1388,10 +1388,9 @@ function categoryPage(k) {
 
 /* página Notícias: todas as notícias, separadas por competição e por esporte */
 /* página Notícias: uma aba por competição ou esporte, e em cada uma Masculino ou Feminino. Cada aba mostra só as
-   notícias daquela competição; "Todas" junta tudo. Cada matéria entra numa competição só (ntComp) e num gênero
-   ou nos dois (ntGen). O script troca as abas; sem JavaScript, a lista inteira aparece. */
+   notícias daquela competição. Cada matéria entra numa competição só (ntComp) e num gênero ou nos dois (ntGen).
+   O script troca as abas; sem JavaScript, a lista inteira aparece. */
 Object.assign(D.UI, {
-  ntTodas: { pt: "Todas", fr: "Toutes", en: "All", ar: "الكل" },
   ntComps: { pt: "Competições e esportes", fr: "Compétitions et sports", en: "Competitions and sports", ar: "البطولات والرياضات" },
   ntGenero: { pt: "Masculino ou feminino", fr: "Masculin ou féminin", en: "Men or women", ar: "الرجال أو السيدات" },
   ntVazioM: { pt: "Ainda não publicamos notícias de {x} no masculino.", fr: "Pas encore d'actualité {x} chez les hommes.", en: "No men's {x} stories yet.", ar: "لم ننشر بعد أخبارًا عن {x} للرجال." },
@@ -1409,7 +1408,7 @@ const ntGen = (n) => (n.genero === "misto" ? ["m", "f"] : n.genero === "fem" || 
 const ntTem = (k, g) => sorted.some((n) => ntComp(n) === k && ntGen(n).includes(g));
 function noticiasPage() {
   const gm = T("gMasc"), gf = T("gFem");
-  const abas = [["todas", T("ntTodas"), `${T("ntTodas")} · ${gm}`, `${T("ntTodas")} · ${gf}`]];
+  const abas = [];
   for (const k of ["can", "cl", "cc", "ligas", "sel"]) {
     if (!ntTem(k, "m") && !ntTem(k, "f")) continue;
     const nome = catName(k);
@@ -1419,7 +1418,7 @@ function noticiasPage() {
   for (const e of ESP.ESPORTES) if (ntTem(e.id, "m") || ntTem(e.id, "f")) abas.push([e.id, L(e.nome), `${L(e.nome)} · ${gm}`, `${L(e.nome)} · ${gf}`]);
   const vazio = (k, nome, g) => (k === "cc" && g === "f" ? T("semCcF") : T(g === "f" ? "ntVazioF" : "ntVazioM", { x: nome }));
   const chips = abas.map(([k, nome, nm, nf], i) => `<a class="nt-c" role="tab" href="#${k}" data-nt-k="${k}" aria-selected="${!i}" data-nm="${esc(nm)}" data-nf="${esc(nf)}" data-vm="${esc(vazio(k, nome, "m"))}" data-vf="${esc(vazio(k, nome, "f"))}">${esc(nome)}</a>`).join("");
-  const generos = [["masculino", gm], ["feminino", gf]].map(([g, t], i) => `<a class="nt-g" role="tab" href="#todas${i ? "-feminino" : ""}" data-nt-g="${g}" aria-selected="${!i}">${esc(t)}</a>`).join("");
+  const generos = [["masculino", gm], ["feminino", gf]].map(([g, t], i) => `<a class="nt-g" role="tab" href="#${abas[0][0]}${i ? "-feminino" : ""}" data-nt-g="${g}" aria-selected="${!i}">${esc(t)}</a>`).join("");
   const cartoes = sorted.map((n) => storyCard(n).replace('<a class="story"', `<a class="story" data-k="${esc(ntComp(n))}" data-g="${ntGen(n).join(" ")}"`)).join("");
   return `<div class="page-head"><h1>${esc(T("news"))}</h1><p>${esc(T("newsPageDesc"))}</p></div>
     <div class="nt" data-nt data-n1="${esc(T("gNews1"))}" data-n2="${esc(T("gNews2"))}" data-nn="${esc(T("gNewsN", { n: "{n}" }))}">
