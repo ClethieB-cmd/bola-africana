@@ -23,10 +23,12 @@ module.exports = function (h) {
   const vazio = (g, extra = "") => `<div class="gen-vazio"><p>${esc(T("abVazio", { x: T(g === "feminino" ? "abVazioFem" : "abVazioMasc") }))} ${esc(T("abVazioMais"))}</p>${extra}</div>`;
 
   /* página com as duas abas: cabeca fica acima da barra; corpo e lado têm uma versão por gênero */
-  function pagina({ cabeca, corpo, lado = {}, ad = "", inicial = "masculino", classe = "" }) {
-    const abas = GENS.map(([g, k]) => `<a class="gb" role="tab" href="#${g}" data-gen="${g}" id="gb-${g}" aria-controls="${g}" aria-selected="${g === inicial}">${esc(T(k))}</a>`).join("");
-    const paineis = GENS.map(([g, k]) => `<section class="gen-painel" data-gen="${g}" id="${g}" role="tabpanel" aria-labelledby="gb-${g}"><h2 class="gen-h">${esc(T(k))}</h2>${corpo[g] || vazio(g)}</section>`).join("");
-    const laterais = GENS.map(([g]) => (lado[g] ? `<div class="gen-painel" data-gen="${g}">${lado[g]}</div>` : "")).join("");
+  /* extra: abas além de Masculino e Feminino, [id, chave do rótulo] (a página Seleções tem a aba Países) */
+  function pagina({ cabeca, corpo, lado = {}, ad = "", inicial = "masculino", classe = "", extra = [] }) {
+    const todas = [...GENS, ...extra];
+    const abas = todas.map(([g, k]) => `<a class="gb" role="tab" href="#${g}" data-gen="${g}" id="gb-${g}" aria-controls="${g}" aria-selected="${g === inicial}">${esc(T(k))}</a>`).join("");
+    const paineis = todas.map(([g, k]) => `<section class="gen-painel" data-gen="${g}" id="${g}" role="tabpanel" aria-labelledby="gb-${g}"><h2 class="gen-h">${esc(T(k))}</h2>${corpo[g] || vazio(g)}</section>`).join("");
+    const laterais = todas.map(([g]) => (lado[g] ? `<div class="gen-painel" data-gen="${g}">${lado[g]}</div>` : "")).join("");
     return `<div class="layout${classe ? " " + classe : ""}" data-gen-abas data-inicial="${inicial}"><div>
       ${cabeca}
       <nav class="gen-bar" role="tablist" aria-label="${esc(T("abasLabel"))}">${abas}</nav>
