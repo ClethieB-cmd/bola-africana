@@ -51,6 +51,9 @@ module.exports = function (h) {
     pApi: { pt: "Dados: API-Sports.", fr: "Données : API-Sports.", en: "Data: API-Sports.", ar: "البيانات: API-Sports." },
     pNews: { pt: "Notícias", fr: "Actualité", en: "News", ar: "الأخبار" },
     pFutFem: { pt: "Futebol feminino", fr: "Football féminin", en: "Women's football", ar: "كرة القدم النسائية" },
+    pOutrosEsp: { pt: "Outros esportes ({n})", fr: "Autres sports ({n})", en: "Other sports ({n})", ar: "رياضات أخرى ({n})" },
+    pSemNoticiaM: { pt: "Ainda não publicamos notícias de {esp} {de} no masculino.", fr: "Pas encore d'articles {de} en {esp} chez les hommes.", en: "No {pais} men's {esp} stories yet.", ar: "لم ننشر بعد أخباراً عن {esp} للرجال في {pais}." },
+    pSemNoticiaF: { pt: "Ainda não publicamos notícias de {esp} {de} no feminino.", fr: "Pas encore d'articles {de} en {esp} chez les femmes.", en: "No {pais} women's {esp} stories yet.", ar: "لم ننشر بعد أخباراً عن {esp} للسيدات في {pais}." },
     pEscolhaEsp: { pt: "Escolha o esporte e depois masculino ou feminino", fr: "Choisissez le sport, puis masculin ou féminin", en: "Pick a sport, then men's or women's", ar: "اختر الرياضة ثم الرجال أو السيدات" },
     pMascC: { pt: "Masc.", fr: "Masc.", en: "Men", ar: "رجال" },
     pFemC: { pt: "Fem.", fr: "Fém.", en: "Women", ar: "سيدات" },
@@ -189,7 +192,6 @@ module.exports = function (h) {
   const mais = (href, texto) => `<a class="pb-mais" href="${href}">${esc(texto)} ›</a>`;
   const listaNomes = (nomes) => nomes.join(", ");
   const dataCurta = (iso) => fmt({ day: "numeric", month: "short", year: "numeric" }).format(new Date(iso));
-  const newsHtml = (lista) => (lista.length ? `<div class="grid-stories">${lista.slice(0, 6).map(storyCard).join("")}</div>` : "");
 
   function qualHtml(code, grupo) {
     const q = H.canq, [g, linhas] = grupo, vai = U.zona(linhas, q.sedes);
@@ -239,8 +241,7 @@ module.exports = function (h) {
       bloco(T("pSel"), sel, " pb-larga"),
       bloco(T("pLiga"), liga),
       bloco(T("pCaf"), caf ? caf + U.fontes([...(d.cl.length ? H.clFontes : []), ...(d.cc.length ? H.ccFontes : [])]) : ""),
-      bloco(T("pClubes"), clubes),
-      bloco(T("pNews"), newsHtml(d.news), " pb-larga")
+      bloco(T("pClubes"), clubes, " pb-larga")
     ]);
   }
   const timeSel = (k, code) => `<span class="tm${k === code ? " eu" : ""}">${bandeira(k)}${esc(C(k))}</span>`;
@@ -261,8 +262,7 @@ module.exports = function (h) {
     return blocos([
       bloco(T("pCanf26"), d.c26 ? canf26Html(c.code, d.c26) : "", " pb-larga"),
       bloco(T("pSel"), sel ? sel + U.fontes(fontesSel) : ""),
-      bloco(T("pCaf"), clubes),
-      bloco(T("pNews"), newsHtml(d.news), " pb-larga")
+      bloco(T("pCaf"), clubes)
     ]) + `<p class="pb-rodape">${mais(u(CATS.fem.route) + "#historia", T("hHistFem"))}</p>`;
   }
   function secOutro(c, e, g) {
@@ -285,8 +285,7 @@ module.exports = function (h) {
     const daApi = d.res.some((r) => !r.cmp.manual2);
     return blocos([
       bloco(T("pComps"), comps.length ? `<div class="comp-grid">${comps.join("")}</div>` : "", " pb-larga"),
-      bloco(T("pRes"), res ? `<ul class="pb-res">${res}</ul>${daApi ? `<p class="note">${esc(T("pApi"))}</p>` : ""}` : "", " pb-larga"),
-      bloco(T("pNews"), newsHtml(d.news), " pb-larga")
+      bloco(T("pRes"), res ? `<ul class="pb-res">${res}</ul>${daApi ? `<p class="note">${esc(T("pApi"))}</p>` : ""}` : "", " pb-larga")
     ]);
   }
 
@@ -305,27 +304,46 @@ module.exports = function (h) {
     const link = id === "futebol" ? mais(u(CATS.fem.route), T("pFutFem")) : mais(ESP.espUrl(ESP.ESPORTES.find((e) => e.id === id)) + "#" + g, T("pEspAfrica", { esp: nomeEsp(id) }));
     return `<div class="pais-vazio"><p>${esc(frase)} ${esc(T("pVazioMais"))}</p>${link}</div>`;
   }
+  /* notícias do país naquele esporte e gênero, logo abaixo do nome do esporte */
+  function newsDe(c, id, g) {
+    if (id === "futebol") return noticias(c.code, g, "futebol");
+    const d = outro(c.code, ESP.ESPORTES.find((e) => e.id === id), g);
+    return d ? d.news : [];
+  }
+  function newsTopo(c, id, g) {
+    const lista = newsDe(c, id, g).slice(0, 4);
+    if (!lista.length) {
+      const esp = nomeEsp(id).toLocaleLowerCase(LOCALE[getLang()]);
+      return `<p class="pais-news-vazio">${esc(T(g === "feminino" ? "pSemNoticiaF" : "pSemNoticiaM", { pais: L(c.nome), de: L(c.de), esp }))}</p>`;
+    }
+    return `<section class="pais-news"><h3 class="pais-news-h">${esc(T("pNews"))}</h3><div class="grid-stories">${lista.map(storyCard).join("")}</div></section>`;
+  }
   function paginaPais(c) {
     const ids = esportesDe(c.code), reg = regiaoDe[c.code];
     const ordem = ordemEsp(ids);
+    const comDados = ordem.filter((id) => temEsp(ids, id)), outros = ordem.filter((id) => !temEsp(ids, id));
     const secoes = [];
     for (const id of ordem) {
       for (const g of ["masculino", "feminino"]) {
         const tem = ids[g].includes(id);
         const corpo = !tem ? vazioEsp(c, id, g)
-          : `<div class="pais-blocos">${id === "futebol" ? (g === "masculino" ? secFutM(c) : secFutF(c)) : secOutro(c, ESP.ESPORTES.find((e) => e.id === id), g)}</div>`;
+          : `${newsTopo(c, id, g)}<div class="pais-blocos">${id === "futebol" ? (g === "masculino" ? secFutM(c) : secFutF(c)) : secOutro(c, ESP.ESPORTES.find((e) => e.id === id), g)}</div>`;
         const mf = ["masculino", "feminino"].map((x) => `<a class="pg-m${ids[x].includes(id) ? "" : " sem"}" href="#${x}-${id}" data-g="${x}"${x === g ? ' aria-current="true"' : ""}>${esc(T(GEN[x]))}</a>`).join("");
-        secoes.push(`<section class="pais-sec cor-${id}${tem ? "" : " pais-sec-vazia"}" id="${g}-${id}" data-g="${g}" data-esp="${id}" aria-labelledby="h-${g}-${id}">
-          <div class="pais-sec-top"><h2 id="h-${g}-${id}" class="pais-sec-h"><span class="cover esp sp-${id}" aria-hidden="true"></span>${esc(nomeEsp(id))}<span class="sr-only"> · ${esc(T(GEN[g]))}</span></h2>
+        secoes.push(`<section class="pais-sec${tem ? "" : " pais-sec-vazia"}" id="${g}-${id}" data-g="${g}" data-esp="${id}" aria-labelledby="h-${g}-${id}">
+          <div class="pais-sec-top"><h2 id="h-${g}-${id}" class="pais-sec-h">${esc(nomeEsp(id))}<span class="sr-only"> · ${esc(T(GEN[g]))}</span></h2>
           <nav class="gen-seg pg-mf" aria-label="${esc(T("abasLabel"))}">${mf}</nav></div>
           ${corpo}</section>`);
       }
     }
-    const chips = ordem.map((id) => `<a class="pg-e${temEsp(ids, id) ? "" : " sem"}" data-esp="${id}" href="#${genPadrao(ids, id)}-${id}"><span class="cover esp sp-${id}" aria-hidden="true"></span>${esc(nomeEsp(id))}</a>`).join("");
+    const pilula = (id) => `<a class="pg-e" data-esp="${id}" href="#${genPadrao(ids, id)}-${id}">${esc(nomeEsp(id))}</a>`;
+    const idOutros = "pg-outros";
     return `<div class="pais-pg" data-pais-pg>
       <a class="back" href="${u("paises")}">‹ ${esc(T("paisesTitle"))}</a>
-      <div class="pais-head">${imgGrande(c.code)}<div><h1>${esc(L(c.nome))}</h1><p>${esc(T("pRegiao", { r: L(reg.nome) }))} · ${esc(reg.uniao)}</p></div></div>
-      <nav class="pg-nav" aria-label="${esc(L(c.nome))}"><p class="pg-p">${esc(T("pEscolhaEsp"))}</p><div class="pg-esps">${chips}</div></nav>
+      <header class="pais-head">${imgGrande(c.code)}<div><span class="pais-k">${esc(T("pRegiao", { r: L(reg.nome) }))} · ${esc(reg.uniao)}</span><h1>${esc(L(c.nome))}</h1></div></header>
+      <nav class="pg-nav" aria-label="${esc(L(c.nome))}">
+        <div class="pg-esps">${comDados.map(pilula).join("")}${outros.length ? `<button type="button" class="pg-mais" aria-expanded="false" aria-controls="${idOutros}">${esc(T("pOutrosEsp", { n: outros.length }))}</button>` : ""}</div>
+        ${outros.length ? `<div class="pg-esps pg-outros" id="${idOutros}">${outros.map(pilula).join("")}</div>` : ""}
+      </nav>
       ${secoes.join("")}
     </div>`;
   }
