@@ -8,6 +8,9 @@
    especial: true faz da matéria uma reportagem especial (página Especiais e seção própria no Início)
    paises: códigos dos países da matéria, ex. ["ANG", "RSA"], para ela aparecer na página de cada país.
      "LES/masc" liga a matéria ao país só no masculino ("/fem", só no feminino).
+   foco: países de que a matéria trata, ex. ["CMR"] ou ["CGO", "CMR"] num jogo entre os dois. Só estes países mostram a
+     matéria na página do país. Resumos de rodada, prêmios e matérias sobre muitos países levam foco: [] e ficam só no
+     Início e nas páginas das competições. Sem foco, valem os países de "paises" quando são um ou dois.
    esporte: id do esporte quando não é futebol (basquete, handebol, rugbi, atletismo...); o chapéu e o link
      de volta passam a ser os do esporte.
    genero: "fem" para matéria feminina de outro esporte; "misto" quando trata das provas masculina e feminina.
@@ -17,7 +20,7 @@
    sources: [nome do veículo, link] — sempre cite de onde veio a informação */
 module.exports = [
   {
-    slug: "rugbi-springboks-vice-nations-championship-springbok-women-campeas-africa-2026", cat: "sel", esporte: "rugbi", genero: "misto", paises: ["RSA", "KEN/fem"], tags: ["rugbi"], date: "2026-12-22T19:00",
+    slug: "rugbi-springboks-vice-nations-championship-springbok-women-campeas-africa-2026", foco: ["RSA"], cat: "sel", esporte: "rugbi", genero: "misto", paises: ["RSA", "KEN/fem"], tags: ["rugbi"], date: "2026-12-22T19:00",
     cover: { big: "34–40", cx: "70%", small: { pt: "África do Sul x França, final da Nations Championship", fr: "Afrique du Sud-France, finale du Championnat des nations", en: "South Africa v France, Nations Championship final", ar: "جنوب أفريقيا وفرنسا، نهائي بطولة الأمم" } },
     title: {
       pt: "Rúgbi: Springboks fecham 2026 com o vice da Nations Championship; as mulheres são pentacampeãs da África",
@@ -69,7 +72,7 @@ module.exports = [
     ]
   },
   {
-    slug: "tenis-mayar-sherif-lloyd-harris-melhores-africanos-2026", cat: "sel", esporte: "tenis", genero: "misto", paises: ["EGY/fem", "RSA", "MAR/fem", "BDI/fem", "TUN"], tags: ["tenis"], date: "2026-12-22T18:00",
+    slug: "tenis-mayar-sherif-lloyd-harris-melhores-africanos-2026", foco: ["EGY/fem", "RSA/masc"], cat: "sel", esporte: "tenis", genero: "misto", paises: ["EGY/fem", "RSA", "MAR/fem", "BDI/fem", "TUN"], tags: ["tenis"], date: "2026-12-22T18:00",
     cover: { big: "75", cx: "70%", small: { pt: "posição de Mayar Sherif no ranking da WTA", fr: "rang de Mayar Sherif au classement WTA", en: "Mayar Sherif's WTA ranking", ar: "مركز ميار شريف في تصنيف WTA" } },
     title: {
       pt: "Tênis: Mayar Sherif e Lloyd Harris fecham 2026 como os africanos mais bem colocados",
@@ -119,7 +122,7 @@ module.exports = [
     ]
   },
   {
-    slug: "africa-do-sul-tres-campeoes-mundiais-wbc-boxe-2026", cat: "sel", esporte: "boxe", genero: "misto", paises: ["RSA", "SOM/fem"], tags: ["boxe"], date: "2026-12-22T17:00",
+    slug: "africa-do-sul-tres-campeoes-mundiais-wbc-boxe-2026", foco: ["RSA"], cat: "sel", esporte: "boxe", genero: "misto", paises: ["RSA", "SOM/fem"], tags: ["boxe"], date: "2026-12-22T17:00",
     cover: { big: "3", cx: "70%", small: { pt: "campeões mundiais do WBC na África do Sul", fr: "champions du monde WBC en Afrique du Sud", en: "South African WBC world champions", ar: "أبطال عالم WBC من جنوب أفريقيا" } },
     title: {
       pt: "Boxe: África do Sul fecha 2026 com três campeões mundiais do WBC ao mesmo tempo",
@@ -174,7 +177,7 @@ module.exports = [
     ]
   },
   {
-    slug: "al-ahly-bicampeao-wbla-basquete-feminino-2026", cat: "ligas", esporte: "basquete", genero: "fem", paises: ["EGY", "MOZ", "RWA", "CMR"], tags: ["basquete"], date: "2026-12-22T16:00",
+    slug: "al-ahly-bicampeao-wbla-basquete-feminino-2026", foco: ["EGY", "MOZ"], cat: "ligas", esporte: "basquete", genero: "fem", paises: ["EGY", "MOZ", "RWA", "CMR"], tags: ["basquete"], date: "2026-12-22T16:00",
     cover: { big: "111–82", small: { pt: "Al Ahly x Ferroviário de Maputo, final da WBLA", fr: "Al Ahly-Ferroviário de Maputo, finale de la WBLA", en: "Al Ahly v Ferroviário de Maputo, WBLA final", ar: "الأهلي وفيروفياريو دي مابوتو، نهائي دوري السيدات" } },
     title: {
       pt: "Al Ahly atropela o Ferroviário de Maputo e é bicampeão da Liga Africana de basquete feminino",
@@ -221,7 +224,7 @@ module.exports = [
     ]
   },
   {
-    slug: "patriots-dar-city-al-ittihad-jca-kings-garantem-vaga-bal-2027", cat: "ligas", esporte: "basquete", paises: ["SSD", "TAN", "LBA", "CIV", "RWA"], tags: ["basquete"], date: "2026-12-22T15:00",
+    slug: "patriots-dar-city-al-ittihad-jca-kings-garantem-vaga-bal-2027", foco: [], cat: "ligas", esporte: "basquete", paises: ["SSD", "TAN", "LBA", "CIV", "RWA"], tags: ["basquete"], date: "2026-12-22T15:00",
     cover: { big: "4", small: { pt: "clubes garantidos na BAL 2027", fr: "clubs qualifiés pour la BAL 2027", en: "clubs through to the 2027 BAL", ar: "أندية تأهلت إلى دوري 2027" } },
     title: {
       pt: "Patriots, Dar City, Al Ittihad e JCA Kings garantem vaga na BAL 2027",
@@ -270,7 +273,7 @@ module.exports = [
     ]
   },
   {
-    slug: "pro-a-tunisia-club-africain-us-monastir-lideram-basquete", cat: "ligas", esporte: "basquete", paises: ["TUN"], tags: ["basquete"], date: "2026-12-22T14:00",
+    slug: "pro-a-tunisia-club-africain-us-monastir-lideram-basquete", foco: ["TUN"], cat: "ligas", esporte: "basquete", paises: ["TUN"], tags: ["basquete"], date: "2026-12-22T14:00",
     cover: { big: "38", cx: "70%", small: { pt: "pontos de Club Africain e US Monastir", fr: "points pour le Club Africain et l'US Monastir", en: "points for Club Africain and US Monastir", ar: "نقطة للنادي الإفريقي والاتحاد المنستيري" } },
     title: {
       pt: "Basquete: Club Africain e US Monastir dividem a liderança da Pro A da Tunísia",
@@ -317,7 +320,7 @@ module.exports = [
     ]
   },
   {
-    slug: "congo-campeao-can-handebol-feminino-2026-angola", cat: "ligas", esporte: "handebol", genero: "fem", paises: ["CGO", "ANG", "GUI", "COD", "TUN", "CMR"], tags: ["handebol"], date: "2026-12-17T15:00",
+    slug: "congo-campeao-can-handebol-feminino-2026-angola", foco: ["CGO", "ANG"], cat: "ligas", esporte: "handebol", genero: "fem", paises: ["CGO", "ANG", "GUI", "COD", "TUN", "CMR"], tags: ["handebol"], date: "2026-12-17T15:00",
     cover: { big: "26–25", small: { pt: "Congo x Angola, final da CAN feminina", fr: "Congo-Angola, finale de la CAN féminine", en: "Congo v Angola, women's AFCON final", ar: "الكونغو وأنغولا، نهائي كأس أمم أفريقيا للسيدات" } },
     title: {
       pt: "Congo vence Angola por 26 a 25 e ganha a CAN feminina de handebol, o primeiro título desde 1985",
@@ -373,7 +376,7 @@ module.exports = [
     ]
   },
   {
-    slug: "mundial-handebol-masculino-2027-cinco-selecoes-africanas", cat: "ligas", esporte: "handebol", paises: ["EGY", "TUN", "CPV", "ALG", "ANG"], tags: ["handebol"], date: "2026-12-17T14:00",
+    slug: "mundial-handebol-masculino-2027-cinco-selecoes-africanas", foco: [], cat: "ligas", esporte: "handebol", paises: ["EGY", "TUN", "CPV", "ALG", "ANG"], tags: ["handebol"], date: "2026-12-17T14:00",
     cover: { big: "5", small: { pt: "seleções africanas no Mundial da Alemanha", fr: "sélections africaines au Mondial en Allemagne", en: "African teams at the World Championship in Germany", ar: "منتخبات أفريقية في مونديال ألمانيا" } },
     title: {
       pt: "Mundial de handebol: Tunísia abre o torneio contra a Alemanha, e o Egito chega como campeão africano",
@@ -424,7 +427,7 @@ module.exports = [
     ]
   },
   {
-    slug: "handebol-ligas-nacionais-esperance-invicto-as-far-lidera", cat: "ligas", esporte: "handebol", genero: "misto", paises: ["TUN/masc", "MAR/masc", "ALG/fem"], tags: ["handebol"], date: "2026-12-17T13:00",
+    slug: "handebol-ligas-nacionais-esperance-invicto-as-far-lidera", foco: [], cat: "ligas", esporte: "handebol", genero: "misto", paises: ["TUN/masc", "MAR/masc", "ALG/fem"], tags: ["handebol"], date: "2026-12-17T13:00",
     cover: { big: "14/14", small: { pt: "Espérance · Division Élite da Tunísia", fr: "Espérance · Division Élite tunisienne", en: "Espérance · Tunisian Division Élite", ar: "الترجي · القسم الوطني الممتاز في تونس" } },
     title: {
       pt: "Handebol: Espérance vence os 14 jogos na Tunísia, e o AS FAR lidera no Marrocos",
@@ -478,7 +481,7 @@ module.exports = [
     ]
   },
   {
-    slug: "congo-ligue-1-agrima-otoho-talangai-cheminots-lideram", cat: "ligas", paises: ["CGO"], tags: ["ligas"], date: "2026-12-11T22:00",
+    slug: "congo-ligue-1-agrima-otoho-talangai-cheminots-lideram", foco: ["CGO"], cat: "ligas", paises: ["CGO"], tags: ["ligas"], date: "2026-12-11T22:00",
     cover: { big: "18", cx: "70%", small: { pt: "clubes na Ligue 1 Agrima do Congo", fr: "clubs en Ligue 1 Agrima du Congo", en: "clubs in Congo's Ligue 1 Agrima", ar: "ناديًا في الدوري الأول أغريما بالكونغو" } },
     title: { pt: "Ligue 1 Agrima: Otohô e JS Talangaï lideram a Zona A, e o Cheminots, a Zona B", fr: "Ligue 1 Agrima : l'AS Otohô et la JS Talangaï en tête de la zone A, les Cheminots dans la zone B", en: "Ligue 1 Agrima: Otohô and JS Talangaï lead Zone A, Cheminots top Zone B", ar: "الدوري الأول أغريما: أوتوهو وجي إس تالانغاي في صدارة المنطقة أ، وشيمينو في صدارة المنطقة ب" },
     lead: { pt: "O campeonato do Congo mudou de nome e de formato: começa em duas zonas e termina num play-off pelo título. Depois de três rodadas, AS Otohô e JS Talangaï têm 7 pontos.", fr: "Le championnat du Congo change de nom et de formule : il commence en deux zones et se termine par un play-off pour le titre. Après trois journées, l'AS Otohô et la JS Talangaï comptent 7 points.", en: "Congo's league has a new name and a new format: it starts in two zones and ends with a title play-off. After three rounds, AS Otohô and JS Talangaï have 7 points.", ar: "غيّر دوري الكونغو اسمه ونظامه: يبدأ في منطقتين وينتهي بملحق على اللقب. وبعد ثلاث جولات يملك أوتوهو وجي إس تالانغاي 7 نقاط لكل منهما." },
@@ -510,7 +513,7 @@ module.exports = [
     ]
   },
   {
-    slug: "ligas-nacionais-pyramids-sundowns-lideram", cat: "ligas", paises: ["EGY", "RSA", "MAR", "CMR", "CIV", "COD"], tags: ["ligas"], date: "2026-12-11T18:00",
+    slug: "ligas-nacionais-pyramids-sundowns-lideram", foco: [], cat: "ligas", paises: ["EGY", "RSA", "MAR", "CMR", "CIV", "COD"], tags: ["ligas"], date: "2026-12-11T18:00",
     cover: { big: "10/10", cx: "70%", small: { pt: "Pyramids · Premier League do Egito", fr: "Pyramids · Premier League égyptienne", en: "Pyramids · Egyptian Premier League", ar: "بيراميدز · الدوري المصري الممتاز" } },
     title: { pt: "Pyramids vence os dez jogos no Egito, e Sundowns lidera na África do Sul", fr: "Le Pyramids gagne ses dix matchs en Égypte, Sundowns mène en Afrique du Sud", en: "Pyramids win all ten games in Egypt as Sundowns lead in South Africa", ar: "بيراميدز يفوز بمبارياته العشر في مصر، وصن داونز يتصدر في جنوب أفريقيا" },
     lead: { pt: "Como estão os seis campeonatos nacionais que o site acompanha rodada a rodada: Egito, África do Sul, Marrocos, Camarões, Costa do Marfim e RD Congo.", fr: "Le point sur les six championnats nationaux que le site suit journée après journée : Égypte, Afrique du Sud, Maroc, Cameroun, Côte d'Ivoire et RD Congo.", en: "Where the six domestic leagues we follow round by round stand: Egypt, South Africa, Morocco, Cameroon, Côte d'Ivoire and DR Congo.", ar: "أين تقف الدوريات الوطنية الست التي يتابعها الموقع جولة بجولة: مصر وجنوب أفريقيا والمغرب والكاميرون وكوت ديفوار والكونغو الديمقراطية." },
@@ -550,7 +553,7 @@ module.exports = [
     ]
   },
   {
-    slug: "champions-caf-segunda-rodada-zamalek-pyramids-esperance", cat: "cl", paises: ["EGY", "TUN", "MAR"], tags: ["cl"], date: "2026-12-06T23:00",
+    slug: "champions-caf-segunda-rodada-zamalek-pyramids-esperance", foco: [], cat: "cl", paises: ["EGY", "TUN", "MAR"], tags: ["cl"], date: "2026-12-06T23:00",
     cover: { big: "6", cx: "70%", small: { pt: "Pontos de Zamalek, Pyramids e Espérance", fr: "Points du Zamalek, du Pyramids et de l'Espérance", en: "Points for Zamalek, Pyramids and Espérance", ar: "نقاط الزمالك وبيراميدز والترجي" } },
     title: { pt: "Zamalek, Pyramids e Espérance vencem as duas primeiras rodadas da Liga dos Campeões", fr: "Le Zamalek, le Pyramids et l'Espérance gagnent leurs deux premiers matchs en Ligue des champions", en: "Zamalek, Pyramids and Espérance win their first two Champions League games", ar: "الزمالك وبيراميدز والترجي يفوزون في أول جولتين من دوري الأبطال" },
     lead: { pt: "Os três lideram seus grupos com 6 pontos. No Grupo C, o RS Berkane está na frente com 4, depois de empatar com o Orlando Pirates fora de casa.", fr: "Les trois mènent leur groupe avec 6 points. Dans le groupe C, la RS Berkane est en tête avec 4 points après son nul chez les Orlando Pirates.", en: "All three lead their groups on 6 points. In Group C, RS Berkane top the table on 4 after a draw away to Orlando Pirates.", ar: "يتصدر الثلاثة مجموعاتهم بست نقاط. وفي المجموعة C تتصدر نهضة بركان بأربع نقاط بعد تعادلها مع أورلاندو بايرتس." },
@@ -587,7 +590,7 @@ module.exports = [
     ]
   },
   {
-    slug: "copa-confederacoes-al-ahly-100-por-cento-as-far-perde", cat: "cc", paises: ["EGY", "MAR", "LBA", "ALG", "TUN"], tags: ["cc"], date: "2026-12-06T22:00",
+    slug: "copa-confederacoes-al-ahly-100-por-cento-as-far-perde", foco: [], cat: "cc", paises: ["EGY", "MAR", "LBA", "ALG", "TUN"], tags: ["cc"], date: "2026-12-06T22:00",
     cover: { big: "6–0", cx: "70%", small: { pt: "Gols do Al Ahly em dois jogos · Copa das Confederações", fr: "Buts d'Al Ahly en deux matchs · Coupe de la Confédération", en: "Al Ahly's goals in two games · Confederation Cup", ar: "أهداف الأهلي في مباراتين · كأس الكونفدرالية" } },
     title: { pt: "Al Ahly soma 6 pontos sem sofrer gol, e o AS FAR perde para o Al Ahli Tripoli", fr: "Al Ahly compte 6 points sans encaisser, l'AS FAR battue par Al Ahli Tripoli", en: "Al Ahly take 6 points without conceding as AS FAR lose to Al Ahli Tripoli", ar: "الأهلي يجمع 6 نقاط دون أن تهتز شباكه، والجيش الملكي يخسر أمام أهلي طرابلس" },
     lead: { pt: "O Raja tem só 1 ponto no Grupo A, e o CR Belouizdad estreou com derrota por 4 a 0 depois de garantir a última vaga do Grupo C.", fr: "Le Raja n'a qu'un point dans le groupe A, et le CR Belouizdad a débuté par une défaite 4-0 après avoir décroché la dernière place du groupe C.", en: "Raja have just 1 point in Group A, and CR Belouizdad opened with a 4-0 defeat after securing the last place in Group C.", ar: "لا يملك الرجاء سوى نقطة واحدة في المجموعة A، وبدأ شباب بلوزداد بهزيمة 4-0 بعد حصوله على المقعد الأخير في المجموعة C." },
@@ -625,7 +628,7 @@ module.exports = [
     ]
   },
   {
-    slug: "premios-caf-2026-hakimi-chawinga", cat: "sel", paises: ["MAR", "MWI", "RSA", "CMR"], tags: ["sel", "fem"], date: "2026-12-02T22:00",
+    slug: "premios-caf-2026-hakimi-chawinga", foco: ["MAR/masc", "MWI/fem"], genero: "misto", cat: "sel", paises: ["MAR", "MWI", "RSA", "CMR"], tags: ["sel", "fem"], date: "2026-12-02T22:00",
     cover: { big: "2", cx: "70%", small: { pt: "Prêmios seguidos de Hakimi · Lagos", fr: "Trophées consécutifs pour Hakimi · Lagos", en: "Hakimi's back-to-back awards · Lagos", ar: "جائزتان متتاليتان لحكيمي · لاغوس" } },
     title: { pt: "Hakimi e Chawinga são os melhores jogadores da África em 2026", fr: "Hakimi et Chawinga élus meilleurs joueurs africains de 2026", en: "Hakimi and Chawinga named African Players of the Year 2026", ar: "حكيمي وتشاوينغا أفضل لاعبين في أفريقيا لعام 2026" },
     lead: { pt: "O marroquino ganhou pelo segundo ano seguido, e a malauiana ganhou o prêmio feminino. O Marrocos levou o prêmio de seleção do ano, e Camarões, o de seleção feminina.", fr: "Le Marocain l'emporte pour la deuxième année de suite, et la Malawite est sacrée chez les femmes. Le Maroc est élu sélection de l'année, le Cameroun sélection féminine.", en: "The Moroccan won for the second year running and the Malawian took the women's award. Morocco were named national team of the year and Cameroon women's national team.", ar: "فاز المغربي للعام الثاني على التوالي، وتوجت المالاوية بجائزة السيدات. واختير المغرب منتخب العام، والكاميرون منتخب العام للسيدات." },
@@ -662,7 +665,7 @@ module.exports = [
     ]
   },
   {
-    slug: "eliminatorias-seis-classificados-togo-goleia-argelia", cat: "can", paises: ["MAR", "MLI", "BFA", "BEN", "CMR", "SEN", "TOG", "ALG", "RSA", "KEN", "ANG", "EGY"], tags: ["can", "sel"], date: "2026-11-17T23:30",
+    slug: "eliminatorias-seis-classificados-togo-goleia-argelia", foco: [], cat: "can", paises: ["MAR", "MLI", "BFA", "BEN", "CMR", "SEN", "TOG", "ALG", "RSA", "KEN", "ANG", "EGY"], tags: ["can", "sel"], date: "2026-11-17T23:30",
     cover: { big: "9", cx: "82%", small: { pt: "Seleções já garantidas na CAN 2027", fr: "Sélections déjà qualifiées pour la CAN 2027", en: "Teams already through to AFCON 2027", ar: "منتخبات ضمنت التأهل لكأس أمم أفريقيا 2027" } },
     title: { pt: "Marrocos, Mali e mais quatro garantem vaga na CAN 2027, e o Togo goleia a Argélia", fr: "Le Maroc, le Mali et quatre autres qualifiés pour la CAN 2027, le Togo corrige l'Algérie", en: "Morocco, Mali and four others book AFCON 2027 places as Togo thrash Algeria", ar: "المغرب ومالي وأربعة منتخبات أخرى تتأهل لكأس أمم أفريقيا 2027، وتوغو يكتسح الجزائر" },
     lead: { pt: "Com as três sedes, nove seleções já estão na fase final. A África do Sul venceu o Quênia em Nairóbi, e Angola passou o Egito no Grupo B.", fr: "Avec les trois pays hôtes, neuf sélections sont déjà qualifiées. L'Afrique du Sud a gagné au Kenya, et l'Angola a dépassé l'Égypte dans le groupe B.", en: "With the three hosts, nine teams are now through. South Africa won in Nairobi and Angola overtook Egypt in Group B.", ar: "مع الدول المستضيفة الثلاث، ضمنت تسعة منتخبات مقعدها في النهائيات. وفازت جنوب أفريقيا في نيروبي، وتجاوزت أنغولا مصر في المجموعة B." },
@@ -701,7 +704,7 @@ module.exports = [
     ]
   },
   {
-    slug: "as-far-tricampea-liga-dos-campeoes-feminina", cat: "fem", paises: ["RSA", "MAR"], tags: ["fem", "clf"], date: "2026-11-15T18:00",
+    slug: "as-far-tricampea-liga-dos-campeoes-feminina", foco: ["MAR", "RSA"], cat: "fem", paises: ["RSA", "MAR"], tags: ["fem", "clf"], date: "2026-11-15T18:00",
     cover: { big: "3–1", cx: "70%", small: { pt: "AS FAR campeã · Final em Ismailia", fr: "L'AS FAR championne · Finale à Ismaïlia", en: "AS FAR champions · Final in Ismailia", ar: "الجيش الملكي بطلاً · النهائي في الإسماعيلية" } },
     title: { pt: "AS FAR vence o Sundowns e conquista a terceira Liga dos Campeões Feminina", fr: "L'AS FAR bat Sundowns et remporte sa troisième Ligue des champions féminine", en: "AS FAR beat Sundowns to win a third Women's Champions League", ar: "الجيش الملكي يهزم صن داونز ويتوج بلقبه الثالث في دوري أبطال أفريقيا للسيدات" },
     lead: { pt: "Imane Touriss marcou duas vezes nos 3 a 1 em Ismailia, e as marroquinas mantiveram o título africano.", fr: "Imane Touriss a marqué deux fois lors du 3-1 à Ismaïlia, et les Marocaines conservent leur titre africain.", en: "Imane Touriss scored twice in a 3-1 win in Ismailia as the Moroccans kept their African crown.", ar: "سجلت إيمان توريس هدفين في الفوز 3-1 بالإسماعيلية، وحافظت المغربيات على اللقب الأفريقي." },
@@ -739,7 +742,7 @@ module.exports = [
     ]
   },
   {
-    slug: "senegal-camaroes-benin-chegam-a-10-pontos", cat: "can", paises: ["SEN", "SDN", "CMR", "NAM", "BEN", "CTA"], tags: ["can", "sel"], date: "2026-11-16T19:30",
+    slug: "senegal-camaroes-benin-chegam-a-10-pontos", foco: [], cat: "can", paises: ["SEN", "SDN", "CMR", "NAM", "BEN", "CTA"], tags: ["can", "sel"], date: "2026-11-16T19:30",
     cover: { big: "4–2", cx: "82%", small: { pt: "Sudão × Senegal · Grupo J · Juba", fr: "Soudan × Sénégal · Groupe J · Juba", en: "Sudan × Senegal · Group J · Juba", ar: "السودان × السنغال · المجموعة J · جوبا" } },
     title: { pt: "Senegal vence jogo de seis gols, e Camarões e Benin também chegam a 10 pontos", fr: "Le Sénégal s'impose dans un match à six buts, le Cameroun et le Bénin atteignent aussi 10 points", en: "Senegal win a six-goal thriller as Cameroon and Benin also reach 10 points", ar: "السنغال تفوز في مباراة الأهداف الستة، والكاميرون وبنين تبلغان أيضاً 10 نقاط" },
     lead: { pt: "Senegal ganhou do Sudão por 4 a 2 em Juba, Camarões bateu a Namíbia por 3 a 0, e Benin venceu nos acréscimos. Os três podem garantir a vaga na terça.", fr: "Le Sénégal a battu le Soudan 4-2 à Juba, le Cameroun a dominé la Namibie 3-0 et le Bénin s'est imposé dans le temps additionnel. Les trois peuvent valider leur billet mardi.", en: "Senegal beat Sudan 4-2 in Juba, Cameroon saw off Namibia 3-0 and Benin won in stoppage time. All three could seal qualification on Tuesday.", ar: "فازت السنغال على السودان 4-2 في جوبا، وتغلبت الكاميرون على ناميبيا 3-0، وفازت بنين في الوقت بدل الضائع. ويمكن للمنتخبات الثلاثة حسم التأهل يوم الثلاثاء." },
@@ -777,7 +780,7 @@ module.exports = [
     ]
   },
   {
-    slug: "gana-vence-somalia-guine-lidera-grupo-d", cat: "can", paises: ["GHA", "SOM", "GUI", "ERI", "ZIM", "EQG"], tags: ["can", "sel"], date: "2026-11-16T19:00",
+    slug: "gana-vence-somalia-guine-lidera-grupo-d", foco: [], cat: "can", paises: ["GHA", "SOM", "GUI", "ERI", "ZIM", "EQG"], tags: ["can", "sel"], date: "2026-11-16T19:00",
     cover: { big: "1–0", cx: "82%", small: { pt: "Somália × Gana · Grupo C", fr: "Somalie × Ghana · Groupe C", en: "Somalia × Ghana · Group C", ar: "الصومال × غانا · المجموعة C" } },
     title: { pt: "Gana vence a Somália de novo, e a Guiné assume a liderança do Grupo D", fr: "Le Ghana bat encore la Somalie, la Guinée prend la tête du groupe D", en: "Ghana beat Somalia again as Guinea go top of Group D", ar: "غانا تفوز على الصومال مجدداً، وغينيا تنتزع صدارة المجموعة D" },
     lead: { pt: "Jordan Ayew decidiu de pênalti, a Guiné bateu a Eritreia no Cairo, e o Zimbábue fez 3 a 0 na Guiné Equatorial.", fr: "Jordan Ayew a fait la différence sur penalty, la Guinée a battu l'Érythrée au Caire et le Zimbabwe a dominé la Guinée équatoriale 3-0.", en: "Jordan Ayew settled it from the spot, Guinea beat Eritrea in Cairo and Zimbabwe saw off Equatorial Guinea 3-0.", ar: "حسم جوردان أيو المباراة من ركلة جزاء، وفازت غينيا على إريتريا في القاهرة، وتغلبت زيمبابوي على غينيا الاستوائية 3-0." },
@@ -809,7 +812,7 @@ module.exports = [
     ]
   },
   {
-    slug: "argelia-angola-vencem-uganda-empata", cat: "can", paises: ["ALG", "TOG", "ANG", "SSD", "UGA", "BOT"], tags: ["can", "sel"], date: "2026-11-14T22:30",
+    slug: "argelia-angola-vencem-uganda-empata", foco: [], cat: "can", paises: ["ALG", "TOG", "ANG", "SSD", "UGA", "BOT"], tags: ["can", "sel"], date: "2026-11-14T22:30",
     cover: { big: "1–0", cx: "82%", small: { pt: "Argélia × Togo · Grupo I · Tizi Ouzou", fr: "Algérie × Togo · Groupe I · Tizi Ouzou", en: "Algeria × Togo · Group I · Tizi Ouzou", ar: "الجزائر × توغو · المجموعة I · تيزي وزو" } },
     title: { pt: "Bensebaini garante a Argélia, e Angola vence nos acréscimos", fr: "Bensebaini délivre l'Algérie, l'Angola s'impose dans le temps additionnel", en: "Bensebaini rescues Algeria as Angola win in stoppage time", ar: "بن سبعيني يمنح الجزائر الفوز، وأنغولا تنتصر في الوقت بدل الضائع" },
     lead: { pt: "A Argélia bateu o Togo por 1 a 0 em Tizi Ouzou, Angola fez 2 a 0 no Sudão do Sul com dois gols nos descontos, e Uganda empatou com Botsuana.", fr: "L'Algérie a battu le Togo 1-0 à Tizi Ouzou, l'Angola a dominé le Soudan du Sud 2-0 grâce à deux buts dans le temps additionnel, et l'Ouganda a fait match nul avec le Botswana.", en: "Algeria beat Togo 1-0 in Tizi Ouzou, Angola beat South Sudan 2-0 with two stoppage-time goals, and Uganda drew with Botswana.", ar: "فازت الجزائر على توغو 1-0 في تيزي وزو، وتغلبت أنغولا على جنوب السودان 2-0 بهدفين في الوقت بدل الضائع، وتعادلت أوغندا مع بوتسوانا." },
@@ -847,7 +850,7 @@ module.exports = [
     ]
   },
   {
-    slug: "franca-vence-africa-do-sul-rugbi-nations-championship", cat: "sel", esporte: "rugbi", genero: "masc", paises: ["RSA"], tags: ["rugbi"], date: "2026-11-14T21:00",
+    slug: "franca-vence-africa-do-sul-rugbi-nations-championship", foco: ["RSA"], cat: "sel", esporte: "rugbi", genero: "masc", paises: ["RSA"], tags: ["rugbi"], date: "2026-11-14T21:00",
     cover: { big: "21–19", small: { pt: "França x África do Sul, em Paris", fr: "France-Afrique du Sud, à Paris", en: "France v South Africa in Paris", ar: "فرنسا وجنوب أفريقيا في باريس" } },
     title: {
       pt: "França vence a África do Sul por 21 a 19 e complica os Springboks no Nations Championship",
@@ -898,7 +901,7 @@ module.exports = [
     ]
   },
   {
-    slug: "maratona-de-nova-york-chepkirui-vence-mofolo-no-podio", cat: "sel", esporte: "atletismo", genero: "misto", paises: ["KEN", "LES/masc"], tags: ["atletismo"], date: "2026-11-14T21:20",
+    slug: "maratona-de-nova-york-chepkirui-vence-mofolo-no-podio", foco: ["KEN/fem", "LES/masc"], cat: "sel", esporte: "atletismo", genero: "misto", paises: ["KEN", "LES/masc"], tags: ["atletismo"], date: "2026-11-14T21:20",
     cover: { big: "2:24:36", small: { pt: "tempo de Sheila Chepkirui em Nova York", fr: "le temps de Sheila Chepkirui à New York", en: "Sheila Chepkirui's time in New York", ar: "زمن شيلا تشيبكيروي في نيويورك" } },
     title: {
       pt: "Sheila Chepkirui vence a Maratona de Nova York, e Kamohelo Mofolo leva o Lesoto ao pódio",
@@ -944,7 +947,7 @@ module.exports = [
     ]
   },
   {
-    slug: "al-ahly-campeao-africano-handebol-masculino-feminino-luanda", cat: "ligas", esporte: "handebol", genero: "misto", paises: ["EGY", "ANG", "COD/masc"], tags: ["handebol"], date: "2026-11-14T21:40",
+    slug: "al-ahly-campeao-africano-handebol-masculino-feminino-luanda", foco: ["EGY"], cat: "ligas", esporte: "handebol", genero: "misto", paises: ["EGY", "ANG", "COD/masc"], tags: ["handebol"], date: "2026-11-14T21:40",
     cover: { big: "26–25", small: { pt: "Al Ahly x Zamalek, final masculina em Luanda", fr: "Al Ahly-Zamalek, finale masculine à Luanda", en: "Al Ahly v Zamalek, men's final in Luanda", ar: "الأهلي والزمالك، نهائي الرجال في لواندا" } },
     title: {
       pt: "Al Ahly ganha os títulos masculino e feminino do Campeonato Africano de Clubes de handebol, em Luanda",
@@ -996,7 +999,7 @@ module.exports = [
     ]
   },
   {
-    slug: "especial-al-ahly-zamalek-classico-do-cairo", especial: true, cat: "ligas", paises: ["EGY"], tags: ["ligas", "cl"], date: "2026-11-14T12:00",
+    slug: "especial-al-ahly-zamalek-classico-do-cairo", foco: ["EGY"], especial: true, cat: "ligas", paises: ["EGY"], tags: ["ligas", "cl"], date: "2026-11-14T12:00",
     cover: { big: "258", cx: "82%", small: { pt: "jogos entre Al Ahly e Zamalek desde 1917", fr: "matchs entre Al Ahly et Zamalek depuis 1917", en: "games between Al Ahly and Zamalek since 1917", ar: "مباراة بين الأهلي والزمالك منذ 1917" } },
     title: { pt: "Al Ahly x Zamalek: o clássico que divide o Cairo há mais de um século", fr: "Al Ahly-Zamalek : le derby qui divise Le Caire depuis plus d'un siècle", en: "Al Ahly v Zamalek: the derby that has split Cairo for more than a century", ar: "الأهلي والزمالك: القمة التي تقسم القاهرة منذ أكثر من قرن" },
     lead: { pt: "O primeiro jogo foi em 1917. Desde então foram 258 encontros, uma final continental e goleadas que cada torcida faz questão de lembrar.", fr: "Le premier match date de 1917. Depuis, 258 rencontres, une finale continentale et des cartons que chaque camp n'oublie pas.", en: "The first game was in 1917. Since then there have been 258 meetings, a continental final and thrashings each set of fans never forgets.", ar: "أقيمت المباراة الأولى عام 1917، ومنذ ذلك الحين التقى الفريقان 258 مرة، بينها نهائي قاري ونتائج كبيرة لا ينساها جمهور أي منهما." },
@@ -1043,7 +1046,7 @@ module.exports = [
     ]
   },
   {
-    slug: "especial-achraf-hakimi-trajetoria", especial: true, cat: "sel", tags: ["sel", "can"], date: "2026-11-14T11:00",
+    slug: "especial-achraf-hakimi-trajetoria", foco: ["MAR"], especial: true, cat: "sel", tags: ["sel", "can"], date: "2026-11-14T11:00",
     cover: { big: "3", cx: "82%", small: { pt: "Ligas dos Campeões da Europa de Hakimi", fr: "Ligues des champions européennes de Hakimi", en: "European Champions League titles for Hakimi", ar: "ألقاب دوري أبطال أوروبا لحكيمي" } },
     title: { pt: "Achraf Hakimi: de Madri ao topo do futebol africano", fr: "Achraf Hakimi : de Madrid au sommet du football africain", en: "Achraf Hakimi: from Madrid to the top of African football", ar: "أشرف حكيمي: من مدريد إلى قمة الكرة الأفريقية" },
     lead: { pt: "Filho de marroquinos e formado no Real Madrid, o lateral foi eleito o melhor jogador africano de 2025 e levou o Marrocos à final da CAN, em casa.", fr: "Fils de parents marocains et formé au Real Madrid, le latéral a été élu meilleur joueur africain 2025 et a mené le Maroc en finale de la CAN, à domicile.", en: "Born to Moroccan parents and raised at Real Madrid, the full-back was named African Player of the Year for 2025 and led Morocco to the AFCON final on home soil.", ar: "ابن لأبوين مغربيين وخريج أكاديمية ريال مدريد، اختير أفضل لاعب أفريقي لعام 2025 وقاد المغرب إلى نهائي كأس أمم أفريقيا على أرضه." },
@@ -1089,7 +1092,7 @@ module.exports = [
     ]
   },
   {
-    slug: "especial-futebol-feminino-africano-cresce", especial: true, cat: "fem", paises: ["RSA", "MAR"], tags: ["fem"], date: "2026-11-14T10:00",
+    slug: "especial-futebol-feminino-africano-cresce", foco: [], especial: true, cat: "fem", paises: ["RSA", "MAR"], tags: ["fem"], date: "2026-11-14T10:00",
     cover: { big: "6ª", cx: "82%", small: { pt: "final da Liga dos Campeões Feminina da CAF", fr: "finale de la Ligue des champions féminine de la CAF", en: "CAF Women's Champions League final", ar: "نهائي دوري أبطال أفريقيا للسيدات" } },
     title: { pt: "Mais dinheiro, mais público e novas campeãs: o crescimento do futebol feminino africano", fr: "Plus d'argent, plus de public et de nouvelles championnes : l'essor du football féminin africain", en: "More money, bigger crowds and new champions: the rise of African women's football", ar: "أموال أكثر وجمهور أكبر وبطلات جديدات: صعود كرة القدم النسائية في أفريقيا" },
     lead: { pt: "Criada em 2020, a Liga dos Campeões Feminina da CAF chega à sexta final neste domingo, com Mamelodi Sundowns e AS FAR, as duas maiores campeãs.", fr: "Créée en 2020, la Ligue des champions féminine de la CAF vit sa sixième finale ce dimanche, entre Mamelodi Sundowns et l'AS FAR, les deux clubs les plus titrés.", en: "Created in 2020, the CAF Women's Champions League reaches its sixth final on Sunday, between Mamelodi Sundowns and AS FAR, its two most successful clubs.", ar: "يبلغ دوري أبطال أفريقيا للسيدات، الذي أنشئ عام 2020، نهائيه السادس يوم الأحد بين ماميلودي صنداونز والجيش الملكي، أكثر ناديين تتويجًا." },
@@ -1129,7 +1132,7 @@ module.exports = [
     ]
   },
   {
-    slug: "marrocos-egito-goleiam-mali-vira", cat: "can", tags: ["can", "sel"], date: "2026-11-13T22:30",
+    slug: "marrocos-egito-goleiam-mali-vira", foco: [], cat: "can", tags: ["can", "sel"], date: "2026-11-13T22:30",
     cover: { big: "5–1", cx: "82%", small: { pt: "Marrocos × Níger · Grupo A", fr: "Maroc × Niger · Groupe A", en: "Morocco × Niger · Group A", ar: "المغرب × النيجر · المجموعة A" } },
     title: { pt: "Marrocos e Egito goleiam, e Mali vira sobre Ruanda nas eliminatórias", fr: "Le Maroc et l'Égypte déroulent, le Mali renverse le Rwanda", en: "Morocco and Egypt run riot as Mali come from behind to beat Rwanda", ar: "المغرب ومصر يكتسحان، ومالي تقلب الطاولة على رواندا" },
     lead: { pt: "Hakimi marcou duas vezes nos 5 a 1 sobre o Níger em Casablanca, e Salah fez dois nos 5 a 0 do Egito sobre o Malawi.", fr: "Hakimi a marqué deux fois lors du 5-1 contre le Niger à Casablanca, et Salah a signé un doublé lors du 5-0 de l'Égypte contre le Malawi.", en: "Hakimi scored twice in a 5-1 win over Niger in Casablanca, and Salah got two in Egypt's 5-0 win over Malawi.", ar: "سجل حكيمي هدفين في الفوز 5-1 على النيجر في الدار البيضاء، وسجل صلاح هدفين في فوز مصر 5-0 على مالاوي." },
@@ -1167,7 +1170,7 @@ module.exports = [
     ]
   },
   {
-    slug: "libia-vence-tunisia-em-sfax", cat: "can", tags: ["can", "sel"], date: "2026-11-13T18:30",
+    slug: "libia-vence-tunisia-em-sfax", foco: [], cat: "can", tags: ["can", "sel"], date: "2026-11-13T18:30",
     cover: { big: "0–2", cx: "18%", small: { pt: "Tunísia × Líbia · Grupo H", fr: "Tunisie × Libye · Groupe H", en: "Tunisia × Libya · Group H", ar: "تونس × ليبيا · المجموعة H" } },
     title: { pt: "Líbia vence a Tunísia em Sfax; Nigéria se recupera e Quênia arranca empate da África do Sul", fr: "La Libye bat la Tunisie à Sfax ; le Nigeria se relance et le Kenya arrache le nul en Afrique du Sud", en: "Libya beat Tunisia in Sfax as Nigeria bounce back and Kenya snatch a draw in South Africa", ar: "ليبيا تفوز على تونس في صفاقس، ونيجيريا تستعيد توازنها، وكينيا تنتزع التعادل من جنوب أفريقيا" },
     lead: { pt: "Na tarde desta sexta-feira (13) das eliminatórias da CAN 2027, Gabão, Burkina Faso e Cabo Verde também venceram.", fr: "Ce vendredi 13 novembre après-midi, dans les éliminatoires de la CAN 2027, le Gabon, le Burkina Faso et le Cap-Vert ont aussi gagné.", en: "On Friday afternoon (13 November) in AFCON 2027 qualifying, Gabon, Burkina Faso and Cape Verde also won.", ar: "وفي مساء الجمعة 13 نوفمبر من تصفيات كأس أمم أفريقيا 2027 فازت أيضاً الغابون وبوركينا فاسو والرأس الأخضر." },
@@ -1207,7 +1210,7 @@ module.exports = [
     ]
   },
   {
-    slug: "etiopia-vence-mocambique", cat: "can", tags: ["can", "sel"], date: "2026-11-13T15:30",
+    slug: "etiopia-vence-mocambique", foco: ["ETH", "MOZ"], cat: "can", tags: ["can", "sel"], date: "2026-11-13T15:30",
     cover: { big: "0–1", cx: "18%", small: { pt: "Moçambique × Etiópia · Grupo J", fr: "Mozambique × Éthiopie · Groupe J", en: "Mozambique × Ethiopia · Group J", ar: "موزمبيق × إثيوبيا · المجموعة J" } },
     title: { pt: "Etiópia vence Moçambique fora de casa com gol aos 87 minutos", fr: "L'Éthiopie s'impose au Mozambique sur un but à la 87e minute", en: "Ethiopia win in Mozambique with an 87th-minute goal", ar: "إثيوبيا تفوز في موزمبيق بهدف في الدقيقة 87" },
     lead: { pt: "No mesmo horário, Zâmbia e Burundi empataram por 1 a 1, e Comores e Congo ficaram no 0 a 0 em Moroni.", fr: "Au même moment, la Zambie et le Burundi ont fait match nul 1-1, et les Comores et le Congo se sont neutralisés 0-0 à Moroni.", en: "At the same time, Zambia and Burundi drew 1-1, and Comoros and Congo played out a goalless draw in Moroni.", ar: "وفي التوقيت نفسه تعادلت زامبيا وبوروندي 1-1، وانتهت مباراة جزر القمر والكونغو بالتعادل السلبي في موروني." },
@@ -1243,7 +1246,7 @@ module.exports = [
     ]
   },
   {
-    slug: "senegal-costa-do-marfim-camaroes-vencem", cat: "can", tags: ["can", "sel"], date: "2026-11-13T09:00",
+    slug: "senegal-costa-do-marfim-camaroes-vencem", foco: [], cat: "can", tags: ["can", "sel"], date: "2026-11-13T09:00",
     cover: { big: "4–1", cx: "82%", small: { pt: "Senegal × Sudão · Grupo J", fr: "Sénégal × Soudan · Groupe J", en: "Senegal × Sudan · Group J", ar: "السنغال × السودان · المجموعة J" } },
     title: { pt: "Senegal goleia o Sudão; Costa do Marfim e Camarões vencem e lideram seus grupos", fr: "Le Sénégal corrige le Soudan ; la Côte d'Ivoire et le Cameroun gagnent et mènent leurs groupes", en: "Senegal thrash Sudan as Côte d'Ivoire and Cameroon win to lead their groups", ar: "السنغال تكتسح السودان، وكوت ديفوار والكاميرون تفوزان وتتصدران مجموعتيهما" },
     lead: { pt: "A quinta-feira (12) das eliminatórias da CAN 2027 teve ainda vitórias de Benin e Guiné e empates de Guiné Equatorial e Madagascar.", fr: "Le jeudi 12 novembre des éliminatoires de la CAN 2027 a aussi vu les victoires du Bénin et de la Guinée, et les nuls de la Guinée équatoriale et de Madagascar.", en: "Thursday's AFCON 2027 qualifiers also brought wins for Benin and Guinea and draws for Equatorial Guinea and Madagascar.", ar: "وشهد يوم الخميس 12 نوفمبر من تصفيات كأس أمم أفريقيا 2027 أيضاً فوز بنين وغينيا، وتعادل غينيا الاستوائية ومدغشقر." },
@@ -1285,7 +1288,7 @@ module.exports = [
     ]
   },
   {
-    slug: "gana-vence-somalia", cat: "can", tags: ["can", "sel"], date: "2026-11-12T19:00",
+    slug: "gana-vence-somalia", foco: ["GHA", "SOM"], cat: "can", tags: ["can", "sel"], date: "2026-11-12T19:00",
     cover: { big: "2–0", cx: "82%", small: { pt: "Gana × Somália · Grupo C", fr: "Ghana × Somalie · Groupe C", en: "Ghana × Somalia · Group C" } },
     title: { pt: "Gana vence a Somália e soma os primeiros pontos rumo à CAN 2027", fr: "Le Ghana bat la Somalie et marque ses premiers points vers la CAN 2027", en: "Ghana beat Somalia for their first points on the road to AFCON 2027" },
     lead: { pt: "Com Kudus dando os dois passes, os Black Stars fizeram 2 a 0 no Estádio Essipong, em Sekondi-Takoradi.", fr: "Avec deux passes décisives de Kudus, les Black Stars se sont imposés 2-0 au stade Essipong de Sekondi-Takoradi.", en: "With Kudus setting up both goals, the Black Stars won 2-0 at the Essipong Stadium in Sekondi-Takoradi." },
@@ -1317,7 +1320,7 @@ module.exports = [
     ]
   },
   {
-    slug: "final-liga-feminina-sundowns-as-far", cat: "fem", paises: ["RSA", "MAR"], tags: ["fem", "clf"], date: "2026-11-12T18:00",
+    slug: "final-liga-feminina-sundowns-as-far", foco: ["MAR", "RSA"], cat: "fem", paises: ["RSA", "MAR"], tags: ["fem", "clf"], date: "2026-11-12T18:00",
     cover: { big: { pt: "15/11", fr: "15/11", en: "15 Nov" }, cx: "70%", small: { pt: "Final em Ismailia · Sundowns × AS FAR", fr: "Finale à Ismaïlia · Sundowns × AS FAR", en: "Final in Ismailia · Sundowns × AS FAR" } },
     title: { pt: "Sundowns e AS FAR decidem a Liga dos Campeões Feminina no domingo", fr: "Sundowns et l'AS FAR se disputent la Ligue des champions féminine dimanche", en: "Sundowns and AS FAR meet in Sunday's Women's Champions League final" },
     lead: { pt: "As duas bicampeãs se enfrentam no Estádio do Canal de Suez, em Ismailia, valendo o terceiro título.", fr: "Les deux doubles championnes s'affrontent au stade du Canal de Suez, à Ismaïlia, pour un troisième titre.", en: "The two two-time champions face off at the Suez Canal Stadium in Ismailia, each chasing a third title." },
@@ -1350,7 +1353,7 @@ module.exports = [
     ]
   },
   {
-    slug: "rd-congo-bate-serra-leoa", cat: "can", tags: ["can", "sel"], date: "2026-11-12T17:30",
+    slug: "rd-congo-bate-serra-leoa", foco: ["COD", "SLE"], cat: "can", tags: ["can", "sel"], date: "2026-11-12T17:30",
     cover: { big: "3–1", cx: "18%", small: { pt: "RD Congo × Serra Leoa · Grupo E", fr: "RD Congo × Sierra Leone · Groupe E", en: "DR Congo × Sierra Leone · Group E" } },
     title: { pt: "RD Congo bate a Serra Leoa e segue com 100% nas eliminatórias", fr: "La RD Congo bat la Sierra Leone et reste parfaite en éliminatoires", en: "DR Congo beat Sierra Leone to keep a perfect qualifying record" },
     lead: { pt: "Os Leopardos de Sébastien Desabre venceram por 3 a 1 no Estádio dos Mártires, em Kinshasa.", fr: "Les Léopards de Sébastien Desabre se sont imposés 3-1 au stade des Martyrs de Kinshasa.", en: "Sébastien Desabre's Leopards won 3-1 at the Stade des Martyrs in Kinshasa." },
@@ -1378,7 +1381,7 @@ module.exports = [
     ]
   },
   {
-    slug: "rodadas-3-e-4-eliminatorias", cat: "can", tags: ["can"], date: "2026-11-12T08:00",
+    slug: "rodadas-3-e-4-eliminatorias", foco: [], cat: "can", tags: ["can"], date: "2026-11-12T08:00",
     cover: { big: { pt: "12–17/11", fr: "12–17/11", en: "12–17 Nov" }, cx: "30%", small: { pt: "Rodadas 3 e 4 · 12 grupos", fr: "3e et 4e journées · 12 groupes", en: "Matchdays 3 and 4 · 12 groups" } },
     title: { pt: "Rodadas 3 e 4 levam as eliminatórias da CAN 2027 além da metade", fr: "Les éliminatoires de la CAN 2027 passent la mi-parcours avec les 3e et 4e journées", en: "Matchdays 3 and 4 take AFCON 2027 qualifying past halfway" },
     lead: { pt: "Até terça-feira, cada seleção joga duas vezes contra o mesmo adversário. Veja os duelos que mais pesam.", fr: "Jusqu'à mardi, chaque sélection affronte deux fois le même adversaire. Voici les duels les plus importants.", en: "Until Tuesday, every team plays the same opponent twice. Here are the ties that matter most." },
@@ -1408,7 +1411,7 @@ module.exports = [
     ]
   },
   {
-    slug: "premios-caf-2026-indicados", cat: "sel", tags: ["sel", "fem"], date: "2026-11-04T12:00",
+    slug: "premios-caf-2026-indicados", foco: [], cat: "sel", tags: ["sel", "fem"], date: "2026-11-04T12:00",
     cover: { big: { pt: "7/12", fr: "7/12", en: "7 Dec" }, cx: "75%", small: { pt: "Prêmios CAF 2026 · Lagos", fr: "CAF Awards 2026 · Lagos", en: "CAF Awards 2026 · Lagos" } },
     title: { pt: "Prêmios CAF 2026: Hakimi defende a coroa, e Osimhen fica fora da lista", fr: "CAF Awards 2026 : Hakimi remet son titre en jeu, Osimhen absent de la liste", en: "CAF Awards 2026: Hakimi defends his crown as Osimhen misses out" },
     lead: { pt: "Marrocos e Senegal têm três indicados cada ao prêmio de Jogador Africano do Ano. A festa é em Lagos, em 7 de dezembro.", fr: "Le Maroc et le Sénégal comptent trois nommés chacun pour le titre de Joueur africain de l'année. La cérémonie aura lieu à Lagos le 7 décembre.", en: "Morocco and Senegal have three nominees each for African Player of the Year. The ceremony is in Lagos on 7 December." },
@@ -1437,7 +1440,7 @@ module.exports = [
     ]
   },
   {
-    slug: "can-continua-a-cada-dois-anos", cat: "can", tags: ["can", "sel"], date: "2026-10-30T12:00",
+    slug: "can-continua-a-cada-dois-anos", foco: [], cat: "can", tags: ["can", "sel"], date: "2026-10-30T12:00",
     cover: { big: { pt: "2 anos", fr: "2 ans", en: "2 years" }, cx: "84%", small: { pt: "CAF mantém o calendário da CAN", fr: "La CAF garde le rythme de la CAN", en: "CAF keeps the AFCON cycle" } },
     title: { pt: "CAF volta atrás, e a CAN continua a cada dois anos", fr: "La CAF fait marche arrière : la CAN restera biennale", en: "CAF reverses course: AFCON stays every two years" },
     lead: { pt: "O Comitê Executivo decidiu por unanimidade abandonar o plano de disputar o torneio de quatro em quatro anos.", fr: "Le Comité exécutif a renoncé à l'unanimité au projet d'organiser le tournoi tous les quatre ans.", en: "The Executive Committee unanimously dropped the plan to stage the tournament every four years." },
@@ -1465,7 +1468,7 @@ module.exports = [
     ]
   },
   {
-    slug: "champions-grupos-definidos", cat: "cl", paises: ["EGY", "ALG", "TUN", "RSA"], tags: ["cl"], date: "2026-10-28T16:00",
+    slug: "champions-grupos-definidos", foco: [], cat: "cl", paises: ["EGY", "ALG", "TUN", "RSA"], tags: ["cl"], date: "2026-10-28T16:00",
     cover: { big: "4×4", cx: "22%", small: { pt: "Sorteio no Cairo · Liga dos Campeões 2026/27", fr: "Tirage au Caire · Ligue des champions 2026/27", en: "Cairo draw · Champions League 2026/27" } },
     title: { pt: "Liga dos Campeões da CAF: grupos definidos, e a bola rola em 27 de novembro", fr: "Ligue des champions CAF : les groupes sont connus, coup d'envoi le 27 novembre", en: "CAF Champions League: groups set, with kick-off on 27 November" },
     lead: { pt: "O Grupo B reúne os campeões de Egito, Argélia e Tunísia. O Orlando Pirates carrega as esperanças sul-africanas.", fr: "Le groupe B réunit les champions d'Égypte, d'Algérie et de Tunisie. Les Orlando Pirates portent les espoirs sud-africains.", en: "Group B brings together the champions of Egypt, Algeria and Tunisia. Orlando Pirates carry South Africa's hopes." },
@@ -1496,7 +1499,7 @@ module.exports = [
     ]
   },
   {
-    slug: "al-ahly-copa-confederacoes", cat: "cc", paises: ["EGY", "MAR", "ANG"], tags: ["cc"], date: "2026-10-28T15:00",
+    slug: "al-ahly-copa-confederacoes", foco: ["EGY"], cat: "cc", paises: ["EGY", "MAR", "ANG"], tags: ["cc"], date: "2026-10-28T15:00",
     cover: { big: { pt: "Grupo A", fr: "Groupe A", en: "Group A" }, cx: "80%", small: "Al Ahly · Raja · ASKO Kara · Primeiro de Agosto" },
     title: { pt: "Al Ahly volta à Copa das Confederações em grupo com Raja e Primeiro de Agosto", fr: "Al Ahly retrouve la Coupe de la Confédération, dans un groupe avec le Raja et Primeiro de Agosto", en: "Al Ahly return to the Confederation Cup in a group with Raja and Primeiro de Agosto" },
     lead: { pt: "O maior campeão da Liga dos Campeões terminou o último Campeonato Egípcio em terceiro e disputa o segundo torneio da CAF.", fr: "Le club le plus titré de la Ligue des champions a terminé troisième du dernier championnat d'Égypte et dispute la deuxième compétition de la CAF.", en: "The Champions League's most successful club finished third in Egypt last season and now plays in CAF's second competition." },
@@ -1523,7 +1526,7 @@ module.exports = [
     ]
   },
   {
-    slug: "pyramids-mokwena-invicto", cat: "ligas", paises: ["EGY"], tags: ["ligas", "cl"], date: "2026-10-28T10:00",
+    slug: "pyramids-mokwena-invicto", foco: ["EGY"], cat: "ligas", paises: ["EGY"], tags: ["ligas", "cl"], date: "2026-10-28T10:00",
     cover: { big: { pt: "11 jogos", fr: "11 matchs", en: "11 games" }, cx: "65%", small: { pt: "Pyramids invicto na temporada", fr: "Pyramids invaincu cette saison", en: "Pyramids unbeaten this season" } },
     title: { pt: "Pyramids de Rulani Mokwena segue invicto no Egito e na África", fr: "Le Pyramids de Rulani Mokwena reste invaincu en Égypte et en Afrique", en: "Rulani Mokwena's Pyramids stay unbeaten at home and in Africa" },
     lead: { pt: "O técnico sul-africano chegou ao fim de outubro sem perder: quatro vitórias nas preliminares da Champions e sete no Campeonato Egípcio.", fr: "L'entraîneur sud-africain a terminé octobre sans défaite : quatre victoires en tours préliminaires de la Ligue des champions et sept en championnat.", en: "The South African coach ended October without a loss: four wins in Champions League qualifying and seven in the Egyptian league." },
@@ -1550,7 +1553,7 @@ module.exports = [
     ]
   },
   {
-    slug: "mas-fes-campeao-41-anos", cat: "ligas", paises: ["MAR"], tags: ["ligas", "cl"], date: "2026-10-28T09:00",
+    slug: "mas-fes-campeao-41-anos", foco: ["MAR"], cat: "ligas", paises: ["MAR"], tags: ["ligas", "cl"], date: "2026-10-28T09:00",
     cover: { big: { pt: "41 anos", fr: "41 ans", en: "41 years" }, cx: "24%", small: { pt: "MAS Fès, campeão marroquino", fr: "Le MAS Fès, champion du Maroc", en: "MAS Fès, champions of Morocco" } },
     title: { pt: "Maghreb de Fès, campeão após 41 anos, estreia na fase de grupos da Champions", fr: "Le Maghreb de Fès, champion après 41 ans, découvre la phase de groupes de la Ligue des champions", en: "Maghreb de Fès, champions after 41 years, reach the Champions League group stage" },
     lead: { pt: "O MAS fez 59 pontos na Botola Pro 2025/26, dois à frente do RS Berkane, e agora encara Pyramids e Al Hilal.", fr: "Le MAS a totalisé 59 points en Botola Pro 2025/26, deux de plus que la RS Berkane, et affronte désormais le Pyramids et Al Hilal.", en: "MAS finished the 2025/26 Botola Pro on 59 points, two ahead of RS Berkane, and now face Pyramids and Al Hilal." },
@@ -1575,7 +1578,7 @@ module.exports = [
     ]
   },
   {
-    slug: "wiliete-elimina-sundowns", cat: "cl", paises: ["ANG", "RSA"], tags: ["cl"], date: "2026-10-28T18:00",
+    slug: "wiliete-elimina-sundowns", foco: ["ANG", "RSA"], cat: "cl", paises: ["ANG", "RSA"], tags: ["cl"], date: "2026-10-28T18:00",
     cover: { big: "1–1", cx: "76%", small: { pt: "Sundowns × Wiliete · Pretória", fr: "Sundowns × Wiliete · Pretoria", en: "Sundowns × Wiliete · Pretoria" } },
     title: { pt: "Wiliete derruba o campeão Sundowns e leva um dérbi angolano à fase de grupos", fr: "Wiliete fait tomber le tenant Sundowns et offre un derby angolais en phase de groupes", en: "Wiliete knock out holders Sundowns and set up an Angolan derby in the groups" },
     lead: { pt: "O clube angolano empatou em Pretória e avançou pelo gol fora. No Grupo A, reencontra o Petro de Luanda.", fr: "Le club angolais a fait match nul à Pretoria et s'est qualifié grâce au but à l'extérieur. Dans le groupe A, il retrouve Petro de Luanda.", en: "The Angolan club drew in Pretoria and went through on away goals. In Group A they meet Petro de Luanda." },
@@ -1602,7 +1605,7 @@ module.exports = [
     ]
   },
   {
-    slug: "gambia-guine-bissau-surpresas", cat: "can", tags: ["can", "sel"], date: "2026-09-30T12:00",
+    slug: "gambia-guine-bissau-surpresas", foco: ["GAM", "GNB"], cat: "can", tags: ["can", "sel"], date: "2026-09-30T12:00",
     cover: { big: "3–0", cx: "35%", small: { pt: "Guiné-Bissau × Nigéria", fr: "Guinée-Bissau × Nigeria", en: "Guinea-Bissau × Nigeria" } },
     title: { pt: "Gâmbia e Guiné-Bissau, as surpresas do início das eliminatórias", fr: "La Gambie et la Guinée-Bissau, les surprises du début des éliminatoires", en: "Gambia and Guinea-Bissau, the surprises of early qualifying" },
     lead: { pt: "A Gâmbia virou para cima de Gana e venceu por 4 a 2; a Guiné-Bissau aplicou 3 a 0 na Nigéria.", fr: "La Gambie a renversé le Ghana (4-2) et la Guinée-Bissau a infligé un 3-0 au Nigeria.", en: "Gambia came from behind to beat Ghana 4-2, and Guinea-Bissau beat Nigeria 3-0." },
@@ -1626,7 +1629,7 @@ module.exports = [
     ]
   },
   {
-    slug: "congo-segura-camaroes", cat: "can", tags: ["can", "sel"], date: "2026-09-29T21:00",
+    slug: "congo-segura-camaroes", foco: ["CGO", "CMR"], cat: "can", tags: ["can", "sel"], date: "2026-09-29T21:00",
     cover: { big: "1–1", cx: "68%", small: { pt: "Congo × Camarões · Brazzaville", fr: "Congo × Cameroun · Brazzaville", en: "Congo × Cameroon · Brazzaville" } },
     title: { pt: "Congo segura Camarões em Brazzaville e mantém o Grupo G aberto", fr: "Le Congo tient le Cameroun en échec à Brazzaville et relance le groupe G", en: "Congo hold Cameroon in Brazzaville to keep Group G open" },
     lead: { pt: "Os Diables Rouges de Claude Le Roy empataram com os Leões Indomáveis. Agora enfrentam as Comores duas vezes.", fr: "Les Diables Rouges de Claude Le Roy ont accroché les Lions Indomptables. Ils affrontent maintenant deux fois les Comores.", en: "Claude Le Roy's Red Devils held the Indomitable Lions. They now play Comoros twice." },
@@ -1655,7 +1658,7 @@ module.exports = [
     ]
   },
   {
-    slug: "camaroes-campeao-can-feminina", cat: "fem", tags: ["fem", "sel", "canf"], date: "2026-08-16T20:00",
+    slug: "camaroes-campeao-can-feminina", foco: ["CMR", "MWI"], cat: "fem", tags: ["fem", "sel", "canf"], date: "2026-08-16T20:00",
     cover: { big: "3–0", cx: "26%", small: { pt: "Final da CAN Feminina · Rabat", fr: "Finale de la CAN féminine · Rabat", en: "WAFCON final · Rabat" } },
     title: { pt: "Camarões conquista a primeira CAN Feminina da sua história", fr: "Le Cameroun remporte la première CAN féminine de son histoire", en: "Cameroon win their first Women's Africa Cup of Nations" },
     lead: { pt: "As Leoas Indomáveis venceram a estreante Malawi por 3 a 0 na final em Rabat.", fr: "Les Lionnes Indomptables ont battu le Malawi, novice, 3-0 en finale à Rabat.", en: "The Indomitable Lionesses beat debutants Malawi 3-0 in the final in Rabat." },
@@ -1684,7 +1687,7 @@ module.exports = [
     ]
   },
   {
-    slug: "memoria-copa-2026-africa", cat: "sel", tags: ["sel"], date: "2026-07-10T12:00",
+    slug: "memoria-copa-2026-africa", foco: [], cat: "sel", tags: ["sel"], date: "2026-07-10T12:00",
     cover: { big: { pt: "9 de 10", fr: "9 sur 10", en: "9 of 10" }, cx: "50%", small: { pt: "Africanos no mata-mata da Copa 2026", fr: "Africains en seizièmes du Mondial 2026", en: "African teams in the 2026 World Cup knockouts" } },
     title: { pt: "Memória: a Copa de 2026 foi a melhor da história para a África", fr: "Mémoire : le Mondial 2026, le meilleur de l'histoire pour l'Afrique", en: "Look back: the 2026 World Cup was Africa's best ever" },
     lead: { pt: "Nove das dez seleções africanas passaram da fase de grupos. O Marrocos parou nas quartas de final.", fr: "Neuf des dix sélections africaines ont passé la phase de groupes. Le Maroc s'est arrêté en quarts de finale.", en: "Nine of Africa's ten teams got out of the group stage. Morocco went out in the quarter-finals." },
