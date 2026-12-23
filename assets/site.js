@@ -511,7 +511,8 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-liga-abas]"), func
 
 /* Página Notícias: a aba escolhe a competição ou o esporte, e Masculino ou Feminino escolhe o gênero.
    Só aparecem as notícias daquela competição e daquele gênero (as que tratam dos dois entram nos dois).
-   O endereço guarda a escolha: #can, #can-feminino, #todas-feminino. */
+   O endereço guarda a escolha: #can, #can-feminino. Só o gênero (#feminino) abre a primeira competição que tem
+   notícias daquele gênero. */
 (function () {
   var raiz = document.querySelector("[data-nt]");
   if (!raiz) return;
@@ -522,11 +523,21 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-liga-abas]"), func
   var info = raiz.querySelector("[data-nt-info]");
   var vazio = raiz.querySelector("[data-nt-vazio]");
   var faixa = raiz.querySelector("[data-nt-cs]");
-  var atual = { k: "todas", g: "masculino" };
+  var atual = { k: chips[0].getAttribute("data-nt-k"), g: "masculino" };
   function chipDe(k) { return raiz.querySelector('[data-nt-k="' + k + '"]'); }
+  function temNoticia(k, g) {
+    for (var i = 0; i < cards.length; i++) if (cards[i].getAttribute("data-k") === k && (" " + cards[i].getAttribute("data-g") + " ").indexOf(g === "feminino" ? " f " : " m ") > -1) return true;
+    return false;
+  }
+  function primeira(g) {
+    for (var i = 0; i < chips.length; i++) if (temNoticia(chips[i].getAttribute("data-nt-k"), g)) return { k: chips[i].getAttribute("data-nt-k"), g: g };
+    return { k: chips[0].getAttribute("data-nt-k"), g: g };
+  }
   function ler(h) {
     h = (h || "").replace(/^#/, "");
-    if (h === "fem") return { k: "todas", g: "feminino" };
+    /* endereços antigos (#fem, #todas-feminino) e o gênero sozinho */
+    if (h === "fem" || h === "feminino" || h === "todas-feminino") return primeira("feminino");
+    if (h === "masculino" || h === "todas") return primeira("masculino");
     var m = h.match(/^(.*?)(?:-(masculino|feminino))?$/);
     if (!m || !chipDe(m[1])) return null;
     return { k: m[1], g: m[2] || "masculino" };
@@ -545,7 +556,7 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-liga-abas]"), func
       x.href = "#" + k + (x.getAttribute("data-nt-g") === "feminino" ? "-feminino" : "");
     });
     cards.forEach(function (a) {
-      var ok = (k === "todas" || a.getAttribute("data-k") === k) && (" " + a.getAttribute("data-g") + " ").indexOf(f ? " f " : " m ") > -1;
+      var ok = a.getAttribute("data-k") === k && (" " + a.getAttribute("data-g") + " ").indexOf(f ? " f " : " m ") > -1;
       a.hidden = !ok;
       if (ok) n++;
     });
