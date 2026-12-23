@@ -532,8 +532,35 @@ Object.assign(D.UI, {
   laKicker: { pt: "Campeonato {de}", fr: "Championnat {de}", en: "{de} league", ar: "دوري {de}" },
   laTimesN: { pt: "{n} times", fr: "{n} équipes", en: "{n} teams", ar: "{n} فريقًا" },
   laFim: { pt: "Fim", fr: "Fin", en: "FT", ar: "انتهت" },
-  laAbrir: { pt: "Abrir", fr: "Ouvrir", en: "Open", ar: "فتح" }
+  laAbrir: { pt: "Abrir", fr: "Ouvrir", en: "Open", ar: "فتح" },
+  laStGols: { pt: "Gols", fr: "Buts", en: "Goals", ar: "الأهداف" },
+  laStAssist: { pt: "Assistências", fr: "Passes décisives", en: "Assists", ar: "التمريرات الحاسمة" },
+  laStAmar: { pt: "Cartões amarelos", fr: "Cartons jaunes", en: "Yellow cards", ar: "البطاقات الصفراء" },
+  laStVerm: { pt: "Cartões vermelhos", fr: "Cartons rouges", en: "Red cards", ar: "البطاقات الحمراء" },
+  laStTimes: { pt: "Times", fr: "Équipes", en: "Teams", ar: "الفرق" },
+  laStColAssist: { pt: "Assist.", fr: "Passes", en: "Assists", ar: "تمريرات" },
+  laStColAmar: { pt: "Amarelos", fr: "Jaunes", en: "Yellow", ar: "صفراء" },
+  laStColVerm: { pt: "Vermelhos", fr: "Rouges", en: "Red", ar: "حمراء" },
+  laStAria: { pt: "Tipo de estatística", fr: "Type de statistique", en: "Statistic type", ar: "نوع الإحصاء" },
+  laStNota: { pt: "Só entram jogadores com o mesmo número nas duas fontes. Conferido em {d}. Fontes:", fr: "Seuls figurent les joueurs crédités du même total par les deux sources. Vérifié le {d}. Sources :", en: "Only players credited with the same total by both sources are listed. Checked on {d}. Sources:", ar: "لا تضم القائمة إلا اللاعبين الذين يتفق المصدران على أرقامهم. جرى التحقق في {d}. المصادر:" },
+  laStSemExtra: { pt: "Assistências e cartões deste campeonato ainda não estão disponíveis.", fr: "Les passes décisives et les cartons de ce championnat ne sont pas encore disponibles.", en: "Assists and cards for this league are not available yet.", ar: "التمريرات الحاسمة والبطاقات في هذا الدوري غير متاحة بعد." }
 });
+/* iniciais do jogador para o círculo no lugar da foto (o site não publica fotos de pessoas) */
+function iniciais(nome) {
+  const w = String(nome).replace(/[.]/g, " ").split(/\s+/).filter((x) => x && !/^(el|al|de|da|do|dos|van|ben|ould|ibn)$/i.test(x));
+  if (!w.length) return "?";
+  const f = (x) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").charAt(0).toUpperCase();
+  return w.length === 1 ? f(w[0]) : f(w[0]) + f(w[w.length - 1]);
+}
+/* linhas de um ranking de jogadores: posição (empates repetem), círculo com iniciais, nome, time e número */
+function laStLinhas(c, lista, max) {
+  let pos = 0;
+  return lista.slice(0, max || lista.length).map(([nome, time, n], i, l) => {
+    if (!i || l[i - 1][2] !== n) pos = i + 1;
+    return `<tr><td class="p">${pos}</td><td><div class="sj"><span class="av" aria-hidden="true">${esc(iniciais(nome))}</span><span class="q"><b>${esc(nome)}</b>${time ? `<span class="tm">${TM.escudo(c.code, time)}${TM.link(c, time)}</span>` : ""}</span></div></td><td class="v">${esc(n)}</td></tr>`;
+  }).join("");
+}
+const laStTabela = (c, lista, col, max) => `<table class="st-tab"><thead><tr><th class="p"><span class="sr-only">#</span></th><th>${esc(T("artJog"))}</th><th class="v">${esc(col)}</th></tr></thead><tbody>${laStLinhas(c, lista, max)}</tbody></table>`;
 const LA_POS = { G: "laPosG", D: "laPosD", M: "laPosM", A: "laPosA" };
 /* jogos com placar, do mais antigo ao mais novo */
 function laJogosFeitos(a) {
@@ -605,7 +632,7 @@ function laVisao(c, a, lt, lg) {
     if (prox.length) partes.push(laCard(esc(T("campNext")), "jogos", laGrade(c, prox, false), tzHint()));
     if (ult.length) partes.push(laCard(`${esc(T("laJogos"))} <span>· ${esc(a.anterior ? T("campResultsOld", { s: a.temporada }) : T("campResults"))}</span>`, "jogos", laGrade(c, ult, true)));
     if (a.artilharia && a.artilharia.length) {
-      partes.push(laCard(esc(T("laArtTop")), "estatisticas", `<ol class="la-art">${a.artilharia.slice(0, 5).map(([nome, time, gols]) => `<li><span><b>${esc(nome)}</b> <span class="tm">${TM.escudo(c.code, time)}${esc(time)}</span></span><b class="n">${esc(gols)}</b></li>`).join("")}</ol>`));
+      partes.push(laCard(esc(T("laArtTop")), "estatisticas", laStTabela(c, a.artilharia, T("artGols"), 5)));
     }
   }
   return `${lg ? `<p class="camp-champ">${esc(T("champ"))} <b>${esc(lg.champ)}</b>. ${esc(L(lg.fact))} <a href="${lg.src}">${esc(T("source"))}</a></p>` : ""}
@@ -630,7 +657,6 @@ function laJogos(c, a) {
       ${meses.map((m, i) => `<details class="la-mes"${i ? "" : " open"}><summary>${esc(nomeMes(m.k))} <span>${esc(T("laJogosQt", { n: m.l.length }))}</span></summary>${laGrade(c, m.l, true)}</details>`).join("")}</section>` : ""}`;
 }
 function laStats(c, a, lt) {
-  const art = campArtilharia(a, c);
   const L5 = (lista, val, asc) => {
     const ord = lista.slice().sort((x, y) => (asc ? val(x) - val(y) : val(y) - val(x)));
     if (!ord.length) return [];
@@ -656,8 +682,24 @@ function laStats(c, a, lt) {
     }
   }
   const grid = cards.filter(Boolean).join("");
-  if (!art && !grid) return "";
-  return `${art}${grid ? `<section class="section cat-ligas">${sectionHead(T("laRankings"))}<div class="rk-grid">${grid}</div><p class="note">${esc(T("laStatsNota"))}</p></section>` : ""}`;
+  const dia = (d) => fmt({ day: "numeric", month: "long", year: "numeric" }).format(new Date(d));
+  const fontes = (lista) => lista.map(([n, h]) => `<a href="${esc(h)}">${esc(n)}</a>`).join(", ");
+  const subs = [];
+  if (a && a.artilharia && a.artilharia.length) {
+    const nota = a.artilhariaFontes ? `<p class="note">${esc(T("artNota", { d: dia(a.artilhariaEm) }))} ${fontes(a.artilhariaFontes)}.</p>` : "";
+    subs.push({ id: "artilharia", k: "laStGols", html: `${laStTabela(c, a.artilharia, T("artGols"))}${nota}` });
+  }
+  const notaX = a && a.statsFontes ? `<p class="note">${esc(T("laStNota", { d: dia(a.statsEm) }))} ${fontes(a.statsFontes)}.</p>` : "";
+  for (const [campo, k, col] of [["assistencias", "laStAssist", "laStColAssist"], ["amarelos", "laStAmar", "laStColAmar"], ["vermelhos", "laStVerm", "laStColVerm"]]) {
+    if (a && a[campo] && a[campo].length) subs.push({ id: "st-" + campo, k, html: `${laStTabela(c, a[campo], T(col))}${notaX}` });
+  }
+  if (grid) subs.push({ id: "st-times", k: "laStTimes", html: `<div class="rk-grid">${grid}</div><p class="note">${esc(T("laStatsNota"))}</p>` });
+  if (!subs.length) return "";
+  const temExtra = subs.some((x) => /^st-(assist|amar|verm)/.test(x.id));
+  const barra = subs.length > 1 ? `<div class="st-bar" role="tablist" aria-label="${esc(T("laStAria"))}">${subs.map((x, i) => `<button type="button" class="sb" role="tab" id="sb-${x.id}" aria-controls="${x.id}" aria-selected="${i ? "false" : "true"}"${i ? ' tabindex="-1"' : ""}>${esc(T(x.k))}</button>`).join("")}</div>` : "";
+  return `<section class="section cat-ligas la-st" data-st>${sectionHead(T("laStats"))}${a && a.temporada ? `<p class="la-card-sub">${esc(T("campSeason", { s: a.temporada }))}</p>` : ""}${barra}
+    ${subs.map((x, i) => `<div class="st-p" id="${x.id}" role="tabpanel"${subs.length > 1 ? ` aria-labelledby="sb-${x.id}"` : ""}${i ? ' data-fora' : ""}><h3 class="st-h">${esc(T(x.k))}</h3>${x.html}</div>`).join("")}
+    ${!temExtra && a && a.artilharia && a.artilharia.length ? `<p class="note">${esc(T("laStSemExtra"))}</p>` : ""}</section>`;
 }
 function laJogadores(c, a) {
   const els = TM.elencosLiga(c);
