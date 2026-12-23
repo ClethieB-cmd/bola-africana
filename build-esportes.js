@@ -377,45 +377,44 @@ module.exports = function (h) {
       ${news.length ? `<section class="section">${sectionHead(T("espNews"))}<div class="grid-stories">${news.map(storyCard).join("")}</div></section>` : ""}`;
   }
   const GEN_API = { masculino: "masc", feminino: "fem" };
-  /* página "Mais esportes": os esportes em três grupos (coletivos, individuais, lutas), cada um num cartão com a
-     ilustração do campo, o número de competições e de notícias e as principais competições; embaixo, as últimas
-     notícias desses esportes */
+  /* página "Mais esportes": uma aba para cada esporte e, embaixo, Masculino ou Feminino. Cada aba mostra as
+     competições daquele esporte e gênero e as últimas notícias, com link para a página do esporte. O script troca as
+     abas (assets/site.js); sem JavaScript, os painéis aparecem um embaixo do outro */
   Object.assign(D.UI, {
-    espGrupoCol: { pt: "Esportes coletivos", fr: "Sports collectifs", en: "Team sports", ar: "الرياضات الجماعية" },
-    espGrupoInd: { pt: "Esportes individuais", fr: "Sports individuels", en: "Individual sports", ar: "الرياضات الفردية" },
-    espGrupoLut: { pt: "Lutas", fr: "Sports de combat", en: "Combat sports", ar: "رياضات القتال" },
-    espComp1: { pt: "1 competição", fr: "1 compétition", en: "1 competition", ar: "مسابقة واحدة" },
-    espComp2: { pt: "2 competições", fr: "2 compétitions", en: "2 competitions", ar: "مسابقتان" },
-    espCompN: { pt: "{n} competições", fr: "{n} compétitions", en: "{n} competitions", ar: "{n} مسابقات" },
-    espNews1: { pt: "1 notícia", fr: "1 article", en: "1 story", ar: "خبر واحد" },
-    espNews2: { pt: "2 notícias", fr: "2 articles", en: "2 stories", ar: "خبران" },
-    espNewsN: { pt: "{n} notícias", fr: "{n} articles", en: "{n} stories", ar: "{n} أخبار" },
-    espUltimas: { pt: "Últimas notícias dos outros esportes", fr: "Dernières actualités des autres sports", en: "Latest from other sports", ar: "آخر أخبار الرياضات الأخرى" },
-    espVer: { pt: "Ver o esporte", fr: "Voir le sport", en: "Go to sport", ar: "عرض الرياضة" }
+    ehEsportes: { pt: "Esportes", fr: "Sports", en: "Sports", ar: "الرياضات" },
+    ehGenero: { pt: "Masculino ou feminino", fr: "Masculin ou féminin", en: "Men or women", ar: "الرجال أو السيدات" },
+    ehComps: { pt: "Competições", fr: "Compétitions", en: "Competitions", ar: "المسابقات" },
+    ehVer: { pt: "Página completa", fr: "Page complète", en: "Full page", ar: "الصفحة الكاملة" },
+    ehSemM: { pt: "Ainda não temos competições de {x} no masculino.", fr: "Pas encore de compétitions de {x} chez les hommes.", en: "No men's {x} competitions yet.", ar: "لا توجد بعد مسابقات {x} للرجال." },
+    ehSemF: { pt: "Ainda não temos competições de {x} no feminino.", fr: "Pas encore de compétitions de {x} chez les femmes.", en: "No women's {x} competitions yet.", ar: "لا توجد بعد مسابقات {x} للسيدات." }
   });
-  const GRUPOS_ESP = [["espGrupoCol", ["basquete", "handebol", "volei", "rugbi", "criquete"]], ["espGrupoInd", ["atletismo", "tenis", "tenis-de-mesa", "ciclismo"]], ["espGrupoLut", ["boxe", "luta", "judo", "carate", "taekwondo"]]];
-  const conta = (n, k) => (n === 1 ? T(k + "1") : n === 2 ? T(k + "2") : T(k + "N", { n }));
-  /* nome curto da competição no cartão: sem o que vem entre parênteses */
+  /* nome curto da competição: sem o que vem entre parênteses */
   const curto = (e, c) => compTitle(e, c).replace(/\s*\([^)]*\)\s*/g, " ").trim();
-  function cartaoEsp(e) {
-    const cs = comps(e), ns = newsDe(e);
-    /* cada parte numa peça que não quebra: na linha estreita, quebra no ponto */
-    const meta = [cs.length && conta(cs.length, "espComp"), ns.length && conta(ns.length, "espNews")].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join(" · ");
-    const lista = cs.length ? cs.slice(0, 3).map((c) => curto(e, c)).join(" · ") : L(e.desc);
-    return `<li><a class="esp-card cor-${e.id}" href="${espUrl(e)}">
-      <div class="cover esp sp-${e.id}" aria-hidden="true"></div>
-      <div class="esp-card-b"><h3>${esc(L(e.nome))}</h3>${meta ? `<p class="esp-card-m">${meta}</p>` : ""}<p class="esp-card-c">${esc(lista)}</p></div></a></li>`;
-  }
   function hubPage() {
-    const usados = new Set(GRUPOS_ESP.flatMap(([, ids]) => ids));
-    const grupos = GRUPOS_ESP.map(([k, ids]) => [k, ids.map((id) => ESPORTES.find((e) => e.id === id)).filter(Boolean)]);
-    /* um esporte novo que ainda não esteja em nenhum grupo entra no fim do primeiro */
-    for (const e of ESPORTES) if (!usados.has(e.id)) grupos[0][1].push(e);
-    const ultimas = sorted.filter((n) => esporteDe(n) !== "futebol").slice(0, 4);
+    const gens = [["masculino", "masc", T("gMasc")], ["feminino", "fem", T("gFem")]];
+    const primeiro = ESPORTES[0].id;
+    const chips = ESPORTES.map((e, i) => `<a class="nt-c" role="tab" href="#${e.id}" data-eh-k="${e.id}" aria-selected="${!i}">${esc(L(e.nome))}</a>`).join("");
+    const generos = gens.map(([g, , t], i) => `<a class="nt-g" role="tab" href="#${primeiro}${i ? "-feminino" : ""}" data-eh-g="${g}" aria-selected="${!i}">${esc(t)}</a>`).join("");
+    const paineis = ESPORTES.flatMap((e) => gens.map(([g, api, t]) => {
+      const cs = comps(e).filter((c) => generoComp(c) === api);
+      const afr = cs.filter((c) => c.pais === "AFR"), nac = cs.filter((c) => c.pais !== "AFR");
+      const ns = newsDe(e).filter((n) => temGenero(n, api)).slice(0, 4);
+      const nome = L(e.nome);
+      const lista = cs.length ? `<ul class="eh-comps">${[...afr, ...nac].map((c) => `<li><a href="${compUrl(e, c)}"><span class="n">${esc(curto(e, c))}</span><span class="o">${esc(c.pais === "AFR" ? T("gAfr") : L(paisDe(c.pais).nome))}</span></a></li>`).join("")}</ul>`
+        : `<p class="eh-vazio">${esc(T(api === "fem" ? "ehSemF" : "ehSemM", { x: nome.toLocaleLowerCase(h.LOCALE[getLang()]) }))}</p>`;
+      return `<section class="eh-p" id="eh-${e.id}-${g}" data-k="${e.id}" data-g="${g}" aria-labelledby="eh-h-${e.id}-${g}">
+        <div class="eh-top"><div><h2 id="eh-h-${e.id}-${g}">${esc(nome)} <span>· ${esc(t)}</span></h2><p>${esc(L(e.desc))}</p></div><a class="eh-ver" href="${espUrl(e)}#${g}">${esc(T("ehVer"))} ›</a></div>
+        <h3 class="eh-h">${esc(T("ehComps"))}</h3>${lista}
+        ${ns.length ? `<h3 class="eh-h">${esc(T("espNews"))}</h3><div class="grid-stories">${ns.map(storyCard).join("")}</div>` : ""}
+      </section>`;
+    })).join("");
     return `<div class="esp-hub">
       <div class="page-head"><h1>${esc(T("moreSports"))}</h1><p>${esc(T("moreSportsDesc"))}</p></div>
-      ${grupos.map(([k, lista], i) => `<section class="section esp-grupo" aria-labelledby="eg-${i}">${sectionHead(T(k), null, null, "eg-" + i)}<ul class="esp-cards">${lista.map(cartaoEsp).join("")}</ul></section>`).join("")}
-      ${ultimas.length ? `<section class="section" aria-labelledby="eg-news">${sectionHead(T("espUltimas"), "noticias", T("pNewsVer"), "eg-news")}<div class="grid-stories">${ultimas.map(storyCard).join("")}</div></section>` : ""}
+      <div class="nt eh" data-eh>
+        <div class="nt-cs" role="tablist" aria-label="${esc(T("ehEsportes"))}">${chips}</div>
+        <div class="nt-gs" role="tablist" aria-label="${esc(T("ehGenero"))}">${generos}</div>
+        <div class="eh-ps">${paineis}</div>
+      </div>
       ${ad("meio")}
     </div>`;
   }
