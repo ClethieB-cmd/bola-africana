@@ -107,7 +107,11 @@ module.exports = function (h) {
      com a tag fem, por exemplo, fala dos dois gêneros e fica no masculino */
   const generoDe = (n, g) => n.genero === "misto" || (n.genero || (n.cat === "fem" ? "fem" : "masc")) === g;
   /* "LES/masc" em paises liga a notícia ao país só naquele gênero (numa maratona com as duas provas, por exemplo) */
-  const ligada = (n, code, g) => paisesDe(n).some((x) => { const [c, so] = x.split("/"); return c === code && (!so || so === g); }) && generoDe(n, g);
+  /* a página do país só mostra as notícias que tratam daquele país: as do campo "foco" da notícia. Sem "foco", vale a lista
+     de países quando ela tem um ou dois (um clube, um jogo entre duas seleções); resumos de rodada, prêmios e matérias com
+     muitos países ficam só no Início e nas páginas das competições */
+  const focoDe = (n) => (Array.isArray(n.foco) ? n.foco : paisesDe(n).length <= 2 ? paisesDe(n) : []);
+  const ligada = (n, code, g) => focoDe(n).some((x) => { const [c, so] = x.split("/"); return c === code && (!so || so === g); }) && generoDe(n, g);
   const noticias = (code, g, esp) => sorted.filter((n) => ligada(n, code, G_API[g]) && ESP.esporteDe(n) === esp);
 
   /* ---------- dados de cada país (sem HTML, iguais em todos os idiomas) ---------- */
