@@ -377,3 +377,36 @@
   window.addEventListener("hashchange", function () { mostrar(location.hash.slice(1), false, true); });
   mostrar(location.hash.slice(1), false, !!location.hash);
 })();
+
+/* Estatísticas do campeonato: abas internas (Gols, Assistências, Cartões, Times). Sem JavaScript, as listas
+   aparecem uma depois da outra, cada uma com seu título. */
+(function () {
+  var blocos = document.querySelectorAll("[data-st]");
+  Array.prototype.forEach.call(blocos, function (b) {
+    var abas = b.querySelectorAll(".sb");
+    if (!abas.length) return;
+    b.classList.add("st-js");
+    function mostrar(i, foco) {
+      for (var k = 0; k < abas.length; k++) {
+        var sim = k === i;
+        abas[k].setAttribute("aria-selected", sim ? "true" : "false");
+        abas[k].tabIndex = sim ? 0 : -1;
+        var p = document.getElementById(abas[k].getAttribute("aria-controls"));
+        if (p) p.hidden = !sim;
+      }
+      if (foco) abas[i].focus();
+    }
+    Array.prototype.forEach.call(abas, function (a, i) {
+      a.addEventListener("click", function () { mostrar(i, false); });
+      a.addEventListener("keydown", function (e) {
+        var rtl = document.documentElement.dir === "rtl", d = 0;
+        if (e.key === "ArrowRight") d = rtl ? -1 : 1;
+        if (e.key === "ArrowLeft") d = rtl ? 1 : -1;
+        if (!d) return;
+        e.preventDefault();
+        mostrar((i + d + abas.length) % abas.length, true);
+      });
+    });
+    mostrar(0, false);
+  });
+})();
