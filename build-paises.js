@@ -304,10 +304,14 @@ module.exports = function (h) {
     const sel = (ladoA && ladoB ? `<div class="pb-cols"><div>${ladoA}</div><div>${ladoB}</div></div>` : ladoA + ladoB) + (d.grupo ? U.fontes(H.canq.fontes) : "");
     return blocos([
       bloco(T("pLiga"), liga, " pb-larga"),
-      bloco(T("pSel"), sel, " pb-larga"),
-      bloco(T("pHist"), histM(c, d), " pb-larga")
+      bloco(T("pSel"), sel, " pb-larga")
     ]);
   }
+  /* história do futebol do país: fica na coluna ao lado, embaixo das notícias. No feminino sem a CAN Feminina 2026,
+     a coluna principal ficaria vazia; aí a história vai para ela (histNoCorpo) */
+  const histNoCorpo = (c, g) => g === "feminino" && !futF(c.code).c26;
+  const histHtml = (c, g) => (g === "masculino" ? histM(c, futM(c.code)) : histF(c, futF(c.code)));
+  const histLado = (c, g) => `<section class="pb pais-hist" aria-label="${esc(T("pHist"))}"><h3>${esc(T("pHist"))}</h3>${histHtml(c, g)}</section>`;
   const timeSel = (k, code) => `<span class="tm${k === code ? " eu" : ""}">${bandeira(k)}${esc(C(k))}</span>`;
   function canf26Html(code, d) {
     const cab = `<th class="num">#</th>${U.th("thSelecao")}${U.thAbbr("thP")}${U.thAbbr("thW")}${U.thAbbr("thD")}${U.thAbbr("thL")}${U.thAbbr("thGD")}${U.thAbbr("thPts")}`;
@@ -322,7 +326,7 @@ module.exports = function (h) {
     const d = futF(c.code);
     return blocos([
       bloco(T("pCanf26"), d.c26 ? canf26Html(c.code, d.c26) : "", " pb-larga"),
-      bloco(T("pHist"), histF(c, d), " pb-larga")
+      histNoCorpo(c, "feminino") && bloco(T("pHist"), histF(c, d), " pb-larga")
     ]) + `<p class="pb-rodape">${mais(u(CATS.fem.route) + "#historia", T("hHistFem"))}</p>`;
   }
   function secOutro(c, e, g) {
@@ -425,12 +429,12 @@ module.exports = function (h) {
     return d ? d.news : [];
   }
   /* notícias do país naquele esporte e gênero, na coluna ao lado */
-  function newsLado(c, id, g) {
+  function newsLado(c, id, g, extra = "") {
     const lista = newsDe(c, id, g).slice(0, 6);
     const esp = nomeEsp(id).toLocaleLowerCase(LOCALE[getLang()]);
     const corpo = lista.length ? `<div class="pl-news">${lista.map(storyCard).join("")}</div>`
       : `<p class="pais-news-vazio">${esc(T(g === "feminino" ? "pSemNoticiaF" : "pSemNoticiaM", { pais: L(c.nome), de: L(c.de), esp }))}</p>`;
-    return `<aside class="pais-lado"><section class="pais-news"><h3 class="pais-news-h">${esc(T("pNews"))}</h3>${corpo}${mais(u("noticias"), T("pNewsVer"))}</section></aside>`;
+    return `<aside class="pais-lado"><section class="pais-news"><h3 class="pais-news-h">${esc(T("pNews"))}</h3>${corpo}${mais(u("noticias"), T("pNewsVer"))}</section>${extra}</aside>`;
   }
   function paginaPais(c) {
     const ids = esportesDe(c.code), reg = regiaoDe[c.code];
@@ -441,7 +445,7 @@ module.exports = function (h) {
       for (const g of ["masculino", "feminino"]) {
         const tem = ids[g].includes(id);
         const corpo = !tem ? vazioEsp(c, id, g)
-          : `<div class="pais-cols"><div class="pais-blocos">${id === "futebol" ? (g === "masculino" ? secFutM(c) : secFutF(c)) : secOutro(c, ESP.ESPORTES.find((e) => e.id === id), g)}</div>${newsLado(c, id, g)}</div>`;
+          : `<div class="pais-cols"><div class="pais-blocos">${id === "futebol" ? (g === "masculino" ? secFutM(c) : secFutF(c)) : secOutro(c, ESP.ESPORTES.find((e) => e.id === id), g)}</div>${newsLado(c, id, g, id === "futebol" && !histNoCorpo(c, g) ? histLado(c, g) : "")}</div>`;
         const mf = ["masculino", "feminino"].map((x) => `<a class="pg-m${ids[x].includes(id) ? "" : " sem"}" href="#${x}-${id}" data-g="${x}"${x === g ? ' aria-current="true"' : ""}>${esc(T(GEN[x]))}</a>`).join("");
         secoes.push(`<section class="pais-sec${tem ? "" : " pais-sec-vazia"}" id="${g}-${id}" data-g="${g}" data-esp="${id}" aria-labelledby="h-${g}-${id}">
           <div class="pais-sec-top"><div><h2 id="h-${g}-${id}" class="pais-sec-h">${esc(nomeEsp(id))}<span class="sr-only"> · ${esc(T(GEN[g]))}</span></h2>${selosG[id] && selosG[id][g] ? `<p class="pais-selo">${esc(seloTxt(selosG[id][g], true))}</p>` : ""}</div>
@@ -512,9 +516,9 @@ module.exports = function (h) {
     }
   }
   function linhasBusca(norm, tag) {
-    return CAMP.map((c) => `<a class="row-story camp-row" href="${linkPais(c)}" data-q="${esc(norm([T("pBusca"), ...["pt", "fr", "en"].map((l) => c.nome[l]), L(c.nome)].join(" ")))}">
+    return CAMP.map((c) => `<a class="row-story camp-row" href="${linkPais(c)}" data-k="pais" data-q="${esc(norm([T("pBusca"), ...["pt", "fr", "en"].map((l) => c.nome[l]), L(c.nome)].join(" ")))}">
       <div class="meta">${tag}</div><h3>${esc(T("pTitle", { pais: L(c.nome) }))}</h3></a>`).join("");
   }
 
-  return { janela, regioesLado, emitir, linkPais, linhasBusca, paisesDe, esportesDe };
+  return { janela, regioesLado, emitir, linkPais, linhasBusca, paisesDe, focoDe, esportesDe };
 };
