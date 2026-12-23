@@ -861,10 +861,10 @@ function selStats(k) {
   const s = SELD.stats[k];
   if (!s) return "";
   const dia = fmt({ day: "numeric", month: "long", year: "numeric" }).format(new Date(SELD.conferido + "T12:00:00Z"));
-  const fontes = s.fontes.map(([n, h]) => `<a href="${esc(h)}">${esc(n)}</a>`).join(", ");
+  const links = (l) => l.map(([n, h]) => `<a href="${esc(h)}">${esc(n)}</a>`).join(", ");
   const subs = [["artilharia", "laStGols", "artGols", "artNota"], ["assistencias", "laStAssist", "laStColAssist", "laStNota"], ["amarelos", "laStAmar", "laStColAmar", "laStNota"], ["vermelhos", "laStVerm", "laStColVerm", "laStNota"]]
     .filter(([campo]) => s[campo] && s[campo].length)
-    .map(([campo, k2, col, nota]) => ({ id: campo === "artilharia" ? "artilharia" : "st-" + campo, k: k2, html: `${selStTabela(s[campo], T(col))}<p class="note">${esc(T(nota, { d: dia }))} ${fontes}.</p>` }));
+    .map(([campo, k2, col, nota]) => ({ id: campo === "artilharia" ? "artilharia" : "st-" + campo, k: k2, html: `${selStTabela(s[campo], T(col))}<p class="note">${esc(T(nota, { d: dia }))} ${links((/amarelos|vermelhos/.test(campo) && s.fontesCartoes) || s.fontes)}.</p>` }));
   if (!subs.length) return "";
   const barra = subs.length > 1 ? `<div class="st-bar" role="tablist" aria-label="${esc(T("laStAria"))}">${subs.map((x, i) => `<button type="button" class="sb" role="tab" id="sb-${x.id}" aria-controls="${x.id}" aria-selected="${i ? "false" : "true"}"${i ? ' tabindex="-1"' : ""}>${esc(T(x.k))}</button>`).join("")}</div>` : "";
   return `<section class="section cat-can la-st" data-st>${sectionHead(T("laStats"))}${barra}
