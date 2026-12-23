@@ -265,9 +265,13 @@ function langMenu(id) {
 function drawerHtml(active, editionLabel) {
   const item = ([href, texto, id]) => `<li><a href="${href}"${id && id === active ? ' aria-current="page"' : ""}>${esc(texto)}</a></li>`;
   const pag = (id, texto) => [u(id), texto, id];
+  /* Seleções agrupa as competições de seleções: CAN 2027, CHAN e Eliminatórias da Copa */
+  const doSel = ["chan", "mundq"].filter((k) => ESP.futChaves("masc").includes(k));
+  const filhosSel = [pag(CATS.can.route, L(CATS.can.name)), ...doSel.map((k) => [ESP.futUrl(k), L(ESP.NOMES_FUT[k])])];
+  const itemSel = ([href, texto, id]) => `<li class="dr-pai"><a href="${href}"${id && id === active ? ' aria-current="page"' : ""}>${esc(texto)}</a><ul class="dr-3">${filhosSel.map(item).join("")}</ul></li>`;
   const fut = [
-    ...["can", "cl", "cc", "sel", "ligas"].map((k) => pag(CATS[k].route, L(CATS[k].name))),
-    ...ESP.futChaves("masc").filter((k) => !["canq", "cl", "cc"].includes(k)).map((k) => [ESP.futUrl(k), L(ESP.NOMES_FUT[k])]),
+    ...["cl", "cc", "sel", "ligas"].map((k) => pag(CATS[k].route, L(CATS[k].name))),
+    ...ESP.futChaves("masc").filter((k) => !["canq", "cl", "cc", ...doSel].includes(k)).map((k) => [ESP.futUrl(k), L(ESP.NOMES_FUT[k])]),
     ...ESP.futChaves("fem").map((k) => [ESP.futUrl(k), L(ESP.NOMES_FUT[k])])
   ];
   const outros = [...ESP.ESPORTES.map((e) => [ESP.espUrl(e), L(e.nome)]), pag("esportes", T("moreSports"))];
@@ -277,7 +281,7 @@ function drawerHtml(active, editionLabel) {
   <nav aria-label="${esc(T("navLabel"))}">
     <ul class="dr-l">${item(pag("index", T("home")))}
       <li><details class="dr-sub"${aberto ? " open" : ""}><summary>${esc(T("pComps"))}${CHEV}</summary>
-        <p class="dr-g">${esc(T("gFut"))}</p><ul>${fut.map(item).join("")}</ul>
+        <p class="dr-g">${esc(T("gFut"))}</p><ul>${fut.map((x) => (x[2] === CATS.sel.route ? itemSel(x) : item(x))).join("")}</ul>
         <p class="dr-g">${esc(T("gOther"))}</p><ul class="dr-2">${outros.map(item).join("")}</ul></details></li>
       <li><a href="${u("paises")}" data-pp-abrir${active === "paises" ? ' aria-current="page"' : ""}>${esc(T("paises"))}</a></li>
       ${item(pag("especiais", T("especiais")))}</ul>
@@ -768,10 +772,208 @@ function campPage(c) {
   </div>${lado}</div>`;
 }
 
+/* ---------- competições de seleções (CAN 2027, CHAN, Eliminatórias da Copa) no formato da página do campeonato ----------
+   Mesmas abas, cartões de jogo e listas de estatística das ligas, com bandeiras no lugar dos escudos.
+   Jogos e listas conferidos em duas fontes (conteudo/selecoes.js); tabelas do CHAN e das Eliminatórias da Copa da API. */
+const SELD = require("./conteudo/selecoes.js");
+Object.assign(D.UI, {
+  selKicker: { pt: "Seleções", fr: "Sélections", en: "National teams", ar: "المنتخبات" },
+  selCompsT: { pt: "Competições de seleções", fr: "Compétitions de sélections", en: "National-team competitions", ar: "مسابقات المنتخبات" },
+  selLideres: { pt: "Líderes dos grupos", fr: "Leaders des groupes", en: "Group leaders", ar: "متصدرو المجموعات" },
+  selGrupoX: { pt: "Grupo {x}", fr: "Groupe {x}", en: "Group {x}", ar: "المجموعة {x}" },
+  selSegundos: { pt: "Ranking dos segundos colocados", fr: "Classement des deuxièmes", en: "Ranking of runners-up", ar: "ترتيب أصحاب المركز الثاني" },
+  selFaseP: { pt: "Fase preliminar", fr: "Tour préliminaire", en: "Preliminary round", ar: "الدور التمهيدي" },
+  selFaseqf: { pt: "Quartas de final", fr: "Quarts de finale", en: "Quarter-finals", ar: "ربع النهائي" },
+  selFasesf: { pt: "Semifinal", fr: "Demi-finale", en: "Semi-final", ar: "نصف النهائي" },
+  selFase3o: { pt: "Disputa do 3º lugar", fr: "Match pour la 3e place", en: "Third-place play-off", ar: "مباراة المركز الثالث" },
+  selFasef: { pt: "Final", fr: "Finale", en: "Final", ar: "النهائي" },
+  selFasepsf: { pt: "Repescagem: semifinal", fr: "Barrages : demi-finale", en: "Play-off semi-final", ar: "الملحق: نصف النهائي" },
+  selFasepf: { pt: "Repescagem: final", fr: "Barrages : finale", en: "Play-off final", ar: "الملحق: النهائي" },
+  selFaseFinal: { pt: "Mata-mata", fr: "Phase à élimination directe", en: "Knockout stage", ar: "الأدوار الإقصائية" },
+  selPen: { pt: "pên.", fr: "t.a.b.", en: "pens", ar: "ترجيح" },
+  selProrr: { pt: "prorr.", fr: "a.p.", en: "a.e.t.", ar: "تمديد" },
+  selSubCan: { pt: "Eliminatórias · {g} grupos · {n} seleções", fr: "Éliminatoires · {g} groupes · {n} sélections", en: "Qualifiers · {g} groups · {n} teams", ar: "التصفيات · {g} مجموعة · {n} منتخبًا" },
+  selSubChan: { pt: "Edição 2024, disputada em agosto de 2025 · {n} seleções", fr: "Édition 2024, disputée en août 2025 · {n} sélections", en: "2024 edition, played in August 2025 · {n} teams", ar: "نسخة 2024، أقيمت في أغسطس 2025 · {n} منتخبًا" },
+  selSubMund: { pt: "Rumo à Copa de 2026 · {g} grupos · {n} seleções", fr: "Vers la Coupe du monde 2026 · {g} groupes · {n} sélections", en: "Road to the 2026 World Cup · {g} groups · {n} teams", ar: "الطريق إلى كأس العالم 2026 · {g} مجموعات · {n} منتخبًا" },
+  selFonteJ: { pt: "Placares conferidos em duas fontes: {f}.", fr: "Scores vérifiés dans deux sources : {f}.", en: "Scores checked against two sources: {f}.", ar: "النتائج مُتحقق منها في مصدرين: {f}." },
+  selFonteApi: { pt: "Jogos e tabela da API-Football, conferidos no Sofascore e no FotMob em {d}.", fr: "Matchs et classement d'API-Football, vérifiés sur Sofascore et FotMob le {d}.", en: "Fixtures and table from API-Football, checked against Sofascore and FotMob on {d}.", ar: "المباريات والترتيب من API-Football، وتم التحقق منها في Sofascore وFotMob في {d}." },
+  selNumNota: { pt: "Números calculados pela redação a partir dos {n} jogos conferidos.", fr: "Chiffres calculés par la rédaction à partir des {n} matchs vérifiés.", en: "Figures calculated by our newsroom from the {n} checked games.", ar: "أرقام حسبتها هيئة التحرير من {n} مباراة مُتحقق منها." }
+});
+const SEL_K = { can: "canq", chan: "chan", mundq: "mundq" };
+const selPais = (code) => CAMP.find((x) => x.code === code);
+const selNome = (code) => C(code);
+const selTime = (code, link = true) => { const p = selPais(code); return `${bandeira(code)}<span class="n">${link && p ? `<a href="${PA.linkPais(p)}">${esc(selNome(code))}</a>` : esc(selNome(code))}</span>`; };
+/* jogos de uma competição: {d, c, f, gc, gf, fase, pen, prorr, g} com códigos FIFA */
+function selJogos(k) {
+  if (k === "can") return SELD.canq.jogos.map(([d, c, f, gc, gf, g]) => ({ d, c, f, gc, gf, g, fase: g === "P" ? "P" : null }));
+  const a = (AUTO.continentais || {})[k];
+  if (!a) return [];
+  const fases = SELD.fases[k] || {};
+  return (a.jogos || []).map(([d, h, w, gc, gf]) => {
+    const c = ESP.selCode(h), f = ESP.selCode(w);
+    const x = fases[`${String(d).slice(0, 10)}|${c}|${f}`] || {};
+    return { d, c, f, gc, gf, fase: x.fase || null, pen: x.pen, penSem: "pen" in x && !x.pen, prorr: !!x.prorr };
+  }).filter((g) => g.c && g.f);
+}
+function selCartao(g) {
+  const fim = g.gc != null && g.gf != null;
+  const ganhou = (code, meu, deles) => (meu > deles || (meu === deles && g.pen === code));
+  const cls = (code, meu, deles) => (!fim ? "" : ganhou(code, meu, deles) ? " w" : (meu < deles || (meu === deles && g.pen && g.pen !== code)) ? " l" : "");
+  const linha = (code, meu, deles) => `<div class="lm-r${cls(code, meu, deles)}">${selTime(code)}${fim ? `<b class="s">${esc(meu)}</b>` : ""}</div>`;
+  const extra = g.pen || g.penSem ? ` · ${T("selPen")}` : g.prorr ? ` · ${T("selProrr")}` : "";
+  const st = fim ? `<span class="ft">${esc(T("laFim") + extra)}</span><span class="dt">${timeTag(g.d, "day", fmtDay(g.d))}</span>`
+    : `<span class="ft">${timeTag(g.d, "time", fmtTime(g.d))}</span><span class="dt">${timeTag(g.d, "day", fmtDay(g.d))}</span>`;
+  const fase = g.fase ? `<span class="lm-fase">${esc(T("selFase" + g.fase))}</span>` : "";
+  return `<div class="lm">${fase}<div class="lm-t">${linha(g.c, g.gc, g.gf)}${linha(g.f, g.gf, g.gc)}</div><div class="lm-st">${st}</div></div>`;
+}
+const selGrade = (lista) => `<div class="lm-grid">${lista.map(selCartao).join("")}</div>`;
+/* grupos: [{nome, linhas: [pos, code, j, v, e, d, sg, pts]}] */
+function selGrupos(k) {
+  if (k === "can") return HI.canqGrupos ? HI.canqGrupos() : [];
+  const a = (AUTO.continentais || {})[k];
+  if (!a || !a.tabela) return [];
+  return a.tabela.map((g) => {
+    const m = /Group ([A-Z])/i.exec(g.grupo || "");
+    const nome = m ? T("selGrupoX", { x: m[1] }) : /second/i.test(g.grupo || "") ? T("selSegundos") : (g.grupo || "");
+    return { nome, segundos: !m && /second/i.test(g.grupo || ""), linhas: g.linhas.map((r) => [r[0], ESP.selCode(r[1]), r[2], r[3], r[4], r[5], r[6], r[7]]).filter((r) => r[1]) };
+  });
+}
+function selTabelaHtml(grupos) {
+  return grupos.map((g) => `<h3 class="camp-grupo">${esc(g.nome)}</h3><div class="table-wrap"><table class="classif">
+    <thead><tr><th class="num">#</th><th>${esc(T("thSelecao"))}</th>${th("thP", "num")}${th("thW", "num")}${th("thD", "num")}${th("thL", "num")}${th("thGD", "num")}${th("thPts", "num")}</tr></thead>
+    <tbody>${g.linhas.map(([pos, code, j, v, e, d, sg, pts]) => `<tr><td class="num">${esc(pos)}</td><td><span class="tm-sel">${selTime(code)}</span></td><td class="num">${esc(j)}</td><td class="num">${esc(v)}</td><td class="num">${esc(e)}</td><td class="num">${esc(d)}</td><td class="num">${esc(sg > 0 ? "+" + sg : sg)}</td><td class="num"><b>${esc(pts)}</b></td></tr>`).join("")}</tbody></table></div>`).join("");
+}
+function selLideres(grupos) {
+  const gs = grupos.filter((g) => !g.segundos && g.linhas.length);
+  if (!gs.length) return "";
+  return `<section class="la-card la-lado"><a class="la-card-h" href="#tabela"><h2>${esc(T("selLideres"))}</h2><span aria-hidden="true">›</span></a>
+    <table class="la-mini"><thead><tr><th>${esc(T("selGrupoX", { x: "" }).trim())}</th><th>${esc(T("thSelecao"))}</th>${th("thP", "num")}${th("thPts", "num")}</tr></thead>
+    <tbody>${gs.map((g) => { const r = g.linhas[0]; return `<tr><td class="gr">${esc(g.nome.replace(/^\D*\s/, ""))}</td><td><div class="cl">${bandeira(r[1])}<span class="n">${esc(selNome(r[1]))}</span></div></td><td class="num">${esc(r[2])}</td><td class="num"><b>${esc(r[7])}</b></td></tr>`; }).join("")}</tbody></table></section>`;
+}
+function selStTabela(lista, col, max) {
+  let pos = 0;
+  return `<table class="st-tab"><thead><tr><th class="p"><span class="sr-only">#</span></th><th>${esc(T("artJog"))}</th><th class="v">${esc(col)}</th></tr></thead><tbody>${lista.slice(0, max || lista.length).map(([nome, code, n], i, l) => {
+    if (!i || l[i - 1][2] !== n) pos = i + 1;
+    return `<tr><td class="p">${pos}</td><td><div class="sj"><span class="av" aria-hidden="true">${esc(iniciais(nome))}</span><span class="q"><b>${esc(nome)}</b><span class="tm">${bandeira(code)}${esc(selNome(code))}</span></span></div></td><td class="v">${esc(n)}</td></tr>`;
+  }).join("")}</tbody></table>`;
+}
+function selStats(k) {
+  const s = SELD.stats[k];
+  if (!s) return "";
+  const dia = fmt({ day: "numeric", month: "long", year: "numeric" }).format(new Date(SELD.conferido + "T12:00:00Z"));
+  const fontes = s.fontes.map(([n, h]) => `<a href="${esc(h)}">${esc(n)}</a>`).join(", ");
+  const subs = [["artilharia", "laStGols", "artGols", "artNota"], ["assistencias", "laStAssist", "laStColAssist", "laStNota"], ["amarelos", "laStAmar", "laStColAmar", "laStNota"], ["vermelhos", "laStVerm", "laStColVerm", "laStNota"]]
+    .filter(([campo]) => s[campo] && s[campo].length)
+    .map(([campo, k2, col, nota]) => ({ id: campo === "artilharia" ? "artilharia" : "st-" + campo, k: k2, html: `${selStTabela(s[campo], T(col))}<p class="note">${esc(T(nota, { d: dia }))} ${fontes}.</p>` }));
+  if (!subs.length) return "";
+  const barra = subs.length > 1 ? `<div class="st-bar" role="tablist" aria-label="${esc(T("laStAria"))}">${subs.map((x, i) => `<button type="button" class="sb" role="tab" id="sb-${x.id}" aria-controls="${x.id}" aria-selected="${i ? "false" : "true"}"${i ? ' tabindex="-1"' : ""}>${esc(T(x.k))}</button>`).join("")}</div>` : "";
+  return `<section class="section cat-can la-st" data-st>${sectionHead(T("laStats"))}${barra}
+    ${subs.map((x, i) => `<div class="st-p" id="${x.id}" role="tabpanel"${subs.length > 1 ? ` aria-labelledby="sb-${x.id}"` : ""}${i ? " data-fora" : ""}><h3 class="st-h">${esc(T(x.k))}</h3>${x.html}</div>`).join("")}
+    ${subs.length === 1 && k === "can" ? `<p class="note">${esc(T("laStSemExtra"))}</p>` : ""}</section>`;
+}
+function selJogosAba(k, jogos) {
+  const prox = jogos.filter((g) => g.gc == null).sort((x, y) => String(x.d).localeCompare(String(y.d)));
+  const feitos = jogos.filter((g) => g.gc != null).sort((x, y) => String(y.d).localeCompare(String(x.d)));
+  const mata = feitos.filter((g) => g.fase && g.fase !== "P");
+  const resto = feitos.filter((g) => !g.fase || g.fase === "P");
+  const meses = [];
+  for (const g of resto) { const m = String(g.d).slice(0, 7); if (!meses.length || meses[meses.length - 1].k !== m) meses.push({ k: m, l: [] }); meses[meses.length - 1].l.push(g); }
+  const nomeMes = (m) => { const t = fmt({ month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(m + "-15T12:00:00Z")); return t.charAt(0).toLocaleUpperCase(LOCALE[lang]) + t.slice(1); };
+  return `${prox.length ? `<section class="section cat-can" id="proximos">${sectionHead(T("campNext"))}${tzHint()}${selGrade(prox)}</section>` : ""}
+    ${mata.length ? `<section class="section cat-can" id="mata-mata">${sectionHead(T("selFaseFinal"))}${selGrade(mata.slice().reverse())}</section>` : ""}
+    ${meses.length ? `<section class="section cat-can" id="resultados">${sectionHead(T("laResTodos"))}
+      ${meses.map((m, i) => `<details class="la-mes"${i ? "" : " open"}><summary>${esc(nomeMes(m.k))} <span>${esc(T("laJogosQt", { n: m.l.length }))}</span></summary>${selGrade(m.l)}</details>`).join("")}</section>` : ""}`;
+}
+function selNumerosPainel(k) {
+  if (k === "can") return HI.painel("can");
+  const q = SELD.numeros[k];
+  if (!q) return "";
+  const atual = q.campeao ? esc(L(q.atual)).replace("{x}", `<span class="sel">${bandeira(q.campeao)}${esc(selNome(q.campeao))}</span>`)
+    : esc(L(q.atual)).replace("{x}", q.classificadas.map((c) => esc(selNome(c))).join(", "));
+  return `<section class="panel fatos"><h2>${esc(T("fTitulo"))}</h2><p class="atual">${atual}</p>
+    <ul>${q.itens.map(([n, t]) => `<li><b>${esc(n)}</b><span>${esc(L(t))}</span></li>`).join("")}</ul>
+    ${q.notas ? `<p class="note">${esc(L(q.notas))}</p>` : ""}
+    <p class="note src">${esc(T("sources"))}: ${q.fontes.map(([t, h]) => `<a href="${esc(h)}">${esc(t)}</a>`).join(", ")}.</p>
+    <p class="note">${esc(T("numConferido", { d: fmt({ day: "numeric", month: "long", year: "numeric" }).format(new Date(SELD.conferido + "T12:00:00Z")) }))}</p></section>`;
+}
+function selNumerosAba(k, jogos, grupos) {
+  const feitos = jogos.filter((g) => g.gc != null);
+  const n = feitos.length;
+  const partes = [];
+  if (n) {
+    const gols = feitos.reduce((s, g) => s + g.gc + g.gf, 0);
+    const casa = feitos.filter((g) => g.gc > g.gf).length, emp = feitos.filter((g) => g.gc === g.gf).length, fora = n - casa - emp;
+    const zero = feitos.filter((g) => !g.gc && !g.gf).length;
+    const pct = (x) => `${Math.round((x / n) * 100)}%`;
+    const num = (x, d = 0) => new Intl.NumberFormat(LOCALE[lang] + (lang === "ar" ? "-u-nu-latn" : ""), { minimumFractionDigits: d, maximumFractionDigits: d }).format(x);
+    const caixa = (v, kk) => `<div class="stat"><span class="v">${esc(v)}</span><span class="k">${esc(T(kk))}</span></div>`;
+    const nSel = new Set(grupos.filter((g) => !g.segundos).flatMap((g) => g.linhas.map((r) => r[1]))).size;
+    const maior = feitos.slice().sort((x, y) => Math.abs(y.gc - y.gf) - Math.abs(x.gc - x.gf) || (y.gc + y.gf) - (x.gc + x.gf) || String(y.d).localeCompare(String(x.d)))[0];
+    const maisGols = feitos.slice().sort((x, y) => (y.gc + y.gf) - (x.gc + x.gf) || String(y.d).localeCompare(String(x.d)))[0];
+    const jogo = (g) => `${bandeira(g.c)} ${esc(selNome(g.c))} <b>${esc(g.gc)}–${esc(g.gf)}</b> ${bandeira(g.f)} ${esc(selNome(g.f))} <span class="quando">${timeTag(g.d, "day", fmtDay(g.d))}</span>`;
+    const neutro = k === "chan";
+    partes.push(`<section class="section cat-can">${sectionHead(T("fTitulo"))}
+      <div class="stats la-stats">${nSel ? caixa(nSel, "laNTimes") : ""}${caixa(num(n), "laNJogos")}${caixa(num(gols), "laNGols")}${caixa(num(gols / n, 2), "laNMedia")}${neutro ? caixa(pct(emp), "laNEmp") : caixa(pct(casa), "laNCasa") + caixa(pct(emp), "laNEmp") + caixa(pct(fora), "laNFora")}${caixa(num(zero), "laNZero")}</div>
+      <dl class="la-dl">${maior && maior.gc !== maior.gf ? `<div><dt>${esc(T("laNMaior"))}</dt><dd>${jogo(maior)}</dd></div>` : ""}
+        ${maisGols && maisGols !== maior ? `<div><dt>${esc(T("laNMaisGols"))}</dt><dd>${jogo(maisGols)}</dd></div>` : ""}</dl>
+      <p class="note">${esc(T("selNumNota", { n: num(n) }))}</p></section>`);
+  }
+  if (k === "can") partes.push(HI.canHtml());
+  return partes.join("");
+}
+const selNoticias = (k) => sorted.filter((n) => esporteDe(n) === "futebol" && (k === "can" ? n.cat === "can" : (n.tags || []).includes(k))).slice(0, 6);
+function compSelPage(k) {
+  const jogos = selJogos(k);
+  const grupos = selGrupos(k);
+  const nomes = { can: catName("can"), chan: L(ESP.NOMES_FUT.chan), mundq: L(ESP.NOMES_FUT.mundq) };
+  const feitos = jogos.filter((g) => g.gc != null).sort((x, y) => String(y.d).localeCompare(String(x.d)));
+  const prox = jogos.filter((g) => g.gc == null).sort((x, y) => String(x.d).localeCompare(String(y.d)));
+  const noticias = selNoticias(k);
+  const st = SELD.stats[k] || {};
+  const dia = fmt({ day: "numeric", month: "long", year: "numeric" }).format(new Date(SELD.conferido + "T12:00:00Z"));
+  const fonte = `<p class="note la-fonte">${k === "can" ? esc(T("selFonteJ", { f: "§" })).replace("§", SELD.canq.fontes.map(([n, h]) => `<a href="${esc(h)}">${esc(n)}</a>`).join(", ")) : esc(T("selFonteApi", { d: dia }))}</p>`;
+  const campeao = k !== "can" && SELD.numeros[k] && SELD.numeros[k].campeao ? `<p class="camp-champ">${esc(T("champ"))} ${bandeira(SELD.numeros[k].campeao)} <b>${esc(selNome(SELD.numeros[k].campeao))}</b>.</p>` : "";
+  const visao = `${campeao}
+    ${prox.length ? laCard(esc(T("campNext")), "jogos", selGrade(prox.slice(0, 8)), tzHint()) : ""}
+    ${feitos.length ? laCard(`${esc(T("laJogos"))} <span>· ${esc(T("campResults"))}</span>`, "jogos", selGrade(feitos.slice(0, 8))) : ""}
+    ${st.artilharia && st.artilharia.length ? laCard(esc(T("laArtTop")), "estatisticas", selStTabela(st.artilharia, T("artGols"), 5)) : ""}
+    ${ad("meio")}
+    ${noticias.length ? `<section class="section cat-can" id="noticias">${sectionHead(T("newsOf", { x: nomes[k] }))}<div class="grid-stories">${noticias.map(storyCard).join("")}</div></section>` : ""}`;
+  const tabela = k === "can" ? HI.qualHtml() : grupos.length ? `<section class="section cat-can">${sectionHead(T("groupsTitle"))}${selTabelaHtml(grupos)}</section>` : "";
+  const abas = [
+    ["visao-geral", "laVisao", visao],
+    ["jogos", "laJogos", selJogosAba(k, jogos)],
+    ["tabela", "laTabela", tabela],
+    ["estatisticas", "laStats", selStats(k)],
+    ["numeros", "fTitulo", selNumerosAba(k, jogos, grupos)]
+  ].filter(([id, , html], i) => !i || String(html).trim());
+  const nav = `<nav class="la-bar" role="tablist" aria-label="${esc(T("laAbas"))}">${abas.map(([id, kk], i) => `<a class="lb" role="tab" href="#${id}" data-aba="${id}" id="lb-${id}" aria-controls="${id}" aria-selected="${!i}">${esc(T(kk))}</a>`).join("")}</nav>`;
+  const paineis = abas.map(([id, kk, html]) => `<section class="la-painel" id="${id}" data-aba="${id}" role="tabpanel" aria-labelledby="lb-${id}"><h2 class="la-h">${esc(T(kk))}</h2>${html}${id === "jogos" || id === "visao-geral" ? fonte : ""}</section>`).join("");
+  const gN = grupos.filter((g) => !g.segundos).length;
+  const nSel = new Set(grupos.filter((g) => !g.segundos).flatMap((g) => g.linhas.map((r) => r[1]))).size;
+  const sub = k === "can" ? T("selSubCan", { g: gN, n: nSel }) : k === "chan" ? T("selSubChan", { n: nSel }) : T("selSubMund", { g: gN, n: nSel });
+  const femLink = k === "can" ? ` · <a href="${ESP.temFut("canf") ? ESP.futUrl("canf") : u(CATS.sel.route) + "#feminino"}">${esc(L(ESP.NOMES_FUT.canf))} ›</a>` : "";
+  const lado = `<aside class="sidebar">${selLideres(grupos)}${selNumerosPainel(k)}${ad("lateral")}</aside>`;
+  return `<div class="layout" data-liga-abas><div class="article camp">
+    <a class="back" href="${u(CATS.sel.route)}">‹ ${esc(catName("sel"))}</a>
+    <header class="la-head"><span class="la-logo la-trofeu" aria-hidden="true">${TROFEU}</span>
+      <div class="la-head-t"><h1><span class="la-kicker">${esc(T("selKicker"))}</span> ${esc(nomes[k])}</h1>
+        <p class="la-sub">${esc(sub)}${femLink}</p></div></header>
+    ${abas.length > 1 ? nav : ""}${paineis}
+  </div>${lado}</div>`;
+}
+/* página Seleções: atalhos para as três competições de seleções */
+function selCompsHtml() {
+  const itens = [[u(CATS.can.route), catName("can"), "can"], ...["chan", "mundq"].filter((k) => ESP.temFut(k)).map((k) => [ESP.futUrl(k), L(ESP.NOMES_FUT[k]), k])];
+  const sub = (k) => { const g = selGrupos(k).filter((x) => !x.segundos); const n = new Set(g.flatMap((x) => x.linhas.map((r) => r[1]))).size; return k === "can" ? T("selSubCan", { g: g.length, n }) : k === "chan" ? T("selSubChan", { n }) : T("selSubMund", { g: g.length, n }); };
+  return `<section class="section cat-can">${sectionHead(T("selCompsT"))}<ul class="camp-dir sel-comps">${itens.map(([href, nome, k]) => `<li><a href="${href}"><span class="pais">${esc(nome)}</span><span class="liga">${esc(sub(k))}</span></a></li>`).join("")}</ul></section>`;
+}
+const TROFEU = `<svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8h18v10a9 9 0 0 1-18 0z"/><path d="M15 11H8v3a7 7 0 0 0 7 7M33 11h7v3a7 7 0 0 1-7 7"/><path d="M24 27v7M17 40h14M19 34h10v6H19z"/></svg>`;
+
 /* grupos das competições africanas e seção "Mais esportes" (arquivo build-esportes.js) */
 /* abas Masculino e Feminino e "Em números" dos outros esportes (arquivo build-abas.js) */
 const ABAS = require("./build-abas.js")({ D, esc, L, T, fmt });
-const ESP = require("./build-esportes.js")({ D, CAMP, NEWS, cfg, esc, L, T, u, ad, sectionHead, sidebar, timeTag, fmt, fmtDay, fmtTime, tzHint, storyCard, sorted, LANGS, LOCALE, bandeira, escudo: (code, nome) => TM.escudo(code, nome), ABAS, painelFut: (k) => HI.painel(k), futFem: { canf: () => HI.canfHtml(), clf: () => HI.clfHtml() }, getLang: () => lang });
+const ESP = require("./build-esportes.js")({ D, CAMP, NEWS, cfg, esc, L, T, u, ad, sectionHead, sidebar, timeTag, fmt, fmtDay, fmtTime, tzHint, storyCard, sorted, LANGS, LOCALE, bandeira, escudo: (code, nome) => TM.escudo(code, nome), ABAS, painelFut: (k) => HI.painel(k), futFem: { canf: () => HI.canfHtml(), clf: () => HI.clfHtml() }, compSel: (k) => compSelPage(k), getLang: () => lang });
 /* página de cada time dos campeonatos nacionais (arquivo build-times.js) */
 const TM = require("./build-times.js")({ D, CAMP, AUTO, CATS, esc, L, T, u, sectionHead, sidebar, storyCard, sorted, timeTag, fmt, fmtDay, fmtTime, tzHint, bandeira, campTitle, LOCALE, centralLiga: (c) => centralLiga(c), getLang: () => lang, ad, linhasLiga: (c) => HI.linhasLiga(c) });
 /* história, títulos e recordes (arquivo build-historia.js, dados em conteudo/historia.js) */
@@ -836,7 +1038,7 @@ function categoryPage(k) {
   if (k === "cl") corpo = `<section class="section cat-cl">${sectionHead(T("groupsTitle"))}${groupsHtml(D.CL_GROUPS, "cl")}<p class="note">${esc(T("clNote"))}</p></section>${ad("meio")}${HI.clHtml()}`;
   if (k === "cc") corpo = `<section class="section cat-cc">${sectionHead(T("groupsTitle"))}${groupsHtml(D.CC_GROUPS, "cc")}<p class="note">${esc(T("ccNote"))}</p></section>${ad("meio")}${HI.ccHtml()}`;
   if (k === "ligas") corpo = `${campDirHtml()}<section class="section cat-ligas">${sectionHead(T("champsTitle"))}${leaguesHtml()}</section>`;
-  if (k === "sel") corpo = HI.selHtml();
+  if (k === "sel") corpo = selCompsHtml() + HI.selHtml();
   const masc = `<p class="gen-desc">${esc(L(CATS[k].desc))}</p>
     ${temNoticias ? `<p class="page-links"><a href="${u("noticias")}#${k}">${esc(T("newsOf", { x: catName(k) }))} ›</a></p>` : ""}${corpo}`;
   /* aba Feminino: o equivalente feminino da competição, quando existe */
@@ -966,7 +1168,7 @@ for (const l of LANGS) {
   write(PREFIX[l] + "feed.xml", EX.rss(sorted));
   for (const [k, c] of Object.entries(CATS)) {
     if (k === "fem") continue; /* a página Feminino é feita pelo build-generos.js */
-    pages.push(emit(c.route, { title: catName(k), desc: L(c.desc), body: () => categoryPage(k), active: c.route }));
+    pages.push(emit(c.route, { title: catName(k), desc: L(c.desc), body: () => (k === "can" ? compSelPage("can") : categoryPage(k)), active: c.route }));
   }
   pages.push(emit("noticias", { title: T("news"), desc: T("newsPageDesc"), body: () => noticiasPage(), active: "noticias" }));
   pages.push(emit("agenda", { title: T("agenda"), desc: T("agendaDesc"), body: () => agendaPage(), active: "agenda" }));
