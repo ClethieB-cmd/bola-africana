@@ -77,15 +77,16 @@
   }
 })();
 
-/* Cabeçalho: o botão MENU abre o menu lateral; o botão PAÍSES abre a janela de países.
-   Na janela, o visitante escolhe o país, depois o esporte, e em cada esporte masculino ou feminino.
-   Sem JavaScript, MENU abre o menu pelo endereço #menu e PAÍSES leva à página dos países. */
+/* Cabeçalho: o botão MENU abre o menu lateral. O seletor de países fica na aba Países da página Seleções
+   (pp-inline): o visitante escolhe o país, depois o esporte, e em cada esporte masculino ou feminino.
+   Sem JavaScript, MENU abre o menu pelo endereço #menu e cada país leva direto à página dele. */
 (function () {
   var raiz = document.documentElement;
   var drawer = document.getElementById("menu");
   var abreMenu = document.querySelector("[data-drawer]");
   var janela = document.querySelector("[data-pp]");
-  var abreJanela = document.querySelector(".masthead [data-pp-abrir]");
+  var abreJanela = document.querySelector("[data-pp-abrir]");
+  var inline = !!(janela && janela.classList.contains("pp-inline"));
   var voltaFoco = null;
 
   function fecharMenu(foco) {
@@ -110,6 +111,10 @@
     document.querySelectorAll("[data-drawer-fechar]").forEach(function (b) {
       b.addEventListener("click", function (e) { e.preventDefault(); fecharMenu(); });
     });
+    /* um link do menu para outra aba da mesma página (Seleções > Países) só troca a aba: o menu fecha */
+    drawer.querySelectorAll('a[href*="#"]:not([data-drawer-fechar])').forEach(function (a) {
+      a.addEventListener("click", function () { fecharMenu(false); });
+    });
   }
 
   /* janela Países */
@@ -118,9 +123,11 @@
     for (var i = 0; i < passos.length; i++) passos[i].hidden = passos[i].getAttribute("data-passo") !== String(n);
     var h = janela.querySelector('.pp-passo[data-passo="' + n + '"] .pp-h');
     if (h) h.focus({ preventScroll: true });
+    /* na aba Países, o passo novo aparece no alto da tela */
+    if (inline && janela.getBoundingClientRect().top < 0) janela.scrollIntoView();
   }
   function fecharJanela(foco) {
-    if (!janela || janela.hidden) return;
+    if (!janela || janela.hidden || inline) return;
     janela.hidden = true;
     if (abreJanela) abreJanela.setAttribute("aria-expanded", "false");
     if (foco !== false && abreJanela) abreJanela.focus();
@@ -132,14 +139,15 @@
     passo(1);
   }
   function preencher(sel, fn) { janela.querySelectorAll(sel).forEach(fn); }
-  if (janela && abreJanela) {
+  if (janela && (abreJanela || inline)) {
     document.querySelectorAll("[data-pp-abrir]").forEach(function (a) {
       a.addEventListener("click", function (e) {
         e.preventDefault();
         if (janela.hidden) abrirJanela(); else fecharJanela();
       });
     });
-    janela.querySelector("[data-pp-fechar]").addEventListener("click", function () { fecharJanela(); });
+    var fechaX = janela.querySelector("[data-pp-fechar]");
+    if (fechaX) fechaX.addEventListener("click", function () { fecharJanela(); });
     /* abas das regiões, com as setas do teclado */
     var abas = janela.querySelectorAll('[role="tab"]');
     function aba(t) {
@@ -226,7 +234,7 @@
     janela.querySelectorAll(".pp-esp a, .pp-outros a, [data-pp-pagina]").forEach(function (a) {
       a.addEventListener("click", function () { fecharJanela(false); });
     });
-    document.addEventListener("click", function (e) {
+    if (!inline) document.addEventListener("click", function (e) {
       if (!janela.hidden && !janela.contains(e.target) && !(e.target.closest && e.target.closest("[data-pp-abrir]"))) fecharJanela(false);
     });
   }
@@ -360,8 +368,9 @@
   });
   window.addEventListener("hashchange", function () { mostrar(location.hash.slice(1), false); });
   mostrar(location.hash.slice(1), false);
-  /* páginas de seleções: com #masculino ou #feminino, a página abre no topo, com o título e as abas à vista */
-  if (raiz.classList.contains("sel-pg") && /^#(masculino|feminino)$/.test(location.hash)) {
+  /* páginas de seleções: com #masculino ou #feminino, a página abre no topo, com o título e as abas à vista;
+     a aba Países da página Seleções (#paises) também */
+  if ((raiz.classList.contains("sel-pg") && /^#(masculino|feminino)$/.test(location.hash)) || location.hash === "#paises") {
     window.addEventListener("load", function () { setTimeout(function () { window.scrollTo(0, 0); }, 0); });
   }
 })();
