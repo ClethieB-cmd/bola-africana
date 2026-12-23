@@ -7,6 +7,8 @@
 module.exports = {
   "TUN:Espérance": "ES Tunis",
   "MAR:MAS Fès": "Maghreb Fès",
+  /* nome usado na história da Liga dos Campeões */
+  "MAR:Raja CA": "Raja Casablanca",
   "ANG:Primeiro de Agosto": "1º de Agosto",
   /* a API ainda chama de "Enppi": o nome e o escudo podem ter mudado, então fica sem escudo até a lista nova chegar */
   "EGY:Sharkeyah ENPPI": null,
