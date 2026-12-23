@@ -272,15 +272,27 @@
 })();
 
 /* Abas Masculino e Feminino das páginas de competição e de esporte: trocam o conteúdo e o quadro "Em números" juntos.
-   O endereço #feminino abre direto a aba Feminino. Sem JavaScript, as duas partes aparecem em sequência. */
+   O endereço #feminino abre direto a aba Feminino; um endereço de um trecho (#f-jogos) abre a aba onde ele está.
+   Nas páginas de seleções, o título também muda ([data-gen-t]). Sem JavaScript, as duas partes aparecem em sequência. */
 (function () {
   var raiz = document.querySelector("[data-gen-abas]");
   if (!raiz) return;
   raiz.classList.add("js");
   var abas = raiz.querySelectorAll(".gb");
   var paineis = raiz.querySelectorAll(".gen-painel");
-  function mostrar(g, foco) {
-    if (g !== "masculino" && g !== "feminino") g = raiz.getAttribute("data-inicial") || "masculino";
+  var titulos = raiz.querySelectorAll("[data-gen-t]");
+  function generoDe(h) {
+    if (h === "masculino" || h === "feminino") return h;
+    var el = h ? document.getElementById(h) : null;
+    if (!el || !raiz.contains(el)) return null;
+    while (el && el !== raiz) {
+      if (el.classList && el.classList.contains("gen-painel") && el.getAttribute("data-gen")) return el.getAttribute("data-gen");
+      el = el.parentNode;
+    }
+    return null;
+  }
+  function mostrar(h, foco) {
+    var g = generoDe(h) || raiz.getAttribute("data-inicial") || "masculino";
     for (var i = 0; i < abas.length; i++) {
       var sim = abas[i].getAttribute("data-gen") === g;
       abas[i].setAttribute("aria-selected", sim ? "true" : "false");
@@ -288,6 +300,11 @@
       if (sim && foco) abas[i].focus();
     }
     for (var j = 0; j < paineis.length; j++) paineis[j].hidden = paineis[j].getAttribute("data-gen") !== g;
+    for (var k = 0; k < titulos.length; k++) titulos[k].hidden = titulos[k].getAttribute("data-gen-t") !== g;
+    /* a coluna lateral segue a aba interna (Visão geral, Jogos...) do gênero visível */
+    var liga = raiz.querySelector('.gen-painel[data-gen="' + g + '"] [data-liga-abas]');
+    if (liga && liga.getAttribute("data-ativa")) raiz.setAttribute("data-ativa", liga.getAttribute("data-ativa"));
+    else raiz.removeAttribute("data-ativa");
   }
   Array.prototype.forEach.call(abas, function (a, i) {
     a.addEventListener("click", function (e) {
@@ -313,23 +330,25 @@
 
 /* Abas da página do campeonato (Visão geral, Jogos, Tabela, Estatísticas, Jogadores, Em números).
    O endereço escolhe a aba: #tabela abre a Tabela; #resultados, #artilharia e outros trechos abrem a aba onde estão.
-   Sem JavaScript, as partes aparecem uma depois da outra e as abas viram atalhos. */
-(function () {
-  var raiz = document.querySelector("[data-liga-abas]");
-  if (!raiz) return;
+   Nas páginas de seleções há um conjunto de abas por gênero (ids da aba Feminino começam com "f-"); cada conjunto
+   só reage aos endereços que estão dentro dele. Sem JavaScript, as partes aparecem uma depois da outra. */
+Array.prototype.forEach.call(document.querySelectorAll("[data-liga-abas]"), function (raiz) {
   var abas = raiz.querySelectorAll(".lb");
   if (!abas.length) return;
   raiz.classList.add("js");
   var paineis = raiz.querySelectorAll(".la-painel");
   var barra = raiz.querySelector(".la-bar");
+  var genero = raiz.parentNode && raiz.parentNode.closest ? raiz.parentNode.closest("[data-gen-abas]") : null;
   function painelDe(h) {
-    if (!h) return null;
-    var el = document.getElementById(h);
-    while (el && !(el.classList && el.classList.contains("la-painel"))) el = el.parentNode;
-    return el || null;
+    var el = h ? document.getElementById(h) : null;
+    if (!el || !raiz.contains(el)) return null;
+    while (el && el !== raiz && !(el.classList && el.classList.contains("la-painel"))) el = el.parentNode;
+    return el && el !== raiz ? el : null;
   }
-  function mostrar(h, foco, rolar) {
+  function visivel() { var gp = raiz.closest ? raiz.closest(".gen-painel") : null; return !gp || !gp.hidden; }
+  function mostrar(h, foco, rolar, manter) {
     var p = painelDe(h);
+    if (!p && manter && raiz.getAttribute("data-ativa")) return;
     var id = p ? p.getAttribute("data-aba") : abas[0].getAttribute("data-aba");
     for (var i = 0; i < abas.length; i++) {
       var sim = abas[i].getAttribute("data-aba") === id;
@@ -342,10 +361,11 @@
     }
     for (var j = 0; j < paineis.length; j++) paineis[j].hidden = paineis[j].getAttribute("data-aba") !== id;
     raiz.setAttribute("data-ativa", id);
-    if (rolar) {
+    if (genero && visivel()) genero.setAttribute("data-ativa", id);
+    if (rolar && visivel()) {
       var alvo = h && h !== id ? document.getElementById(h) : null;
-      if (alvo) { var d = alvo.closest ? alvo.closest("details") : null; if (d) d.open = true; alvo.scrollIntoView(); }
-      else if (barra.getBoundingClientRect().top < 0) barra.scrollIntoView();
+      if (alvo && raiz.contains(alvo)) { var d = alvo.closest ? alvo.closest("details") : null; if (d) d.open = true; alvo.scrollIntoView(); }
+      else if (p && barra.getBoundingClientRect().top < 0) barra.scrollIntoView();
     }
   }
   function ir(h) {
@@ -374,9 +394,20 @@
     e.preventDefault();
     ir(h);
   });
-  window.addEventListener("hashchange", function () { mostrar(location.hash.slice(1), false, true); });
+  /* links da coluna lateral ("Líderes dos grupos ›") que levam a uma aba deste conjunto */
+  if (genero) genero.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a || raiz.contains(a) || !visivel()) return;
+    var h = a.getAttribute("href").slice(1);
+    if (!painelDe(h)) return;
+    e.preventDefault();
+    ir(h);
+  });
+  window.addEventListener("hashchange", function () { mostrar(location.hash.slice(1), false, true, true); });
   mostrar(location.hash.slice(1), false, !!location.hash);
-})();
+  /* com a aba interna já escolhida, a coluna lateral do gênero visível acompanha */
+  if (genero && visivel()) genero.setAttribute("data-ativa", raiz.getAttribute("data-ativa"));
+});
 
 /* Estatísticas do campeonato: abas internas (Gols, Assistências, Cartões, Times). Sem JavaScript, as listas
    aparecem uma depois da outra, cada uma com seu título. */
