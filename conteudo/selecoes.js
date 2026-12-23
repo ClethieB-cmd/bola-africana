@@ -3,6 +3,7 @@
      canq.jogos   jogos das eliminatórias da CAN 2027 [data UTC, casa, fora, gols casa, gols fora, grupo ("P" = preliminar)]
                   (placar null = jogo ainda não disputado). Os 156 jogos batem no Sofascore e no FotMob.
      stats        listas de jogadores [nome, seleção, número]: só entram os que têm o mesmo número em duas fontes.
+                  fontesCartoes: fontes dos cartões, quando não são as mesmas dos gols e das assistências.
      fases        jogos do mata-mata do CHAN e da repescagem africana da Copa: fase e, quando houve, prorrogação ou pênaltis
                   (pen: seleção que venceu nos pênaltis; null quando só uma fonte diz quem venceu).
      numeros      o quadro "Em números" de cada competição: só fatos da própria competição.
@@ -176,6 +177,7 @@ module.exports = {
   stats: {
     can: {
       fontes: [["Sofascore","https://www.sofascore.com/football/tournament/africa/africa-cup-of-nations-qual/1848"], ["Flashscore", "https://www.flashscore.com/football/africa/africa-cup-of-nations/standings/AFGiT4mC/top-scorers/"]],
+      fontesCartoes: [["Sofascore","https://www.sofascore.com/football/tournament/africa/africa-cup-of-nations-qual/1848"], ["FotMob", "https://www.fotmob.com/leagues/10608/fixtures/africa-cup-of-nations-qualification"]],
       artilharia: [
         ["Relebohile Mofokeng","RSA",5],
         ["Nicolas Jackson","SEN",3],
@@ -189,6 +191,64 @@ module.exports = {
         ["Ebrima Colley","GAM",3],
         ["Denis Bouanga","GAB",3],
         ["Marshall Munetsi","ZIM",3]
+      ],
+      assistencias: [
+        ["Oswin Appollis","RSA",3],
+        ["Pedro Bondo","ANG",2],
+        ["Guélor Kanga","GAB",2],
+        ["Gilbert Baruti","BOT",2],
+        ["Daouda Guindo","MLI",2],
+        ["Brahim Díaz","MAR",2],
+        ["Lebohang Lesako","LES",2],
+        ["Tawanda Chirewa","ZIM",2],
+        ["Amadou Haidara","MLI",2],
+        ["Ibrahima Fofana","GUI",2],
+        ["Kamory Doumbia","MLI",2],
+        ["Lyle Foster","RSA",2],
+        ["Yamirou Ouorou","BEN",2],
+        ["Nathanaël Mbuku","COD",2],
+        ["Ryan Mendes","CPV",2],
+        ["Lassine Sinayoko","MLI",2],
+        ["Tamblé Monteiro","GNB",2]
+      ],
+      amarelos: [
+        ["Kevin Pina","CPV",3],
+        ["Pape Gueye","SEN",3],
+        ["Hamdou Elhouni","LBA",2],
+        ["Mahamadou Nagida","CMR",2],
+        ["Junior Olaitan","BEN",2],
+        ["Ebrima Colley","GAM",2],
+        ["Mathews Banda","ZAM",2],
+        ["Bruno Langa","MOZ",2],
+        ["Opa Sangante","GNB",2],
+        ["Rogers Torach","UGA",2],
+        ["Aziz Kayondo","UGA",2],
+        ["Baba Alhassan","UGA",2],
+        ["Jojea Kwizera","RWA",2],
+        ["Christ Makosso","CGO",2],
+        ["Radoniaina Rabemanantsoa","MAD",2],
+        ["Housseine Zakouani","COM",2],
+        ["Brandon Thomas-Asante","GHA",2],
+        ["Rooney Onyango","KEN",2],
+        ["Mosha Gaolaolwe","BOT",2],
+        ["Saidu Bah Kamara","SLE",2],
+        ["Bonheur Mugisha","RWA",2],
+        ["Aboubacar Camara","NIG",2],
+        ["Kitso Mangolo","BOT",2],
+        ["Kevin Moyo","ZIM",2],
+        ["Owen Tembo","ZAM",2],
+        ["Godfrey Debele","SSD",2],
+        ["Rehan Angier","SSD",2],
+        ["Edwin Quarshie","CTA",2],
+        ["Thabo Makhele","LES",2],
+        ["Kairou Amoustapha","NIG",2],
+        ["Ahmed Yousif Tabanja","SDN",2]
+      ],
+      vermelhos: [
+        ["Saúl Coco","EQG",1],
+        ["Julien Kouadio","CTA",1],
+        ["Kpah Sherman","LBR",1],
+        ["Muhammed Badamosi","GAM",1]
       ]
     },
     chan: {
