@@ -1255,3 +1255,25 @@ html[dir="rtl"] .cl-tab tr.zona td:first-child { box-shadow: inset -3px 0 0 var(
   .pp-inline .pp-grid { grid-template-columns: repeat(2, 1fr); }
   .pp-inline .pp-passo[data-passo="2"] { padding: 14px 12px 16px; }
 }
+
+/* ---------- página Notícias: abas das competições (pílulas) e, embaixo, Masculino e Feminino ---------- */
+.nt-cs { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 0; }
+.nt-c { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: 700 14px/1 var(--font-body); text-decoration: none; white-space: nowrap; -webkit-tap-highlight-color: transparent; transition: border-color .15s, background-color .15s; }
+.nt-c:hover { border-color: var(--brand); }
+.nt-c[aria-selected="true"] { background: var(--night); border-color: var(--night); color: #fff; box-shadow: inset 0 -3px 0 var(--gold); }
+.nt-c:focus-visible, .nt-g:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.nt-gs, .nt-info, .nt-vazio { display: none; }
+.nt.js .nt-gs { display: flex; gap: 4px; margin: 18px 0 0; border-bottom: 1px solid var(--line); }
+.nt-g { padding: 12px 18px 11px; border-bottom: 3px solid transparent; margin-bottom: -1px; color: var(--muted); font: 800 13.5px/1 var(--font-body); letter-spacing: .08em; text-transform: uppercase; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.nt-g:hover { color: var(--ink); }
+.nt-g[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--brand); }
+.nt.js .nt-info { display: block; margin: 14px 0 0; color: var(--muted); font-size: 14px; font-weight: 600; }
+.nt-lista { margin-top: 18px; }
+.nt-lista > [hidden] { display: none; }
+.nt.js .nt-vazio:not([hidden]) { display: block; margin: 18px 0 8px; padding: 22px; border: 1px dashed var(--line); border-radius: 10px; background: var(--surface); color: var(--muted); font-size: 15.5px; }
+@media (max-width: 720px) {
+  .nt-cs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -20px; padding: 2px 20px 4px; scroll-padding-inline: 20px; }
+  .nt-cs::-webkit-scrollbar { display: none; }
+  .nt-c { flex: none; min-height: 38px; padding: 0 14px; font-size: 13.5px; }
+  .nt-g { flex: 1; text-align: center; padding: 12px 8px 11px; }
+}
