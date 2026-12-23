@@ -1151,3 +1151,26 @@ table.la-mini td.gr { width: 26px; color: var(--muted); font-weight: 700; }
 .pg-mf .pg-m.sem:not([aria-current]) { opacity: .7; }
 .pais-sec-vazia .pais-vazio { padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .pais-sec-vazia .pais-vazio p { margin: 0 0 8px; }
+
+/* Liga dos Campeões: título, aba História (os maiores campeões) e finais por década */
+.cl-pg .la-head h1 [data-gen-t] { font-size: clamp(28px, 3.4vw, 38px); line-height: 1.05; }
+.camp-champ .escudo-mini { margin-inline-end: 6px; vertical-align: -4px; }
+.cl-intro p { margin: 0 0 12px; max-width: 68ch; }
+.cm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.cm-card { display: flex; flex-direction: column; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 16px; }
+.cm-h { display: flex; align-items: center; gap: 12px; }
+.cm-h .escudo-mini { width: 40px; height: 40px; font-size: 13px; }
+.cm-n { flex: 1; min-width: 0; }
+.cm-n h3 { margin: 0; font: 800 16px/1.2 var(--font-body); }
+.cm-n p { display: flex; align-items: center; gap: 6px; margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+.cm-n .bandeira { margin: 0; }
+.cm-t { display: flex; flex-direction: column; align-items: center; flex: none; min-width: 48px; }
+.cm-t b { font: 800 30px/1 var(--font-display); color: var(--brand); font-variant-numeric: tabular-nums; }
+.cm-t span { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.cm-m { margin: 2px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+.cm-anos { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; }
+.cm-anos span { padding: 2px 7px; border-radius: 999px; background: var(--surface-2); font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.cm-nota { margin: 2px 0 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.cl-tab tr.zona td:first-child { box-shadow: inset 3px 0 0 var(--brand); }
+html[dir="rtl"] .cl-tab tr.zona td:first-child { box-shadow: inset -3px 0 0 var(--brand); }
+.la-mes table.hist { margin-top: 6px; }
