@@ -1092,7 +1092,7 @@ module.exports = [
     ]
   },
   {
-    slug: "especial-futebol-feminino-africano-cresce", foco: [], especial: true, cat: "fem", paises: ["RSA", "MAR"], tags: ["fem"], date: "2026-11-14T10:00",
+    slug: "especial-futebol-feminino-africano-cresce", foco: [], especial: true, cat: "fem", paises: ["RSA", "MAR"], tags: ["fem", "clf"], date: "2026-11-14T10:00",
     cover: { big: "6ª", cx: "82%", small: { pt: "final da Liga dos Campeões Feminina da CAF", fr: "finale de la Ligue des champions féminine de la CAF", en: "CAF Women's Champions League final", ar: "نهائي دوري أبطال أفريقيا للسيدات" } },
     title: { pt: "Mais dinheiro, mais público e novas campeãs: o crescimento do futebol feminino africano", fr: "Plus d'argent, plus de public et de nouvelles championnes : l'essor du football féminin africain", en: "More money, bigger crowds and new champions: the rise of African women's football", ar: "أموال أكثر وجمهور أكبر وبطلات جديدات: صعود كرة القدم النسائية في أفريقيا" },
     lead: { pt: "Criada em 2020, a Liga dos Campeões Feminina da CAF chega à sexta final neste domingo, com Mamelodi Sundowns e AS FAR, as duas maiores campeãs.", fr: "Créée en 2020, la Ligue des champions féminine de la CAF vit sa sixième finale ce dimanche, entre Mamelodi Sundowns et l'AS FAR, les deux clubs les plus titrés.", en: "Created in 2020, the CAF Women's Champions League reaches its sixth final on Sunday, between Mamelodi Sundowns and AS FAR, its two most successful clubs.", ar: "يبلغ دوري أبطال أفريقيا للسيدات، الذي أنشئ عام 2020، نهائيه السادس يوم الأحد بين ماميلودي صنداونز والجيش الملكي، أكثر ناديين تتويجًا." },
@@ -1411,7 +1411,7 @@ module.exports = [
     ]
   },
   {
-    slug: "premios-caf-2026-indicados", foco: [], cat: "sel", tags: ["sel", "fem"], date: "2026-11-04T12:00",
+    slug: "premios-caf-2026-indicados", foco: [], cat: "sel", genero: "misto", tags: ["sel", "fem"], date: "2026-11-04T12:00",
     cover: { big: { pt: "7/12", fr: "7/12", en: "7 Dec" }, cx: "75%", small: { pt: "Prêmios CAF 2026 · Lagos", fr: "CAF Awards 2026 · Lagos", en: "CAF Awards 2026 · Lagos" } },
     title: { pt: "Prêmios CAF 2026: Hakimi defende a coroa, e Osimhen fica fora da lista", fr: "CAF Awards 2026 : Hakimi remet son titre en jeu, Osimhen absent de la liste", en: "CAF Awards 2026: Hakimi defends his crown as Osimhen misses out" },
     lead: { pt: "Marrocos e Senegal têm três indicados cada ao prêmio de Jogador Africano do Ano. A festa é em Lagos, em 7 de dezembro.", fr: "Le Maroc et le Sénégal comptent trois nommés chacun pour le titre de Joueur africain de l'année. La cérémonie aura lieu à Lagos le 7 décembre.", en: "Morocco and Senegal have three nominees each for African Player of the Year. The ceremony is in Lagos on 7 December." },
