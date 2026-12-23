@@ -452,7 +452,7 @@ module.exports = function (h) {
     const pilula = (id) => `<a class="pg-e${selos[id] ? " forte" : ""}" data-esp="${id}" href="#${genPadrao(ids, id)}-${id}"${selos[id] ? ` title="${esc(seloTxt(selos[id]))}"` : ""}>${esc(nomeEsp(id))}</a>`;
     const idOutros = "pg-outros";
     return `<div class="pais-pg" data-pais-pg>
-      <a class="back" href="${u(CATS.sel.route)}#paises">‹ ${esc(L(CATS.sel.name))} · ${esc(T("paises"))}</a>
+      <a class="back" href="${u(CATS.sel.route)}">‹ ${esc(L(CATS.sel.name))}</a>
       <header class="pais-head">${imgGrande(c.code)}<div><span class="pais-k">${esc(T("pRegiao", { r: L(reg.nome) }))} · ${esc(reg.uniao)}</span><h1>${esc(L(c.nome))}</h1></div></header>
       <nav class="pg-nav" aria-label="${esc(L(c.nome))}">
         <div class="pg-esps">${comDados.map(pilula).join("")}${outros.length ? `<button type="button" class="pg-mais" aria-expanded="false" aria-controls="${idOutros}">${esc(T("pOutrosEsp", { n: outros.length }))}</button>` : ""}</div>
@@ -464,7 +464,7 @@ module.exports = function (h) {
 
   /* ---------- janela "Países" do cabeçalho: regiões em abas, depois o esporte com masculino e feminino ---------- */
   const cacheJanela = {};
-  /* o seletor de países fica na aba Países da página Seleções (antes era uma janela aberta pelo cabeçalho) */
+  /* o seletor de países é a página Seleções (antes era uma janela aberta pelo cabeçalho) */
   function janela() {
     const chave = getLang() + u("index");
     if (cacheJanela[chave]) return cacheJanela[chave];
@@ -484,12 +484,12 @@ module.exports = function (h) {
     return (cacheJanela[chave] = `<div class="pp pp-inline" id="seletor-paises" data-pp data-sem="${esc(T("pSemDados"))}">
       <div class="pp-in">
         <div class="pp-passo" data-passo="1">
-          <div class="pp-top"><h3 class="pp-h" tabindex="-1">${esc(T("pEscolhaPais"))}</h3></div>
+          <div class="pp-top"><h2 class="pp-h" tabindex="-1">${esc(T("pEscolhaPais"))}</h2></div>
           <div class="pp-tabs" role="tablist" aria-label="${esc(T("pRegioes"))}">${abas}</div>${grades}
         </div>
         <div class="pp-passo" data-passo="2" hidden>
           <button type="button" class="pp-voltar" data-voltar="1">‹ ${esc(T("pEscolhaPais"))}</button>
-          <h3 class="pp-h" tabindex="-1"><span data-pp-flag></span><span data-pp-nome></span></h3>
+          <h2 class="pp-h" tabindex="-1"><span data-pp-flag></span><span data-pp-nome></span></h2>
           <p class="pp-p">${esc(T("pEscolhaEsp"))}</p>
           <ul class="pp-esp">${esportes}</ul>
           <button type="button" class="pg-mais pp-mais" aria-expanded="false" aria-controls="pp-outros" data-rotulo="${esc(T("pOutrosEsp", { n: "{n}" }))}"></button>
