@@ -1032,3 +1032,38 @@ table.la-mini thead th { white-space: nowrap; overflow: hidden; }
 [dir="rtl"] table.la-mini thead th.num { font-size: 9px; }
 [dir="rtl"] table.la-mini td.num, [dir="rtl"] table.la-mini th.num { width: 27px; }
 [dir="rtl"] table.la-mini .n, [dir="rtl"] .lm-r .n { direction: ltr; text-align: right; unicode-bidi: plaintext; }
+/* aba Estatísticas: abas internas sublinhadas e lista de jogadores com círculo de iniciais */
+.la-st .la-card-sub { margin: -6px 0 12px; }
+.st-bar { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); margin: 0 0 4px; }
+.st-bar::-webkit-scrollbar { display: none; }
+.sb { flex: none; appearance: none; background: none; border: 0; border-bottom: 3px solid transparent; margin: 0 0 -1px; padding: 12px 14px 11px; font: 600 15px/1.2 var(--font-body); color: var(--muted); cursor: pointer; white-space: nowrap; }
+.sb:hover { color: var(--ink); }
+.sb[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--brand); }
+.sb:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.st-h { margin: 18px 0 6px; font: 800 17px/1.3 var(--font-body); }
+.st-js .st-h { display: none; }
+table.st-tab { width: 100%; border-collapse: collapse; table-layout: auto; font-size: 15px; }
+table.st-tab thead th { padding: 14px 8px 8px; font: 600 12.5px/1.2 var(--font-body); color: var(--muted); text-align: start; background: none; border: 0; text-transform: none; letter-spacing: 0; }
+table.st-tab td { padding: 10px 8px; border-top: 1px solid var(--line); vertical-align: middle; overflow-wrap: normal; }
+table.st-tab .p { width: 34px; text-align: center; color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+table.st-tab .v { width: 80px; text-align: end; font: 700 18px/1 var(--font-body); font-variant-numeric: tabular-nums; }
+table.st-tab thead th.v { font: 600 12.5px/1.2 var(--font-body); }
+.sj { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.av { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink); font: 800 14px/1 var(--font-body); letter-spacing: .02em; }
+.sj .q { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.sj .q b { font-weight: 700; }
+.sj .tm { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.sj .tm a { color: inherit; text-decoration: none; }
+.sj .tm a:hover { text-decoration: underline; color: var(--ink); }
+.sj .tm .escudo-mini { width: 16px; height: 16px; }
+.la-card table.st-tab thead th { padding-top: 10px; }
+.la-card table.st-tab .av { width: 36px; height: 36px; font-size: 12.5px; }
+.la-card table.st-tab td { padding: 8px; }
+.la-st .rk-grid { margin-top: 16px; }
+@media (max-width: 480px) {
+  .sb { padding: 11px 10px 10px; font-size: 14px; }
+  .av { width: 36px; height: 36px; font-size: 12.5px; }
+  .sj { gap: 10px; }
+  table.st-tab .v { width: 52px; }
+  table.st-tab td { padding: 9px 4px; }
+}
