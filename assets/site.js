@@ -161,30 +161,42 @@
         aba(n); n.focus(); e.preventDefault();
       });
     });
-    /* passo 2: o país escolhido e os 15 esportes, cada um com masculino e feminino.
-       Os esportes com dados do país vêm primeiro; os botões sem dados ficam mais claros, mas levam à seção do país,
-       que diz o que ainda falta e aponta a página do esporte. */
+    /* passo 2: o país escolhido. Os esportes com dados do país aparecem em cartões, do mais forte ao mais fraco,
+       com o selo do melhor resultado africano e os botões Masc. e Fem.; o botão sem dados fica mais claro, mas leva à
+       seção do país, que diz o que ainda falta. Os outros esportes ficam guardados atrás de "Outros esportes". */
     var lista = janela.querySelector(".pp-esp");
-    var itens = lista ? Array.prototype.slice.call(lista.children) : [];
+    var cartoes = lista ? Array.prototype.slice.call(lista.children) : [];
+    var maisEsp = janela.querySelector(".pp-mais");
+    var outrosEsp = janela.querySelector(".pp-outros");
     var semTxt = janela.getAttribute("data-sem") || "";
+    function abrirOutrosEsp(sim) {
+      outrosEsp.hidden = !sim;
+      maisEsp.setAttribute("aria-expanded", sim ? "true" : "false");
+    }
+    if (maisEsp) maisEsp.addEventListener("click", function () { abrirOutrosEsp(outrosEsp.hidden); });
     janela.querySelectorAll(".pp-grid a").forEach(function (a) {
       a.addEventListener("click", function (e) {
         e.preventDefault();
         var img = a.querySelector("img");
+        var ordem = (a.getAttribute("data-o") || "").split(" ").filter(Boolean);
         var m = (a.getAttribute("data-m") || "").split(" ").filter(Boolean);
         var f = (a.getAttribute("data-f") || "").split(" ").filter(Boolean);
+        var selos = {};
+        (a.getAttribute("data-s") || "").split("|").forEach(function (x) { var i = x.indexOf("="); if (i > 0) selos[x.slice(0, i)] = x.slice(i + 1); });
         var base = a.href.split("#")[0];
         preencher("[data-pp-flag]", function (el) { el.innerHTML = img ? img.outerHTML : ""; });
         preencher("[data-pp-nome]", function (el) { el.textContent = a.textContent; });
         preencher("[data-pp-pagina]", function (el) { el.href = a.href; });
-        function tem(id) { return m.indexOf(id) > -1 || f.indexOf(id) > -1; }
-        function peso(li) { var id = li.getAttribute("data-esp"); return id === "futebol" ? 0 : tem(id) ? 1 : 2; }
-        itens.sort(function (x, y) { return peso(x) - peso(y) || x.getAttribute("data-i") - y.getAttribute("data-i"); });
-        itens.forEach(function (li) {
-          var id = li.getAttribute("data-esp");
-          var g0 = m.indexOf(id) > -1 || f.indexOf(id) === -1 ? "masculino" : "feminino";
-          li.classList.toggle("sem", !tem(id));
-          li.querySelector(".pp-et-a").href = base + "#" + g0 + "-" + id;
+        cartoes.forEach(function (li) { li.hidden = true; });
+        ordem.forEach(function (id) {
+          var li = lista.querySelector('[data-esp="' + id + '"]');
+          if (!li) return;
+          li.hidden = false;
+          li.querySelector(".pp-card-n").href = base + "#" + (m.indexOf(id) > -1 || f.indexOf(id) === -1 ? "masculino" : "feminino") + "-" + id;
+          var selo = li.querySelector(".pp-selo");
+          selo.hidden = !selos[id];
+          selo.textContent = selos[id] || "";
+          li.classList.toggle("forte", !!selos[id]);
           li.querySelectorAll(".pp-mf a").forEach(function (b) {
             var g = b.getAttribute("data-g");
             var ok = (g === "masculino" ? m : f).indexOf(id) > -1;
@@ -194,6 +206,16 @@
           });
           lista.appendChild(li);
         });
+        var n = 0;
+        outrosEsp.querySelectorAll(".pg-e").forEach(function (b) {
+          var id = b.getAttribute("data-esp");
+          b.hidden = ordem.indexOf(id) > -1;
+          if (!b.hidden) n++;
+          b.href = base + "#masculino-" + id;
+        });
+        maisEsp.hidden = !n;
+        maisEsp.textContent = (maisEsp.getAttribute("data-rotulo") || "").replace("{n}", n);
+        abrirOutrosEsp(false);
         passo(2);
       });
     });
@@ -201,7 +223,7 @@
       b.addEventListener("click", function () { passo(b.getAttribute("data-voltar")); });
     });
     /* um esporte da página em que o visitante já está: só troca a aba */
-    janela.querySelectorAll(".pp-esp a, [data-pp-pagina]").forEach(function (a) {
+    janela.querySelectorAll(".pp-esp a, .pp-outros a, [data-pp-pagina]").forEach(function (a) {
       a.addEventListener("click", function () { fecharJanela(false); });
     });
     document.addEventListener("click", function (e) {
