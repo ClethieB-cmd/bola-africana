@@ -198,6 +198,10 @@ module.exports = function (h) {
       <section class="section cat-sel" aria-labelledby="h-selrec">${sectionHead(T("hRecordes"), null, null, "h-selrec")}${recordesHtml()}</section>
       <section class="section cat-sel" aria-labelledby="h-poty">${sectionHead(T("hPotyM"), null, null, "h-poty")}${potyHtml(H.potyM, false)}${fontes([...H.canFontes.slice(0, 2), H.potyFontes[0]])}</section>`;
   }
+  /* Jogador Africano do Ano: fica na aba Em números da página CAN 2027 */
+  function potyMHtml() {
+    return `<section class="section cat-can" aria-labelledby="h-poty">${sectionHead(T("hPotyM"), null, null, "h-poty")}${potyHtml(H.potyM, false)}${fontes([H.potyFontes[0]])}</section>`;
+  }
   function femHtml() {
     return `<section class="section" id="historia" aria-labelledby="h-histfem">${sectionHead(T("hHistFem"), null, null, "h-histfem")}
       <h3 class="camp-grupo">${esc(T("hCanfTit"))}</h3>${titulosSelHtml(H.canfTitulos, H.canfFinais, false)}<p class="note">${esc(L(H.canfNota))}</p>
@@ -220,7 +224,7 @@ module.exports = function (h) {
     ccPais: () => item(8, T("fCcPais", { x: ex(C("MAR")) }), null),
     canf: () => item(10, T("fCanf", { x: ex(C("NGA")) }), u(CATS.fem.route) + "#historia"),
     clf: () => item(3, T("fClf1", { x: "AS FAR" }), u(CATS.cl.route) + "#f-historia"),
-    potyM: () => item(4, T("fPotyM", { x: `Samuel Eto'o${ex(AND())}Yaya Touré` }), u(CATS.sel.route) + "#h-poty"),
+    potyM: () => item(4, T("fPotyM", { x: `Samuel Eto'o${ex(AND())}Yaya Touré` }), u(CATS.can.route) + "#h-poty"),
     potyF: () => item(6, T("fPotyF", { x: "Asisat Oshoala" }), u(CATS.fem.route) + "#historia"),
     art: () => item(18, T("fArt", { x: "Samuel Eto'o" }), null),
     jogos: () => item(36, T("fJogos", { x: `Rigobert Song${ex(AND())}André Ayew` }), null)
@@ -366,6 +370,6 @@ module.exports = function (h) {
       <section class="section" id="f-finais">${sectionHead(T("hClfFinais"))}${clfTabela()}<p class="note">${esc(T("hClfNota"))}</p>${fontes([...H.clfFontes, ...H.clfFontes2026])}</section>`;
   }
 
-  return { qualHtml, qualCards, canqGrupos, canHtml, clHtml, ccHtml, clHist, clfHist, selHtml, femHtml, canfHtml, clfHtml, selFemHtml, fatos, painel, fatosLiga, temLiga, linhasLiga,
+  return { qualHtml, qualCards, canqGrupos, canHtml, clHtml, ccHtml, clHist, clfHist, selHtml, potyMHtml, femHtml, canfHtml, clfHtml, selFemHtml, fatos, painel, fatosLiga, temLiga, linhasLiga,
     util: { H, sel, clube, tabela, th, thAbbr, fontes, data, zona, AND } };
 };
