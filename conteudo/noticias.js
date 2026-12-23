@@ -701,7 +701,7 @@ module.exports = [
     ]
   },
   {
-    slug: "as-far-tricampea-liga-dos-campeoes-feminina", cat: "fem", paises: ["RSA", "MAR"], tags: ["fem"], date: "2026-11-15T18:00",
+    slug: "as-far-tricampea-liga-dos-campeoes-feminina", cat: "fem", paises: ["RSA", "MAR"], tags: ["fem", "clf"], date: "2026-11-15T18:00",
     cover: { big: "3–1", cx: "70%", small: { pt: "AS FAR campeã · Final em Ismailia", fr: "L'AS FAR championne · Finale à Ismaïlia", en: "AS FAR champions · Final in Ismailia", ar: "الجيش الملكي بطلاً · النهائي في الإسماعيلية" } },
     title: { pt: "AS FAR vence o Sundowns e conquista a terceira Liga dos Campeões Feminina", fr: "L'AS FAR bat Sundowns et remporte sa troisième Ligue des champions féminine", en: "AS FAR beat Sundowns to win a third Women's Champions League", ar: "الجيش الملكي يهزم صن داونز ويتوج بلقبه الثالث في دوري أبطال أفريقيا للسيدات" },
     lead: { pt: "Imane Touriss marcou duas vezes nos 3 a 1 em Ismailia, e as marroquinas mantiveram o título africano.", fr: "Imane Touriss a marqué deux fois lors du 3-1 à Ismaïlia, et les Marocaines conservent leur titre africain.", en: "Imane Touriss scored twice in a 3-1 win in Ismailia as the Moroccans kept their African crown.", ar: "سجلت إيمان توريس هدفين في الفوز 3-1 بالإسماعيلية، وحافظت المغربيات على اللقب الأفريقي." },
@@ -1317,7 +1317,7 @@ module.exports = [
     ]
   },
   {
-    slug: "final-liga-feminina-sundowns-as-far", cat: "fem", paises: ["RSA", "MAR"], tags: ["fem"], date: "2026-11-12T18:00",
+    slug: "final-liga-feminina-sundowns-as-far", cat: "fem", paises: ["RSA", "MAR"], tags: ["fem", "clf"], date: "2026-11-12T18:00",
     cover: { big: { pt: "15/11", fr: "15/11", en: "15 Nov" }, cx: "70%", small: { pt: "Final em Ismailia · Sundowns × AS FAR", fr: "Finale à Ismaïlia · Sundowns × AS FAR", en: "Final in Ismailia · Sundowns × AS FAR" } },
     title: { pt: "Sundowns e AS FAR decidem a Liga dos Campeões Feminina no domingo", fr: "Sundowns et l'AS FAR se disputent la Ligue des champions féminine dimanche", en: "Sundowns and AS FAR meet in Sunday's Women's Champions League final" },
     lead: { pt: "As duas bicampeãs se enfrentam no Estádio do Canal de Suez, em Ismailia, valendo o terceiro título.", fr: "Les deux doubles championnes s'affrontent au stade du Canal de Suez, à Ismaïlia, pour un troisième titre.", en: "The two two-time champions face off at the Suez Canal Stadium in Ismailia, each chasing a third title." },
