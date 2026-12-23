@@ -655,7 +655,7 @@ html.trava { overflow: hidden; }
 .dr-inst > li > a { font-size: 14px; font-weight: 600; color: var(--muted); padding-top: 8px; padding-bottom: 8px; }
 .dr-data { margin: auto 0 0; padding: 14px 20px 22px; color: var(--muted); font-size: 12.5px; }
 
-/* janela Países: regiões em abas, depois masculino ou feminino, depois o esporte */
+/* janela Países: regiões em abas, depois os esportes do país, cada um com masculino e feminino */
 .pp { position: absolute; left: 0; right: 0; top: 100%; z-index: 60; max-height: calc(100vh - 64px); overflow-y: auto; overscroll-behavior: contain; background: var(--surface); color: var(--ink); border-top: 3px solid var(--gold); box-shadow: 0 18px 40px rgba(0,0,0,.28); }
 .pp[hidden], .pp-passo[hidden], .pp-grid[hidden], .pp-esp li[hidden], .pp-vazio[hidden], .pp-p[hidden] { display: none; }
 .pp-in { position: relative; padding-top: 18px; padding-bottom: 24px; }
@@ -706,7 +706,6 @@ html.trava { overflow: hidden; }
 .pg-g:hover { color: var(--ink); }
 .pg-g[aria-current] { background: var(--night); color: #fff; }
 .pg-esps { display: flex; flex-wrap: wrap; gap: 8px; }
-.pais-pg:not(.js) .pg-esps { display: none; }
 .pg-e { display: inline-flex; align-items: center; gap: 9px; padding: 4px 15px 4px 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 14.5px; font-weight: 700; text-decoration: none; }
 [dir="rtl"] .pg-e { padding: 4px 4px 4px 15px; }
 .pg-e .cover { width: 38px; height: 26px; padding: 0; border-radius: 999px; aspect-ratio: auto; }
@@ -1106,3 +1105,39 @@ table.la-mini td.gr { width: 26px; color: var(--muted); font-weight: 700; }
   .sel-pg .gen-seg { order: 3; }
 }
 @media (max-width: 480px) { .gen-seg .gb { padding: 7px 13px; font-size: 13.5px; } }
+
+/* janela Países, passo 2: os 15 esportes do país, cada um com os botões Masc. e Fem. (build-paises.js) */
+.pp-et { position: relative; }
+.pp-et:hover { transform: none; box-shadow: none; }
+.pp-et-a { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+.pp-et-a:hover .nome { text-decoration: underline; }
+.pp-esp .esp-tile .nome { font-size: 22px; padding: 9px 11px 8px; }
+.pp-mf { display: flex; gap: 6px; margin-top: auto; padding: 0 10px 10px; }
+.pp-mf a { flex: 1; padding: 7px 4px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; font: 800 13px/1.1 var(--font-body); text-align: center; text-decoration: none; }
+.pp-mf a:hover { background: var(--gold); border-color: var(--gold); color: var(--night); }
+.pp-mf a.sem { border-style: dashed; background: none; color: rgba(255,255,255,.72); }
+.pp-esp li.sem .pp-et-a { opacity: .78; }
+@media (max-width: 560px) {
+  .pp-esp { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .pp-esp .esp-tile { flex-direction: row; align-items: center; }
+  .pp-et-a { flex: 1; min-width: 0; flex-direction: row; align-items: center; }
+  .pp-esp .esp-tile .cover { flex: none; width: 64px; height: 44px; aspect-ratio: auto; }
+  .pp-esp .esp-tile .nome { font-size: 20px; padding: 0 10px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pp-mf { flex: none; margin: 0; padding: 0 8px 0 0; }
+  [dir="rtl"] .pp-mf { padding: 0 0 0 8px; }
+  .pp-mf a { flex: none; min-width: 58px; padding: 8px 8px; }
+}
+
+/* página do país: botões dos esportes em cima; masculino e feminino ao lado do nome do esporte */
+.pg-p { margin: 0 0 10px; color: var(--muted); font-size: 14.5px; }
+.pg-e.sem { border-style: dashed; color: var(--muted); font-weight: 600; }
+.pg-e.sem .cover { opacity: .55; }
+.pg-e.sem[aria-current] { color: var(--brand); }
+.pais-sec-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 18px; margin: 0 0 16px; }
+.pais-sec-top .pais-sec-h { margin: 0; }
+.pg-mf .pg-m { padding: 8px 16px; border-radius: 999px; color: var(--muted); font: 700 14px/1.2 var(--font-body); text-decoration: none; }
+.pg-mf .pg-m:hover { color: var(--ink); }
+.pg-mf .pg-m[aria-current] { background: var(--brand); color: #fff; }
+.pg-mf .pg-m.sem:not([aria-current]) { opacity: .7; }
+.pais-sec-vazia .pais-vazio { padding: 18px 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.pais-sec-vazia .pais-vazio p { margin: 0 0 8px; }
