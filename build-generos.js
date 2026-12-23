@@ -61,7 +61,7 @@ module.exports = function (h) {
     }
     const futNews = noticias.filter((n) => ESP.esporteDe(n) === "futebol");
     if (g === "fem" && h.HI) futCards.push(cartao("#historia", T("hHist"), T("hSubFem")));
-    if (g === "fem" && futNews.length) futCards.push(cartao(u("noticias") + "#fem", T("gFemNews"), contagem(futNews.length, "gNews1", "gNewsN")));
+    if (g === "fem" && futNews.length) futCards.push(cartao(u("noticias") + "#todas-feminino", T("gFemNews"), contagem(futNews.length, "gNews1", "gNewsN")));
     let nFut = 0;
     for (const k of ESP.futChaves(g)) {
       /* Eliminatórias da CAN, Liga dos Campeões e Confederações já têm cartão próprio acima; entram só em Tabelas */
@@ -103,7 +103,7 @@ module.exports = function (h) {
       tabelas.length && ["#tabelas", T("tables")],
       tv.length && ["#onde-assistir", T("watch")],
       g === "fem" && h.HI && ["#historia", T("hHist")],
-      noticias.length && [u("noticias") + (g === "fem" ? "#fem" : ""), T("espNews")]
+      noticias.length && [u("noticias") + (g === "fem" ? "#todas-feminino" : ""), T("espNews")]
     ].filter(Boolean);
 
     const tiles = lista.map((s) => `<li><a class="esp-tile cor-${s.id}" href="${temSecao(s) ? "#" + s.id : s.link || u("noticias") + "#" + s.id}">
@@ -145,7 +145,7 @@ module.exports = function (h) {
     const fut = g === "masc"
       ? [...["can", "cl", "cc", "sel", "ligas"].map((k) => [u(CATS[k].route), L(CATS[k].name)]),
          ...ESP.futChaves("masc").filter((k) => !["canq", "cl", "cc"].includes(k)).map((k) => [ESP.futUrl(k), L(ESP.NOMES_FUT[k])])]
-      : [[pg + "#historia", T("hHistFem")], [u("noticias") + "#fem", T("gFemNews")], ...ESP.futChaves("fem").map((k) => [ESP.futUrl(k), L(ESP.NOMES_FUT[k])])];
+      : [[pg + "#historia", T("hHistFem")], [u("noticias") + "#todas-feminino", T("gFemNews")], ...ESP.futChaves("fem").map((k) => [ESP.futUrl(k), L(ESP.NOMES_FUT[k])])];
     const outros = g === "masc"
       ? ESP.ESPORTES.map((e) => [ESP.espUrl(e), L(e.nome)])
       : lista.filter((x) => x.id !== "futebol").map((x) => [pg + "#" + x.id, x.nome]);
