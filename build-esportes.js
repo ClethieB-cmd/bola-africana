@@ -329,6 +329,8 @@ module.exports = function (h) {
   };
   const linkFut = (k) => (temDados(FUT[k]) ? `<p class="page-links"><a href="${futUrl(k)}">${esc(L(NOMES_FUT[k]))} ›</a></p>` : "");
   function futPage(k) {
+    /* CHAN e Eliminatórias da Copa: página em abas no formato do campeonato (build.js) */
+    if (h.compSel && (k === "chan" || k === "mundq")) return h.compSel(k);
     const c = FUT[k];
     const cabeca = `<div class="page-head cat-can"><h1>${esc(L(NOMES_FUT[k]))}</h1><p>${esc(T("compDesc", { nome: L(NOMES_FUT[k]) }))}</p></div>`;
     const proprio = `<div class="cover banner cat-can sp-futebol" aria-hidden="true"></div>${blocoComp(c, "cat-can", "campUpdated")}`;
