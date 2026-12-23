@@ -1294,33 +1294,29 @@ html[dir="rtl"] .cl-tab tr.zona td:first-child { box-shadow: inset -3px 0 0 var(
 .rail-mais a { color: var(--brand); font-size: 14.5px; font-weight: 700; text-decoration: none; }
 .rail-mais a:hover { text-decoration: underline; }
 
-/* ---------- página Mais esportes: grupos de cartões com a ilustração de cada esporte ---------- */
+/* ---------- página Mais esportes: abas dos esportes (as mesmas pílulas da página Notícias), Masculino e Feminino,
+   e o painel do esporte escolhido, em cores neutras ---------- */
 .esp-hub .page-head { margin-bottom: 8px; }
-.esp-grupo { margin-top: 30px; }
-/* cinco por linha no computador: cada grupo cabe numa linha só, sem cartão sobrando embaixo */
-.esp-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
-.esp-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); text-decoration: none; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; -webkit-tap-highlight-color: transparent; }
-.esp-card:hover { transform: translateY(-3px); border-color: transparent; box-shadow: 0 14px 30px rgba(20, 33, 27, .14); }
-.esp-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
-.esp-card .cover { aspect-ratio: 16 / 9; margin: 0; border-radius: 0; background-size: cover; background-position: center; transition: transform .35s ease; }
-.esp-card:hover .cover { transform: scale(1.03); }
-.esp-card-b { position: relative; flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; background: var(--surface); }
-.esp-card-b h3 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 25px; line-height: 1; }
-.esp-card-b h3::after { content: "›"; margin-inline-start: 8px; color: var(--brand); font-family: var(--font-body); font-weight: 700; font-size: 20px; transition: margin .18s ease; }
-[dir="rtl"] .esp-card-b h3::after { content: "‹"; }
-.esp-card:hover .esp-card-b h3::after { margin-inline-start: 12px; }
-.esp-card-m { margin: 0; color: var(--kicker); font-size: 11.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; }
-.esp-card-m span { white-space: nowrap; }
-.esp-card-c { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-@media (max-width: 1100px) {
-  .esp-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
+.eh-ps > [hidden] { display: none; }
+.eh-p { margin-top: 18px; padding: 22px 24px 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.eh .eh-p + .eh-p { margin-top: 18px; }
+.eh-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; }
+.eh-top h2 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 34px; line-height: 1; }
+.eh-top h2 span { color: var(--muted); font-size: 24px; font-weight: 700; }
+.eh-top p { margin: 8px 0 0; color: var(--muted); font-size: 15.5px; max-width: 70ch; }
+.eh-ver { flex: none; margin-top: 6px; color: var(--brand); font-size: 14.5px; font-weight: 700; text-decoration: none; }
+.eh-ver:hover { text-decoration: underline; }
+.eh-h { margin: 24px 0 8px; color: var(--kicker); font-size: 12.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.eh-comps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+.eh-comps a { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.eh-comps a:hover .n { text-decoration: underline; }
+.eh-comps .n { font-size: 15px; font-weight: 700; line-height: 1.35; }
+.eh-comps .o { flex: none; color: var(--muted); font-size: 13px; }
+.eh-vazio { margin: 0; padding: 12px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+.eh .grid-stories { margin-top: 4px; }
 @media (max-width: 720px) {
-  .esp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .esp-card-b { padding: 12px 12px 14px; }
-  .esp-card-b h3 { font-size: 21px; }
-  .esp-card-b h3::after { display: none; }
-  .esp-card-m { font-size: 10.5px; letter-spacing: .03em; }
-  .esp-card-c { font-size: 13px; }
+  .eh-p { padding: 18px 16px 20px; }
+  .eh-top h2 { font-size: 28px; }
+  .eh-top h2 span { font-size: 20px; }
+  .eh-comps { grid-template-columns: minmax(0, 1fr); }
 }
-@media (hover: none) { .esp-card:hover { transform: none; box-shadow: none; } .esp-card:hover .cover { transform: none; } }
