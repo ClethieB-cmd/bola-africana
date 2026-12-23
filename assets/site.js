@@ -310,3 +310,70 @@
   window.addEventListener("hashchange", function () { mostrar(location.hash.slice(1), false); });
   mostrar(location.hash.slice(1), false);
 })();
+
+/* Abas da página do campeonato (Visão geral, Jogos, Tabela, Estatísticas, Jogadores, Em números).
+   O endereço escolhe a aba: #tabela abre a Tabela; #resultados, #artilharia e outros trechos abrem a aba onde estão.
+   Sem JavaScript, as partes aparecem uma depois da outra e as abas viram atalhos. */
+(function () {
+  var raiz = document.querySelector("[data-liga-abas]");
+  if (!raiz) return;
+  var abas = raiz.querySelectorAll(".lb");
+  if (!abas.length) return;
+  raiz.classList.add("js");
+  var paineis = raiz.querySelectorAll(".la-painel");
+  var barra = raiz.querySelector(".la-bar");
+  function painelDe(h) {
+    if (!h) return null;
+    var el = document.getElementById(h);
+    while (el && !(el.classList && el.classList.contains("la-painel"))) el = el.parentNode;
+    return el || null;
+  }
+  function mostrar(h, foco, rolar) {
+    var p = painelDe(h);
+    var id = p ? p.getAttribute("data-aba") : abas[0].getAttribute("data-aba");
+    for (var i = 0; i < abas.length; i++) {
+      var sim = abas[i].getAttribute("data-aba") === id;
+      abas[i].setAttribute("aria-selected", sim ? "true" : "false");
+      abas[i].tabIndex = sim ? 0 : -1;
+      if (sim) {
+        if (foco) abas[i].focus();
+        if (abas[i].scrollIntoView && barra.scrollWidth > barra.clientWidth) barra.scrollLeft = abas[i].offsetLeft - 16;
+      }
+    }
+    for (var j = 0; j < paineis.length; j++) paineis[j].hidden = paineis[j].getAttribute("data-aba") !== id;
+    raiz.setAttribute("data-ativa", id);
+    if (rolar) {
+      var alvo = h && h !== id ? document.getElementById(h) : null;
+      if (alvo) { var d = alvo.closest ? alvo.closest("details") : null; if (d) d.open = true; alvo.scrollIntoView(); }
+      else if (barra.getBoundingClientRect().top < 0) barra.scrollIntoView();
+    }
+  }
+  function ir(h) {
+    history.replaceState(null, "", "#" + h);
+    mostrar(h, false, true);
+  }
+  Array.prototype.forEach.call(abas, function (a, i) {
+    a.addEventListener("click", function (e) { e.preventDefault(); ir(a.getAttribute("data-aba")); });
+    a.addEventListener("keydown", function (e) {
+      var rtl = document.documentElement.dir === "rtl", d = 0;
+      if (e.key === "ArrowRight") d = rtl ? -1 : 1;
+      if (e.key === "ArrowLeft") d = rtl ? 1 : -1;
+      if (!d) return;
+      e.preventDefault();
+      var n = abas[(i + d + abas.length) % abas.length];
+      history.replaceState(null, "", "#" + n.getAttribute("data-aba"));
+      mostrar(n.getAttribute("data-aba"), true, false);
+    });
+  });
+  /* links dentro da página que levam a outra aba ("Tabela completa ›") */
+  raiz.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a || a.classList.contains("lb")) return;
+    var h = a.getAttribute("href").slice(1);
+    if (!painelDe(h)) return;
+    e.preventDefault();
+    ir(h);
+  });
+  window.addEventListener("hashchange", function () { mostrar(location.hash.slice(1), false, true); });
+  mostrar(location.hash.slice(1), false, !!location.hash);
+})();
