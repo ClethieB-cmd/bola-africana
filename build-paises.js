@@ -452,7 +452,7 @@ module.exports = function (h) {
     const pilula = (id) => `<a class="pg-e${selos[id] ? " forte" : ""}" data-esp="${id}" href="#${genPadrao(ids, id)}-${id}"${selos[id] ? ` title="${esc(seloTxt(selos[id]))}"` : ""}>${esc(nomeEsp(id))}</a>`;
     const idOutros = "pg-outros";
     return `<div class="pais-pg" data-pais-pg>
-      <a class="back" href="${u("paises")}">‹ ${esc(T("paisesTitle"))}</a>
+      <a class="back" href="${u(CATS.sel.route)}#paises">‹ ${esc(L(CATS.sel.name))} · ${esc(T("paises"))}</a>
       <header class="pais-head">${imgGrande(c.code)}<div><span class="pais-k">${esc(T("pRegiao", { r: L(reg.nome) }))} · ${esc(reg.uniao)}</span><h1>${esc(L(c.nome))}</h1></div></header>
       <nav class="pg-nav" aria-label="${esc(L(c.nome))}">
         <div class="pg-esps">${comDados.map(pilula).join("")}${outros.length ? `<button type="button" class="pg-mais" aria-expanded="false" aria-controls="${idOutros}">${esc(T("pOutrosEsp", { n: outros.length }))}</button>` : ""}</div>
@@ -464,6 +464,7 @@ module.exports = function (h) {
 
   /* ---------- janela "Países" do cabeçalho: regiões em abas, depois o esporte com masculino e feminino ---------- */
   const cacheJanela = {};
+  /* o seletor de países fica na aba Países da página Seleções (antes era uma janela aberta pelo cabeçalho) */
   function janela() {
     const chave = getLang() + u("index");
     if (cacheJanela[chave]) return cacheJanela[chave];
@@ -480,30 +481,33 @@ module.exports = function (h) {
     const esportes = TODOS().map((id) => `<li class="pp-card" data-esp="${id}" hidden><a class="pp-card-n" href="#">${esc(nomeEsp(id))}</a><span class="pp-selo" hidden></span>
       <span class="pp-mf"><a href="#" data-g="masculino" aria-label="${esc(nomeEsp(id) + ", " + T("gMasc"))}">${esc(T("pMascC"))}</a><a href="#" data-g="feminino" aria-label="${esc(nomeEsp(id) + ", " + T("gFem"))}">${esc(T("pFemC"))}</a></span></li>`).join("");
     const outros = TODOS().map((id) => `<a class="pg-e" data-esp="${id}" href="#" hidden>${esc(nomeEsp(id))}</a>`).join("");
-    return (cacheJanela[chave] = `<div class="pp" id="pop-paises" hidden data-pp data-sem="${esc(T("pSemDados"))}">
-      <div class="wrap pp-in">
+    return (cacheJanela[chave] = `<div class="pp pp-inline" id="seletor-paises" data-pp data-sem="${esc(T("pSemDados"))}">
+      <div class="pp-in">
         <div class="pp-passo" data-passo="1">
-          <div class="pp-top"><h2 class="pp-h" tabindex="-1">${esc(T("pEscolhaPais"))}</h2><a class="pp-todos" href="${u("paises")}">${esc(T("paisesAll"))} ›</a></div>
+          <div class="pp-top"><h3 class="pp-h" tabindex="-1">${esc(T("pEscolhaPais"))}</h3></div>
           <div class="pp-tabs" role="tablist" aria-label="${esc(T("pRegioes"))}">${abas}</div>${grades}
         </div>
         <div class="pp-passo" data-passo="2" hidden>
           <button type="button" class="pp-voltar" data-voltar="1">‹ ${esc(T("pEscolhaPais"))}</button>
-          <h2 class="pp-h" tabindex="-1"><span data-pp-flag></span><span data-pp-nome></span></h2>
+          <h3 class="pp-h" tabindex="-1"><span data-pp-flag></span><span data-pp-nome></span></h3>
           <p class="pp-p">${esc(T("pEscolhaEsp"))}</p>
           <ul class="pp-esp">${esportes}</ul>
           <button type="button" class="pg-mais pp-mais" aria-expanded="false" aria-controls="pp-outros" data-rotulo="${esc(T("pOutrosEsp", { n: "{n}" }))}"></button>
           <div class="pg-esps pg-outros pp-outros" id="pp-outros" hidden>${outros}</div>
           <a class="pp-pagina" href="#" data-pp-pagina>${esc(T("pPagina"))} ›</a>
         </div>
-        <button type="button" class="pp-x" data-pp-fechar aria-label="${esc(T("pFechar"))}">×</button>
       </div></div>`);
+  }
+  /* coluna lateral da aba Países: as cinco regiões da CAF, com a união regional e o número de federações */
+  function regioesLado() {
+    return `<section class="panel fatos pp-regioes"><h2>${esc(T("pRegioes"))}</h2><ul>${EX.REGIOES.map(([id, nome, uniao, codes]) => `<li><b>${codes.length}</b><span>${esc(L(nome))} · ${esc(uniao)}</span></li>`).join("")}</ul></section>`;
   }
 
   function emitir(emit, pages) {
     for (const c of CAMP) {
       pages.push(emit(pagina(c), {
         title: T("pTitle", { pais: L(c.nome) }), desc: T("pDesc", { pais: L(c.nome), de: L(c.de) }),
-        body: () => paginaPais(c), active: "paises"
+        body: () => paginaPais(c), active: CATS.sel.route
       }));
     }
   }
@@ -512,5 +516,5 @@ module.exports = function (h) {
       <div class="meta">${tag}</div><h3>${esc(T("pTitle", { pais: L(c.nome) }))}</h3></a>`).join("");
   }
 
-  return { janela, emitir, linkPais, linhasBusca, paisesDe, esportesDe };
+  return { janela, regioesLado, emitir, linkPais, linhasBusca, paisesDe, esportesDe };
 };
