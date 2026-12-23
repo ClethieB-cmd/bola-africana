@@ -259,15 +259,16 @@ function langMenu(id) {
   return `<details class="lang"><summary aria-label="${esc(T("langMenu"))}">${GLOBE}<span class="ln-n">${esc(X.LANG_NAMES[lang])}</span><span class="ln-c" aria-hidden="true">${lang.toUpperCase()}</span>${CHEV}</summary>
     <ul>${LANGS.map((l) => `<li><a href="${u(id, l)}" hreflang="${LOCALE[l]}" lang="${LOCALE[l]}" data-lang="${l}"${l === lang ? ' aria-current="true"' : ""}>${X.LANG_NAMES[l]}</a></li>`).join("")}</ul></details>`;
 }
-/* menu lateral (botão MENU do cabeçalho): Início, Competições, Países, Especiais, serviços e páginas institucionais.
-   Masculino e Feminino não ficam no menu: o gênero se escolhe dentro do país (janela Países, build-paises.js).
+/* menu lateral (botão MENU do cabeçalho): Início, Competições, serviços e páginas institucionais.
+   Países fica dentro de Seleções (aba Países da página Seleções, build-paises.js). Masculino e Feminino não ficam
+   no menu: o gênero se escolhe dentro do país.
    Sem JavaScript, o menu abre pelo endereço #menu e fecha pelo X. */
 function drawerHtml(active, editionLabel) {
   const item = ([href, texto, id]) => `<li><a href="${href}"${id && id === active ? ' aria-current="page"' : ""}>${esc(texto)}</a></li>`;
   const pag = (id, texto) => [u(id), texto, id];
   /* Seleções agrupa as competições de seleções: CAN 2027, CHAN e Eliminatórias da Copa */
   const doSel = ["chan", "mundq"].filter((k) => ESP.futChaves("masc").includes(k));
-  const filhosSel = [pag(CATS.can.route, L(CATS.can.name)), ...doSel.map((k) => [ESP.futUrl(k), L(ESP.NOMES_FUT[k])])];
+  const filhosSel = [pag(CATS.can.route, L(CATS.can.name)), ...doSel.map((k) => [ESP.futUrl(k), L(ESP.NOMES_FUT[k])]), [u(CATS.sel.route) + "#paises", T("paises")]];
   const itemSel = ([href, texto, id]) => `<li class="dr-pai"><a href="${href}"${id && id === active ? ' aria-current="page"' : ""}>${esc(texto)}</a><ul class="dr-3">${filhosSel.map(item).join("")}</ul></li>`;
   const fut = [
     ...["cl", "cc", "sel", "ligas"].map((k) => pag(CATS[k].route, L(CATS[k].name))),
@@ -283,7 +284,7 @@ function drawerHtml(active, editionLabel) {
       <li><details class="dr-sub"${aberto ? " open" : ""}><summary>${esc(T("pComps"))}${CHEV}</summary>
         <p class="dr-g">${esc(T("gFut"))}</p><ul>${fut.map((x) => (x[2] === CATS.sel.route ? itemSel(x) : item(x))).join("")}</ul>
         <p class="dr-g">${esc(T("gOther"))}</p><ul class="dr-2">${outros.map(item).join("")}</ul></details></li>
-      <li><a href="${u("paises")}" data-pp-abrir${active === "paises" ? ' aria-current="page"' : ""}>${esc(T("paises"))}</a></li></ul>
+</ul>
     <ul class="dr-l dr-serv">${[pag("noticias", T("news")), pag("agenda", T("agenda")), pag("tabelas", T("tables")), pag("onde-assistir", T("watch"))].map(item).join("")}</ul>
     <ul class="dr-l dr-inst">${[pag("sobre", T("about")), pag("contato", T("contact")), pag("editorial", T("editorial")), pag("privacidade", T("privacy"))].map(item).join("")}</ul>
   </nav>
@@ -339,7 +340,6 @@ ${adsHead}${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld
   <div class="wrap mh">
     <div class="mh-l">
       <a class="hb" href="#menu" data-drawer aria-controls="menu" aria-expanded="false">${MENU_ICON}<span>${esc(T("mMenu"))}</span></a>
-      <a class="hb" href="${u("paises")}" data-pp-abrir aria-controls="pop-paises" aria-expanded="false">${FLAG_ICON}<span>${esc(T("paises"))}</span></a>
     </div>
     <a class="logo" href="${u("index")}" aria-label="${esc(brand())}">${logoHtml()}</a>
     <div class="mh-r">
@@ -352,7 +352,6 @@ ${adsHead}${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld
       ${langMenu(id)}
     </div>
   </div>
-  ${PA.janela()}
 </header>
 ${drawerHtml(active, editionLabel)}
 ${central || EX.central()}
@@ -363,7 +362,7 @@ ${central || EX.central()}
   <div class="wrap foot">
     <div class="foot-brand"><div class="logo">${logoHtml()}</div><p>${esc(T("foot1"))}</p></div>
     <nav class="foot-col" aria-labelledby="f-fut"><h2 id="f-fut">${esc(T("gFut"))}</h2>${["can", "cl", "cc", "sel", "ligas"].map((k) => `<a href="${u(CATS[k].route)}">${esc(catName(k))}</a>`).join("")}</nav>
-    <nav class="foot-col" aria-labelledby="f-esp"><h2 id="f-esp">${esc(T("footSports"))}</h2><a href="${u(CATS.fem.route)}">${esc(T("pFutFem"))}</a><a href="${u("esportes")}">${esc(T("moreSports"))}</a><a href="${u("paises")}">${esc(T("paises"))}</a></nav>
+    <nav class="foot-col" aria-labelledby="f-esp"><h2 id="f-esp">${esc(T("footSports"))}</h2><a href="${u(CATS.fem.route)}">${esc(T("pFutFem"))}</a><a href="${u("esportes")}">${esc(T("moreSports"))}</a><a href="${u(CATS.sel.route)}#paises">${esc(T("paises"))}</a></nav>
     <nav class="foot-col" aria-labelledby="f-serv"><h2 id="f-serv">${esc(T("footServ"))}</h2><a href="${u("noticias")}">${esc(T("news"))}</a><a href="${u("agenda")}">${esc(T("agenda"))}</a><a href="${u("tabelas")}">${esc(T("tables"))}</a><a href="${u("onde-assistir")}">${esc(T("watch"))}</a></nav>
     <nav class="foot-col" aria-labelledby="f-inst"><h2 id="f-inst">${esc(T("footNav"))}</h2><a href="${u("sobre")}">${esc(T("about"))}</a><a href="${u("contato")}">${esc(T("contact"))}</a><a href="${u("editorial")}">${esc(T("editorial"))}</a><a href="${u("privacidade")}">${esc(T("privacy"))}</a><a href="${rel(PREFIX[lang] + "feed.xml")}">${esc(T("rss"))}</a></nav>
     <p class="foot-meta">© ${HOJE.slice(0, 4)} ${esc(brand())}. ${esc(T("foot2"))}</p>
@@ -1367,10 +1366,13 @@ function categoryPage(k) {
     sel: () => `<p class="gen-desc">${esc(T("descF_sel"))}</p>${noticiasF}${agendaF}${HI.selFemHtml()}`,
     ligas: () => `<div class="gen-vazio"><p>${esc(T("semLigasF"))}</p>${linkClf}</div>`
   }[k]();
+  /* Seleções: a terceira aba, Países, tem o seletor dos 54 países (país, depois esporte, depois masculino ou feminino) */
+  const paises = k === "sel" ? `<p class="gen-desc">${esc(T("paisesDesc"))}</p>${PA.janela()}` : "";
   return ad("topo") + ABAS.pagina({
     cabeca: `<div class="page-head cat-${k}"><h1>${esc(catName(k))}</h1></div>`,
-    corpo: { masculino: masc, feminino: fem },
-    lado: { masculino: HI.painel(k), feminino: HI.painel(FEM_PAINEL[k]) },
+    corpo: { masculino: masc, feminino: fem, paises },
+    lado: { masculino: HI.painel(k), feminino: HI.painel(FEM_PAINEL[k]), paises: k === "sel" ? PA.regioesLado() : "" },
+    extra: k === "sel" ? [["paises", "paises"]] : [],
     ad: ad("lateral")
   });
 }
@@ -1477,7 +1479,8 @@ const pages = [];
 for (const l of LANGS) {
   setLang(l);
   pages.push(emit("index", { title: brand(), desc: T("foot1"), body: () => homePage(), active: "index", jsonld: EX.ldHome() }));
-  pages.push(emit("paises", { title: T("paisesTitle"), desc: T("paisesDesc"), body: () => EX.paginaPaises(), active: "paises" }));
+  /* a antiga página Países leva para a aba Países da página Seleções */
+  write(PREFIX[l] + "paises.html", `<!DOCTYPE html><html lang="${l}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="${absUrl(pathOf(CATS.sel.route))}"><meta http-equiv="refresh" content="0; url=${CATS.sel.route}.html#paises"><title>${esc(T("paises"))}</title></head><body><a href="${CATS.sel.route}.html#paises">${esc(T("paises"))}</a></body></html>`);
   /* a antiga página Especiais leva para Notícias: as reportagens ficam junto com as outras notícias */
   write(PREFIX[l] + "especiais.html", `<!DOCTYPE html><html lang="${l}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="${absUrl(pathOf("noticias"))}"><meta http-equiv="refresh" content="0; url=noticias.html"><title>${esc(T("news"))}</title></head><body><a href="noticias.html">${esc(T("news"))}</a></body></html>`);
   write(PREFIX[l] + "feed.xml", EX.rss(sorted));
