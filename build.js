@@ -1606,6 +1606,8 @@ write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${absUrl("sitemap.xml")}\
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `  <url><loc>${absUrl(p)}</loc></url>`).join("\n")}\n</urlset>\n`);
 if (cfg.ADSENSE_CLIENT) write("ads.txt", `google.com, ${cfg.ADSENSE_CLIENT.replace(/^ca-/, "")}, DIRECT, f08c47fec0942fa0\n`);
 if (cfg.DOMAIN) write("CNAME", cfg.DOMAIN + "\n");
+/* verificação do Search Console por arquivo HTML (config.js, GOOGLE_ARQUIVOS) */
+for (const id of cfg.GOOGLE_ARQUIVOS || []) write(id + ".html", `google-site-verification: ${id}.html`);
 write(".nojekyll", "");
 setLang("pt");
 const base = cfg.BASE_PATH || "/";
