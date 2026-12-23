@@ -463,7 +463,7 @@ function centralLiga(c) {
 }
 /* notícias de futebol de clubes que citam o país (campeonatos nacionais e competições africanas de clubes) */
 function campNoticias(c) {
-  const lista = sorted.filter((n) => ["ligas", "cl", "cc"].includes(n.cat) && mencionaPais(n, c)).slice(0, 6);
+  const lista = sorted.filter((n) => ["ligas", "cl", "cc"].includes(n.cat) && (!n.esporte || n.esporte === "futebol") && mencionaPais(n, c)).slice(0, 6);
   if (!lista.length) return "";
   return `<section class="section cat-ligas" id="noticias">${sectionHead(T("campNoticias", { de: L(c.de), pais: C(c.code) }))}<div class="grid-stories">${lista.map(storyCard).join("")}</div></section>`;
 }
@@ -473,27 +473,239 @@ function fontesManual(a, quando) {
   const f = a.fontes || [a.fonte];
   return `${esc(T(f.length > 1 ? "campManualN" : "campManual", { d: quando }))} ${f.map(([nome, href]) => `<a href="${esc(href)}">${esc(nome)}</a>`).join(", ")}`;
 }
+/* ---------- página do campeonato em abas: Visão geral, Jogos, Tabela, Estatísticas, Jogadores, Em números ----------
+   As abas trocam o conteúdo sem recarregar (assets/site.js). Sem JavaScript, as partes aparecem uma depois da outra.
+   Aba sem conteúdo não aparece. Rankings e números da temporada são calculados aqui a partir da tabela e dos jogos. */
+Object.assign(D.UI, {
+  laVisao: { pt: "Visão geral", fr: "Aperçu", en: "Overview", ar: "نظرة عامة" },
+  laJogos: { pt: "Jogos", fr: "Matchs", en: "Matches", ar: "المباريات" },
+  laTabela: { pt: "Tabela", fr: "Classement", en: "Table", ar: "الترتيب" },
+  laStats: { pt: "Estatísticas", fr: "Statistiques", en: "Stats", ar: "الإحصائيات" },
+  laJogadores: { pt: "Jogadores", fr: "Joueurs", en: "Players", ar: "اللاعبون" },
+  laAbas: { pt: "Seções do campeonato", fr: "Rubriques du championnat", en: "League sections", ar: "أقسام الدوري" },
+  laVerTabela: { pt: "Tabela completa", fr: "Classement complet", en: "Full table", ar: "الترتيب الكامل" },
+  laVerJogos: { pt: "Todos os jogos", fr: "Tous les matchs", en: "All matches", ar: "جميع المباريات" },
+  laVerStats: { pt: "Todas as estatísticas", fr: "Toutes les statistiques", en: "All stats", ar: "جميع الإحصائيات" },
+  laVerJog: { pt: "Elencos dos times", fr: "Effectifs des équipes", en: "Team squads", ar: "تشكيلات الفرق" },
+  laTopo: { pt: "Classificação", fr: "Classement", en: "Standings", ar: "الترتيب" },
+  laArtTop: { pt: "Artilheiros", fr: "Meilleurs buteurs", en: "Top scorers", ar: "الهدافون" },
+  laForma: { pt: "Últimos 5|Resultados dos últimos cinco jogos", fr: "5 derniers|Résultats des cinq derniers matchs", en: "Last 5|Results of the last five games", ar: "آخر 5|نتائج آخر خمس مباريات" },
+  laFormaNota: { pt: "Últimos 5: os cinco jogos mais recentes de cada time, do mais antigo para o mais novo. Só aparecem para o time cuja lista de jogos na nossa base está completa.", fr: "5 derniers : les cinq matchs les plus récents de chaque équipe, du plus ancien au plus récent. Ils n'apparaissent que pour les équipes dont la liste de matchs est complète dans notre base.", en: "Last 5: each team's five most recent games, oldest first. Shown only for teams whose list of games in our database is complete.", ar: "آخر 5: أحدث خمس مباريات لكل فريق، من الأقدم إلى الأحدث، ولا تظهر إلا للفريق الذي تكتمل قائمة مبارياته في قاعدة بياناتنا." },
+  laSemJogos: { pt: "Ainda não temos os jogos desta temporada.", fr: "Nous n'avons pas encore les matchs de cette saison.", en: "We don't have this season's matches yet.", ar: "لا تتوفر لدينا بعد مباريات هذا الموسم." },
+  laResTodos: { pt: "Resultados", fr: "Résultats", en: "Results", ar: "النتائج" },
+  laMaisV: { pt: "Mais vitórias", fr: "Le plus de victoires", en: "Most wins", ar: "الأكثر فوزًا" },
+  laMenosD: { pt: "Menos derrotas", fr: "Le moins de défaites", en: "Fewest defeats", ar: "الأقل خسارة" },
+  laMaisE: { pt: "Mais empates", fr: "Le plus de nuls", en: "Most draws", ar: "الأكثر تعادلًا" },
+  laSaldo: { pt: "Melhor saldo de gols", fr: "Meilleure différence de buts", en: "Best goal difference", ar: "أفضل فارق أهداف" },
+  laAtaque: { pt: "Melhor ataque", fr: "Meilleure attaque", en: "Best attack", ar: "أقوى هجوم" },
+  laDefesa: { pt: "Melhor defesa", fr: "Meilleure défense", en: "Best defence", ar: "أقوى دفاع" },
+  laZero: { pt: "Mais jogos sem sofrer gol", fr: "Le plus de matchs sans encaisser", en: "Most clean sheets", ar: "أكثر مباريات بشباك نظيفة" },
+  laCasa: { pt: "Melhor mandante (pontos)", fr: "Meilleur à domicile (points)", en: "Best at home (points)", ar: "الأفضل على أرضه (نقاط)" },
+  laFora: { pt: "Melhor visitante (pontos)", fr: "Meilleur à l'extérieur (points)", en: "Best away (points)", ar: "الأفضل خارج أرضه (نقاط)" },
+  laRankings: { pt: "Rankings dos times", fr: "Classements des équipes", en: "Team rankings", ar: "ترتيب الفرق" },
+  laStatsNota: { pt: "Rankings calculados pela redação a partir da tabela e dos resultados. Ataque, defesa, jogos sem sofrer gol e desempenho em casa e fora só aparecem quando temos todos os jogos de todos os times e os gols fecham com o saldo da tabela.", fr: "Classements calculés par la rédaction à partir du classement et des résultats. Attaque, défense, matchs sans encaisser et bilans à domicile et à l'extérieur n'apparaissent que lorsque nous avons tous les matchs de toutes les équipes et que les buts correspondent à la différence du classement.", en: "Rankings calculated by our newsroom from the table and results. Attack, defence, clean sheets and home and away records appear only when we have every game for every team and the goals match the table's goal difference.", ar: "ترتيب حسبته هيئة التحرير من جدول الترتيب والنتائج. ولا يظهر الهجوم والدفاع والشباك النظيفة والأداء على الأرض وخارجها إلا عندما تتوفر لدينا جميع مباريات كل الفرق وتتطابق الأهداف مع فارق الأهداف في الجدول." },
+  laJogNota: { pt: "Elencos de {n} dos {t} times do campeonato. O nome do time leva à página dele.", fr: "Effectifs de {n} des {t} équipes du championnat. Le nom de l'équipe mène à sa page.", en: "Squads for {n} of the league's {t} teams. The team name links to its page.", ar: "تشكيلات {n} من أصل {t} فريقًا في الدوري، واسم الفريق يقود إلى صفحته." },
+  laJogQt: { pt: "{n} jogadores", fr: "{n} joueurs", en: "{n} players", ar: "{n} لاعبًا" },
+  laJogosQt: { pt: "{n} jogos", fr: "{n} matchs", en: "{n} games", ar: "{n} مباريات" },
+  laPos: { pt: "Posição", fr: "Poste", en: "Position", ar: "المركز" },
+  laPosG: { pt: "Goleiro", fr: "Gardien", en: "Goalkeeper", ar: "حارس" },
+  laPosD: { pt: "Defensor", fr: "Défenseur", en: "Defender", ar: "مدافع" },
+  laPosM: { pt: "Meio-campo", fr: "Milieu", en: "Midfielder", ar: "وسط" },
+  laPosA: { pt: "Atacante", fr: "Attaquant", en: "Forward", ar: "مهاجم" },
+  laPaginaTime: { pt: "Página do time", fr: "Page de l'équipe", en: "Team page", ar: "صفحة الفريق" },
+  laNumTemp: { pt: "A temporada {s} em números", fr: "La saison {s} en chiffres", en: "The {s} season in numbers", ar: "موسم {s} بالأرقام" },
+  laNTimes: { pt: "times", fr: "équipes", en: "teams", ar: "فرق" },
+  laNJogos: { pt: "jogos com resultado", fr: "matchs joués", en: "games played", ar: "مباريات لُعبت" },
+  laNGols: { pt: "gols", fr: "buts", en: "goals", ar: "أهداف" },
+  laNMedia: { pt: "gols por jogo", fr: "buts par match", en: "goals per game", ar: "هدف في المباراة" },
+  laNCasa: { pt: "vitórias do mandante", fr: "victoires à domicile", en: "home wins", ar: "فوز صاحب الأرض" },
+  laNEmp: { pt: "empates", fr: "matchs nuls", en: "draws", ar: "تعادلات" },
+  laNFora: { pt: "vitórias do visitante", fr: "victoires à l'extérieur", en: "away wins", ar: "فوز الضيف" },
+  laNZero: { pt: "jogos sem gols", fr: "matchs sans but", en: "goalless games", ar: "مباريات بلا أهداف" },
+  laNMaior: { pt: "Maior goleada", fr: "Plus large victoire", en: "Biggest win", ar: "أكبر فوز" },
+  laNMaisGols: { pt: "Jogo com mais gols", fr: "Match le plus prolifique", en: "Highest-scoring game", ar: "المباراة الأكثر أهدافًا" },
+  laNLider: { pt: "Líder", fr: "Leader", en: "Leader", ar: "المتصدر" },
+  laNLiderV: { pt: "{x}, com {p} pontos em {j} jogos", fr: "{x}, avec {p} points en {j} matchs", en: "{x}, with {p} points from {j} games", ar: "{x} برصيد {p} نقطة من {j} مباراة" },
+  laNNotaC: { pt: "Números calculados pela redação a partir de todos os {n} jogos disputados até agora, segundo a nossa base.", fr: "Chiffres calculés par la rédaction à partir des {n} matchs joués jusqu'ici, selon notre base.", en: "Figures calculated by our newsroom from all {n} games played so far, according to our database.", ar: "أرقام حسبتها هيئة التحرير من جميع المباريات الـ{n} التي لُعبت حتى الآن، بحسب قاعدة بياناتنا." },
+  laNNotaP: { pt: "Números calculados pela redação a partir dos {n} jogos com resultado na nossa base, que ainda não tem todos os jogos da temporada.", fr: "Chiffres calculés par la rédaction à partir des {n} matchs dont nous avons le résultat ; notre base n'a pas encore tous les matchs de la saison.", en: "Figures calculated by our newsroom from the {n} games with a result in our database, which does not yet have every game of the season.", ar: "أرقام حسبتها هيئة التحرير من {n} مباراة معروفة النتيجة في قاعدة بياناتنا، التي لا تضم بعد كل مباريات الموسم." },
+  laHist: { pt: "Títulos e destaques", fr: "Palmarès et faits marquants", en: "Titles and highlights", ar: "الألقاب والأبرز" }
+});
+const LA_POS = { G: "laPosG", D: "laPosD", M: "laPosM", A: "laPosA" };
+/* jogos com placar, do mais antigo ao mais novo */
+function laJogosFeitos(a) {
+  const lista = a.jogos ? a.jogos.map(([d, c, f, gc, gf]) => ({ d, c, f, gc, gf })) : (a.resultados || []);
+  return lista.filter((g) => g.gc != null && g.gf != null).sort((x, y) => String(x.d).localeCompare(String(y.d)));
+}
+/* números de cada time pelos jogos; "ok" quando a lista do time fecha com a linha da tabela (jogos e saldo) */
+function laTimes(a) {
+  const feitos = laJogosFeitos(a), out = {};
+  const z = () => ({ j: 0, gm: 0, gs: 0, zero: 0, casa: 0, fora: 0, forma: [] });
+  for (const g of feitos) {
+    for (const [nome, meu, deles, emCasa] of [[g.c, g.gc, g.gf, true], [g.f, g.gf, g.gc, false]]) {
+      const t = (out[nome] = out[nome] || z());
+      t.j++; t.gm += meu; t.gs += deles; if (!deles) t.zero++;
+      const pts = meu > deles ? 3 : meu === deles ? 1 : 0;
+      if (emCasa) t.casa += pts; else t.fora += pts;
+      t.forma.push(meu > deles ? "v" : meu === deles ? "e" : "d");
+    }
+  }
+  const linhas = (a.tabela || []).flatMap((g) => g.linhas);
+  let todos = linhas.length > 0;
+  for (const r of linhas) {
+    const t = out[r[1]];
+    if (t && t.j === r[2] && t.gm - t.gs === r[6]) t.ok = true; else todos = false;
+  }
+  return { times: out, todos, feitos, linhas };
+}
+const laFormaHtml = (t) => {
+  if (!t || !t.ok) return "";
+  const [V, E, Dr] = T("tRes").split("|");
+  const rot = { v: V, e: E, d: Dr };
+  return `<span class="forma">${t.forma.slice(-5).map((x) => `<b class="res ${x}">${esc(rot[x])}</b>`).join("")}</span>`;
+};
+function laTabela(a, c, lt) {
+  const comForma = Object.values(lt.times).some((t) => t.ok);
+  return a.tabela.map((g) => `${g.grupo ? `<h3 class="camp-grupo">${esc(g.grupo)}</h3>` : ""}<div class="table-wrap"><table class="classif${comForma ? " com-forma" : ""}">
+    <thead><tr><th class="num">#</th><th>${esc(T("thClub"))}</th>${th("thP", "num")}${th("thW", "num")}${th("thD", "num")}${th("thL", "num")}${th("thGD", "num")}${th("thPts", "num")}${comForma ? th("laForma", "forma-c") : ""}</tr></thead>
+    <tbody>${g.linhas.map(([pos, time, j, v, e, d, sg, pts, , logo]) => `<tr><td class="num">${esc(pos)}</td><td>${TM.timeHtml(c, time, logo)}</td><td class="num">${esc(j)}</td><td class="num">${esc(v)}</td><td class="num">${esc(e)}</td><td class="num">${esc(d)}</td><td class="num">${esc(sg > 0 ? "+" + sg : sg)}</td><td class="num"><b>${esc(pts)}</b></td>${comForma ? `<td class="forma-c">${laFormaHtml(lt.times[time])}</td>` : ""}</tr>`).join("")}</tbody></table></div>`).join("")
+    + (comForma ? `<p class="note">${esc(T("laFormaNota"))}</p>` : "");
+}
+/* link que troca de aba (o script abre a aba; sem script, desce até ela) */
+const laLink = (aba, k) => `<p class="la-mais"><a href="#${aba}">${esc(T(k))} ›</a></p>`;
+function laVisao(c, a, lt, lg) {
+  const partes = [];
+  if (a && a.tabela && a.tabela.length) {
+    const grupos = a.tabela.slice(0, 2);
+    partes.push(`<section class="section cat-ligas">${sectionHead(T("laTopo") + (a.temporada ? " · " + T("campSeason", { s: a.temporada }) : ""))}
+      ${grupos.map((g) => `${g.grupo ? `<h3 class="camp-grupo">${esc(g.grupo)}</h3>` : ""}<div class="table-wrap"><table class="classif-m mini"><thead><tr><th class="num">#</th><th>${esc(T("thClub"))}</th>${th("thP", "num")}${th("thGD", "num")}${th("thPts", "num")}</tr></thead>
+      <tbody>${g.linhas.slice(0, 5).map(([pos, time, j, , , , sg, pts, , logo]) => `<tr><td class="num">${esc(pos)}</td><td>${TM.timeHtml(c, time, logo)}</td><td class="num">${esc(j)}</td><td class="num">${esc(sg > 0 ? "+" + sg : sg)}</td><td class="num"><b>${esc(pts)}</b></td></tr>`).join("")}</tbody></table></div>`).join("")}
+      ${laLink("tabela", "laVerTabela")}</section>`);
+  }
+  if (a) {
+    const ult = (a.resultados || []).slice().sort((x, y) => String(y.d).localeCompare(String(x.d))).slice(0, 5);
+    const prox = (a.proximos || []).slice().sort((x, y) => String(x.d).localeCompare(String(y.d))).slice(0, 5);
+    if (prox.length) partes.push(`<section class="section cat-ligas">${sectionHead(T("campNext"))}${tzHint()}<div class="panel">${campJogos(prox, false, c)}</div></section>`);
+    if (ult.length) partes.push(`<section class="section cat-ligas">${sectionHead(a.anterior ? T("campResultsOld", { s: a.temporada }) : T("campResults"))}<div class="panel">${campJogos(ult, true, c)}</div>${laLink("jogos", "laVerJogos")}</section>`);
+    if (a.artilharia && a.artilharia.length) {
+      partes.push(`<section class="section cat-ligas">${sectionHead(T("laArtTop"))}<ol class="la-art">${a.artilharia.slice(0, 3).map(([nome, time, gols]) => `<li><span><b>${esc(nome)}</b> <span class="tm">${TM.escudo(c.code, time)}${esc(time)}</span></span><b class="n">${esc(gols)}</b></li>`).join("")}</ol>${laLink("estatisticas", "laVerStats")}</section>`);
+    }
+  }
+  return `${lg ? `<p class="camp-champ">${esc(T("champ"))} <b>${esc(lg.champ)}</b>. ${esc(L(lg.fact))} <a href="${lg.src}">${esc(T("source"))}</a></p>` : ""}
+    ${c.texto ? `<div class="prose">${L(c.texto).map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
+    ${a ? `${a.anterior ? `<p class="note camp-old">${esc(T("campOld", { s: a.temporada }))}</p>` : ""}
+      ${a.nota ? `<p class="note">${esc(L(a.nota.texto))} ${esc(T("source"))}: <a href="${esc(a.nota.fonte[1])}">${esc(a.nota.fonte[0])}</a>.</p>` : ""}` : `<p class="note">${esc(T("campNoData"))}</p>`}
+    ${partes.join("")}${ad("meio")}${campNoticias(c)}`;
+}
+function laJogos(c, a) {
+  const prox = (a.proximos || []).slice().sort((x, y) => String(x.d).localeCompare(String(y.d)));
+  const feitos = laJogosFeitos(a).reverse();
+  if (!prox.length && !feitos.length) return "";
+  const meses = [];
+  for (const g of feitos) {
+    const k = String(g.d).slice(0, 7);
+    if (!meses.length || meses[meses.length - 1].k !== k) meses.push({ k, l: [] });
+    meses[meses.length - 1].l.push(g);
+  }
+  const nomeMes = (k) => { const t = fmt({ month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(k + "-15T12:00:00Z")); return t.charAt(0).toLocaleUpperCase(LOCALE[lang]) + t.slice(1); };
+  return `${prox.length ? `<section class="section cat-ligas" id="proximos">${sectionHead(T("campNext"))}${tzHint()}<div class="panel">${campJogos(prox, false, c)}</div></section>` : ""}
+    ${meses.length ? `<section class="section cat-ligas" id="resultados">${sectionHead(a.anterior ? T("campResultsOld", { s: a.temporada }) : T("laResTodos"))}
+      ${meses.map((m, i) => `<details class="la-mes"${i ? "" : " open"}><summary>${esc(nomeMes(m.k))} <span>${esc(T("laJogosQt", { n: m.l.length }))}</span></summary><div class="panel">${campJogos(m.l, true, c)}</div></details>`).join("")}</section>` : ""}`;
+}
+function laStats(c, a, lt) {
+  const art = campArtilharia(a, c);
+  const L5 = (lista, val, asc) => {
+    const ord = lista.slice().sort((x, y) => (asc ? val(x) - val(y) : val(y) - val(x)));
+    if (!ord.length) return [];
+    const corte = val(ord[Math.min(4, ord.length - 1)]);
+    return ord.filter((x, i) => i < 5 || val(x) === corte).slice(0, 8);
+  };
+  const card = (k, itens, nome, val, fmtV) => itens.length ? `<div class="rk"><h3>${esc(T(k))}</h3><ol>${itens.map((x) => `<li><span class="tm">${TM.timeHtml(c, nome(x))}</span><b>${esc(fmtV ? fmtV(val(x)) : val(x))}</b></li>`).join("")}</ol></div>` : "";
+  const cards = [];
+  if (lt.linhas.length > 2) {
+    const nm = (r) => r[1];
+    cards.push(card("laMaisV", L5(lt.linhas, (r) => r[3]), nm, (r) => r[3]));
+    cards.push(card("laMenosD", L5(lt.linhas, (r) => r[5], true), nm, (r) => r[5]));
+    cards.push(card("laSaldo", L5(lt.linhas, (r) => r[6]), nm, (r) => r[6], (v) => (v > 0 ? "+" + v : v)));
+    cards.push(card("laMaisE", L5(lt.linhas, (r) => r[4]), nm, (r) => r[4]));
+    if (lt.todos) {
+      const ts = lt.linhas.map((r) => ({ n: r[1], ...lt.times[r[1]] }));
+      const nt = (x) => x.n;
+      cards.push(card("laAtaque", L5(ts, (x) => x.gm), nt, (x) => x.gm));
+      cards.push(card("laDefesa", L5(ts, (x) => x.gs, true), nt, (x) => x.gs));
+      cards.push(card("laZero", L5(ts, (x) => x.zero), nt, (x) => x.zero));
+      cards.push(card("laCasa", L5(ts, (x) => x.casa), nt, (x) => x.casa));
+      cards.push(card("laFora", L5(ts, (x) => x.fora), nt, (x) => x.fora));
+    }
+  }
+  const grid = cards.filter(Boolean).join("");
+  if (!art && !grid) return "";
+  return `${art}${grid ? `<section class="section cat-ligas">${sectionHead(T("laRankings"))}<div class="rk-grid">${grid}</div><p class="note">${esc(T("laStatsNota"))}</p></section>` : ""}`;
+}
+function laJogadores(c, a) {
+  const els = TM.elencosLiga(c);
+  if (!els.length) return "";
+  const total = ((a && a.tabela) || []).reduce((n, g) => n + g.linhas.length, 0);
+  const ordem = { G: 0, D: 1, M: 2, A: 3 };
+  const fichas = els.map((e, i) => {
+    const temPais = e.lista.some((p) => p[3]);
+    const temIdade = e.lista.some((p) => p[4] || p[5] != null);
+    const lista = e.lista.slice().sort((x, y) => (ordem[x[2]] ?? 4) - (ordem[y[2]] ?? 4) || (x[1] ?? 999) - (y[1] ?? 999) || String(x[0]).localeCompare(String(y[0])));
+    return `<details class="hb-elenco la-elenco"${i ? "" : " open"}><summary>${TM.escudo(c.code, e.nome, e.logo)}<b>${esc(e.nome)}</b><span>${esc(T("laJogQt", { n: e.lista.length }))}</span></summary>
+      <div class="table-wrap"><table class="elenco"><thead><tr><th class="num">${esc(T("thNum"))}</th><th>${esc(T("thPlayer"))}</th><th>${esc(T("laPos"))}</th>${temPais ? `<th>${esc(T("thNat"))}</th>` : ""}${temIdade ? `<th class="num">${esc(T("thAge"))}</th>` : ""}</tr></thead>
+      <tbody>${lista.map((p) => `<tr><td class="num">${esc(p[1] ?? "")}</td><td class="nome">${esc(p[0])}</td><td>${LA_POS[p[2]] ? esc(T(LA_POS[p[2]])) : ""}</td>${temPais ? `<td class="pais">${TM.paisHtml(p[3])}</td>` : ""}${temIdade ? `<td class="num">${esc(TM.idade(p[4], p[5]))}</td>` : ""}</tr>`).join("")}</tbody></table>
+      <p class="note">${esc(e.nota)}${e.fontes ? ` ${e.fontes.map(([n, h]) => `<a href="${esc(h)}">${esc(n)}</a>`).join(", ")}` : ""} <a href="${e.href}">${esc(T("laPaginaTime"))} ›</a></p></div></details>`;
+  }).join("");
+  return `<section class="section cat-ligas" id="elencos">${sectionHead(T("laJogadores"))}<p class="note la-topo">${esc(T("laJogNota", { n: els.length, t: total || els.length }))}</p>${fichas}</section>`;
+}
+function laNumeros(c, a, lt) {
+  const partes = [];
+  const n = lt.feitos.length;
+  if (a && n) {
+    const gols = lt.feitos.reduce((s, g) => s + g.gc + g.gf, 0);
+    const casa = lt.feitos.filter((g) => g.gc > g.gf).length, emp = lt.feitos.filter((g) => g.gc === g.gf).length, fora = n - casa - emp;
+    const zero = lt.feitos.filter((g) => !g.gc && !g.gf).length;
+    const pct = (x) => `${Math.round((x / n) * 100)}%`;
+    const num = (x, d = 0) => new Intl.NumberFormat(LOCALE[lang] + (lang === "ar" ? "-u-nu-latn" : ""), { minimumFractionDigits: d, maximumFractionDigits: d }).format(x);
+    const caixa = (v, k) => `<div class="stat"><span class="v">${esc(v)}</span><span class="k">${esc(T(k))}</span></div>`;
+    const somaJ = lt.linhas.reduce((s, r) => s + r[2], 0);
+    const completo = somaJ > 0 && somaJ === 2 * n;
+    const maior = lt.feitos.slice().sort((x, y) => Math.abs(y.gc - y.gf) - Math.abs(x.gc - x.gf) || (y.gc + y.gf) - (x.gc + x.gf) || String(y.d).localeCompare(String(x.d)))[0];
+    const maisGols = lt.feitos.slice().sort((x, y) => (y.gc + y.gf) - (x.gc + x.gf) || String(y.d).localeCompare(String(x.d)))[0];
+    const jogo = (g) => `${TM.timeHtml(c, g.c)} <b>${esc(g.gc)}–${esc(g.gf)}</b> ${TM.timeHtml(c, g.f)} <span class="quando">${timeTag(g.d, "day", fmtDay(g.d))}</span>`;
+    const lider = lt.linhas.length && a.tabela.length === 1 ? a.tabela[0].linhas[0] : null;
+    partes.push(`<section class="section cat-ligas">${sectionHead(T("laNumTemp", { s: a.temporada || "" }))}
+      <div class="stats la-stats">${lt.linhas.length ? caixa(lt.linhas.length, "laNTimes") : ""}${caixa(num(n), "laNJogos")}${caixa(num(gols), "laNGols")}${caixa(num(gols / n, 2), "laNMedia")}${caixa(pct(casa), "laNCasa")}${caixa(pct(emp), "laNEmp")}${caixa(pct(fora), "laNFora")}${caixa(num(zero), "laNZero")}</div>
+      <dl class="la-dl">${lider ? `<div><dt>${esc(T("laNLider"))}</dt><dd>${T("laNLiderV", { x: TM.timeHtml(c, lider[1], lider[9]), p: esc(lider[7]), j: esc(lider[2]) })}</dd></div>` : ""}
+        ${maior && maior.gc !== maior.gf ? `<div><dt>${esc(T("laNMaior"))}</dt><dd>${jogo(maior)}</dd></div>` : ""}
+        ${maisGols && maisGols !== maior ? `<div><dt>${esc(T("laNMaisGols"))}</dt><dd>${jogo(maisGols)}</dd></div>` : ""}</dl>
+      <p class="note">${esc(T(completo ? "laNNotaC" : "laNNotaP", { n: num(n) }))}</p></section>`);
+  }
+  const hist = HI.linhasLiga(c);
+  if (hist) partes.push(`<section class="section cat-ligas">${sectionHead(T("laHist"))}<div class="panel fatos liga la-hist">${hist}</div></section>`);
+  return partes.join("");
+}
 function campPage(c) {
   const a = campAuto(c);
   const lg = D.LEAGUES.find((l) => l.country === c.code);
   const quando = a && a.atualizado ? fmt({ day: "numeric", month: "long", year: "numeric" }).format(new Date(a.atualizado)) : "";
-  return `<div class="layout"><div class="article camp">
+  const lt = a ? laTimes(a) : { times: {}, todos: false, feitos: [], linhas: [] };
+  const fonte = a ? `<p class="note la-fonte">${a.manual ? fontesManual(a, quando) : esc(T("campUpdated", { d: quando }))}</p>` : "";
+  const abas = [
+    ["visao-geral", "laVisao", laVisao(c, a, lt, lg)],
+    ["jogos", "laJogos", a ? laJogos(c, a) : ""],
+    ["tabela", "laTabela", a && a.tabela && a.tabela.length ? `<section class="section cat-ligas">${sectionHead(a.anterior ? T("campFinal", { s: a.temporada }) : T("campTable") + (a.temporada ? " · " + T("campSeason", { s: a.temporada }) : ""))}${laTabela(a, c, lt)}</section>` : ""],
+    ["estatisticas", "laStats", a ? laStats(c, a, lt) : ""],
+    ["jogadores", "laJogadores", laJogadores(c, a)],
+    ["numeros", "fTitulo", laNumeros(c, a, lt)]
+  ].filter(([id, , html], i) => !i || String(html).trim());
+  const nav = `<nav class="la-bar" role="tablist" aria-label="${esc(T("laAbas"))}">${abas.map(([id, k], i) => `<a class="lb" role="tab" href="#${id}" data-aba="${id}" id="lb-${id}" aria-controls="${id}" aria-selected="${!i}">${esc(T(k))}</a>`).join("")}</nav>`;
+  const paineis = abas.map(([id, k, html]) => `<section class="la-painel" id="${id}" data-aba="${id}" role="tabpanel" aria-labelledby="lb-${id}"><h2 class="la-h">${esc(T(k))}</h2>${html}${fonte}</section>`).join("");
+  return `<div class="layout" data-liga-abas><div class="article camp">
     <a class="back" href="${u(CATS.ligas.route)}">‹ ${esc(T("campAll"))}</a>
     <div class="page-head cat-ligas"><h1>${esc(campTitle(c))}</h1><p>${esc(T("campDesc", { de: L(c.de), liga: c.liga }))}</p>
       <p class="page-links"><a href="${PA.linkPais(c)}">${bandeira(c.code)} ${esc(T("pLigaPais", { pais: L(c.nome) }))} ›</a></p></div>
     <div class="cover banner cat-ligas sp-futebol" aria-hidden="true"></div>
-    ${lg ? `<p class="camp-champ">${esc(T("champ"))} <b>${esc(lg.champ)}</b>. ${esc(L(lg.fact))} <a href="${lg.src}">${esc(T("source"))}</a></p>` : ""}
-    ${c.texto ? `<div class="prose">${L(c.texto).map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : ""}
-    ${a ? `${a.anterior ? `<p class="note camp-old">${esc(T("campOld", { s: a.temporada }))}</p>` : ""}
-      ${a.nota ? `<p class="note">${esc(L(a.nota.texto))} ${esc(T("source"))}: <a href="${esc(a.nota.fonte[1])}">${esc(a.nota.fonte[0])}</a>.</p>` : ""}
-      ${a.tabela && a.tabela.length ? `<section class="section cat-ligas">${sectionHead(a.anterior ? T("campFinal", { s: a.temporada }) : T("campTable") + (a.temporada ? " · " + T("campSeason", { s: a.temporada }) : ""))}${campTabela(a, c)}</section>` : ""}
-      ${campArtilharia(a, c)}
-      ${ad("meio")}
-      ${a.resultados && a.resultados.length ? `<section class="section cat-ligas" id="resultados">${sectionHead(a.anterior ? T("campResultsOld", { s: a.temporada }) : T("campResults"))}<div class="panel">${campJogos(a.resultados, true, c)}</div></section>` : ""}
-      ${a.proximos && a.proximos.length ? `<section class="section cat-ligas" id="proximos">${sectionHead(T("campNext"))}${tzHint()}<div class="panel">${campJogos(a.proximos, false, c)}</div></section>` : ""}
-      <p class="note">${a.manual ? fontesManual(a, quando) : esc(T("campUpdated", { d: quando }))}</p>`
-    : `<p class="note">${esc(T("campNoData"))}</p>`}
-    ${campNoticias(c)}
+    ${abas.length > 1 ? nav : ""}${paineis}
   </div>${HI.fatosLiga(c, ad("lateral")) || sidebar()}</div>`;
 }
 
