@@ -20,8 +20,12 @@ module.exports = {
   // Código de verificação do Google Search Console (método "Tag HTML"): só o valor de content="...".
   GOOGLE_VERIFICACAO: "fmtFxHeodox_zwCeuW7f3d9LUg3OIpQUDhwJWF1O8fQ",
 
+  // Arquivos de verificação do Search Console (método "Arquivo HTML"): só o nome, sem ".html".
+  // O site gera cada um na raiz. Não apague: o Google confere de novo de tempos em tempos.
+  GOOGLE_ARQUIVOS: ["google229561a3b84d471f"],
+
   // E-mail que aparece nas páginas Contato, Sobre e Privacidade. Vazio: os trechos com e-mail ficam escondidos.
-  CONTACT_EMAIL: "bisseyouclethie@gmail.com",
+  CONTACT_EMAIL: "bolaafricana@gmail.com",
 
   // Data da última atualização das notícias (aparece no topo do site).
   EDITION_DATE: "2026-11-12"
