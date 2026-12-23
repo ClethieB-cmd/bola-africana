@@ -326,6 +326,10 @@
   });
   window.addEventListener("hashchange", function () { mostrar(location.hash.slice(1), false); });
   mostrar(location.hash.slice(1), false);
+  /* páginas de seleções: com #masculino ou #feminino, a página abre no topo, com o título e as abas à vista */
+  if (raiz.classList.contains("sel-pg") && /^#(masculino|feminino)$/.test(location.hash)) {
+    window.addEventListener("load", function () { setTimeout(function () { window.scrollTo(0, 0); }, 0); });
+  }
 })();
 
 /* Abas da página do campeonato (Visão geral, Jogos, Tabela, Estatísticas, Jogadores, Em números).
