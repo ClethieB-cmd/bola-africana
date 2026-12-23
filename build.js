@@ -268,7 +268,7 @@ function drawerHtml(active, editionLabel) {
   const pag = (id, texto) => [u(id), texto, id];
   /* Seleções agrupa as competições de seleções: CAN 2027, CHAN e Eliminatórias da Copa */
   const doSel = ["chan", "mundq"].filter((k) => ESP.futChaves("masc").includes(k));
-  const filhosSel = [pag(CATS.can.route, L(CATS.can.name)), ...doSel.map((k) => [ESP.futUrl(k), L(ESP.NOMES_FUT[k])]), [u(CATS.sel.route) + "#paises", T("paises")]];
+  const filhosSel = [pag(CATS.can.route, L(CATS.can.name)), ...doSel.map((k) => [ESP.futUrl(k), L(ESP.NOMES_FUT[k])])];
   const itemSel = ([href, texto, id]) => `<li class="dr-pai"><a href="${href}"${id && id === active ? ' aria-current="page"' : ""}>${esc(texto)}</a><ul class="dr-3">${filhosSel.map(item).join("")}</ul></li>`;
   const fut = [
     ...["cl", "cc", "sel", "ligas"].map((k) => pag(CATS[k].route, L(CATS[k].name))),
@@ -292,6 +292,13 @@ function drawerHtml(active, editionLabel) {
 </div>
 <a class="dr-fundo" href="#" tabindex="-1" aria-hidden="true" data-drawer-fechar></a>`;
 }
+/* ditado do cabeçalho: um dos provérbios suaílis mais conhecidos ("Umoja ni nguvu, utengano ni udhaifu"),
+   conferido em African Proverbs, Sayings and Stories (Universidade Tangaza, Nairóbi) e na East African Journal of
+   Swahili Studies (EANSO) */
+Object.assign(D.UI, {
+  ditado: { pt: "A união faz a força", fr: "L'union fait la force", en: "Unity is strength", ar: "الاتحاد قوة" },
+  ditadoOrig: { pt: "provérbio suaíli", fr: "proverbe swahili", en: "Swahili proverb", ar: "مثل سواحيلي" }
+});
 /* linha das seções, logo abaixo do cabeçalho: as páginas principais sempre à vista. No celular ela rola para o lado
    (site.js deixa a seção atual à vista); o menu lateral continua com a lista completa */
 function secoesHtml(active) {
@@ -349,6 +356,7 @@ ${adsHead}${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld
     <div class="mh-l">
       <a class="hb hb-menu" href="#menu" data-drawer aria-controls="menu" aria-expanded="false">${MENU_ICON}<span class="hb-t">${esc(T("mMenu"))}</span></a>
       <a class="logo" href="${u("index")}" aria-label="${esc(brand())}">${logoHtml()}</a>
+      <p class="mh-dit"><span lang="sw">Umoja ni nguvu</span><small>${esc(T("ditado"))} · ${esc(T("ditadoOrig"))}</small></p>
     </div>
     <div class="mh-r">
       <form class="search" role="search" action="${u("busca")}" method="get">
@@ -371,7 +379,7 @@ ${central || EX.central()}
   <div class="wrap foot">
     <div class="foot-brand"><div class="logo">${logoHtml()}</div><p>${esc(T("foot1"))}</p></div>
     <nav class="foot-col" aria-labelledby="f-fut"><h2 id="f-fut">${esc(T("gFut"))}</h2>${["can", "cl", "cc", "sel", "ligas"].map((k) => `<a href="${u(CATS[k].route)}">${esc(catName(k))}</a>`).join("")}</nav>
-    <nav class="foot-col" aria-labelledby="f-esp"><h2 id="f-esp">${esc(T("footSports"))}</h2><a href="${u(CATS.fem.route)}">${esc(T("pFutFem"))}</a><a href="${u("esportes")}">${esc(T("moreSports"))}</a><a href="${u(CATS.sel.route)}#paises">${esc(T("paises"))}</a></nav>
+    <nav class="foot-col" aria-labelledby="f-esp"><h2 id="f-esp">${esc(T("footSports"))}</h2><a href="${u(CATS.fem.route)}">${esc(T("pFutFem"))}</a><a href="${u("esportes")}">${esc(T("moreSports"))}</a><a href="${u(CATS.sel.route)}">${esc(T("paises"))}</a></nav>
     <nav class="foot-col" aria-labelledby="f-serv"><h2 id="f-serv">${esc(T("footServ"))}</h2><a href="${u("noticias")}">${esc(T("news"))}</a><a href="${u("agenda")}">${esc(T("agenda"))}</a><a href="${u("tabelas")}">${esc(T("tables"))}</a><a href="${u("onde-assistir")}">${esc(T("watch"))}</a></nav>
     <nav class="foot-col" aria-labelledby="f-inst"><h2 id="f-inst">${esc(T("footNav"))}</h2><a href="${u("sobre")}">${esc(T("about"))}</a><a href="${u("contato")}">${esc(T("contact"))}</a><a href="${u("editorial")}">${esc(T("editorial"))}</a><a href="${u("privacidade")}">${esc(T("privacy"))}</a><a href="${rel(PREFIX[lang] + "feed.xml")}">${esc(T("rss"))}</a></nav>
     <p class="foot-meta">© ${HOJE.slice(0, 4)} ${esc(brand())}. ${esc(T("foot2"))}</p>
@@ -999,7 +1007,7 @@ function selMasc(k, nome) {
     ["jogos", "laJogos", selJogosAba(jogos)],
     ["tabela", "laTabela", tabela],
     ["estatisticas", "laStats", selStats(k)],
-    ["numeros", "fTitulo", selNumerosAba(jogos, grupos, { neutro: k === "chan", extra: k === "can" ? HI.canHtml() : "" })]
+    ["numeros", "fTitulo", selNumerosAba(jogos, grupos, { neutro: k === "chan", extra: k === "can" ? HI.canHtml() + HI.potyMHtml() : "" })]
   ], "", fonte);
   return { corpo, lado: `${selLideres(grupos)}${selNumerosPainel(k)}` };
 }
@@ -1375,15 +1383,21 @@ function categoryPage(k) {
     sel: () => `<p class="gen-desc">${esc(T("descF_sel"))}</p>${noticiasF}${agendaF}${HI.selFemHtml()}`,
     ligas: () => `<div class="gen-vazio"><p>${esc(T("semLigasF"))}</p>${linkClf}</div>`
   }[k]();
-  /* Seleções: a terceira aba, Países, tem o seletor dos 54 países (país, depois esporte, depois masculino ou feminino) */
-  const paises = k === "sel" ? `<p class="gen-desc">${esc(T("paisesDesc"))}</p>${PA.janela()}` : "";
   return ad("topo") + ABAS.pagina({
     cabeca: `<div class="page-head cat-${k}"><h1>${esc(catName(k))}</h1></div>`,
-    corpo: { masculino: masc, feminino: fem, paises },
-    lado: { masculino: HI.painel(k), feminino: HI.painel(FEM_PAINEL[k]), paises: k === "sel" ? PA.regioesLado() : "" },
-    extra: k === "sel" ? [["paises", "paises"]] : [],
+    corpo: { masculino: masc, feminino: fem },
+    lado: { masculino: HI.painel(k), feminino: HI.painel(FEM_PAINEL[k]) },
     ad: ad("lateral")
   });
+}
+
+/* página Seleções: só o seletor dos 54 países. Masculino e feminino aparecem depois que o visitante escolhe o país
+   e o esporte. A história da CAN está na aba Em números da página CAN 2027, com o Jogador Africano do Ano */
+function selPage() {
+  return ad("topo") + `<div class="layout"><div>
+    <div class="page-head cat-sel"><h1>${esc(catName("sel"))}</h1><p>${esc(T("paisesDesc"))}</p></div>
+    <div class="sel-paises" id="paises">${PA.janela()}</div>
+  </div><aside class="sidebar">${PA.regioesLado()}${ad("lateral")}</aside></div>`;
 }
 
 /* página Notícias: todas as notícias, separadas por competição e por esporte */
@@ -1517,13 +1531,13 @@ for (const l of LANGS) {
   setLang(l);
   pages.push(emit("index", { title: brand(), desc: T("foot1"), body: () => homePage(), active: "index", jsonld: EX.ldHome() }));
   /* a antiga página Países leva para a aba Países da página Seleções */
-  write(PREFIX[l] + "paises.html", `<!DOCTYPE html><html lang="${l}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="${absUrl(pathOf(CATS.sel.route))}"><meta http-equiv="refresh" content="0; url=${CATS.sel.route}.html#paises"><title>${esc(T("paises"))}</title></head><body><a href="${CATS.sel.route}.html#paises">${esc(T("paises"))}</a></body></html>`);
+  write(PREFIX[l] + "paises.html", `<!DOCTYPE html><html lang="${l}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="${absUrl(pathOf(CATS.sel.route))}"><meta http-equiv="refresh" content="0; url=${CATS.sel.route}.html"><title>${esc(T("paises"))}</title></head><body><a href="${CATS.sel.route}.html">${esc(T("paises"))}</a></body></html>`);
   /* a antiga página Especiais leva para Notícias: as reportagens ficam junto com as outras notícias */
   write(PREFIX[l] + "especiais.html", `<!DOCTYPE html><html lang="${l}"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="${absUrl(pathOf("noticias"))}"><meta http-equiv="refresh" content="0; url=noticias.html"><title>${esc(T("news"))}</title></head><body><a href="noticias.html">${esc(T("news"))}</a></body></html>`);
   write(PREFIX[l] + "feed.xml", EX.rss(sorted));
   for (const [k, c] of Object.entries(CATS)) {
     if (k === "fem") continue; /* a página Feminino é feita pelo build-generos.js */
-    pages.push(emit(c.route, { title: catName(k), desc: L(c.desc), body: () => (k === "can" ? compSelPage("can") : k === "cl" ? clPage() : categoryPage(k)), active: c.route }));
+    pages.push(emit(c.route, { title: catName(k), desc: k === "sel" ? T("paisesDesc") : L(c.desc), body: () => (k === "can" ? compSelPage("can") : k === "cl" ? clPage() : k === "sel" ? selPage() : categoryPage(k)), active: c.route }));
   }
   pages.push(emit("noticias", { title: T("news"), desc: T("newsPageDesc"), body: () => noticiasPage(), active: "noticias" }));
   pages.push(emit("agenda", { title: T("agenda"), desc: T("agendaDesc"), body: () => agendaPage(), active: "agenda" }));
