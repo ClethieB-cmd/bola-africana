@@ -168,8 +168,8 @@ module.exports = function (h) {
   function jogosHtml(lista, feitos) {
     return lista.map((g) => `<div class="fx ${feitos ? "done" : ""}">
       <span class="teams">${nomeTime(g.c)} × ${nomeTime(g.f)}</span>
-      <span class="when">${feitos ? esc(`${g.gc ?? ""}–${g.gf ?? ""}`) : timeTag(g.d, "time", fmtTime(g.d))}</span>
-      <span class="comp">${timeTag(g.d, "day", fmtDay(g.d))}</span></div>`).join("");
+      <span class="when">${feitos ? esc(`${g.gc ?? ""}–${g.gf ?? ""}`) : g.semHora ? esc(T("clHoraDef")) : timeTag(g.d, "time", fmtTime(g.d))}</span>
+      <span class="comp">${g.semHora ? esc(fmtDay(String(g.d).slice(0, 10) + "T12:00:00Z")) : timeTag(g.d, "day", fmtDay(g.d))}</span></div>`).join("");
   }
   const temDados = (c) => c && ((c.tabela && c.tabela.length) || (c.resultados && c.resultados.length) || (c.proximos && c.proximos.length));
   function blocoComp(c, cat, fonteKey) {
