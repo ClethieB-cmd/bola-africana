@@ -254,6 +254,38 @@ function leaguesHtml() {
     <a class="src" href="${l.src}">${esc(T("source"))}</a></div>`).join("")}</div>
     <div class="radar" aria-label="${esc(T("radar"))}">${D.RADAR.map(([c, n]) => `<a href="${campUrl(CAMP.find((x) => x.code === c))}">${esc(C(c))} · ${esc(n)}</a>`).join("")}</div>`;
 }
+/* página Tabelas: as ligas nacionais com a temporada 2026/27 em andamento, por região da CAF. Cada cartão traz o
+   topo da tabela (quatro primeiros; com duas zonas, os dois primeiros de cada uma), a data da conferência e o link
+   para a tabela completa. Entram só as tabelas desta temporada (conteudo/ligas-manuais.js e API) */
+const TEMPORADA_LIGAS = "2026/27";
+Object.assign(D.UI, {
+  ltTemp: { pt: "Temporada {t}", fr: "Saison {t}", en: "{t} season", ar: "موسم {t}" },
+  ltCompleta: { pt: "Tabela completa", fr: "Classement complet", en: "Full table", ar: "الجدول الكامل" },
+  ltNota: { pt: "Os campeonatos com a temporada 2026/27 em andamento. Cada tabela foi conferida em duas fontes; a data da conferência está no cartão.", fr: "Les championnats dont la saison 2026/27 est en cours. Chaque classement a été vérifié dans deux sources ; la date figure sur la carte.", en: "Leagues with the 2026/27 season under way. Each table was checked against two sources; the date is on the card.", ar: "البطولات التي يجري فيها موسم 2026/27. رُوجع كل جدول في مصدرين، وتاريخ المراجعة مذكور في البطاقة." },
+  ltConf: { pt: "Conferida em {d}", fr: "Vérifié le {d}", en: "Checked {d}", ar: "رُوجع في {d}" },
+  ltTodos: { pt: "Todos os campeonatos", fr: "Tous les championnats", en: "All leagues", ar: "كل البطولات" },
+  tablesDesc: { pt: "As tabelas das ligas nacionais da temporada 2026/27, os grupos das competições de clubes da CAF e as eliminatórias da CAN 2027.", fr: "Les classements des championnats nationaux 2026/27, les groupes des compétitions de clubs de la CAF et les éliminatoires de la CAN 2027.", en: "2026/27 domestic league tables, CAF club competition groups and AFCON 2027 qualifying.", ar: "جداول الدوريات المحلية لموسم 2026/27، ومجموعات مسابقات الأندية في الكاف، وتصفيات كأس أمم أفريقيا 2027." }
+});
+const abbrTh = (k) => { const [curto, longo] = T(k).split("|"); return `<abbr title="${esc(longo || curto)}">${esc(curto)}</abbr>`; };
+const ligaAtual = (code) => { const a = (AUTO.ligas || {})[code]; return a && a.temporada === TEMPORADA_LIGAS && !a.anterior && a.tabela && a.tabela.length ? a : null; };
+function cartaoTabela(c) {
+  const a = ligaAtual(c.code);
+  const varios = a.tabela.length > 1;
+  const linha = ([pos, nome, j, , , , , pts, , logo]) => `<tr><td class="num">${esc(pos)}</td><td>${TM.timeHtml(c, nome, logo)}</td><td class="num">${esc(j)}</td><td class="num"><b>${esc(pts)}</b></td></tr>`;
+  const corpo = a.tabela.map((g) => `${varios && g.grupo ? `<tr class="lt-g"><td colspan="4">${esc(g.grupo)}</td></tr>` : ""}${g.linhas.slice(0, varios ? 2 : 4).map(linha).join("")}`).join("");
+  const quando = a.atualizado ? fmt({ day: "2-digit", month: "2-digit" }).format(new Date(a.atualizado)) : "";
+  return `<article class="lt-card">
+    <header><a class="lt-pais" href="${campUrl(c)}">${bandeira(c.code)}<span>${esc(L(c.nome))}</span></a><h4><a href="${campUrl(c)}">${esc(c.liga)}</a></h4></header>
+    <table class="lt-tab"><thead><tr><th class="num">#</th><th>${esc(T("thClub"))}</th><th class="num">${abbrTh("thP")}</th><th class="num">${abbrTh("thPts")}</th></tr></thead><tbody>${corpo}</tbody></table>
+    <footer><span>${quando ? esc(T("ltConf", { d: quando })) : ""}</span><a href="${campUrl(c)}">${esc(T("ltCompleta"))} ›</a></footer>
+  </article>`;
+}
+function tabelasLigasHtml() {
+  const regioes = EX.REGIOES.map(([id, nome, uniao, codes]) => [id, nome, uniao, codes.map((k) => CAMP.find((c) => c.code === k)).filter((c) => c && ligaAtual(c.code))
+    .sort((x, y) => L(x.nome).localeCompare(L(y.nome), LOCALE[lang]))]).filter((r) => r[3].length);
+  return `<p class="note lt-nota">${esc(T("ltNota"))}</p>
+    ${regioes.map(([id, nome, uniao, lista]) => `<div class="lt-reg"><h3 class="camp-grupo">${esc(L(nome))} <span>· ${esc(uniao)}</span></h3><div class="lt-grid">${lista.map(cartaoTabela).join("")}</div></div>`).join("")}`;
+}
 function watchHtml(lista = X.WATCH) {
   return lista.map((w) => `<section class="watch cat-${w.cat}"><h2>${esc(L(w.comp))}</h2>
     <div class="table-wrap"><table><thead><tr><th>${esc(T("region"))}</th><th>${esc(T("channel"))}</th><th>${esc(T("obs"))}</th></tr></thead><tbody>${
@@ -1459,7 +1491,7 @@ function tablesPage() {
     ${ad("meio")}
     <section class="section cat-cl">${sectionHead(T("clTitle"), CATS.cl.route, T("news"))}${groupsHtml(D.CL_GROUPS, "cl")}</section>
     <section class="section cat-cc">${sectionHead(T("ccTitle"), CATS.cc.route, T("news"))}${groupsHtml(D.CC_GROUPS, "cc")}</section>
-    <section class="section cat-ligas">${sectionHead(T("secLigas"), CATS.ligas.route, T("news"))}${leaguesHtml()}</section>`;
+    <section class="section cat-ligas" id="ligas">${sectionHead(T("secLigas"), CATS.ligas.route, T("ltTodos"))}${tabelasLigasHtml()}</section>`;
 }
 
 function watchPage() {
