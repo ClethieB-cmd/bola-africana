@@ -634,3 +634,52 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-liga-abas]"), func
   mostrar(inicio.k, inicio.g, true);
   window.addEventListener("hashchange", function () { var s = ler(location.hash); if (s) mostrar(s.k, s.g, true); });
 })();
+
+/* Página Mais esportes: a aba escolhe o esporte, e Masculino ou Feminino escolhe o gênero. O endereço guarda a
+   escolha (#basquete, #basquete-feminino). */
+(function () {
+  var raiz = document.querySelector("[data-eh]");
+  if (!raiz) return;
+  raiz.classList.add("js");
+  var chips = raiz.querySelectorAll("[data-eh-k]"), gens = raiz.querySelectorAll("[data-eh-g]"), ps = raiz.querySelectorAll(".eh-p");
+  var faixa = raiz.querySelector(".nt-cs");
+  var atual = { k: chips[0].getAttribute("data-eh-k"), g: "masculino" };
+  function chipDe(k) { return raiz.querySelector('[data-eh-k="' + k + '"]'); }
+  function ler(h) {
+    var m = (h || "").replace(/^#/, "").match(/^(.*?)(?:-(masculino|feminino))?$/);
+    return m && chipDe(m[1]) ? { k: m[1], g: m[2] || "masculino" } : null;
+  }
+  function mostrar(k, g, rolar) {
+    atual = { k: k, g: g };
+    var c = chipDe(k);
+    chips.forEach(function (x) { var s = x === c; x.setAttribute("aria-selected", s ? "true" : "false"); x.tabIndex = s ? 0 : -1; });
+    gens.forEach(function (x) {
+      var gx = x.getAttribute("data-eh-g");
+      x.setAttribute("aria-selected", gx === g ? "true" : "false");
+      x.href = "#" + k + (gx === "feminino" ? "-feminino" : "");
+    });
+    ps.forEach(function (p) { p.hidden = !(p.getAttribute("data-k") === k && p.getAttribute("data-g") === g); });
+    if (rolar && faixa.scrollWidth > faixa.clientWidth) {
+      var a = c.getBoundingClientRect(), r = faixa.getBoundingClientRect();
+      faixa.scrollLeft += (a.left + a.width / 2) - (r.left + r.width / 2);
+    }
+  }
+  function ir(k, g) { history.replaceState(null, "", "#" + k + (g === "feminino" ? "-feminino" : "")); mostrar(k, g, true); }
+  chips.forEach(function (x, i) {
+    x.addEventListener("click", function (e) { e.preventDefault(); ir(x.getAttribute("data-eh-k"), atual.g); });
+    x.addEventListener("keydown", function (e) {
+      var rtl = document.documentElement.dir === "rtl", d = 0;
+      if (e.key === "ArrowRight") d = rtl ? -1 : 1;
+      if (e.key === "ArrowLeft") d = rtl ? 1 : -1;
+      if (!d) return;
+      e.preventDefault();
+      var n = chips[(i + d + chips.length) % chips.length];
+      ir(n.getAttribute("data-eh-k"), atual.g);
+      n.focus();
+    });
+  });
+  gens.forEach(function (x) { x.addEventListener("click", function (e) { e.preventDefault(); ir(atual.k, x.getAttribute("data-eh-g")); }); });
+  var ini = ler(location.hash) || atual;
+  mostrar(ini.k, ini.g, true);
+  window.addEventListener("hashchange", function () { var s = ler(location.hash); if (s) mostrar(s.k, s.g, true); });
+})();
