@@ -413,7 +413,7 @@ Object.assign(D.UI, {
   artTime: { pt: "Time", fr: "Équipe", en: "Team", ar: "الفريق" },
   artGols: { pt: "Gols", fr: "Buts", en: "Goals", ar: "الأهداف" },
   artJogos: { pt: "Jogos", fr: "Matchs", en: "Games", ar: "المباريات" },
-  artNota: { pt: "Só entram jogadores com o mesmo número de gols nas duas fontes. Conferido em {d}. Fontes:", fr: "Seuls figurent les joueurs crédités du même nombre de buts par les deux sources. Vérifié le {d}. Sources :", en: "Only players credited with the same number of goals by both sources are listed. Checked on {d}. Sources:", ar: "لا تضم القائمة إلا اللاعبين الذين يتفق المصدران على عدد أهدافهم. جرى التحقق في {d}. المصادر:" }
+  artNota: { pt: "Só entram jogadores com o mesmo número de gols em pelo menos duas fontes. Conferido em {d}. Fontes:", fr: "Seuls figurent les joueurs crédités du même nombre de buts par au moins deux sources. Vérifié le {d}. Sources :", en: "Only players credited with the same number of goals by at least two sources are listed. Checked on {d}. Sources:", ar: "لا تضم القائمة إلا اللاعبين الذين يتفق مصدران على الأقل على عدد أهدافهم. جرى التحقق في {d}. المصادر:" }
 });
 /* artilharia: posição com empate (três com 5 gols ficam todos em 1º), escudo do time e, quando preenchida à mão, as fontes */
 function campArtilharia(a, c) {
