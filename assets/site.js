@@ -508,3 +508,76 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-liga-abas]"), func
   l.addEventListener("scroll", bordas, { passive: true });
   window.addEventListener("resize", bordas);
 })();
+
+/* Página Notícias: a aba escolhe a competição ou o esporte, e Masculino ou Feminino escolhe o gênero.
+   Só aparecem as notícias daquela competição e daquele gênero (as que tratam dos dois entram nos dois).
+   O endereço guarda a escolha: #can, #can-feminino, #todas-feminino. */
+(function () {
+  var raiz = document.querySelector("[data-nt]");
+  if (!raiz) return;
+  raiz.classList.add("js");
+  var chips = raiz.querySelectorAll("[data-nt-k]");
+  var gens = raiz.querySelectorAll("[data-nt-g]");
+  var cards = raiz.querySelectorAll(".nt-lista > [data-k]");
+  var info = raiz.querySelector("[data-nt-info]");
+  var vazio = raiz.querySelector("[data-nt-vazio]");
+  var faixa = raiz.querySelector("[data-nt-cs]");
+  var atual = { k: "todas", g: "masculino" };
+  function chipDe(k) { return raiz.querySelector('[data-nt-k="' + k + '"]'); }
+  function ler(h) {
+    h = (h || "").replace(/^#/, "");
+    if (h === "fem") return { k: "todas", g: "feminino" };
+    var m = h.match(/^(.*?)(?:-(masculino|feminino))?$/);
+    if (!m || !chipDe(m[1])) return null;
+    return { k: m[1], g: m[2] || "masculino" };
+  }
+  function contagem(n) {
+    var t = n === 1 ? raiz.getAttribute("data-n1") : n === 2 ? raiz.getAttribute("data-n2") : raiz.getAttribute("data-nn");
+    return (t || "").replace("{n}", n);
+  }
+  function mostrar(k, g, rolarChip) {
+    atual = { k: k, g: g };
+    var c = chipDe(k), f = g === "feminino", n = 0;
+    chips.forEach(function (x) { var s = x === c; x.setAttribute("aria-selected", s ? "true" : "false"); x.tabIndex = s ? 0 : -1; });
+    gens.forEach(function (x) {
+      var s = x.getAttribute("data-nt-g") === g;
+      x.setAttribute("aria-selected", s ? "true" : "false");
+      x.href = "#" + k + (x.getAttribute("data-nt-g") === "feminino" ? "-feminino" : "");
+    });
+    cards.forEach(function (a) {
+      var ok = (k === "todas" || a.getAttribute("data-k") === k) && (" " + a.getAttribute("data-g") + " ").indexOf(f ? " f " : " m ") > -1;
+      a.hidden = !ok;
+      if (ok) n++;
+    });
+    info.textContent = c.getAttribute(f ? "data-nf" : "data-nm") + (n ? " · " + contagem(n) : "");
+    vazio.hidden = n > 0;
+    vazio.textContent = n ? "" : c.getAttribute(f ? "data-vf" : "data-vm");
+    if (rolarChip && faixa.scrollWidth > faixa.clientWidth) {
+      var a = c.getBoundingClientRect(), r = faixa.getBoundingClientRect();
+      faixa.scrollLeft += (a.left + a.width / 2) - (r.left + r.width / 2);
+    }
+  }
+  function ir(k, g) {
+    history.replaceState(null, "", "#" + k + (g === "feminino" ? "-feminino" : ""));
+    mostrar(k, g, true);
+  }
+  chips.forEach(function (x, i) {
+    x.addEventListener("click", function (e) { e.preventDefault(); ir(x.getAttribute("data-nt-k"), atual.g); });
+    x.addEventListener("keydown", function (e) {
+      var rtl = document.documentElement.dir === "rtl", d = 0;
+      if (e.key === "ArrowRight") d = rtl ? -1 : 1;
+      if (e.key === "ArrowLeft") d = rtl ? 1 : -1;
+      if (!d) return;
+      e.preventDefault();
+      var n = chips[(i + d + chips.length) % chips.length];
+      ir(n.getAttribute("data-nt-k"), atual.g);
+      n.focus();
+    });
+  });
+  gens.forEach(function (x) {
+    x.addEventListener("click", function (e) { e.preventDefault(); ir(atual.k, x.getAttribute("data-nt-g")); });
+  });
+  var inicio = ler(location.hash) || atual;
+  mostrar(inicio.k, inicio.g, true);
+  window.addEventListener("hashchange", function () { var s = ler(location.hash); if (s) mostrar(s.k, s.g, true); });
+})();
