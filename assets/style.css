@@ -1067,3 +1067,17 @@ table.st-tab thead th.v { font: 600 12.5px/1.2 var(--font-body); }
   table.st-tab .v { width: 52px; }
   table.st-tab td { padding: 9px 4px; }
 }
+/* menu: competições de seleções dentro de Seleções */
+.dr-sub .dr-3 { margin: 0 0 4px 33px; padding: 0; border-inline-start: 2px solid var(--line); }
+[dir="rtl"] .dr-sub .dr-3 { margin: 0 33px 4px 0; }
+.dr-sub .dr-3 a { padding: 6px 20px 6px 14px; font-size: 14.5px; font-weight: 600; }
+[dir="rtl"] .dr-sub .dr-3 a { padding: 6px 14px 6px 20px; }
+/* páginas de competição de seleções no formato da página do campeonato */
+.la-trofeu { color: var(--brand); }
+.lm-fase { grid-column: 1 / -1; margin-bottom: -4px; font: 800 11px/1.2 var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.lm-r .bandeira, .sj .tm .bandeira, table.la-mini .bandeira { flex: none; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+table.classif .tm-sel { display: inline-flex; align-items: center; gap: 8px; }
+table.classif .tm-sel .n a { color: inherit; text-decoration: none; }
+table.classif .tm-sel .n a:hover { text-decoration: underline; }
+table.la-mini td.gr { width: 26px; color: var(--muted); font-weight: 700; }
+.sel-comps .liga { white-space: normal; }
