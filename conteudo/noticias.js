@@ -1521,7 +1521,7 @@ module.exports = [
     ]
   },
   {
-    slug: "pyramids-mokwena-invicto", cat: "ligas", tags: ["ligas", "cl"], date: "2026-10-28T10:00",
+    slug: "pyramids-mokwena-invicto", cat: "ligas", paises: ["EGY"], tags: ["ligas", "cl"], date: "2026-10-28T10:00",
     cover: { big: { pt: "11 jogos", fr: "11 matchs", en: "11 games" }, cx: "65%", small: { pt: "Pyramids invicto na temporada", fr: "Pyramids invaincu cette saison", en: "Pyramids unbeaten this season" } },
     title: { pt: "Pyramids de Rulani Mokwena segue invicto no Egito e na África", fr: "Le Pyramids de Rulani Mokwena reste invaincu en Égypte et en Afrique", en: "Rulani Mokwena's Pyramids stay unbeaten at home and in Africa" },
     lead: { pt: "O técnico sul-africano chegou ao fim de outubro sem perder: quatro vitórias nas preliminares da Champions e sete no Campeonato Egípcio.", fr: "L'entraîneur sud-africain a terminé octobre sans défaite : quatre victoires en tours préliminaires de la Ligue des champions et sept en championnat.", en: "The South African coach ended October without a loss: four wins in Champions League qualifying and seven in the Egyptian league." },
