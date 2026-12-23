@@ -3,9 +3,11 @@
      campeao: [clube, temporada]                       último campeão nacional
      maior:   [[clube, ...], títulos]                  clube com mais títulos (títulos = null quando as fontes divergem)
      copa:    [nome da copa, campeão, temporada, vice] última final da copa nacional; nome null mostra "Copa nacional"; vice pode faltar
+              (aparece na página do país e dos times, não na do campeonato, porque a copa é outra competição)
      art:     [temporada, [jogador, clube, gols], ...] artilheiro; mais de um jogador quando houve empate
      melhor:  [temporada, jogador, clube]              melhor jogador da temporada, só com prêmio oficial ou noticiado
      nota:    { pt, fr, en, ar }                       observação curta (título contestado, critério da contagem)
+     notaPais: { pt, fr, en, ar }                      observação que não é do campeonato (vaga continental etc.): só na página do país
      fontes:  [[rótulo, endereço], ...]
    Só entra o que está numa fonte. Dado que não achamos fica de fora, em vez de ser deduzido.
    Data da conferência em "conferido". Atualizar no fim de cada temporada (julho a agosto, na maioria dos países).
@@ -40,7 +42,7 @@ module.exports = {
   CPV: { campeao: ["Palmeira de Santa Maria", "2025"], maior: [["Mindelense"], 12], fontes: [W("Cape_Verdean_Football_Championships", "Cape Verdean Football Championship")] },
   CTA: { campeao: ["Tempête Mocaf", "2024/25"], maior: [["Olympic Real de Bangui", "Tempête Mocaf"], 13], fontes: [W("Central_African_Republic_League")] },
   CHA: { campeao: ["AS PSI", "2023"], maior: [["Renaissance"], 10],
-    nota: { pt: "Na Liga dos Campeões 2026/27, o Chade foi representado pelo Aiglons de N'Djamena, indicado pela federação.",
+    notaPais: { pt: "Na Liga dos Campeões 2026/27, o Chade foi representado pelo Aiglons de N'Djamena, indicado pela federação.",
       fr: "En Ligue des champions 2026/27, le Tchad est représenté par les Aiglons de N'Djamena, désignés par la fédération.",
       en: "In the 2026/27 Champions League, Chad is represented by Aiglons N'Djamena, nominated by the federation.",
       ar: "في دوري الأبطال 2026/27 مثّل نادي إيغلون نجامينا تشاد بترشيح من الاتحاد." },
