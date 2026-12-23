@@ -692,7 +692,7 @@ html.trava { overflow: hidden; }
   .pp-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
   .pp-grid a { font-size: 13px; padding: 12px 4px 10px; }
   .pp-gen button { padding: 22px 10px; font-size: 24px; }
-  .pp-esp { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pp-esp { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
 }
 
 /* página do país */
@@ -1111,13 +1111,14 @@ table.la-mini td.gr { width: 26px; color: var(--muted); font-weight: 700; }
 .pp-et:hover { transform: none; box-shadow: none; }
 .pp-et-a { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
 .pp-et-a:hover .nome { text-decoration: underline; }
+.pp-esp .esp-tile .cover { aspect-ratio: 2 / 1; }
 .pp-esp .esp-tile .nome { font-size: 22px; padding: 9px 11px 8px; }
 .pp-mf { display: flex; gap: 6px; margin-top: auto; padding: 0 10px 10px; }
 .pp-mf a { flex: 1; padding: 7px 4px; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; background: rgba(255,255,255,.14); color: #fff; font: 800 13px/1.1 var(--font-body); text-align: center; text-decoration: none; }
 .pp-mf a:hover { background: var(--gold); border-color: var(--gold); color: var(--night); }
 .pp-mf a.sem { border-style: dashed; background: none; color: rgba(255,255,255,.72); }
 .pp-esp li.sem .pp-et-a { opacity: .78; }
-@media (max-width: 560px) {
+@media (max-width: 520px) {
   .pp-esp { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .pp-esp .esp-tile { flex-direction: row; align-items: center; }
   .pp-et-a { flex: 1; min-width: 0; flex-direction: row; align-items: center; }
