@@ -223,6 +223,15 @@
   if (!pg) return;
   var secoes = pg.querySelectorAll(".pais-sec");
   var chips = pg.querySelectorAll(".pg-e");
+  /* esportes sem dados do país ficam guardados atrás do botão "Outros esportes" */
+  var mais = pg.querySelector(".pg-mais");
+  var outros = pg.querySelector(".pg-outros");
+  function abrirOutros(sim) {
+    if (!mais || !outros) return;
+    outros.hidden = !sim;
+    mais.setAttribute("aria-expanded", sim ? "true" : "false");
+  }
+  if (mais) mais.addEventListener("click", function () { abrirOutros(outros.hidden); });
   pg.classList.add("js");
   function mostrar(id, rolar) {
     var alvo = document.getElementById(id);
@@ -232,8 +241,10 @@
     for (i = 0; i < chips.length; i++) {
       if (chips[i].getAttribute("data-esp") === esp) chips[i].setAttribute("aria-current", "true"); else chips[i].removeAttribute("aria-current");
     }
+    if (outros && outros.querySelector('[aria-current]')) abrirOutros(true);
     if (rolar) pg.querySelector(".pg-nav").scrollIntoView({ block: "start" });
   }
+  abrirOutros(false);
   function doEndereco(rolar) { mostrar(location.hash.slice(1), rolar); }
   pg.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest("a.pg-e, a.pg-m") : null;
