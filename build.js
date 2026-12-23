@@ -292,13 +292,6 @@ function drawerHtml(active, editionLabel) {
 </div>
 <a class="dr-fundo" href="#" tabindex="-1" aria-hidden="true" data-drawer-fechar></a>`;
 }
-/* ditado do cabeçalho: um dos provérbios suaílis mais conhecidos ("Umoja ni nguvu, utengano ni udhaifu"),
-   conferido em African Proverbs, Sayings and Stories (Universidade Tangaza, Nairóbi) e na East African Journal of
-   Swahili Studies (EANSO) */
-Object.assign(D.UI, {
-  ditado: { pt: "A união faz a força", fr: "L'union fait la force", en: "Unity is strength", ar: "الاتحاد قوة" },
-  ditadoOrig: { pt: "provérbio suaíli", fr: "proverbe swahili", en: "Swahili proverb", ar: "مثل سواحيلي" }
-});
 /* linha das seções, logo abaixo do cabeçalho: as páginas principais sempre à vista. No celular ela rola para o lado
    (site.js deixa a seção atual à vista); o menu lateral continua com a lista completa */
 function secoesHtml(active) {
@@ -356,7 +349,6 @@ ${adsHead}${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld
     <div class="mh-l">
       <a class="hb hb-menu" href="#menu" data-drawer aria-controls="menu" aria-expanded="false">${MENU_ICON}<span class="hb-t">${esc(T("mMenu"))}</span></a>
       <a class="logo" href="${u("index")}" aria-label="${esc(brand())}">${logoHtml()}</a>
-      <p class="mh-dit"><span lang="sw">Umoja ni nguvu</span><small>${esc(T("ditado"))} · ${esc(T("ditadoOrig"))}</small></p>
     </div>
     <div class="mh-r">
       <form class="search" role="search" action="${u("busca")}" method="get">
