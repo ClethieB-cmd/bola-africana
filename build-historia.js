@@ -198,7 +198,7 @@ module.exports = function (h) {
     jogos: () => item(36, T("fJogos", { x: `Rigobert Song${ex(AND())}André Ayew` }), null)
   };
   const ATUAL = {
-    can: () => `<p class="atual">${T("fAtual", { x: `${sel("MAR")} (2025)` })}</p>`,
+    can: () => `<p class="atual">${T("fAtual", { x: `${sel("SEN")} (2025)` })}</p>`,
     cl: () => `<p class="atual">${T("fAtual", { x: `${clube("Mamelodi Sundowns", "RSA")} (2026)` })}</p>`,
     cc: () => `<p class="atual">${T("fAtual", { x: `${clube("USM Alger", "ALG")} (2026)` })}</p>`,
     fem: () => `<p class="atual">${T("fAtualF", { x: `${sel("CMR")} (CAN 2026)` })}</p>`,
