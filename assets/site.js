@@ -683,3 +683,59 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-liga-abas]"), func
   mostrar(ini.k, ini.g, true);
   window.addEventListener("hashchange", function () { var s = ler(location.hash); if (s) mostrar(s.k, s.g, true); });
 })();
+
+/* Página Tabelas: a aba de cima escolhe a competição e, nas ligas nacionais, a de baixo escolhe a região. O
+   endereço guarda a escolha (#cl, #ligas, #ligas-oeste). */
+(function () {
+  var raiz = document.querySelector("[data-tb]");
+  if (!raiz) return;
+  raiz.classList.add("js");
+  var chips = raiz.querySelectorAll("[data-tb-k]"), ps = raiz.querySelectorAll(".tb-p");
+  var regs = raiz.querySelectorAll("[data-tb-r]"), rps = raiz.querySelectorAll(".lt-reg");
+  var faixa = raiz.querySelector(".nt-cs"), faixaR = raiz.querySelector(".tb-rs");
+  var atual = { k: chips[0].getAttribute("data-tb-k"), r: regs.length ? regs[0].getAttribute("data-tb-r") : "" };
+  function de(sel, v) { return raiz.querySelector("[" + sel + '="' + v + '"]'); }
+  function ler(h) {
+    var m = (h || "").replace(/^#/, "").match(/^([a-z]+)(?:-([a-z]+))?$/);
+    if (!m || !de("data-tb-k", m[1])) return null;
+    return { k: m[1], r: m[1] === "ligas" && m[2] && de("data-tb-r", m[2]) ? m[2] : atual.r };
+  }
+  function centrar(f, el) {
+    if (!f || !el || f.scrollWidth <= f.clientWidth) return;
+    var a = el.getBoundingClientRect(), b = f.getBoundingClientRect();
+    f.scrollLeft += (a.left + a.width / 2) - (b.left + b.width / 2);
+  }
+  function marcar(lista, el) { lista.forEach(function (x) { var s = x === el; x.setAttribute("aria-selected", s ? "true" : "false"); x.tabIndex = s ? 0 : -1; }); }
+  function mostrar(k, r) {
+    atual = { k: k, r: r };
+    var c = de("data-tb-k", k), g = de("data-tb-r", r);
+    marcar(chips, c);
+    marcar(regs, g);
+    ps.forEach(function (p) { p.hidden = p.getAttribute("data-k") !== k; });
+    rps.forEach(function (p) { p.hidden = p.getAttribute("data-r") !== r; });
+    centrar(faixa, c);
+    if (k === "ligas") centrar(faixaR, g);
+  }
+  function ir(k, r) { history.replaceState(null, "", "#" + (k === "ligas" ? "ligas-" + r : k)); mostrar(k, r); }
+  function setas(lista, i, e, fn) {
+    var rtl = document.documentElement.dir === "rtl", d = 0;
+    if (e.key === "ArrowRight") d = rtl ? -1 : 1;
+    if (e.key === "ArrowLeft") d = rtl ? 1 : -1;
+    if (!d) return;
+    e.preventDefault();
+    var n = lista[(i + d + lista.length) % lista.length];
+    fn(n);
+    n.focus();
+  }
+  chips.forEach(function (x, i) {
+    x.addEventListener("click", function (e) { e.preventDefault(); ir(x.getAttribute("data-tb-k"), atual.r); });
+    x.addEventListener("keydown", function (e) { setas(chips, i, e, function (n) { ir(n.getAttribute("data-tb-k"), atual.r); }); });
+  });
+  regs.forEach(function (x, i) {
+    x.addEventListener("click", function (e) { e.preventDefault(); ir("ligas", x.getAttribute("data-tb-r")); });
+    x.addEventListener("keydown", function (e) { setas(regs, i, e, function (n) { ir("ligas", n.getAttribute("data-tb-r")); }); });
+  });
+  var ini = ler(location.hash) || atual;
+  mostrar(ini.k, ini.r);
+  window.addEventListener("hashchange", function () { var s = ler(location.hash); if (s) mostrar(s.k, s.r); });
+})();
