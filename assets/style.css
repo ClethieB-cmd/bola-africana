@@ -1280,3 +1280,16 @@ html[dir="rtl"] .cl-tab tr.zona td:first-child { box-shadow: inset -3px 0 0 var(
 
 /* página Seleções: o seletor de países é o conteúdo principal */
 .sel-paises { scroll-margin-top: 84px; margin-top: 6px; }
+
+/* página do país: a história do futebol fica na coluna ao lado, embaixo das notícias */
+.pais-hist { margin-top: 16px; padding: 18px 18px 16px; }
+.pais-hist > h3 { margin: 0 0 4px; padding: 0; border: 0; color: var(--kicker); font: 800 12.5px/1.2 var(--font-body); letter-spacing: .07em; text-transform: uppercase; }
+.pais-hist .pb-cols { display: block; }
+.pais-hist .pb-cols > div > h4:first-child { margin-top: 20px; }
+.pais-hist .pb-texto p { font-size: 14.5px; line-height: 1.55; }
+.pais-hist dl > div { display: block; }
+
+/* coluna da matéria: link para todas as notícias da competição */
+.rail-mais { margin: 12px 0 0; }
+.rail-mais a { color: var(--brand); font-size: 14.5px; font-weight: 700; text-decoration: none; }
+.rail-mais a:hover { text-decoration: underline; }
