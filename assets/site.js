@@ -488,3 +488,23 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-liga-abas]"), func
     mostrar(0, false);
   });
 })();
+
+/* Linha das seções: quando não cabe na tela (celular), rola para o lado. A seção atual aparece no meio,
+   e as bordas esmaecem do lado em que há mais seções escondidas. */
+(function () {
+  var l = document.querySelector("[data-secoes]");
+  if (!l) return;
+  function bordas() {
+    var max = l.scrollWidth - l.clientWidth, pos = Math.abs(l.scrollLeft);
+    l.classList.toggle("ini", max > 2 && pos > 2);
+    l.classList.toggle("fim", max > 2 && pos < max - 2);
+  }
+  var atual = l.querySelector('[aria-current="page"]');
+  if (atual && l.scrollWidth > l.clientWidth) {
+    var a = atual.getBoundingClientRect(), r = l.getBoundingClientRect();
+    l.scrollLeft += (a.left + a.width / 2) - (r.left + r.width / 2);
+  }
+  bordas();
+  l.addEventListener("scroll", bordas, { passive: true });
+  window.addEventListener("resize", bordas);
+})();
