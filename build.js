@@ -264,6 +264,12 @@ Object.assign(D.UI, {
   ltNota: { pt: "Os campeonatos com a temporada 2026/27 em andamento. Cada tabela foi conferida em duas fontes; a data da conferência está no cartão.", fr: "Les championnats dont la saison 2026/27 est en cours. Chaque classement a été vérifié dans deux sources ; la date figure sur la carte.", en: "Leagues with the 2026/27 season under way. Each table was checked against two sources; the date is on the card.", ar: "البطولات التي يجري فيها موسم 2026/27. رُوجع كل جدول في مصدرين، وتاريخ المراجعة مذكور في البطاقة." },
   ltConf: { pt: "Conferida em {d}", fr: "Vérifié le {d}", en: "Checked {d}", ar: "رُوجع في {d}" },
   ltTodos: { pt: "Todos os campeonatos", fr: "Tous les championnats", en: "All leagues", ar: "كل البطولات" },
+  tbPartes: { pt: "Competições", fr: "Compétitions", en: "Competitions", ar: "المسابقات" },
+  tbRegioes: { pt: "Regiões", fr: "Régions", en: "Regions", ar: "المناطق" },
+  tbElim: { pt: "Eliminatórias CAN 2027", fr: "Éliminatoires CAN 2027", en: "AFCON 2027 qualifiers", ar: "تصفيات كأس أمم أفريقيا 2027" },
+  tbCl: { pt: "Liga dos Campeões", fr: "Ligue des champions", en: "Champions League", ar: "دوري الأبطال" },
+  tbCc: { pt: "Copa das Confederações", fr: "Coupe de la Confédération", en: "Confederation Cup", ar: "كأس الكونفدرالية" },
+  ltN: { pt: "{n} campeonatos", fr: "{n} championnats", en: "{n} leagues", ar: "{n} بطولات" },
   tablesDesc: { pt: "As tabelas das ligas nacionais da temporada 2026/27, os grupos das competições de clubes da CAF e as eliminatórias da CAN 2027.", fr: "Les classements des championnats nationaux 2026/27, les groupes des compétitions de clubs de la CAF et les éliminatoires de la CAN 2027.", en: "2026/27 domestic league tables, CAF club competition groups and AFCON 2027 qualifying.", ar: "جداول الدوريات المحلية لموسم 2026/27، ومجموعات مسابقات الأندية في الكاف، وتصفيات كأس أمم أفريقيا 2027." }
 });
 const abbrTh = (k) => { const [curto, longo] = T(k).split("|"); return `<abbr title="${esc(longo || curto)}">${esc(curto)}</abbr>`; };
@@ -271,20 +277,26 @@ const ligaAtual = (code) => { const a = (AUTO.ligas || {})[code]; return a && a.
 function cartaoTabela(c) {
   const a = ligaAtual(c.code);
   const varios = a.tabela.length > 1;
-  const linha = ([pos, nome, j, , , , , pts, , logo]) => `<tr><td class="num">${esc(pos)}</td><td>${TM.timeHtml(c, nome, logo)}</td><td class="num">${esc(j)}</td><td class="num"><b>${esc(pts)}</b></td></tr>`;
-  const corpo = a.tabela.map((g) => `${varios && g.grupo ? `<tr class="lt-g"><td colspan="4">${esc(g.grupo)}</td></tr>` : ""}${g.linhas.slice(0, varios ? 2 : 4).map(linha).join("")}`).join("");
+  /* J, V, E, D, SG e Pts; no celular as colunas V, E e D (classe vd) saem para o nome do clube caber */
+  const linha = ([pos, nome, j, v, e, d, sg, pts, , logo]) => `<tr><td class="num">${esc(pos)}</td><td>${TM.timeHtml(c, nome, logo)}</td><td class="num">${esc(j)}</td><td class="num vd">${esc(v)}</td><td class="num vd">${esc(e)}</td><td class="num vd">${esc(d)}</td><td class="num c-sg">${esc(sg > 0 ? "+" + sg : sg)}</td><td class="num c-pts"><b>${esc(pts)}</b></td></tr>`;
+  /* a linha da zona é dividida para somar as colunas visíveis também no celular, onde V, E e D somem */
+  const zona = (g) => `<tr class="lt-g"><td colspan="3">${esc(g.grupo)}</td><td class="vd"></td><td class="vd"></td><td class="vd"></td><td colspan="2"></td></tr>`;
+  const corpo = a.tabela.map((g) => `${varios && g.grupo ? zona(g) : ""}${g.linhas.slice(0, varios ? 2 : 4).map(linha).join("")}`).join("");
   const quando = a.atualizado ? fmt({ day: "2-digit", month: "2-digit" }).format(new Date(a.atualizado)) : "";
   return `<article class="lt-card">
     <header><a class="lt-pais" href="${campUrl(c)}">${bandeira(c.code)}<span>${esc(L(c.nome))}</span></a><h4><a href="${campUrl(c)}">${esc(c.liga)}</a></h4></header>
-    <table class="lt-tab"><thead><tr><th class="num">#</th><th>${esc(T("thClub"))}</th><th class="num">${abbrTh("thP")}</th><th class="num">${abbrTh("thPts")}</th></tr></thead><tbody>${corpo}</tbody></table>
+    <table class="lt-tab"><thead><tr><th class="num">#</th><th>${esc(T("thClub"))}</th><th class="num">${abbrTh("thP")}</th><th class="num vd">${abbrTh("thW")}</th><th class="num vd">${abbrTh("thD")}</th><th class="num vd">${abbrTh("thL")}</th><th class="num c-sg">${abbrTh("thGD")}</th><th class="num c-pts">${abbrTh("thPts")}</th></tr></thead><tbody>${corpo}</tbody></table>
     <footer><span>${quando ? esc(T("ltConf", { d: quando })) : ""}</span><a href="${campUrl(c)}">${esc(T("ltCompleta"))} ›</a></footer>
   </article>`;
 }
 function tabelasLigasHtml() {
   const regioes = EX.REGIOES.map(([id, nome, uniao, codes]) => [id, nome, uniao, codes.map((k) => CAMP.find((c) => c.code === k)).filter((c) => c && ligaAtual(c.code))
     .sort((x, y) => L(x.nome).localeCompare(L(y.nome), LOCALE[lang]))]).filter((r) => r[3].length);
+  /* uma aba por região; sem JavaScript as regiões aparecem uma embaixo da outra, com o título */
+  const abas = regioes.map(([id, nome, uniao, lista], i) => `<a class="nt-g" role="tab" href="#ligas-${id}" data-tb-r="${id}" aria-selected="${!i}" title="${esc(uniao)} · ${esc(T("ltN", { n: lista.length }))}">${esc(L(nome))}</a>`).join("");
   return `<p class="note lt-nota">${esc(T("ltNota"))}</p>
-    ${regioes.map(([id, nome, uniao, lista]) => `<div class="lt-reg"><h3 class="camp-grupo">${esc(L(nome))} <span>· ${esc(uniao)}</span></h3><div class="lt-grid">${lista.map(cartaoTabela).join("")}</div></div>`).join("")}`;
+    <div class="nt-gs tb-rs" role="tablist" aria-label="${esc(T("tbRegioes"))}">${abas}</div>
+    ${regioes.map(([id, nome, uniao, lista]) => `<div class="lt-reg" role="tabpanel" data-r="${id}"><h3 class="camp-grupo">${esc(L(nome))} <span>· ${esc(uniao)}</span></h3><div class="lt-grid">${lista.map(cartaoTabela).join("")}</div></div>`).join("")}`;
 }
 function watchHtml(lista = X.WATCH) {
   return lista.map((w) => `<section class="watch cat-${w.cat}"><h2>${esc(L(w.comp))}</h2>
@@ -1486,12 +1498,20 @@ function agendaPage() {
 }
 
 function tablesPage() {
+  /* abas no topo: cada competição num painel (#can, #cl, #cc, #ligas; #ligas-norte abre a região). Os ids dos
+     painéis levam o prefixo tb- para o navegador não pular até eles */
+  const partes = [
+    ["can", T("tbElim"), `${sectionHead(T("qualTitle"), CATS.can.route, T("news"))}${qualTable()}`],
+    ["cl", T("tbCl"), `${sectionHead(T("clTitle"), CATS.cl.route, T("news"))}${groupsHtml(D.CL_GROUPS, "cl")}`],
+    ["cc", T("tbCc"), `${sectionHead(T("ccTitle"), CATS.cc.route, T("news"))}${groupsHtml(D.CC_GROUPS, "cc")}`],
+    ["ligas", T("secLigas"), `${sectionHead(T("secLigas"), CATS.ligas.route, T("ltTodos"))}${tabelasLigasHtml()}`]
+  ];
   return `<div class="page-head"><h1>${esc(T("tables"))}</h1><p>${esc(T("tablesDesc"))}</p></div>
-    <section class="section cat-can">${sectionHead(T("qualTitle"), CATS.can.route, T("news"))}${qualTable()}</section>
-    ${ad("meio")}
-    <section class="section cat-cl">${sectionHead(T("clTitle"), CATS.cl.route, T("news"))}${groupsHtml(D.CL_GROUPS, "cl")}</section>
-    <section class="section cat-cc">${sectionHead(T("ccTitle"), CATS.cc.route, T("news"))}${groupsHtml(D.CC_GROUPS, "cc")}</section>
-    <section class="section cat-ligas" id="ligas">${sectionHead(T("secLigas"), CATS.ligas.route, T("ltTodos"))}${tabelasLigasHtml()}</section>`;
+    <div class="nt tb" data-tb>
+      <div class="nt-cs" role="tablist" aria-label="${esc(T("tbPartes"))}">${partes.map(([k, nome], i) => `<a class="nt-c" role="tab" href="#${k}" data-tb-k="${k}" aria-selected="${!i}">${esc(nome)}</a>`).join("")}</div>
+      ${partes.map(([k, , html]) => `<section class="section tb-p cat-${k}" id="tb-${k}" role="tabpanel" data-k="${k}">${html}</section>`).join("")}
+    </div>
+    ${ad("meio")}`;
 }
 
 function watchPage() {
