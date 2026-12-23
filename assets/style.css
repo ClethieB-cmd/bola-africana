@@ -1081,3 +1081,28 @@ table.classif .tm-sel .n a { color: inherit; text-decoration: none; }
 table.classif .tm-sel .n a:hover { text-decoration: underline; }
 table.la-mini td.gr { width: 26px; color: var(--muted); font-weight: 700; }
 .sel-comps .liga { white-space: normal; }
+
+/* páginas de seleções (CAN 2027, CHAN, Eliminatórias da Copa): Masculino e Feminino ao lado do título, cada um com suas abas */
+.sel-pg .la-head { flex-wrap: nowrap; }
+.sel-pg .la-head-t { flex: 1 1 0; min-width: 0; }
+.bandeira.sem { visibility: hidden; }
+.sel-pg .la-head h1 .t-longo { font-size: clamp(28px, 3.4vw, 38px); line-height: 1.05; }
+.sel-pg .gen-vazio .page-links a + a { margin-inline-start: 18px; }
+.gen-seg { display: inline-flex; flex: none; gap: 2px; margin: 0; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.gen-seg .gb { margin: 0; padding: 8px 16px; border: 0; border-radius: 999px; color: var(--muted); font: 700 14px/1.2 var(--font-body); letter-spacing: 0; text-transform: none; }
+.gen-seg .gb:hover { color: var(--ink); }
+.gen-seg .gb[aria-selected="true"] { background: var(--brand); color: #fff; }
+.sel-pg .gen-painel + .gen-painel { margin-top: 30px; }
+.sel-pg.js .gen-painel + .gen-painel { margin-top: 0; }
+[data-gen-abas][data-ativa]:not([data-ativa$="visao-geral"]) .sidebar .la-lado { display: none; }
+[data-gen-abas][data-ativa$="numeros"] .sidebar .panel.fatos { display: none; }
+.sel-cl { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; margin: 0; padding: 14px 0 12px; }
+.sel-cl li { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 15px; font-weight: 600; }
+.sel-cl .n a { color: inherit; text-decoration: none; }
+.sel-cl .n a:hover { text-decoration: underline; }
+@media (max-width: 640px) {
+  .sel-pg .la-head { flex-wrap: wrap; row-gap: 14px; }
+  .sel-pg .la-head-t { flex-basis: calc(100% - 80px); }
+  .sel-pg .gen-seg { order: 3; }
+}
+@media (max-width: 480px) { .gen-seg .gb { padding: 7px 13px; font-size: 13.5px; } }
