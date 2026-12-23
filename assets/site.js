@@ -44,25 +44,67 @@
     if (e.key === "Escape") document.querySelectorAll("details.lang[open]").forEach(function (d) { d.removeAttribute("open"); });
   });
 
-  /* Busca: filtra a lista de matérias na página de busca. */
+  /* Busca: filtra a lista da página de busca. Palavras curtas e de ligação não contam, e cada palavra tem de ser o
+     começo de uma palavra do título, da linha fina, da competição ou dos países da notícia (data-q); o texto inteiro
+     (data-b) só entra quando nada mais combina. Quando a busca cita uma competição ou um esporte, só entram as notícias
+     dele. "Liga" ou "campeonato" com o nome de um país mostra o campeonato daquele país e só as notícias das ligas
+     nacionais que têm o país no título ou no foco (data-t). */
   var input = document.getElementById("busca-q");
   var list = document.getElementById("busca-lista");
   var msg = document.getElementById("busca-msg");
   if (input && list && msg) {
-    var norm = function (s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim(); };
+    var norm = function (s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9\u0600-\u06ff]+/g, " ").trim(); };
     var items = Array.prototype.slice.call(list.querySelectorAll("[data-q]"));
+    var comps = {};
+    try { comps = JSON.parse(list.getAttribute("data-comps") || "{}"); } catch (e) {}
+    var lista = function (t) { return t.split(" "); };
+    var PARADA = lista("das dos des les the and uma umas uns nos nas pelo pela para por com sur aux une");
+    var LIGA = lista("liga ligas campeonato campeonatos championnat championnats ligue league leagues دوري الدوري");
+    var CONT = lista("campeoes champions campeones confederacoes confederation africano africana africain africaine african continental caf can afcon chan");
+    var FEM = lista("feminino feminina femininos femininas feminin feminine femmes women womens السيدات");
+    var MASC = lista("masculino masculina masculinos masculin hommes men mens الرجال");
+    var achaPalavra = function (texto, w) { return /[\u0600-\u06ff]/.test(w) ? texto.indexOf(w) !== -1 : (" " + texto).indexOf(" " + w) !== -1; };
+    var tem = function (texto, ws) { return ws.every(function (w) { return achaPalavra(texto, w); }); };
     var run = function () {
       var q = input.value;
       var nq = norm(q);
       var n = 0;
-      var words = nq.split(/\s+/).filter(function (w) { return w.length > 2; });
+      var words = nq.split(" ").filter(function (w) { return w.length > 2 && PARADA.indexOf(w) === -1; });
       if (!words.length && nq) words = [nq];
-      items.forEach(function (it) {
-        var dq = it.getAttribute("data-q");
-        var hit = !nq || words.every(function (w) { return dq.indexOf(w) !== -1; });
-        it.hidden = !hit;
-        if (hit) n++;
+      /* gênero citado: filtra as notícias e sai da lista de palavras */
+      var gen = words.some(function (w) { return FEM.indexOf(w) !== -1; }) ? "f" : words.some(function (w) { return MASC.indexOf(w) !== -1; }) ? "m" : "";
+      if (gen) words = words.filter(function (w) { return FEM.indexOf(w) === -1 && MASC.indexOf(w) === -1; });
+      var generoOk = function (it, g) { return !g || (" " + (it.getAttribute("data-g") || "m f") + " ").indexOf(" " + g + " ") !== -1; };
+      /* competição citada: o nome mais longo que aparece inteiro na busca */
+      var comp = null, frase = "";
+      Object.keys(comps).forEach(function (k) {
+        comps[k].forEach(function (nome) { if (nome.length > frase.length && (" " + nq + " ").indexOf(" " + nome + " ") !== -1) { comp = k; frase = nome; } });
       });
+      /* o gênero escrito na busca vale mais que o do nome da competição ("liga dos campeões feminina") */
+      var compBase = comp ? comp.split(":")[0] : null, compGen = gen || (comp && comp.indexOf(":") > -1 ? comp.split(":")[1] : "");
+      var fora = frase.split(" ");
+      var restoComp = words.filter(function (w) { return fora.indexOf(w) === -1; });
+      var liga = !comp && words.some(function (w) { return LIGA.indexOf(w) !== -1; }) && !words.some(function (w) { return CONT.indexOf(w) !== -1; });
+      var restoLiga = words.filter(function (w) { return LIGA.indexOf(w) === -1; });
+      var achou = function (modo) {
+        return items.map(function (it) {
+          var k = it.getAttribute("data-k"), dq = it.getAttribute("data-q"), c = it.getAttribute("data-c");
+          if (!nq) return true;
+          /* páginas: o gênero citado conta como palavra; notícias: o gênero filtra pelo data-g */
+          var pagina = function (ws) { return tem(dq, gen ? ws.concat(gen === "f" ? ["femin"] : ["mascul"]) : ws); };
+          if (modo === "comp") return k === "n" ? c === compBase && generoOk(it, compGen) && tem(dq, restoComp) : pagina(words);
+          if (modo === "liga") return (k === "camp" && !gen && tem(dq, restoLiga)) || (k === "n" && c === "ligas" && generoOk(it, gen) && tem(it.getAttribute("data-t") || "", restoLiga));
+          if (modo === "texto") return k === "n" && generoOk(it, gen) && tem(dq + " " + (it.getAttribute("data-b") || ""), words);
+          return k === "n" ? generoOk(it, gen) && tem(dq, words) : pagina(words);
+        });
+      };
+      var conta = function (r) { return r.filter(Boolean).length; };
+      var res = null;
+      if (comp) res = achou("comp");
+      else if (liga && restoLiga.length) res = achou("liga");
+      if (!res || !conta(res)) res = achou("normal");
+      if (!conta(res)) res = achou("texto");
+      items.forEach(function (it, i) { it.hidden = !res[i]; if (res[i]) n++; });
       if (!nq) msg.textContent = msg.getAttribute("data-intro");
       else if (n) msg.textContent = msg.getAttribute("data-hits").replace("{n}", n).replace("{q}", q);
       else msg.textContent = msg.getAttribute("data-nohits").replace(/\{q\}/g, q);
