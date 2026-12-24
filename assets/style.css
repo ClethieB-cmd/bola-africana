@@ -463,10 +463,16 @@ html[lang="ar"] .story h3, html[lang="ar"] .row-story h3, html[lang="ar"] .secti
 .stat .v { font-family: var(--font-display); font-weight: 900; font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
 .stat .k { font-size: 12.5px; font-weight: 600; color: var(--muted); }
 .stat:first-child .k { color: #AFC0B6; }
-.res { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 4px; margin-right: 8px; font-size: 11px; font-weight: 800; color: #fff; vertical-align: 1px; }
+/* resultado de um jogo (vitória, empate, derrota): círculo com ícone desenhado (✓, –, ×). A letra continua no
+   texto para leitores de tela, mas não aparece */
+.res { position: relative; display: inline-block; width: 20px; height: 20px; border-radius: 50%; margin-right: 8px; overflow: hidden; font-size: 0; color: transparent; vertical-align: middle; }
+.res::before { content: ""; position: absolute; inset: 0; background: center / 64% no-repeat; }
 .res.v { background: #1E7B3C; }
 .res.e { background: #7C837F; }
-.res.d { background: #A8322A; }
+.res.d { background: #C0392B; }
+.res.v::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.4 8.6l3 3 6.2-6.7' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.res.e::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.res.d::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.6 4.6l6.8 6.8M11.4 4.6l-6.8 6.8' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"); }
 .time-link { color: inherit; font-weight: 600; text-decoration: none; }
 .time-link:hover { text-decoration: underline; }
 table.elenco td:nth-child(2) { font-weight: 600; }
@@ -1463,3 +1469,47 @@ html[dir="rtl"] .cl-tab tr.zona td:first-child { box-shadow: inset -3px 0 0 var(
 .hm-btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 @media (max-width: 600px) { .hm-bloco li:nth-child(n+3) { display: none; } }
 @media (max-width: 480px) { .hm-bloco { padding: 14px 14px 4px; } .hm-bloco-h h3 { font-size: 20px; } }
+
+/* ---------- zonas das tabelas de classificação e legenda (build-legenda.js) ----------
+   verde: classifica (próxima fase, CAN, Copa); azul: Liga dos Campeões da CAF; laranja: Copa das Confederações;
+   roxo: repescagem; vermelho: rebaixamento. A cor aparece numa barra à esquerda da posição */
+:root { --z-ok: #1E7B3C; --z-cl: #2563C9; --z-cc: #E07A1F; --z-po: #7C4DD6; --z-rb: #C8372D; }
+tr.z-ok > td:first-child, tr.zona > td:first-child { box-shadow: inset 4px 0 0 var(--z-ok); }
+tr.z-cl > td:first-child { box-shadow: inset 4px 0 0 var(--z-cl); }
+tr.z-cc > td:first-child { box-shadow: inset 4px 0 0 var(--z-cc); }
+tr.z-po > td:first-child { box-shadow: inset 4px 0 0 var(--z-po); }
+tr.z-rb > td:first-child { box-shadow: inset 4px 0 0 var(--z-rb); }
+[dir="rtl"] tr.z-ok > td:first-child, [dir="rtl"] tr.zona > td:first-child { box-shadow: inset -4px 0 0 var(--z-ok); }
+[dir="rtl"] tr.z-cl > td:first-child { box-shadow: inset -4px 0 0 var(--z-cl); }
+[dir="rtl"] tr.z-cc > td:first-child { box-shadow: inset -4px 0 0 var(--z-cc); }
+[dir="rtl"] tr.z-po > td:first-child { box-shadow: inset -4px 0 0 var(--z-po); }
+[dir="rtl"] tr.z-rb > td:first-child { box-shadow: inset -4px 0 0 var(--z-rb); }
+.gtab .group li.z-ok, .gtab .group li.z-cl, .gtab .group li.z-cc, .gtab .group li.z-po, .gtab .group li.z-rb { margin-inline-start: -14px; padding-inline-start: 14px; }
+.gtab .group li.z-ok, .gtab .group li.zona { box-shadow: inset 4px 0 0 var(--z-ok); }
+.gtab .group li.z-cl { box-shadow: inset 4px 0 0 var(--z-cl); }
+.gtab .group li.z-cc { box-shadow: inset 4px 0 0 var(--z-cc); }
+.gtab .group li.z-po { box-shadow: inset 4px 0 0 var(--z-po); }
+.gtab .group li.z-rb { box-shadow: inset 4px 0 0 var(--z-rb); }
+[dir="rtl"] .gtab .group li.z-ok, [dir="rtl"] .gtab .group li.zona { box-shadow: inset -4px 0 0 var(--z-ok); }
+[dir="rtl"] .gtab .group li.z-cl { box-shadow: inset -4px 0 0 var(--z-cl); }
+[dir="rtl"] .gtab .group li.z-cc { box-shadow: inset -4px 0 0 var(--z-cc); }
+[dir="rtl"] .gtab .group li.z-po { box-shadow: inset -4px 0 0 var(--z-po); }
+[dir="rtl"] .gtab .group li.z-rb { box-shadow: inset -4px 0 0 var(--z-rb); }
+/* legenda embaixo da tabela: as cores usadas e os ícones dos últimos 5 */
+.leg { display: flex; flex-wrap: wrap; gap: 10px 32px; margin: 12px 0 6px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--muted); font-size: 13px; line-height: 1.3; }
+.leg-g { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+.leg-t { color: var(--ink); font-weight: 700; }
+.leg-i { display: inline-flex; align-items: center; gap: 7px; }
+.leg-q { flex: none; width: 12px; height: 12px; border-radius: 3px; background: var(--z-ok); }
+.leg-q.z-cl { background: var(--z-cl); }
+.leg-q.z-cc { background: var(--z-cc); }
+.leg-q.z-po { background: var(--z-po); }
+.leg-q.z-rb { background: var(--z-rb); }
+.leg .res { margin: 0; width: 18px; height: 18px; }
+@media (max-width: 480px) {
+  .leg { gap: 10px 20px; padding: 10px 12px; font-size: 12.5px; }
+  .leg-g { gap: 6px 12px; }
+  /* a coluna dos últimos 5 some no celular; a parte da legenda que a explica também */
+  .leg-g.leg-f { display: none; }
+  .leg:not(:has(.leg-g:not(.leg-f))) { display: none; }
+}
