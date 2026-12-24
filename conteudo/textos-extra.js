@@ -1,8 +1,8 @@
 /* TEXTOS DAS PÁGINAS FIXAS, NOME DO SITE E GUIA "ONDE ASSISTIR".
    Textos traduzíveis usam { pt, fr, en }. */
 module.exports = {
-  BRAND: { pt: "bola africana", fr: "ballon africain", en: "african ball" },
-  BRAND_TITLE: { pt: "Bola Africana", fr: "Ballon Africain", en: "African Ball" },
+  BRAND: { pt: "bola africana", fr: "bola africana", en: "bola africana", ar: "bola africana" },
+  BRAND_TITLE: { pt: "Bola Africana", fr: "Bola Africana", en: "Bola Africana", ar: "Bola Africana" },
   LANG_NAMES: { pt: "Português", fr: "Français", en: "English" },
   NAV_SHORT: { cc: { pt: "Confederações", fr: "Coupe de la Conf.", en: "Confed Cup" } },
 
@@ -25,9 +25,9 @@ module.exports = {
     searchIntro: { pt: "Digite o nome de um clube, de uma seleção ou de uma competição.", fr: "Tapez le nom d'un club, d'une sélection ou d'une compétition.", en: "Type the name of a club, a national team or a competition." },
     foot1: {
       pt: "Bola Africana é um site dedicado ao esporte africano, masculino e feminino. As matérias são escritas a partir das fontes linkadas no fim de cada texto.",
-      fr: "Ballon Africain est un site consacré au sport africain, masculin et féminin. Les articles sont rédigés à partir des sources indiquées à la fin de chaque texte.",
-      en: "African Ball is a site devoted to African sport, men's and women's. Stories are written from the sources linked at the end of each article.",
-      ar: "الكرة الأفريقية موقع مخصص للرياضة الأفريقية، للرجال والسيدات. تُكتب المواد استنادًا إلى المصادر المذكورة في نهاية كل نص."
+      fr: "Bola Africana est un site consacré au sport africain, masculin et féminin. Les articles sont rédigés à partir des sources indiquées à la fin de chaque texte.",
+      en: "Bola Africana is a site devoted to African sport, men's and women's. Stories are written from the sources linked at the end of each article.",
+      ar: "Bola Africana موقع مخصص للرياضة الأفريقية، للرجال والسيدات. تُكتب المواد استنادًا إلى المصادر المذكورة في نهاية كل نص."
     },
     foot2: { pt: "Horários exibidos no seu fuso horário.", fr: "Heures affichées dans votre fuseau horaire.", en: "Times shown in your time zone." },
     langMenu: { pt: "Escolher idioma", fr: "Choisir la langue", en: "Choose language" },
@@ -98,7 +98,7 @@ module.exports = {
   /* Páginas fixas. {email} é trocado pelo e-mail de contato do config.js. */
   PAGES: {
     sobre: {
-      title: { pt: "Sobre o Bola Africana", fr: "À propos de Ballon Africain", en: "About African Ball", ar: "عن الكرة الأفريقية" },
+      title: { pt: "Sobre o Bola Africana", fr: "À propos de Bola Africana", en: "About Bola Africana", ar: "عن Bola Africana" },
       body: {
         pt: [
           "O Bola Africana é um site de notícias dedicado ao esporte africano: futebol, basquete, handebol, vôlei, rúgbi, atletismo e outros esportes, seleções e clubes, masculino e feminino, em português, francês, inglês e árabe.",
@@ -113,36 +113,36 @@ module.exports = {
           "Encontrou um erro? Escreva para {email} com o link da matéria, e nós corrigimos."
         ],
         fr: [
-          "Ballon Africain est un site d'actualités consacré au sport africain : football, basket-ball, handball, volley-ball, rugby, athlétisme et autres disciplines, sélections et clubs, masculin et féminin, en portugais, en français, en anglais et en arabe.",
+          "Bola Africana est un site d'actualités consacré au sport africain : football, basket-ball, handball, volley-ball, rugby, athlétisme et autres disciplines, sélections et clubs, masculin et féminin, en portugais, en français, en anglais et en arabe.",
           "Notre mission est d'offrir au sport des 54 pays africains une couverture vérifiée et accessible en quatre langues, pour celles et ceux qui suivent le sport africain sur le continent et ailleurs.",
           "En football, nous couvrons les compétitions de la CAF, comme la Coupe d'Afrique des nations, la Ligue des champions, la Coupe de la Confédération et la Ligue des champions féminine. Chacun des 54 pays a une page avec sa sélection, son championnat, ses clubs et ses autres sports, chez les hommes et chez les femmes. Dans les autres sports, nous publions les résultats et l'actualité des compétitions africaines et des athlètes africains.",
           "Chaque article est rédigé par la rédaction à partir de sources publiques, comme la CAF, les fédérations et la presse sportive, toujours avec le lien de la source à la fin du texte. Nous ne copions pas les textes d'autres sites. La charte éditoriale explique comment nous vérifions les informations et corrigeons nos erreurs.",
           "## Ours",
-          "Rédaction : Rédaction Ballon Africain.",
+          "Rédaction : Rédaction Bola Africana.",
           "Langues : portugais, français, anglais et arabe.",
           "Contact de la rédaction : {email}",
           "Les fédérations, ligues, clubs et services de presse peuvent envoyer communiqués officiels, calendriers et résultats à la même adresse. La page Contact explique comment.",
           "Vous avez repéré une erreur ? Écrivez à {email} avec le lien de l'article, et nous la corrigerons."
         ],
         en: [
-          "African Ball is a news site devoted to African sport: football, basketball, handball, volleyball, rugby, athletics and more, national teams and clubs, men's and women's, in Portuguese, French, English and Arabic.",
+          "Bola Africana is a news site devoted to African sport: football, basketball, handball, volleyball, rugby, athletics and more, national teams and clubs, men's and women's, in Portuguese, French, English and Arabic.",
           "Our mission is to give the sport of all 54 African countries checked, accessible coverage in four languages, for everyone who follows African sport, on the continent and beyond.",
           "In football, we cover CAF competitions such as the Africa Cup of Nations, the Champions League, the Confederation Cup and the Women's Champions League. Each of the 54 countries has a page with its national team, its league, its clubs and its other sports, men's and women's. In other sports, we publish results and news from African competitions and African athletes.",
           "Every story is written by the newsroom from public sources such as CAF, national federations and the sports press, always with a link to the source at the end. We do not copy text from other sites. Our editorial policy explains how we check information and correct mistakes.",
           "## Masthead",
-          "Newsroom: African Ball newsroom.",
+          "Newsroom: Bola Africana newsroom.",
           "Languages: Portuguese, French, English and Arabic.",
           "Newsroom contact: {email}",
           "Federations, leagues, clubs and press officers can send official statements, fixtures and results to the same address. The Contact page explains how.",
           "Spotted a mistake? Write to {email} with the link to the story, and we will fix it."
         ],
         ar: [
-          "الكرة الأفريقية موقع إخباري مخصص للرياضة الأفريقية: كرة القدم وكرة السلة وكرة اليد والكرة الطائرة والرغبي وألعاب القوى وغيرها، منتخبات وأندية، رجالًا وسيدات، بالبرتغالية والفرنسية والإنجليزية والعربية.",
+          "Bola Africana موقع إخباري مخصص للرياضة الأفريقية: كرة القدم وكرة السلة وكرة اليد والكرة الطائرة والرغبي وألعاب القوى وغيرها، منتخبات وأندية، رجالًا وسيدات، بالبرتغالية والفرنسية والإنجليزية والعربية.",
           "مهمتنا أن نقدم للرياضة في الدول الأفريقية الـ54 تغطية موثقة وسهلة الوصول بأربع لغات، لكل من يتابع الرياضة الأفريقية داخل القارة وخارجها.",
           "في كرة القدم، نغطي مسابقات الكاف، مثل كأس أمم أفريقيا ودوري الأبطال وكأس الكونفدرالية ودوري أبطال أفريقيا للسيدات. ولكل دولة من الدول الـ54 صفحة تضم المنتخب والدوري المحلي والأندية والرياضات الأخرى، للرجال والسيدات. وفي الرياضات الأخرى، ننشر نتائج المسابقات الأفريقية وأخبار الرياضيين الأفارقة.",
           "تكتب هيئة التحرير كل مادة استنادًا إلى مصادر عامة، مثل الكاف والاتحادات الوطنية والصحافة الرياضية، مع رابط المصدر دائمًا في نهاية النص. نحن لا ننسخ نصوصًا من مواقع أخرى. وتشرح السياسة التحريرية كيف نتحقق من المعلومات وكيف نصحح الأخطاء.",
           "## هيئة التحرير",
-          "التحرير: هيئة تحرير الكرة الأفريقية.",
+          "التحرير: هيئة تحرير Bola Africana.",
           "اللغات: البرتغالية والفرنسية والإنجليزية والعربية.",
           "البريد الإلكتروني للتحرير: {email}",
           "يمكن للاتحادات والرابطات والأندية والمكاتب الإعلامية إرسال البيانات الرسمية والجداول والنتائج إلى العنوان نفسه. وتشرح صفحة الاتصال الطريقة.",
@@ -164,7 +164,7 @@ module.exports = {
           "Fotos: mande só imagens que a entidade tenha direito de ceder, com o nome do autor para o crédito. Sem autorização e crédito, a foto não é publicada."
         ],
         fr: [
-          "Contactez Ballon Africain pour proposer un sujet, demander une correction ou proposer un partenariat.",
+          "Contactez Bola Africana pour proposer un sujet, demander une correction ou proposer un partenariat.",
           "E-mail : {email}",
           "Pour demander une correction, envoyez le lien de l'article et le passage à modifier.",
           "## Fédérations, ligues, clubs et services de presse",
@@ -174,7 +174,7 @@ module.exports = {
           "Photos : n'envoyez que des images que l'organisation a le droit de céder, avec le nom de l'auteur pour le crédit. Sans autorisation ni crédit, la photo n'est pas publiée."
         ],
         en: [
-          "Contact African Ball to suggest a story, request a correction or propose a partnership.",
+          "Contact Bola Africana to suggest a story, request a correction or propose a partnership.",
           "Email: {email}",
           "To request a correction, send the link to the story and the passage that needs changing.",
           "## Federations, leagues, clubs and press officers",
@@ -184,7 +184,7 @@ module.exports = {
           "Photos: only send images the organisation has the right to share, with the photographer's name for the credit. Without permission and credit, a photo is not published."
         ],
         ar: [
-          "تواصل مع الكرة الأفريقية لاقتراح موضوع أو طلب تصحيح أو عرض شراكة.",
+          "تواصل مع Bola Africana لاقتراح موضوع أو طلب تصحيح أو عرض شراكة.",
           "البريد الإلكتروني: {email}",
           "لطلب تصحيح، أرسل رابط المادة والجزء الذي يحتاج إلى تعديل.",
           "## الاتحادات والرابطات والأندية والمكاتب الإعلامية",
@@ -209,7 +209,7 @@ module.exports = {
           "Publicidade: os anúncios, quando houver, aparecem identificados e não interferem na escolha nem no conteúdo das matérias."
         ],
         fr: [
-          "Ballon Africain couvre le sport africain avec des informations vérifiées. Cette page explique notre façon de travailler. Dernière mise à jour : 14 novembre 2026.",
+          "Bola Africana couvre le sport africain avec des informations vérifiées. Cette page explique notre façon de travailler. Dernière mise à jour : 14 novembre 2026.",
           "Sources : chaque article s'appuie sur des sources publiques identifiables, comme la CAF, les fédérations nationales, les clubs et la presse sportive, et renvoie à ces sources à la fin du texte. Dans la mesure du possible, résultats, dates et chiffres sont vérifiés dans plus d'une source.",
           "Lorsque les sources divergent, nous le disons dans le texte et précisons quel chiffre nous retenons et pourquoi. Ce que nous ne pouvons pas confirmer n'est pas publié.",
           "Les faits et l'analyse sont séparés : ce qui relève de notre déduction est présenté comme tel. Nous ne publions ni rumeurs de transfert ni contenu payé présenté comme une information.",
@@ -219,7 +219,7 @@ module.exports = {
           "Publicité : les annonces, lorsqu'il y en a, sont identifiées et n'influencent ni le choix ni le contenu des articles."
         ],
         en: [
-          "African Ball covers African sport with checked information. This page explains how we work. Last updated: 14 November 2026.",
+          "Bola Africana covers African sport with checked information. This page explains how we work. Last updated: 14 November 2026.",
           "Sources: every story relies on identifiable public sources, such as CAF, national federations, clubs and the sports press, and links to them at the end. Whenever possible, results, dates and figures are checked against more than one source.",
           "When sources disagree, we say so in the story and explain which figure we use and why. What we cannot confirm is left out.",
           "Facts and analysis are kept apart: anything that is our own inference is presented as such. We do not publish transfer rumours or paid content presented as news.",
@@ -229,7 +229,7 @@ module.exports = {
           "Advertising: ads, when there are any, are labelled and have no influence on which stories we cover or what they say."
         ],
         ar: [
-          "يغطي موقع الكرة الأفريقية الرياضة الأفريقية بمعلومات موثقة. توضح هذه الصفحة طريقة عملنا. آخر تحديث: 14 نوفمبر 2026.",
+          "يغطي موقع Bola Africana الرياضة الأفريقية بمعلومات موثقة. توضح هذه الصفحة طريقة عملنا. آخر تحديث: 14 نوفمبر 2026.",
           "المصادر: تستند كل مادة إلى مصادر عامة معروفة، مثل الكاف والاتحادات الوطنية والأندية والصحافة الرياضية، وتتضمن في نهايتها روابط هذه المصادر. ونتحقق من النتائج والتواريخ والأرقام في أكثر من مصدر كلما أمكن.",
           "عندما تختلف المصادر نذكر ذلك في النص ونوضح الرقم الذي اعتمدناه وسبب اختياره. وما لا نستطيع التأكد منه لا ننشره.",
           "نفصل بين الخبر والتحليل: ما هو استنتاج منا نقدمه على أنه كذلك. ولا ننشر شائعات الانتقالات ولا المحتوى المدفوع على أنه خبر.",
