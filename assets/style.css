@@ -208,7 +208,7 @@ main { padding: 28px 0 56px; }
 .side-stories .story { flex: 1; }
 .side-stories .story:first-child { border-top: 0; padding-top: 4px; }
 @media (max-width: 860px) { .side-stories .story:first-child { border-top: 1px solid var(--line); padding-top: 16px; } }
-.side-stories .story p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.side-stories .story p { margin-bottom: 0; }
 
 .row-story { display: flex; flex-direction: column; gap: 4px; text-decoration: none; padding: 14px 0; border-top: 1px solid var(--line); }
 .row-story h3 { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.08; }
@@ -335,7 +335,10 @@ footer p { margin: 0; max-width: 72ch; }
 .camp-dir { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
 .camp-dir a { display: flex; flex-direction: column; gap: 2px; height: 100%; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--c-ligas); border-radius: 6px; text-decoration: none; }
 .camp-dir a:hover .pais { text-decoration: underline; }
-.camp-dir .pais { font-weight: 700; font-size: 15px; }
+.camp-dir .pais { display: flex; align-items: flex-start; gap: 8px; font-weight: 700; font-size: 15px; }
+/* bandeira pequena e igual em todos os cartões, com borda cinza fina */
+.camp-dir .pais .bandeira { flex: none; width: 24px; height: 16px; margin: 2px 0 0; object-fit: cover; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0, 0, 0, .2); vertical-align: 0; }
+.camp-dir .selo { align-self: flex-start; margin-top: 6px; padding: 2px 8px; border-radius: 999px; background: rgba(26, 92, 56, .1); color: var(--brand); font-size: 11.5px; font-weight: 700; line-height: 1.5; }
 .camp-dir .liga { font-size: 12.5px; color: var(--muted); }
 .camp .page-head { margin-bottom: 8px; }
 .camp-champ { font-size: 15px; margin: 0 0 14px; }
@@ -602,7 +605,13 @@ table.hist td.anos { color: var(--muted); font-size: 13px; line-height: 1.45; }
 .mh-l, .mh-r { display: flex; align-items: center; min-width: 0; }
 .mh-l { gap: 14px; }
 .mh-r { gap: 10px; }
-.mh .logo { color: #F4F7F5; font-size: 33px; padding-inline-start: 16px; border-inline-start: 1px solid rgba(255, 255, 255, .16); }
+.mh .marca { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding-inline-start: 16px; border-inline-start: 1px solid rgba(255, 255, 255, .16); }
+.mh .logo { color: #F4F7F5; font-size: 33px; }
+/* subtítulo embaixo do logotipo, em todas as telas */
+.slogan { margin-top: 4px; color: rgba(238, 243, 239, .72); font: 700 10.5px/1.1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+html[lang="ar"] .slogan { letter-spacing: 0; font-size: 11.5px; }
+.foot-slogan { margin: -2px 0 8px; color: var(--brand); font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+html[lang="ar"] .foot-slogan { letter-spacing: 0; }
 .hb { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 40px; padding: 0 13px; border: 0; border-radius: 999px; background: none; color: #EEF3EF; font: 800 12.5px/1 var(--font-body); letter-spacing: .09em; text-transform: uppercase; text-decoration: none; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; transition: background-color .15s; }
 .hb:hover, .hb:active { background: rgba(255, 255, 255, .09); color: #fff; }
 .hb[aria-expanded="true"] { background: rgba(255, 255, 255, .12); }
@@ -650,7 +659,10 @@ table.hist td.anos { color: var(--muted); font-size: 13px; line-height: 1.45; }
   .hb { width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; }
   .hb-menu { margin: 0; }
   .hb .hb-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .mh .logo { font-size: clamp(24px, 7.4vw, 29px); padding: 0; border: 0; }
+  .mh .marca { padding: 0; border: 0; }
+  .mh .logo { font-size: clamp(24px, 7.4vw, 29px); }
+  .slogan { margin-top: 3px; font-size: 9px; letter-spacing: .12em; }
+  html[lang="ar"] .slogan { font-size: 10px; }
   .mh .logo .dot { width: 8px; height: 8px; margin: 0 3px; transform: translateY(-2px); }
   .ln-n, .mh .lang .chev { display: none; }
   .ln-c { display: inline; }
@@ -769,7 +781,7 @@ html.trava { overflow: hidden; }
 .pais-news .story { gap: 8px; padding: 18px 20px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); transition: border-color .15s ease, box-shadow .15s ease; }
 .pais-news .story:hover { border-color: var(--ink); box-shadow: 0 8px 22px rgba(20, 33, 27, .08); }
 .pais-news .story h3 { font-size: 22px; line-height: 1.08; }
-.pais-news .story p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 14.5px; }
+.pais-news .story p { font-size: 14.5px; }
 .pais-news-vazio { margin: 0 0 22px; color: var(--muted); font-size: 14.5px; }
 .pais-blocos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
 .pb { min-width: 0; padding: 18px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
@@ -1237,7 +1249,7 @@ html[dir="rtl"] .cl-tab tr.zona td:first-child { box-shadow: inset -3px 0 0 var(
 .pais-lado .pais-news .story:hover { border-color: var(--line); box-shadow: none; }
 .pais-lado .pais-news .story:hover h3 { text-decoration: underline; }
 .pais-lado .pais-news .story h3 { font-size: 18px; line-height: 1.15; }
-.pais-lado .pais-news .story p { -webkit-line-clamp: 2; font-size: 13.5px; }
+.pais-lado .pais-news .story p { font-size: 13.5px; }
 .pais-lado .pais-news-vazio { margin: 8px 0 0; font-size: 14px; }
 .pais-lado .pb-mais { margin-top: 6px; font-size: 14px; }
 .pb-texto { margin: 0 0 6px; }
