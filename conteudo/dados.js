@@ -9,7 +9,7 @@ const L = (v) => (v && typeof v === "object" && !Array.isArray(v)) ? (v[lang] ??
 const UI = {
   langLabel: { pt: "Idioma", fr: "Langue", en: "Language" },
   home: { pt: "Início", fr: "Accueil", en: "Home" },
-  logoLabel: { pt: "SportAfrica 54, página inicial", fr: "SportAfrica 54, page d'accueil", en: "SportAfrica 54, home page" },
+  logoLabel: { pt: "Bola Africana, página inicial", fr: "Bola Africana, page d'accueil", en: "Bola Africana, home page" },
   navLabel: { pt: "Seções", fr: "Rubriques", en: "Sections" },
   agenda: { pt: "Agenda", fr: "Calendrier", en: "Fixtures" },
   tables: { pt: "Tabelas", fr: "Classements", en: "Tables" },
@@ -64,7 +64,7 @@ const UI = {
   qualTitle: { pt: "Eliminatórias da CAN 2027", fr: "Éliminatoires de la CAN 2027", en: "AFCON 2027 qualifiers" },
   clTitle: { pt: "Liga dos Campeões 2026/27", fr: "Ligue des champions 2026/27", en: "Champions League 2026/27" },
   ccTitle: { pt: "Copa das Confederações 2026/27", fr: "Coupe de la Confédération 2026/27", en: "Confederation Cup 2026/27" },
-  foot1: { pt: "SportAfrica 54 é um protótipo de portal dedicado só ao futebol africano, masculino e feminino. Notícias atualizadas em 12 de novembro de 2026, escritas a partir das fontes linkadas em cada matéria.", fr: "SportAfrica 54 est un prototype de site consacré uniquement au football africain, masculin et féminin. Articles mis à jour le 12 novembre 2026, rédigés à partir des sources indiquées dans chaque article.", en: "SportAfrica 54 is a prototype news site devoted entirely to African football, men's and women's. Stories updated on 12 November 2026, written from the sources linked in each article." },
+  foot1: { pt: "Bola Africana é um protótipo de portal dedicado só ao futebol africano, masculino e feminino. Notícias atualizadas em 12 de novembro de 2026, escritas a partir das fontes linkadas em cada matéria.", fr: "Bola Africana est un prototype de site consacré uniquement au football africain, masculin et féminin. Articles mis à jour le 12 novembre 2026, rédigés à partir des sources indiquées dans chaque article.", en: "Bola Africana is a prototype news site devoted entirely to African football, men's and women's. Stories updated on 12 November 2026, written from the sources linked in each article." },
   foot2: { pt: "Horários exibidos no seu fuso horário.", fr: "Heures affichées dans votre fuseau horaire.", en: "Times shown in your time zone." }
 };
 const T = (k, vars = {}) => L(UI[k]).replace(/\{(\w+)\}/g, (_, v) => vars[v] ?? "");
