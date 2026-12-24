@@ -8,6 +8,8 @@
 
 module.exports = function (h) {
   const { D, CAMP, NEWS, sorted, ESP, TM, HI, EX, CATS, AUTO, ISO2, esc, L, T, C, u, bandeira, storyCard, agendaList, tzHint, fmt, LOCALE, getLang } = h;
+  /* legenda das tabelas (cores das zonas e ícones dos últimos 5): build-legenda.js */
+  const leg = (zonas, forma) => require("./build-legenda.js").legenda({ T, esc }, zonas, forma);
   const U = HI.util;
   const H = U.H;
 
@@ -225,10 +227,10 @@ module.exports = function (h) {
     /* V, E e D somem na tela estreita (classe vd), como na tabela do campeonato */
     const cab = `<th class="num">#</th>${U.th("thSelecao")}${U.thAbbr("thP")}${U.thAbbr("thW", "num vd")}${U.thAbbr("thD", "num vd")}${U.thAbbr("thL", "num vd")}${U.thAbbr("thGD")}${U.thAbbr("thPts")}`;
     const rows = linhas.map((r, i) => {
-      const cls = [vai.includes(r[0]) && "zona", r[0] === code && "eu"].filter(Boolean).join(" ");
+      const cls = [vai.includes(r[0]) && "zona z-ok", r[0] === code && "eu"].filter(Boolean).join(" ");
       return `<tr${cls ? ` class="${cls}"` : ""}><td class="num">${i + 1}</td><td>${U.sel(r[0])}${q.sedes.includes(r[0]) ? ` <span class="host">${esc(T("hSede"))}</span>` : ""}</td><td class="num">${r[1]}</td><td class="num vd">${r[2]}</td><td class="num vd">${r[3]}</td><td class="num vd">${r[4]}</td><td class="num">${r[5] > 0 ? "+" + r[5] : r[5]}</td><td class="num"><b>${r[6]}</b></td></tr>`;
     });
-    return `<h4>${esc(T("pQual", { g }))}</h4>${U.tabela(cab, rows, "compacta")}
+    return `<h4>${esc(T("pQual", { g }))}</h4>${U.tabela(cab, rows, "compacta")}${leg([["ok", "zCan27"]])}
       <p class="note">${esc(T("hQualAte", { d: U.data(q.ate) }))} ${esc(T("hQualRegra"))}</p>${mais(u(CATS.can.route) + "#eliminatorias", T("pTodosGrupos"))}`;
   }
   function tituloSel(nomeComp, can, nota) {
@@ -316,11 +318,13 @@ module.exports = function (h) {
   const timeSel = (k, code) => `<span class="tm${k === code ? " eu" : ""}">${bandeira(k)}${esc(C(k))}</span>`;
   function canf26Html(code, d) {
     const cab = `<th class="num">#</th>${U.th("thSelecao")}${U.thAbbr("thP")}${U.thAbbr("thW", "num vd")}${U.thAbbr("thD", "num vd")}${U.thAbbr("thL", "num vd")}${U.thAbbr("thGD")}${U.thAbbr("thPts")}`;
-    const rows = d.linhas.map(([pos, k, j, v, e, dd, gp, gc, pts]) => `<tr${k === code ? ' class="eu"' : ""}><td class="num">${pos}</td><td>${U.sel(k)}</td><td class="num">${j}</td><td class="num vd">${v}</td><td class="num vd">${e}</td><td class="num vd">${dd}</td><td class="num">${gp - gc > 0 ? "+" + (gp - gc) : gp - gc}</td><td class="num"><b>${pts}</b></td></tr>`);
+    /* CAN Feminina 2026, já encerrada: a zona marca quem jogou as quartas de final */
+    const qf = new Set(SELF.can.jogos.filter((x) => x[5] === "qf").flatMap((x) => [x[1], x[2]]));
+    const rows = d.linhas.map(([pos, k, j, v, e, dd, gp, gc, pts]) => `<tr${[qf.has(k) && "z-ok", k === code && "eu"].filter(Boolean).length ? ` class="${[qf.has(k) && "z-ok", k === code && "eu"].filter(Boolean).join(" ")}"` : ""}><td class="num">${pos}</td><td>${U.sel(k)}</td><td class="num">${j}</td><td class="num vd">${v}</td><td class="num vd">${e}</td><td class="num vd">${dd}</td><td class="num">${gp - gc > 0 ? "+" + (gp - gc) : gp - gc}</td><td class="num"><b>${pts}</b></td></tr>`);
     const fase = (f) => (/^[A-D]$/.test(f) ? T("pGrupoX", { x: f }) : T("selFase" + f));
     const res = d.jogos.map(([dt, a, b, ga, gb, f, , pen]) => `<li><span class="d">${esc(dataCurta(dt))} · ${esc(fase(f))}</span><span class="j">${timeSel(a, code)} <b>${ga}–${gb}</b> ${timeSel(b, code)}${pen ? ` <span class="pen">(${esc(T("selPen"))} ${esc(pen.replace("-", "–"))})</span>` : ""}</span></li>`).join("");
     const copa = d.copa ? dl([[T("pCopaF27"), esc(T(d.copa))]]) : "";
-    return `<div class="pb-cols"><div><h4>${esc(T("pGrupoX", { x: d.grupo }))}</h4>${U.tabela(cab, rows, "compacta")}${copa}</div><div><h4>${esc(T("pJogos"))}</h4><ul class="pb-res">${res}</ul></div></div>
+    return `<div class="pb-cols"><div><h4>${esc(T("pGrupoX", { x: d.grupo }))}</h4>${U.tabela(cab, rows, "compacta")}${leg([["ok", "zQF"]])}${copa}</div><div><h4>${esc(T("pJogos"))}</h4><ul class="pb-res">${res}</ul></div></div>
       ${U.fontes(SELF.can.fontes)}${mais(u(CATS.can.route) + "#f-jogos", T("pTodosCanf"))}`;
   }
   function secFutF(c) {
