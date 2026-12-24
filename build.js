@@ -38,8 +38,9 @@ const EXTRA_UI = {
   updated: { pt: "Atualizado em {d}", fr: "Mis à jour le {d}", en: "Updated {d}" },
   emailSoon: { pt: "O e-mail de contato será publicado em breve.", fr: "L'adresse e-mail de contact sera publiée prochainement.", en: "A contact email will be published soon.", ar: "سيُنشر البريد الإلكتروني للتواصل قريبًا." },
   homeTag: { pt: "Notícias do esporte africano", fr: "L'actualité du sport africain", en: "African sports news", ar: "أخبار الرياضة الأفريقية" },
-  /* subtítulo da marca, embaixo do logotipo: o site cobre todos os esportes, não só o futebol */
-  slogan: { pt: "Todo o esporte africano", fr: "Tout le sport africain", en: "All African sport", ar: "كل الرياضة الأفريقية" },
+  /* subtítulo da marca, à direita do logotipo: o site cobre todos os esportes, não só o futebol. O nome Bola Africana
+     não se traduz; só o subtítulo */
+  slogan: { pt: "Todo o esporte africano", fr: "Tout le sport africain", en: "All African sport", ar: "كل الرياضة الإفريقية" },
   skip: { pt: "Pular para o conteúdo", fr: "Aller au contenu", en: "Skip to content" },
   footNav: { pt: "Institucional", fr: "Informations", en: "Information", ar: "عن الموقع" },
   footSports: { pt: "Esportes", fr: "Sports", en: "Sports", ar: "الرياضات" },
