@@ -356,6 +356,8 @@ footer p { margin: 0; max-width: 72ch; }
 .gtab .pj { font-size: 12.5px; color: var(--muted); }
 .gtab .pt { font-size: 13px; text-align: right; min-width: 44px; }
 .gtab .group li:first-child .tm { font-weight: 700; }
+.gtab .group li.zona { box-shadow: inset 3px 0 0 var(--brand); margin-inline-start: -14px; padding-inline-start: 14px; }
+[dir="rtl"] .gtab .group li.zona { box-shadow: inset -3px 0 0 var(--brand); }
 .camp table { table-layout: fixed; }
 .camp th.num, .camp td.num { width: 52px; }
 .camp td { overflow-wrap: anywhere; }
@@ -481,6 +483,12 @@ table.elenco td:nth-child(2) { font-weight: 600; }
 .page-links a:hover { text-decoration: underline; }
 .qual-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 6px 22px; }
 .qual-g .camp-grupo { margin-top: 14px; }
+/* colunas estreitas e fixas para o nome da seleção ter espaço; no celular V, E e D saem */
+.camp .qual-g table.compacta th.num, .camp .qual-g table.compacta td.num { width: 34px; padding-left: 3px; padding-right: 3px; }
+.camp .qual-g table.compacta th:first-child { width: 28px; }
+.camp .qual-g table.compacta td { overflow-wrap: normal; }
+[dir="rtl"] .camp .qual-g table.compacta th.num, [dir="rtl"] .camp .qual-g table.compacta td.num { width: 40px; }
+@media (max-width: 480px) { .qual-g .vd { display: none; } }
 table.compacta { font-size: 13.5px; }
 table.compacta th, table.compacta td { padding: 7px 8px; }
 table.compacta tr.zona td:first-child { box-shadow: inset 3px 0 0 var(--brand); }
