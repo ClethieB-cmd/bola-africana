@@ -81,6 +81,8 @@ for (const c of CAMP) if (!D.COUNTRY[c.code]) D.COUNTRY[c.code] = c.nome;
 
 /* data da edição: o dia em que o site foi gerado (o robô gera todo dia) */
 const HOJE = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
+/* hora exata da geração do site (UTC); o menu mostra a data no fuso de quem lê (assets/site.js) */
+const GERADO = process.env.BUILD_DATE ? HOJE + "T12:00:00Z" : new Date().toISOString().slice(0, 16) + "Z";
 /* agenda: jogo com placar fica 3 dias; jogo sem placar some quando o dia dele passa (o resultado entra quando a redação atualizar) */
 {
   const inicio = Date.parse(HOJE + "T00:00:00Z");
@@ -167,10 +169,17 @@ const meta = (n) => `<div class="meta">${tagN(n)}<span>${esc(dateLabel(n))}</spa
 const newsUrl = (n) => u("noticias/" + n.slug);
 /* listas de notícias só com texto (chapéu, título, resumo e data); a imagem fica dentro da notícia */
 const kicker = (n) => `<div class="meta">${tagN(n)}</div>`;
+/* título na tela: sem o prefixo "Rúgbi:", "Tênis:" quando o chapéu logo acima já mostra o mesmo nome. O título
+   completo continua no <title>, no RSS e nos dados para o Google, onde não há chapéu */
+const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const tituloVis = (n) => {
+  const t = L(n.title), s = t.replace(new RegExp("^" + reEsc(secaoNome(n)) + "\\s*:\\s*", "i"), "");
+  return s === t || !s ? t : s.charAt(0).toLocaleUpperCase(LOCALE[lang]) + s.slice(1);
+};
 const dataNoticia = (n) => `<span class="date">${esc(dateLabel(n))}</span>`;
-const leadCard = (n) => `<a class="lead-story" href="${newsUrl(n)}">${kicker(n)}<h1>${esc(L(n.title))}</h1><p>${esc(L(n.lead))}</p>${dataNoticia(n)}</a>`;
-const rowCard = (n, attrs = "") => `<a class="row-story" href="${newsUrl(n)}"${attrs}>${meta(n)}<h3>${esc(L(n.title))}</h3></a>`;
-const storyCard = (n) => `<a class="story" href="${newsUrl(n)}">${kicker(n)}<h3>${esc(L(n.title))}</h3><p>${esc(L(n.lead))}</p>${dataNoticia(n)}</a>`;
+const leadCard = (n) => `<a class="lead-story" href="${newsUrl(n)}">${kicker(n)}<h1>${esc(tituloVis(n))}</h1><p>${esc(L(n.lead))}</p>${dataNoticia(n)}</a>`;
+const rowCard = (n, attrs = "") => `<a class="row-story" href="${newsUrl(n)}"${attrs}>${meta(n)}<h3>${esc(tituloVis(n))}</h3></a>`;
+const storyCard = (n) => `<a class="story" href="${newsUrl(n)}">${kicker(n)}<h3>${esc(tituloVis(n))}</h3><p>${esc(L(n.lead))}</p>${dataNoticia(n)}</a>`;
 
 function sectionHead(title, link, linkText, id) {
   return `<div class="section-head"><h2${id ? ` id="${id}"` : ""}>${esc(title)}</h2>${link ? `<a href="${u(link)}">${esc(linkText)}</a>` : ""}</div>`;
@@ -340,7 +349,7 @@ function drawerHtml(active, editionLabel) {
     <ul class="dr-l dr-serv">${[pag("noticias", T("news")), pag("agenda", T("agenda")), pag("tabelas", T("tables")), pag("onde-assistir", T("watch"))].map(item).join("")}</ul>
     <ul class="dr-l dr-inst">${[pag("sobre", T("about")), pag("contato", T("contact")), pag("editorial", T("editorial")), pag("privacidade", T("privacy"))].map(item).join("")}</ul>
   </nav>
-  <p class="dr-data">${esc(editionLabel)}</p>
+  <p class="dr-data" data-gerado="${GERADO}" data-modelo="${esc(T("updated", { d: "{d}" }))}">${esc(editionLabel)}</p>
 </div>
 <a class="dr-fundo" href="#" tabindex="-1" aria-hidden="true" data-drawer-fechar></a>`;
 }
@@ -360,7 +369,7 @@ function logoHtml(cls = "logo") {
 function layout({ id, title, desc, body, active, type = "website", jsonld, noindex, central }) {
   const fullTitle = id === "index" ? `${brand()} | ${T("homeTag")}` : `${title} | ${brand()}`;
   const canonical = absUrl(pathOf(id));
-  const editionLabel = T("updated", { d: fmt({ day: "numeric", month: "long", year: "numeric" }).format(new Date(HOJE + "T12:00:00Z")) });
+  const editionLabel = T("updated", { d: fmt({ day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(GERADO)) });
   const adsHead = cfg.ADSENSE_CLIENT
     ? `<meta name="google-adsense-account" content="${esc(cfg.ADSENSE_CLIENT)}">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(cfg.ADSENSE_CLIENT)}" crossorigin="anonymous"></script>`
@@ -1381,16 +1390,41 @@ function traduzAr(o) {
 if (semAr) console.log(`Árabe: ${semAr} textos sem tradução, mostrados em francês nas páginas em árabe.`);
 
 /* ---------- páginas ---------- */
+Object.assign(D.UI, {
+  hmBlocos: { pt: "Por competição e esporte", fr: "Par compétition et sport", en: "By competition and sport", ar: "حسب البطولة والرياضة" },
+  hmVerTodas: { pt: "Ver todas", fr: "Tout voir", en: "See all", ar: "عرض الكل" },
+  hmMais: { pt: "Mais notícias", fr: "Plus d'actualité", en: "More stories", ar: "المزيد من الأخبار" },
+  hmVerMais: { pt: "Ver mais notícias", fr: "Voir plus d'articles", en: "Show more stories", ar: "عرض المزيد من الأخبار" },
+  hmTodas: { pt: "Todas as notícias, por competição", fr: "Toute l'actualité, par compétition", en: "All stories, by competition", ar: "كل الأخبار حسب البطولة" }
+});
+/* quantas matérias aparecem em "Mais notícias" antes do botão Ver mais (o botão mostra mais 12 por vez) */
+const HOME_MAIS = 12;
 function homePage() {
-  /* início: só notícias, da mais nova para a mais antiga (as reportagens entram junto). Tabelas, grupos e agenda ficam nas próprias páginas */
+  /* início: a manchete e três destaques; depois um bloco por competição ou esporte (as três mais novas de cada,
+     com o link para a aba da página Notícias); por fim as que sobraram, da mais nova para a mais antiga, com o
+     botão Ver mais. Cada matéria aparece uma vez só. Sem JavaScript, a lista inteira aparece */
   const [lead, ...resto] = sorted;
   const destaques = resto.slice(0, 3);
-  const demais = resto.slice(3);
+  const usadas = new Set([lead, ...destaques].map((n) => n.slug));
+  const chaves = ["can", "cl", "cc", "ligas", "sel", ...ESP.ESPORTES.map((e) => e.id)];
+  const blocos = chaves.map((k) => {
+    const lista = sorted.filter((n) => ntComp(n) === k && !usadas.has(n.slug)).slice(0, 3);
+    if (!lista.length) return "";
+    lista.forEach((n) => usadas.add(n.slug));
+    const e = ESP.ESPORTES.find((x) => x.id === k);
+    const nome = e ? L(e.nome) : catName(k);
+    const href = `${u("noticias")}#${k}${ntTem(k, "m") ? "" : "-feminino"}`;
+    return `<section class="hm-bloco"><div class="hm-bloco-h"><h3>${esc(nome)}</h3><a href="${href}">${esc(T("hmVerTodas"))} ›</a></div>
+      <ul>${lista.map((n) => `<li><a href="${newsUrl(n)}"><span class="t">${esc(tituloVis(n))}</span><span class="date">${esc(dateLabel(n))}</span></a></li>`).join("")}</ul></section>`;
+  }).join("");
+  const demais = sorted.filter((n) => !usadas.has(n.slug));
   return `<div class="home">
     <div class="home-top">${leadCard(lead)}<div class="side-stories">${destaques.map(storyCard).join("")}</div></div>
     ${ad("topo")}
-    ${demais.length ? `<section class="section" aria-labelledby="sec-ultimas">${sectionHead(T("latestNews"), null, null, "sec-ultimas")}
-      <div class="grid-stories">${demais.map(storyCard).join("")}</div></section>` : ""}
+    ${blocos ? `<section class="section" aria-labelledby="sec-blocos">${sectionHead(T("hmBlocos"), null, null, "sec-blocos")}<div class="hm-blocos">${blocos}</div></section>` : ""}
+    ${demais.length ? `<section class="section" aria-labelledby="sec-ultimas">${sectionHead(T("hmMais"), null, null, "sec-ultimas")}
+      <div class="grid-stories" data-ver-mais="${HOME_MAIS}">${demais.map(storyCard).join("")}</div>
+      <p class="hm-mais"><button type="button" class="hm-btn" data-ver-mais-btn hidden>${esc(T("hmVerMais"))}</button><a href="${u("noticias")}">${esc(T("hmTodas"))} ›</a></p></section>` : ""}
   </div>`;
 }
 
@@ -1538,7 +1572,7 @@ function articlePage(n) {
   return `<div class="layout"><article class="article">
     <a class="back" href="${u(secaoRota(n))}">‹ ${esc(secaoNome(n))}</a>
     ${meta(n)}
-    <h1>${esc(L(n.title))}</h1><p class="lead">${esc(L(n.lead))}</p>
+    <h1>${esc(tituloVis(n))}</h1><p class="lead">${esc(L(n.lead))}</p>
     ${EX.assinatura(n)}
     ${cover(n)}
     <div class="body">${L(n.body).map((p) => `<p>${esc(p)}</p>`).join("")}</div>
