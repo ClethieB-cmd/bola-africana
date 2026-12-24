@@ -19,7 +19,7 @@ module.exports = function (h) {
     especial: { pt: "Especial", fr: "Grand format", en: "Feature", ar: "ملف خاص" },
     especiaisDesc: { pt: "Reportagens sobre a história, as rivalidades e as pessoas do esporte africano.", fr: "Reportages sur l'histoire, les rivalités et les acteurs du sport africain.", en: "In-depth stories on the history, rivalries and people of African sport.", ar: "تقارير معمقة عن تاريخ الرياضة الأفريقية ومنافساتها وأبطالها." },
     por: { pt: "Por {x}", fr: "Par {x}", en: "By {x}", ar: "بقلم {x}" },
-    redacao: { pt: "Redação Bola Africana", fr: "Rédaction Ballon Africain", en: "African Ball newsroom", ar: "تحرير الكرة الأفريقية" },
+    redacao: { pt: "Redação Bola Africana", fr: "Rédaction Bola Africana", en: "Bola Africana newsroom", ar: "تحرير Bola Africana" },
     leitura: { pt: "{n} min de leitura", fr: "{n} min de lecture", en: "{n} min read", ar: "مدة القراءة: {n} د" },
     compartilhe: { pt: "Compartilhe", fr: "Partager", en: "Share", ar: "شارك" },
     copiar: { pt: "Copiar link", fr: "Copier le lien", en: "Copy link", ar: "نسخ الرابط" },
