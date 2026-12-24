@@ -6,6 +6,8 @@
 module.exports = function (h) {
   const { D, esc, L, T, C, u, CATS, bandeira, sectionHead, fmt } = h;
   const H = require("./conteudo/historia.js");
+  /* legenda das tabelas (cores das zonas e ícones dos últimos 5): build-legenda.js */
+  const leg = (zonas, forma) => require("./build-legenda.js").legenda({ T, esc }, zonas, forma);
 
   Object.assign(D.UI, {
     hQual: { pt: "Eliminatórias da CAN 2027: classificação", fr: "Éliminatoires de la CAN 2027 : classement", en: "AFCON 2027 qualifiers: standings", ar: "تصفيات كأس أمم أفريقيا 2027: الترتيب" },
@@ -136,18 +138,18 @@ module.exports = function (h) {
       <p class="note">${esc(T("hQualAte", { d: data(q.ate) }))} ${esc(T("hQualRegra"))}</p>
       <div class="qual-grid">${q.grupos.map(([g, linhas]) => { const vai = zona(linhas, q.sedes); return `<div class="qual-g"><h3 class="camp-grupo">${esc(T("group"))} ${esc(g)}</h3>
         ${tabela(`<th class="num">#</th>${th("thSelecao")}${thAbbr("thP")}${thAbbr("thW", "num vd")}${thAbbr("thD", "num vd")}${thAbbr("thL", "num vd")}${thAbbr("thGD")}${thAbbr("thPts")}`,
-          linhas.map((r, i) => `<tr${vai.includes(r[0]) ? ' class="zona"' : ""}><td class="num">${i + 1}</td><td>${sel(r[0])}${q.sedes.includes(r[0]) ? ` <span class="host">${esc(T("hSede"))}</span>` : (q.classificados || []).includes(r[0]) ? ` <span class="host">${esc(T("hClassif"))}</span>` : ""}</td><td class="num">${r[1]}</td><td class="num vd">${r[2]}</td><td class="num vd">${r[3]}</td><td class="num vd">${r[4]}</td><td class="num">${r[5] > 0 ? "+" + r[5] : r[5]}</td><td class="num"><b>${r[6]}</b></td></tr>`), "compacta")}</div>`; }).join("")}</div>
-      ${fontes(q.fontes)}</section>`;
+          linhas.map((r, i) => `<tr${vai.includes(r[0]) ? ' class="zona z-ok"' : ""}><td class="num">${i + 1}</td><td>${sel(r[0])}${q.sedes.includes(r[0]) ? ` <span class="host">${esc(T("hSede"))}</span>` : (q.classificados || []).includes(r[0]) ? ` <span class="host">${esc(T("hClassif"))}</span>` : ""}</td><td class="num">${r[1]}</td><td class="num vd">${r[2]}</td><td class="num vd">${r[3]}</td><td class="num vd">${r[4]}</td><td class="num">${r[5] > 0 ? "+" + r[5] : r[5]}</td><td class="num"><b>${r[6]}</b></td></tr>`), "compacta")}</div>`; }).join("")}</div>
+      ${leg([["ok", "zCan27"]])}${fontes(q.fontes)}</section>`;
   }
   /* grupos das eliminatórias no formato da página de seleções (build.js): [posição, seleção, J, V, E, D, SG, Pts] */
   const canqGrupos = () => H.canq.grupos.map(([g, linhas]) => ({ nome: T("selGrupoX", { x: g }), linhas: linhas.map((r, i) => [i + 1, ...r]) }));
   /* versão curta, para a página Tabelas: cada grupo com os pontos */
   function qualCards() {
     const q = H.canq;
-    return `<p class="note">${esc(T("hQualRegra"))} ${esc(T("hQualZona"))}</p>
+    return `<p class="note">${esc(T("hQualRegra"))}</p>
       <div class="groups gtab">${q.grupos.map(([g, linhas]) => { const vai = zona(linhas, q.sedes); return `<div class="group"><h3>${esc(T("group"))} ${esc(g)}</h3><ol>${
-      linhas.map((r, i) => `<li${vai.includes(r[0]) ? ' class="zona"' : ""}><span class="pos">${i + 1}</span><span class="tm">${bandeira(r[0])}${esc(C(r[0]))}</span><span class="pj">${r[1]} ${esc(T("jShort"))}</span><span class="pt"><b>${r[6]}</b></span></li>`).join("")}</ol></div>`; }).join("")}</div>
-      <p class="note">${esc(T("hQualAte", { d: data(q.ate) }))} <a href="${u(CATS.can.route)}#eliminatorias">${esc(T("fullPage"))}</a></p>`;
+      linhas.map((r, i) => `<li${vai.includes(r[0]) ? ' class="zona z-ok"' : ""}><span class="pos">${i + 1}</span><span class="tm">${bandeira(r[0])}${esc(C(r[0]))}</span><span class="pj">${r[1]} ${esc(T("jShort"))}</span><span class="pt"><b>${r[6]}</b></span></li>`).join("")}</ol></div>`; }).join("")}</div>
+      ${leg([["ok", "zCan27"]])}<p class="note">${esc(T("hQualAte", { d: data(q.ate) }))} <a href="${u(CATS.can.route)}#eliminatorias">${esc(T("fullPage"))}</a></p>`;
   }
 
   /* ---------- CAN ---------- */
