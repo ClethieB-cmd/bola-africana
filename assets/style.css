@@ -488,7 +488,6 @@ table.elenco td:nth-child(2) { font-weight: 600; }
 .camp .qual-g table.compacta th:first-child { width: 28px; }
 .camp .qual-g table.compacta td { overflow-wrap: normal; }
 [dir="rtl"] .camp .qual-g table.compacta th.num, [dir="rtl"] .camp .qual-g table.compacta td.num { width: 40px; }
-@media (max-width: 480px) { .qual-g .vd { display: none; } }
 table.compacta { font-size: 13.5px; }
 table.compacta th, table.compacta td { padding: 7px 8px; }
 table.compacta tr.zona td:first-child { box-shadow: inset 3px 0 0 var(--brand); }
@@ -870,8 +869,8 @@ table.compacta tr.eu td { background: rgba(224, 161, 27, .16); font-weight: 700;
 .group .tm .clube { gap: 5px; }
 .group .tm .escudo-mini { width: 16px; height: 16px; }
 .group .tm .escudo-mini.ini { font-size: 7px; }
-/* tabelas de classificação no celular: colunas de números estreitas e, nas telas mais estreitas, sem vitórias,
-   empates e derrotas (ficam jogos, saldo e pontos), para o nome do time caber sem quebrar letra por letra */
+/* tabelas de classificação no celular: colunas de números estreitas, para o nome do time caber sem quebrar letra
+   por letra; nas telas mais estreitas todas as colunas continuam (J, V, E, D, SG e Pts) */
 @media (max-width: 640px) {
   table.classif { font-size: 13.5px; }
   table.classif th, table.classif td { padding-left: 6px; padding-right: 6px; overflow-wrap: normal; }
@@ -881,10 +880,12 @@ table.compacta tr.eu td { background: rgba(224, 161, 27, .16); font-weight: 700;
   table.classif td .escudo-mini.ini { font-size: 7px; }
 }
 @media (max-width: 480px) {
-  table.classif th:nth-child(4), table.classif th:nth-child(5), table.classif th:nth-child(6),
-  table.classif td:nth-child(4), table.classif td:nth-child(5), table.classif td:nth-child(6) { display: none; }
-  table.classif th.num, table.classif td.num { width: 34px; }
   table.classif th:first-child, table.classif td:first-child { width: 24px; }
+}
+/* Liga dos Campeões com gols pró e contra: no celular e no tablet pequeno ficam J, V, E, D, SG e Pts */
+@media (max-width: 640px) {
+  table.cl-tab.com-forma th:nth-child(7), table.cl-tab.com-forma th:nth-child(8),
+  table.cl-tab.com-forma td:nth-child(7), table.cl-tab.com-forma td:nth-child(8) { display: none; }
 }
 
 /* elenco do time: abas por posição feitas só com CSS (rádios escondidos antes das abas e da tabela) */
@@ -947,7 +948,6 @@ table.elenco td.pais .bandeira { margin-inline-end: 6px; vertical-align: -2px; }
   table.classif-m td .escudo-mini { width: 16px; height: 16px; }
 }
 @media (max-width: 480px) {
-  table.classif-m .c-thW, table.classif-m .c-thD, table.classif-m .c-thL { display: none; }
   table.classif-m th:first-child, table.classif-m td:first-child { width: 24px; }
 }
 /* quadros livres (campeões, rankings, resultados de prova) */
@@ -1250,7 +1250,6 @@ html[dir="rtl"] .cl-tab tr.zona td:first-child { box-shadow: inset -3px 0 0 var(
 }
 .pais-cols .pb-cols .pb-res li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 @media (max-width: 560px) {
-  .pb table .vd { display: none; }
   .pb { padding: 16px 14px; }
 }
 
@@ -1372,7 +1371,6 @@ html[dir="rtl"] .cl-tab tr.zona td:first-child { box-shadow: inset -3px 0 0 var(
 .lt-card footer a:hover { text-decoration: underline; }
 @media (max-width: 480px) {
   .lt-grid { grid-template-columns: 1fr; }
-  .lt-tab .vd { display: none; }
 }
 
 /* página Tabelas: abas das competições no topo e, nas ligas nacionais, uma aba por região */
@@ -1385,4 +1383,41 @@ html[dir="rtl"] .cl-tab tr.zona td:first-child { box-shadow: inset -3px 0 0 var(
 .tb.js .lt-reg > h3 { display: none; }
 @media (max-width: 720px) {
   .tb-rs .nt-g { padding-inline: 8px; letter-spacing: .03em; }
+}
+
+/* tabelas de classificação na tela estreita: todas as colunas (J, V, E, D, SG e Pts). As colunas de número têm
+   largura mínima igual (crescem se o número ou o cabeçalho pedir), e o nome do time ocupa o resto, quebrando entre
+   palavras quando não cabe */
+@media (max-width: 480px) {
+  :root table.classif, :root table.classif-m, :root .pb table.compacta, :root .qual-g table.compacta, :root .lt-tab { table-layout: auto; }
+  :root table.classif th.num, :root table.classif td.num, :root table.classif-m th.num, :root table.classif-m td.num,
+  :root .camp table.classif.com-forma th.num, :root .camp table.classif.com-forma td.num,
+  :root .pb table.compacta th.num, :root .pb table.compacta td.num,
+  :root .camp .qual-g table.compacta th.num, :root .camp .qual-g table.compacta td.num,
+  :root .lt-tab th.num, :root .lt-tab td.num { width: 26px; padding-left: 3px; padding-right: 3px; text-align: center; }
+  :root table.classif td, :root table.classif-m td, :root .pb table.compacta td, :root .qual-g table.compacta td, :root .lt-tab td { overflow-wrap: normal; }
+  :root .lt-tab th:first-child, :root .pb table.compacta th:first-child, :root .qual-g table.compacta th:first-child { width: 1%; }
+  :root .lt-tab .lt-g td { white-space: normal; }
+  /* um pouco de ar antes dos pontos, para o saldo não encostar */
+  :root table.classif:not(.com-forma) th:last-child, :root table.classif:not(.com-forma) td:last-child,
+  :root table.classif.com-forma th:nth-last-child(2), :root table.classif.com-forma td:nth-last-child(2),
+  :root table.classif-m th:last-child, :root table.classif-m td:last-child,
+  :root .pb table.compacta th:last-child, :root .pb table.compacta td:last-child,
+  :root .qual-g table.compacta th:last-child, :root .qual-g table.compacta td:last-child,
+  :root .lt-tab th:last-child, :root .lt-tab td:last-child { padding-inline-start: 7px; }
+  /* em árabe os cabeçalhos são palavras inteiras (لعب، فوز، تعادل...): letra menor para todas caberem */
+  :root[dir="rtl"] table.classif th.num, :root[dir="rtl"] table.classif-m th.num, :root[dir="rtl"] .pb table.compacta th.num,
+  :root[dir="rtl"] .qual-g table.compacta th.num, :root[dir="rtl"] .lt-tab th.num { font-size: 10px; letter-spacing: 0; padding-left: 1px; padding-right: 1px; }
+  :root[dir="rtl"] table.classif td.num, :root[dir="rtl"] table.classif-m td.num, :root[dir="rtl"] .pb table.compacta td.num,
+  :root[dir="rtl"] .qual-g table.compacta td.num, :root[dir="rtl"] .lt-tab td.num { padding-left: 1px; padding-right: 1px; }
+  :root[dir="rtl"] table.classif td:nth-child(2), :root[dir="rtl"] .pb table.compacta td:nth-child(2) { padding-left: 4px; padding-right: 4px; }
+  :root[dir="rtl"] table.classif th:first-child, :root[dir="rtl"] table.classif td:first-child { width: 18px; padding-left: 2px; padding-right: 2px; }
+}
+/* nos celulares mais estreitos (até 400 px) as colunas de número ficam um pouco mais juntas */
+@media (max-width: 400px) {
+  :root table.classif th.num, :root table.classif td.num, :root table.classif-m th.num, :root table.classif-m td.num,
+  :root .camp table.classif.com-forma th.num, :root .camp table.classif.com-forma td.num,
+  :root .pb table.compacta th.num, :root .pb table.compacta td.num,
+  :root .camp .qual-g table.compacta th.num, :root .camp .qual-g table.compacta td.num { width: 24px; padding-left: 2px; padding-right: 2px; }
+  :root table.classif td:nth-child(2), :root table.classif-m td:nth-child(2), :root .pb table.compacta td:nth-child(2), :root .qual-g table.compacta td:nth-child(2) { padding-left: 5px; padding-right: 5px; }
 }
