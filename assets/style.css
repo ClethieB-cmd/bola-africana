@@ -605,11 +605,15 @@ table.hist td.anos { color: var(--muted); font-size: 13px; line-height: 1.45; }
 .mh-l, .mh-r { display: flex; align-items: center; min-width: 0; }
 .mh-l { gap: 14px; }
 .mh-r { gap: 10px; }
-.mh .marca { display: flex; flex-direction: column; justify-content: center; min-width: 0; padding-inline-start: 16px; border-inline-start: 1px solid rgba(255, 255, 255, .16); }
+.mh .marca { display: flex; align-items: center; gap: 14px; min-width: 0; padding-inline-start: 16px; border-inline-start: 1px solid rgba(255, 255, 255, .16); }
 .mh .logo { color: #F4F7F5; font-size: 33px; }
-/* subtítulo embaixo do logotipo, em todas as telas */
-.slogan { margin-top: 4px; color: rgba(238, 243, 239, .72); font: 700 10.5px/1.1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
-html[lang="ar"] .slogan { letter-spacing: 0; font-size: 11.5px; }
+/* subtítulo à direita do logotipo, na mesma linha e centralizado na altura, depois de um separador fino. No celular
+   ele sai do cabeçalho (fica no rodapé) */
+.slogan { padding-inline-start: 14px; border-inline-start: 1px solid rgba(255, 255, 255, .24); color: rgba(238, 243, 239, .78); font: 700 11px/1.3 var(--font-body); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+html[lang="ar"] .slogan { letter-spacing: 0; font-size: 13px; }
+@media (max-width: 880px) { .mh .slogan { display: none; } }
+/* o nome Bola Africana é em letras latinas também em árabe: logotipo com a fonte e a ordem do original */
+html[lang="ar"] .logo { direction: ltr; font-family: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", Impact, sans-serif; letter-spacing: .01em; }
 .foot-slogan { margin: -2px 0 8px; color: var(--brand); font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
 html[lang="ar"] .foot-slogan { letter-spacing: 0; }
 .hb { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 40px; padding: 0 13px; border: 0; border-radius: 999px; background: none; color: #EEF3EF; font: 800 12.5px/1 var(--font-body); letter-spacing: .09em; text-transform: uppercase; text-decoration: none; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; transition: background-color .15s; }
@@ -661,8 +665,6 @@ html[lang="ar"] .foot-slogan { letter-spacing: 0; }
   .hb .hb-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .mh .marca { padding: 0; border: 0; }
   .mh .logo { font-size: clamp(24px, 7.4vw, 29px); }
-  .slogan { margin-top: 3px; font-size: 9px; letter-spacing: .12em; }
-  html[lang="ar"] .slogan { font-size: 10px; }
   .mh .logo .dot { width: 8px; height: 8px; margin: 0 3px; transform: translateY(-2px); }
   .ln-n, .mh .lang .chev { display: none; }
   .ln-c { display: inline; }
