@@ -611,7 +611,12 @@ table.hist td.anos { color: var(--muted); font-size: 13px; line-height: 1.45; }
    ele sai do cabeçalho (fica no rodapé) */
 .slogan { padding-inline-start: 14px; border-inline-start: 1px solid rgba(255, 255, 255, .24); color: rgba(238, 243, 239, .78); font: 700 11px/1.3 var(--font-body); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
 html[lang="ar"] .slogan { letter-spacing: 0; font-size: 13px; }
-@media (max-width: 880px) { .mh .slogan { display: none; } }
+/* celular e tablet em pé: o subtítulo desce para baixo do logotipo, em letras pequenas e numa linha só */
+@media (max-width: 880px) {
+  .mh .marca { flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px; }
+  .mh .slogan { padding: 0; border: 0; font-size: 9px; line-height: 1.15; letter-spacing: .1em; }
+  html[lang="ar"] .mh .slogan { font-size: 10.5px; letter-spacing: 0; }
+}
 /* o nome Bola Africana é em letras latinas também em árabe: logotipo com a fonte e a ordem do original */
 html[lang="ar"] .logo { direction: ltr; font-family: "Big Shoulders Display", "Arial Narrow", "Roboto Condensed", Impact, sans-serif; letter-spacing: .01em; }
 .foot-slogan { margin: -2px 0 8px; color: var(--brand); font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
