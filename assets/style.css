@@ -807,6 +807,12 @@ html.trava { overflow: hidden; }
 .pb-res .tm.eu { font-weight: 700; }
 .pb-res .j b { font-variant-numeric: tabular-nums; }
 .pb-res .bandeira, .pb .sel .bandeira { margin: 0; }
+/* tabelas da seleção e do campeonato na página do país: no padrão da tabela do campeonato (linhas mais altas,
+   bandeira separada do nome, cabeçalho sem sublinhado); no celular V, E e D saem */
+.pb .sel { display: inline-flex; align-items: center; gap: 8px; }
+.pb .sel .bandeira { flex: none; }
+.pb table.compacta th, .pb table.compacta td { padding: 9px 6px; }
+.pb table th abbr { text-decoration: none; }
 .pb-tit .n { font-weight: 700; }
 .pb-cols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; }
 .pb-cols > div > h4:first-child { margin-top: 0; }
@@ -1243,7 +1249,7 @@ html[dir="rtl"] .cl-tab tr.zona td:first-child { box-shadow: inset -3px 0 0 var(
 }
 .pais-cols .pb-cols .pb-res li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 @media (max-width: 560px) {
-  .pb-liga-tab .vd { display: none; }
+  .pb table .vd { display: none; }
   .pb { padding: 16px 14px; }
 }
 
