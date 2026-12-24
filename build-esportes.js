@@ -151,19 +151,28 @@ module.exports = function (h) {
   const COLS = [[2, "thP"], [3, "thW"], [4, "thD"], [5, "thL"], [6, "thGD"], [7, "thPts"]];
   const th = (k) => { const [a, t] = T(k).split("|"); return `<th class="num"><abbr title="${esc(t)}">${esc(a)}</abbr></th>`; };
   const fmtSg = (v) => (typeof v === "number" && v > 0 ? "+" + v : v);
-  function tabelaHtml(grupos) {
+  /* zona: função (linha) → [tipo, chave do rótulo] ou null; a legenda junta as zonas usadas */
+  const leg = (zonas, forma) => require("./build-legenda.js").legenda({ T, esc }, zonas, forma);
+  /* Liga dos Campeões e Copa das Confederações 2026/27: os dois primeiros de cada grupo vão às quartas de final
+     (regra publicada nas notas clNote e ccNote) */
+  const ZONA_FUT = { cl: (r) => (Number(r[0]) <= 2 ? ["ok", "zQF"] : null), cc: (r) => (Number(r[0]) <= 2 ? ["ok", "zQF"] : null) };
+  function tabelaHtml(grupos, zona) {
+    const usadas = [];
+    const cls = (r) => { const z = zona && zona(r); if (!z) return ""; usadas.push(z); return ` class="z-${z[0]}"`; };
     return grupos.map((g) => {
       const cols = COLS.filter(([i]) => g.linhas.some((r) => r[i] !== null && r[i] !== undefined && r[i] !== ""));
       return `${g.grupo ? `<h3 class="camp-grupo">${esc(grupoNome(g.grupo))}</h3>` : ""}<div class="table-wrap"><table${cols.length === COLS.length ? ' class="classif"' : ""}>
       <thead><tr><th class="num">#</th><th>${esc(T("thTeam"))}</th>${cols.map(([, k]) => th(k)).join("")}</tr></thead>
-      <tbody>${g.linhas.map((r) => `<tr><td class="num">${esc(r[0])}</td><td>${nomeTime(r[1])}</td>${cols.map(([i]) => `<td class="num">${i === 7 ? `<b>${esc(r[i])}</b>` : esc(i === 6 ? fmtSg(r[i]) : r[i])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-    }).join("");
+      <tbody>${g.linhas.map((r) => `<tr${cls(r)}><td class="num">${esc(r[0])}</td><td>${nomeTime(r[1])}</td>${cols.map(([i]) => `<td class="num">${i === 7 ? `<b>${esc(r[i])}</b>` : esc(i === 6 ? fmtSg(r[i]) : r[i])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    }).join("") + leg(usadas, false);
   }
   /* cartões compactos: todos os times de cada grupo, do primeiro ao último */
-  function gruposCards(grupos, link) {
+  function gruposCards(grupos, link, zona) {
+    const usadas = [];
+    const cls = (r) => { const z = zona && zona(r); if (!z) return ""; usadas.push(z); return ` class="z-${z[0]}"`; };
     return `<div class="groups gtab">${grupos.map((g) => `<div class="group"><h3>${esc(g.grupo ? grupoNome(g.grupo) : T("campTable"))}</h3><ol>${
-      g.linhas.map((r) => `<li><span class="pos">${esc(r[0])}</span><span class="tm">${nomeTime(r[1], true)}</span><span class="pj">${r[2] !== null ? esc(r[2]) + " " + esc(T("jShort")) : ""}</span><span class="pt">${r[7] !== null ? `<b>${esc(r[7])}</b> ${esc(T("ptsShort"))}` : esc(`${r[3] ?? ""}-${r[5] ?? ""}`)}</span></li>`).join("")
-    }</ol></div>`).join("")}</div>${link ? `<p class="note"><a href="${link}">${esc(T("fullPage"))}</a></p>` : ""}`;
+      g.linhas.map((r) => `<li${cls(r)}><span class="pos">${esc(r[0])}</span><span class="tm">${nomeTime(r[1], true)}</span><span class="pj">${r[2] !== null ? esc(r[2]) + " " + esc(T("jShort")) : ""}</span><span class="pt">${r[7] !== null ? `<b>${esc(r[7])}</b> ${esc(T("ptsShort"))}` : esc(`${r[3] ?? ""}-${r[5] ?? ""}`)}</span></li>`).join("")
+    }</ol></div>`).join("")}</div>${leg(usadas, false)}${link ? `<p class="note"><a href="${link}">${esc(T("fullPage"))}</a></p>` : ""}`;
   }
   function jogosHtml(lista, feitos) {
     return lista.map((g) => `<div class="fx ${feitos ? "done" : ""}">
@@ -172,9 +181,9 @@ module.exports = function (h) {
       <span class="comp">${g.semHora ? esc(fmtDay(String(g.d).slice(0, 10) + "T12:00:00Z")) : timeTag(g.d, "day", fmtDay(g.d))}</span></div>`).join("");
   }
   const temDados = (c) => c && ((c.tabela && c.tabela.length) || (c.resultados && c.resultados.length) || (c.proximos && c.proximos.length));
-  function blocoComp(c, cat, fonteKey) {
+  function blocoComp(c, cat, fonteKey, zona) {
     const quando = c.atualizado ? fmt({ day: "numeric", month: "long", year: "numeric" }).format(new Date(c.atualizado)) : "";
-    return `${c.tabela && c.tabela.length ? `<section class="section ${cat}">${sectionHead(T("groupsTitle2") + (c.temporada ? " · " + T("seasonT", { s: c.temporada }) : ""))}${tabelaHtml(c.tabela)}</section>` : ""}
+    return `${c.tabela && c.tabela.length ? `<section class="section ${cat}">${sectionHead(T("groupsTitle2") + (c.temporada ? " · " + T("seasonT", { s: c.temporada }) : ""))}${tabelaHtml(c.tabela, zona)}</section>` : ""}
       ${ad("meio")}
       ${c.resultados && c.resultados.length ? `<section class="section ${cat}">${sectionHead(T("resultsT"))}<div class="panel">${jogosHtml(c.resultados, true)}</div></section>` : ""}
       ${c.proximos && c.proximos.length ? `<section class="section ${cat}">${sectionHead(T("nextT"))}${tzHint()}<div class="panel">${jogosHtml(c.proximos, false)}</div></section>` : ""}
@@ -315,7 +324,7 @@ module.exports = function (h) {
   const futUrl = (k) => u("competicoes/" + SLUG_FUT[k]);
   function grupos(k) {
     const c = FUT[k];
-    return c && c.tabela && c.tabela.length ? gruposCards(c.tabela, futUrl(k)) : null;
+    return c && c.tabela && c.tabela.length ? gruposCards(c.tabela, futUrl(k), ZONA_FUT[k]) : null;
   }
   /* o par de cada competição no outro gênero e o quadro "Em números" de cada aba (o CHAN não tem aba: é só masculino) */
   const PAR_FUT = {
@@ -333,7 +342,7 @@ module.exports = function (h) {
     if (h.compSel && (k === "chan" || k === "mundq")) return h.compSel(k);
     const c = FUT[k];
     const cabeca = `<div class="page-head cat-can"><h1>${esc(L(NOMES_FUT[k]))}</h1><p>${esc(T("compDesc", { nome: L(NOMES_FUT[k]) }))}</p></div>`;
-    const proprio = `<div class="cover banner cat-can sp-futebol" aria-hidden="true"></div>${blocoComp(c, "cat-can", "campUpdated")}`;
+    const proprio = `<div class="cover banner cat-can sp-futebol" aria-hidden="true"></div>${blocoComp(c, "cat-can", "campUpdated", ZONA_FUT[k])}`;
     const par = PAR_FUT[k];
     if (!par) return `<div class="layout"><div class="article camp">${cabeca}${proprio}</div>${sidebar()}</div>`;
     const fem = FUT_FEM.includes(k);
