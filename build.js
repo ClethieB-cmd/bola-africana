@@ -84,6 +84,10 @@ for (const c of CAMP) if (!D.COUNTRY[c.code]) D.COUNTRY[c.code] = c.nome;
 
 /* data da edição: o dia em que o site foi gerado (o robô gera todo dia) */
 const HOJE = process.env.BUILD_DATE || new Date().toISOString().slice(0, 10);
+/* legenda das tabelas (cores das zonas e ícones dos últimos 5): build-legenda.js */
+const LEG = require("./build-legenda.js");
+Object.assign(D.UI, LEG.UI);
+const leg = (zonas, forma) => LEG.legenda({ T, esc }, zonas, forma);
 /* hora exata da geração do site (UTC); o menu mostra a data no fuso de quem lê (assets/site.js) */
 const GERADO = process.env.BUILD_DATE ? HOJE + "T12:00:00Z" : new Date().toISOString().slice(0, 16) + "Z";
 /* agenda: jogo com placar fica 3 dias; jogo sem placar some quando o dia dele passa (o resultado entra quando a redação atualizar) */
@@ -686,7 +690,7 @@ function laTabela(a, c, lt) {
   return a.tabela.map((g) => `${g.grupo ? `<h3 class="camp-grupo">${esc(g.grupo)}</h3>` : ""}<div class="table-wrap"><table class="classif${comForma ? " com-forma" : ""}">
     <thead><tr><th class="num">#</th><th>${esc(T("thClub"))}</th>${th("thP", "num")}${th("thW", "num")}${th("thD", "num")}${th("thL", "num")}${th("thGD", "num")}${th("thPts", "num")}${comForma ? th("laForma", "forma-c") : ""}</tr></thead>
     <tbody>${g.linhas.map(([pos, time, j, v, e, d, sg, pts, , logo]) => `<tr><td class="num">${esc(pos)}</td><td>${TM.timeHtml(c, time, logo)}</td><td class="num">${esc(j)}</td><td class="num">${esc(v)}</td><td class="num">${esc(e)}</td><td class="num">${esc(d)}</td><td class="num">${esc(sg > 0 ? "+" + sg : sg)}</td><td class="num"><b>${esc(pts)}</b></td>${comForma ? `<td class="forma-c">${laFormaHtml(lt.times[time])}</td>` : ""}</tr>`).join("")}</tbody></table></div>`).join("")
-    + (comForma ? `<p class="note">${esc(T("laFormaNota"))}</p>` : "");
+    + (comForma ? `${leg([], true)}<p class="note">${esc(T("laFormaNota"))}</p>` : "");
 }
 /* cartão de jogo no estilo de placar: dois times em linhas, vencedor em destaque, situação e data à direita */
 function laCartao(c, g, feito) {
@@ -965,10 +969,23 @@ function selGrupos(k) {
   });
 }
 const selGruposF = () => SELF.can.grupos.map((g, i) => ({ nome: T("selGrupoX", { x: "ABCD"[i] }), linhas: g.map(([pos, code, j, v, e, d, gp, gc, pts]) => [pos, code, j, v, e, d, gp - gc, pts]) }));
-function selTabelaHtml(grupos) {
-  return grupos.map((g) => `<h3 class="camp-grupo">${esc(g.nome)}</h3><div class="table-wrap"><table class="classif">
+/* zonas das competições de seleções, conferidas no regulamento (CAF):
+   CHAN 2024: os dois primeiros de cada grupo foram às quartas de final.
+   Eliminatórias da Copa de 2026 na África: o primeiro de cada grupo foi à Copa; os quatro melhores segundos, à
+   repescagem africana (tabela "Ranking dos segundos colocados").
+   CAN Feminina 2026: competição encerrada; a zona marca quem jogou as quartas de final (jogos em selecoes-fem.js) */
+const zonaSel = (k) => (k === "chan" ? (g, r) => (!g.segundos && r[0] <= 2 ? ["ok", "zQF"] : null)
+  : k === "mundq" ? (g, r) => (g.segundos ? (r[0] <= 4 ? ["po", "zRepesc"] : null) : r[0] === 1 ? ["ok", "zCopa26"] : null)
+  : null);
+const zonaCanF = () => { const qf = new Set(SELF.can.jogos.filter((j) => j[5] === "qf").flatMap((j) => [j[1], j[2]])); return (g, r) => (qf.has(r[1]) ? ["ok", "zQF"] : null); };
+/* zona: função (grupo, linha) → [tipo, chave do rótulo] ou null; a legenda junta as zonas usadas */
+function selTabelaHtml(grupos, zona) {
+  const usadas = [];
+  const cls = (g, r) => { const z = zona && zona(g, r); if (!z) return ""; usadas.push(z); return ` class="z-${z[0]}"`; };
+  const html = grupos.map((g) => `<h3 class="camp-grupo">${esc(g.nome)}</h3><div class="table-wrap"><table class="classif">
     <thead><tr><th class="num">#</th><th>${esc(T("thSelecao"))}</th>${th("thP", "num")}${th("thW", "num")}${th("thD", "num")}${th("thL", "num")}${th("thGD", "num")}${th("thPts", "num")}</tr></thead>
-    <tbody>${g.linhas.map(([pos, code, j, v, e, d, sg, pts]) => `<tr><td class="num">${esc(pos)}</td><td><span class="tm-sel">${selTime(code)}</span></td><td class="num">${esc(j)}</td><td class="num">${esc(v)}</td><td class="num">${esc(e)}</td><td class="num">${esc(d)}</td><td class="num">${esc(sg > 0 ? "+" + sg : sg)}</td><td class="num"><b>${esc(pts)}</b></td></tr>`).join("")}</tbody></table></div>`).join("");
+    <tbody>${g.linhas.map((r) => { const [pos, code, j, v, e, d, sg, pts] = r; return `<tr${cls(g, r)}><td class="num">${esc(pos)}</td><td><span class="tm-sel">${selTime(code)}</span></td><td class="num">${esc(j)}</td><td class="num">${esc(v)}</td><td class="num">${esc(e)}</td><td class="num">${esc(d)}</td><td class="num">${esc(sg > 0 ? "+" + sg : sg)}</td><td class="num"><b>${esc(pts)}</b></td></tr>`; }).join("")}</tbody></table></div>`).join("");
+  return html + leg(usadas, false);
 }
 function selLideres(grupos, px = "") {
   const gs = grupos.filter((g) => !g.segundos && g.linhas.length);
@@ -1074,7 +1091,7 @@ function selMasc(k, nome) {
     ${st.artilharia && st.artilharia.length ? laCard(esc(T("laArtTop")), "estatisticas", selStTabela(st.artilharia, T("artGols"), 5)) : ""}
     ${ad("meio")}
     ${selNoticiasHtml(selNoticias(k), nome, "")}`;
-  const tabela = k === "can" ? HI.qualHtml() : grupos.length ? `<section class="section cat-can">${sectionHead(T("groupsTitle"))}${selTabelaHtml(grupos)}</section>` : "";
+  const tabela = k === "can" ? HI.qualHtml() : grupos.length ? `<section class="section cat-can">${sectionHead(T("groupsTitle"))}${selTabelaHtml(grupos, zonaSel(k))}</section>` : "";
   const corpo = selAbas([
     ["visao-geral", "laVisao", visao],
     ["jogos", "laJogos", selJogosAba(jogos)],
@@ -1101,7 +1118,7 @@ function selFemCan(nome) {
   const corpo = selAbas([
     ["visao-geral", "laVisao", visao],
     ["jogos", "laJogos", selJogosAba(jogos, px)],
-    ["tabela", "laTabela", `<section class="section cat-can">${sectionHead(T("groupsTitle"))}${selTabelaHtml(grupos)}</section>`],
+    ["tabela", "laTabela", `<section class="section cat-can">${sectionHead(T("groupsTitle"))}${selTabelaHtml(grupos, zonaCanF())}</section>`],
     ["estatisticas", "laStats", selStatsHtml(st, { px, dia: diaSel(SELF.conferido), jog: T("hbJogF") })],
     ["numeros", "fTitulo", selNumerosAba(jogos, grupos, { neutro: true, extra: HI.canfHtml() })]
   ], px, fonte);
@@ -1241,8 +1258,8 @@ function clTabela(lt) {
     const x = g.grupo.slice(-1);
     return `<h3 class="camp-grupo" id="grupo-${x.toLowerCase()}">${esc(T("selGrupoX", { x }))}</h3><div class="table-wrap"><table class="classif cl-tab${lt.ok ? " com-forma" : ""}">
     <thead><tr><th class="num">#</th><th>${esc(T("thClub"))}</th>${th("thP", "num")}${th("thW", "num")}${th("thD", "num")}${th("thL", "num")}${lt.ok ? th("clGP", "num") + th("clGC", "num") : ""}${th("thGD", "num")}${th("thPts", "num")}${lt.ok ? th("clForma", "forma-c") : ""}</tr></thead>
-    <tbody>${g.linhas.map(([pos, nome, j, v, e, d, sg, pts]) => { const y = lt.t[nome] || {}; return `<tr${pos <= 2 ? ' class="zona"' : ""}><td class="num">${esc(pos)}</td><td>${clTime(nome)}</td><td class="num">${esc(j)}</td><td class="num">${esc(v)}</td><td class="num">${esc(e)}</td><td class="num">${esc(d)}</td>${lt.ok ? `<td class="num">${esc(y.gm)}</td><td class="num">${esc(y.gs)}</td>` : ""}<td class="num">${esc(sg > 0 ? "+" + sg : sg)}</td><td class="num"><b>${esc(pts)}</b></td>${lt.ok ? `<td class="forma-c"><span class="forma">${y.forma.map((f) => `<b class="res ${f}">${esc(rot[f])}</b>`).join("")}</span></td>` : ""}</tr>`; }).join("")}</tbody></table></div>`;
-  }).join("") + `<p class="note">${esc(T("clRegra"))}</p>`;
+    <tbody>${g.linhas.map(([pos, nome, j, v, e, d, sg, pts]) => { const y = lt.t[nome] || {}; return `<tr${pos <= 2 ? ' class="zona z-ok"' : ""}><td class="num">${esc(pos)}</td><td>${clTime(nome)}</td><td class="num">${esc(j)}</td><td class="num">${esc(v)}</td><td class="num">${esc(e)}</td><td class="num">${esc(d)}</td>${lt.ok ? `<td class="num">${esc(y.gm)}</td><td class="num">${esc(y.gs)}</td>` : ""}<td class="num">${esc(sg > 0 ? "+" + sg : sg)}</td><td class="num"><b>${esc(pts)}</b></td>${lt.ok ? `<td class="forma-c"><span class="forma">${y.forma.map((f) => `<b class="res ${f}">${esc(rot[f])}</b>`).join("")}</span></td>` : ""}</tr>`; }).join("")}</tbody></table></div>`;
+  }).join("") + leg([["ok", "zQF"]], lt.ok) + `<p class="note">${esc(T("clRegra"))}</p>`;
 }
 function clLideres() {
   return `<section class="la-card la-lado"><a class="la-card-h" href="#tabela"><h2>${esc(T("selLideres"))}</h2><span aria-hidden="true">›</span></a>
