@@ -247,6 +247,12 @@ const datesList = () => `<ul class="dates">${D.KEY_DATES.map(([d, t]) => `<li><s
 function sidebar() {
   return HI.fatos("geral", ad("lateral"));
 }
+/* páginas institucionais (Sobre, Contato, Política editorial, Privacidade, Onde assistir): sem o quadro "Em números";
+   a coluna lateral só aparece quando há anúncio */
+function sidebarAnuncio() {
+  const a = ad("lateral");
+  return a ? `<aside class="sidebar">${a}</aside>` : "";
+}
 /* coluna da matéria: mais notícias da mesma competição (e do mesmo gênero), primeiro as dos mesmos países.
    Sem nenhuma, a coluna fica só com o anúncio */
 function sidebarNoticias(n) {
@@ -1589,7 +1595,7 @@ function watchPage() {
   return `<div class="layout"><div>
     <div class="page-head"><h1>${esc(T("watch"))}</h1><p>${esc(T("watchDesc"))}</p></div>
     ${watchHtml()}
-  </div>${sidebar()}</div>`;
+  </div>${sidebarAnuncio()}</div>`;
 }
 
 function staticPage(key) {
@@ -1601,7 +1607,7 @@ function staticPage(key) {
   return `<div class="layout"><div class="article">
     <div class="page-head"><h1>${esc(L(p.title))}</h1></div>
     <div class="prose">${paras}</div>
-  </div>${sidebar()}</div>`;
+  </div>${sidebarAnuncio()}</div>`;
 }
 
 function articlePage(n) {
