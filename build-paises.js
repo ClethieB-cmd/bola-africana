@@ -222,10 +222,11 @@ module.exports = function (h) {
 
   function qualHtml(code, grupo) {
     const q = H.canq, [g, linhas] = grupo, vai = U.zona(linhas, q.sedes);
-    const cab = `<th class="num">#</th>${U.th("thSelecao")}${U.thAbbr("thP")}${U.thAbbr("thW")}${U.thAbbr("thD")}${U.thAbbr("thL")}${U.thAbbr("thGD")}${U.thAbbr("thPts")}`;
+    /* V, E e D somem na tela estreita (classe vd), como na tabela do campeonato */
+    const cab = `<th class="num">#</th>${U.th("thSelecao")}${U.thAbbr("thP")}${U.thAbbr("thW", "num vd")}${U.thAbbr("thD", "num vd")}${U.thAbbr("thL", "num vd")}${U.thAbbr("thGD")}${U.thAbbr("thPts")}`;
     const rows = linhas.map((r, i) => {
       const cls = [vai.includes(r[0]) && "zona", r[0] === code && "eu"].filter(Boolean).join(" ");
-      return `<tr${cls ? ` class="${cls}"` : ""}><td class="num">${i + 1}</td><td>${U.sel(r[0])}${q.sedes.includes(r[0]) ? ` <span class="host">${esc(T("hSede"))}</span>` : ""}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td><td class="num">${r[4]}</td><td class="num">${r[5] > 0 ? "+" + r[5] : r[5]}</td><td class="num"><b>${r[6]}</b></td></tr>`;
+      return `<tr${cls ? ` class="${cls}"` : ""}><td class="num">${i + 1}</td><td>${U.sel(r[0])}${q.sedes.includes(r[0]) ? ` <span class="host">${esc(T("hSede"))}</span>` : ""}</td><td class="num">${r[1]}</td><td class="num vd">${r[2]}</td><td class="num vd">${r[3]}</td><td class="num vd">${r[4]}</td><td class="num">${r[5] > 0 ? "+" + r[5] : r[5]}</td><td class="num"><b>${r[6]}</b></td></tr>`;
     });
     return `<h4>${esc(T("pQual", { g }))}</h4>${U.tabela(cab, rows, "compacta")}
       <p class="note">${esc(T("hQualAte", { d: U.data(q.ate) }))} ${esc(T("hQualRegra"))}</p>${mais(u(CATS.can.route) + "#eliminatorias", T("pTodosGrupos"))}`;
@@ -314,8 +315,8 @@ module.exports = function (h) {
   const histLado = (c, g) => `<section class="pb pais-hist" aria-label="${esc(T("pHist"))}"><h3>${esc(T("pHist"))}</h3>${histHtml(c, g)}</section>`;
   const timeSel = (k, code) => `<span class="tm${k === code ? " eu" : ""}">${bandeira(k)}${esc(C(k))}</span>`;
   function canf26Html(code, d) {
-    const cab = `<th class="num">#</th>${U.th("thSelecao")}${U.thAbbr("thP")}${U.thAbbr("thW")}${U.thAbbr("thD")}${U.thAbbr("thL")}${U.thAbbr("thGD")}${U.thAbbr("thPts")}`;
-    const rows = d.linhas.map(([pos, k, j, v, e, dd, gp, gc, pts]) => `<tr${k === code ? ' class="eu"' : ""}><td class="num">${pos}</td><td>${U.sel(k)}</td><td class="num">${j}</td><td class="num">${v}</td><td class="num">${e}</td><td class="num">${dd}</td><td class="num">${gp - gc > 0 ? "+" + (gp - gc) : gp - gc}</td><td class="num"><b>${pts}</b></td></tr>`);
+    const cab = `<th class="num">#</th>${U.th("thSelecao")}${U.thAbbr("thP")}${U.thAbbr("thW", "num vd")}${U.thAbbr("thD", "num vd")}${U.thAbbr("thL", "num vd")}${U.thAbbr("thGD")}${U.thAbbr("thPts")}`;
+    const rows = d.linhas.map(([pos, k, j, v, e, dd, gp, gc, pts]) => `<tr${k === code ? ' class="eu"' : ""}><td class="num">${pos}</td><td>${U.sel(k)}</td><td class="num">${j}</td><td class="num vd">${v}</td><td class="num vd">${e}</td><td class="num vd">${dd}</td><td class="num">${gp - gc > 0 ? "+" + (gp - gc) : gp - gc}</td><td class="num"><b>${pts}</b></td></tr>`);
     const fase = (f) => (/^[A-D]$/.test(f) ? T("pGrupoX", { x: f }) : T("selFase" + f));
     const res = d.jogos.map(([dt, a, b, ga, gb, f, , pen]) => `<li><span class="d">${esc(dataCurta(dt))} · ${esc(fase(f))}</span><span class="j">${timeSel(a, code)} <b>${ga}–${gb}</b> ${timeSel(b, code)}${pen ? ` <span class="pen">(${esc(T("selPen"))} ${esc(pen.replace("-", "–"))})</span>` : ""}</span></li>`).join("");
     const copa = d.copa ? dl([[T("pCopaF27"), esc(T(d.copa))]]) : "";
