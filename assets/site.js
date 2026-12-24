@@ -739,3 +739,38 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-liga-abas]"), func
   mostrar(ini.k, ini.r);
   window.addEventListener("hashchange", function () { var s = ler(location.hash); if (s) mostrar(s.k, s.r); });
 })();
+
+/* Início: "Mais notícias" mostra as primeiras e o botão Ver mais abre mais um lote a cada toque. */
+(function () {
+  var lista = document.querySelector("[data-ver-mais]");
+  var btn = document.querySelector("[data-ver-mais-btn]");
+  if (!lista || !btn) return;
+  var lote = parseInt(lista.getAttribute("data-ver-mais"), 10) || 12;
+  var itens = Array.prototype.slice.call(lista.children);
+  if (itens.length <= lote) return;
+  var visiveis = lote;
+  function aplicar() {
+    itens.forEach(function (x, i) { x.hidden = i >= visiveis; });
+    btn.hidden = visiveis >= itens.length;
+  }
+  btn.addEventListener("click", function () {
+    var primeiro = itens[visiveis];
+    visiveis += lote;
+    aplicar();
+    if (primeiro) { var a = primeiro.querySelector("a") || primeiro; if (a.focus) a.focus({ preventScroll: true }); }
+  });
+  aplicar();
+})();
+
+/* Menu: a data da última atualização no fuso de quem lê (o site é gerado em UTC). */
+(function () {
+  var el = document.querySelector("[data-gerado]");
+  if (!el || !window.Intl) return;
+  var d = new Date(el.getAttribute("data-gerado"));
+  if (isNaN(d)) return;
+  var lang = document.documentElement.lang || "pt";
+  try {
+    var txt = new Intl.DateTimeFormat(lang + (lang.indexOf("ar") === 0 ? "-u-nu-latn" : ""), { day: "numeric", month: "long", year: "numeric" }).format(d);
+    el.textContent = (el.getAttribute("data-modelo") || "{d}").replace("{d}", txt);
+  } catch (e) {}
+})();
