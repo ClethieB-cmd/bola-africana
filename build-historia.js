@@ -18,6 +18,7 @@ module.exports = function (h) {
       ar: "يتأهل صاحبا المركزين الأول والثاني في كل مجموعة. وفي المجموعات D وH وL توجد كينيا وأوغندا وتنزانيا، الدول المضيفة المتأهلة مسبقاً، فيتأهل منها البلد المضيف وأفضل منتخب بين الثلاثة الآخرين."
     },
     hSede: { pt: "sede", fr: "hôte", en: "host", ar: "مستضيف" },
+    hQualZona: { pt: "A barra verde marca quem está hoje na zona de classificação.", fr: "La barre verte indique les équipes actuellement qualifiables.", en: "The green bar marks the teams currently in a qualifying place.", ar: "يشير الشريط الأخضر إلى المنتخبات التي تحتل حاليًا مراكز التأهل." },
     hCanFinais: { pt: "Todas as finais da CAN", fr: "Toutes les finales de la CAN", en: "Every AFCON final", ar: "جميع نهائيات كأس أمم أفريقيا" },
     hCanTit: { pt: "Seleções campeãs da CAN", fr: "Palmarès de la CAN par sélection", en: "AFCON titles by team", ar: "ألقاب كأس أمم أفريقيا حسب المنتخب" },
     hRecordes: { pt: "Recordes da CAN", fr: "Records de la CAN", en: "AFCON records", ar: "أرقام قياسية في كأس أمم أفريقيا" },
@@ -134,8 +135,8 @@ module.exports = function (h) {
     return `<section class="section cat-can" id="eliminatorias" aria-labelledby="h-qual">${sectionHead(T("hQual"), "tabelas", T("allTables"), "h-qual")}
       <p class="note">${esc(T("hQualAte", { d: data(q.ate) }))} ${esc(T("hQualRegra"))}</p>
       <div class="qual-grid">${q.grupos.map(([g, linhas]) => { const vai = zona(linhas, q.sedes); return `<div class="qual-g"><h3 class="camp-grupo">${esc(T("group"))} ${esc(g)}</h3>
-        ${tabela(`<th class="num">#</th>${th("thSelecao")}${thAbbr("thP")}${thAbbr("thW")}${thAbbr("thD")}${thAbbr("thL")}${thAbbr("thGD")}${thAbbr("thPts")}`,
-          linhas.map((r, i) => `<tr${vai.includes(r[0]) ? ' class="zona"' : ""}><td class="num">${i + 1}</td><td>${sel(r[0])}${q.sedes.includes(r[0]) ? ` <span class="host">${esc(T("hSede"))}</span>` : (q.classificados || []).includes(r[0]) ? ` <span class="host">${esc(T("hClassif"))}</span>` : ""}</td><td class="num">${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td><td class="num">${r[4]}</td><td class="num">${r[5] > 0 ? "+" + r[5] : r[5]}</td><td class="num"><b>${r[6]}</b></td></tr>`), "compacta")}</div>`; }).join("")}</div>
+        ${tabela(`<th class="num">#</th>${th("thSelecao")}${thAbbr("thP")}${thAbbr("thW", "num vd")}${thAbbr("thD", "num vd")}${thAbbr("thL", "num vd")}${thAbbr("thGD")}${thAbbr("thPts")}`,
+          linhas.map((r, i) => `<tr${vai.includes(r[0]) ? ' class="zona"' : ""}><td class="num">${i + 1}</td><td>${sel(r[0])}${q.sedes.includes(r[0]) ? ` <span class="host">${esc(T("hSede"))}</span>` : (q.classificados || []).includes(r[0]) ? ` <span class="host">${esc(T("hClassif"))}</span>` : ""}</td><td class="num">${r[1]}</td><td class="num vd">${r[2]}</td><td class="num vd">${r[3]}</td><td class="num vd">${r[4]}</td><td class="num">${r[5] > 0 ? "+" + r[5] : r[5]}</td><td class="num"><b>${r[6]}</b></td></tr>`), "compacta")}</div>`; }).join("")}</div>
       ${fontes(q.fontes)}</section>`;
   }
   /* grupos das eliminatórias no formato da página de seleções (build.js): [posição, seleção, J, V, E, D, SG, Pts] */
@@ -143,8 +144,9 @@ module.exports = function (h) {
   /* versão curta, para a página Tabelas: cada grupo com os pontos */
   function qualCards() {
     const q = H.canq;
-    return `<div class="groups gtab">${q.grupos.map(([g, linhas]) => `<div class="group"><h3>${esc(T("group"))} ${esc(g)}</h3><ol>${
-      linhas.map((r, i) => `<li><span class="pos">${i + 1}</span><span class="tm">${bandeira(r[0])}${esc(C(r[0]))}</span><span class="pj">${r[1]} ${esc(T("jShort"))}</span><span class="pt"><b>${r[6]}</b></span></li>`).join("")}</ol></div>`).join("")}</div>
+    return `<p class="note">${esc(T("hQualRegra"))} ${esc(T("hQualZona"))}</p>
+      <div class="groups gtab">${q.grupos.map(([g, linhas]) => { const vai = zona(linhas, q.sedes); return `<div class="group"><h3>${esc(T("group"))} ${esc(g)}</h3><ol>${
+      linhas.map((r, i) => `<li${vai.includes(r[0]) ? ' class="zona"' : ""}><span class="pos">${i + 1}</span><span class="tm">${bandeira(r[0])}${esc(C(r[0]))}</span><span class="pj">${r[1]} ${esc(T("jShort"))}</span><span class="pt"><b>${r[6]}</b></span></li>`).join("")}</ol></div>`; }).join("")}</div>
       <p class="note">${esc(T("hQualAte", { d: data(q.ate) }))} <a href="${u(CATS.can.route)}#eliminatorias">${esc(T("fullPage"))}</a></p>`;
   }
 
