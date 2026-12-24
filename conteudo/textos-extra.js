@@ -158,40 +158,40 @@ module.exports = {
           "E-mail: {email}",
           "Para pedir uma correção, mande o link da matéria e o trecho que precisa mudar.",
           "## Federações, ligas, clubes e assessorias de imprensa",
-          "Mande notas oficiais, convocações, calendários, tabelas e resultados para {email}. No assunto, escreva o nome da entidade e o tema, por exemplo: \"Federação Angolana de Futebol: convocação\".",
-          "Pode escrever em português, francês, inglês ou árabe. A matéria publicada sai nos quatro idiomas e cita a entidade como fonte.",
-          "A redação confere as informações antes de publicar e escreve a própria matéria; a nota não é publicada como foi recebida.",
-          "Fotos: mande só imagens que a entidade tenha direito de ceder, com o nome do autor para o crédito. Sem autorização e crédito, a foto não é publicada."
+          "Enviem notas oficiais, convocações, calendários, tabelas e resultados para {email}. No assunto, escrevam o nome da entidade e o tema. Exemplo: \"Federação Angolana de Futebol: convocação\". Incluam o nome e o contato do responsável, de preferência usando o e-mail oficial da entidade.",
+          "Aceitamos mensagens em português, francês, inglês ou árabe.",
+          "A redação confere as informações e decide o que publicar. As matérias são escritas pela nossa equipe, saem nos quatro idiomas e citam a entidade como fonte.",
+          "Fotos: enviem apenas imagens que a entidade tenha o direito de ceder, com o nome do autor e a autorização para publicação no site. Sem autorização e crédito, a foto não é publicada."
         ],
         fr: [
           "Contactez Bola Africana pour proposer un sujet, demander une correction ou proposer un partenariat.",
           "E-mail : {email}",
           "Pour demander une correction, envoyez le lien de l'article et le passage à modifier.",
           "## Fédérations, ligues, clubs et services de presse",
-          "Envoyez communiqués officiels, listes de joueurs, calendriers, classements et résultats à {email}. En objet, indiquez le nom de l'organisation et le sujet, par exemple : « Fédération sénégalaise de football : liste des convoqués ».",
-          "Vous pouvez écrire en portugais, en français, en anglais ou en arabe. L'article publié paraît dans les quatre langues et cite l'organisation comme source.",
-          "La rédaction vérifie les informations avant publication et rédige son propre article ; le communiqué n'est pas publié tel quel.",
-          "Photos : n'envoyez que des images que l'organisation a le droit de céder, avec le nom de l'auteur pour le crédit. Sans autorisation ni crédit, la photo n'est pas publiée."
+          "Envoyez communiqués officiels, listes de joueurs, calendriers, classements et résultats à {email}. En objet, indiquez le nom de l'organisation et le sujet. Exemple : « Fédération sénégalaise de football : liste des convoqués ». Précisez le nom et les coordonnées du responsable, de préférence depuis l'adresse e-mail officielle de l'organisation.",
+          "Nous acceptons les messages en portugais, en français, en anglais ou en arabe.",
+          "La rédaction vérifie les informations et décide de ce qu'elle publie. Les articles sont rédigés par notre équipe, paraissent dans les quatre langues et citent l'organisation comme source.",
+          "Photos : n'envoyez que des images que l'organisation a le droit de céder, avec le nom de l'auteur et l'autorisation de les publier sur le site. Sans autorisation ni crédit, la photo n'est pas publiée."
         ],
         en: [
           "Contact Bola Africana to suggest a story, request a correction or propose a partnership.",
           "Email: {email}",
           "To request a correction, send the link to the story and the passage that needs changing.",
           "## Federations, leagues, clubs and press officers",
-          "Send official statements, squad lists, fixtures, tables and results to {email}. In the subject line, write the name of the organisation and the topic, for example: \"Football Kenya Federation: squad announcement\".",
-          "You can write in Portuguese, French, English or Arabic. The published story appears in all four languages and credits the organisation as the source.",
-          "The newsroom checks the information before publishing and writes its own story; statements are not published as received.",
-          "Photos: only send images the organisation has the right to share, with the photographer's name for the credit. Without permission and credit, a photo is not published."
+          "Send official statements, squad lists, fixtures, tables and results to {email}. In the subject line, write the name of the organisation and the topic. Example: \"Football Kenya Federation: squad announcement\". Include the name and contact details of the person responsible, preferably writing from the organisation's official email address.",
+          "We accept messages in Portuguese, French, English or Arabic.",
+          "The newsroom checks the information and decides what to publish. Stories are written by our team, appear in all four languages and credit the organisation as the source.",
+          "Photos: only send images the organisation has the right to share, with the photographer's name and permission to publish them on the site. Without permission and credit, a photo is not published."
         ],
         ar: [
           "تواصل مع Bola Africana لاقتراح موضوع أو طلب تصحيح أو عرض شراكة.",
           "البريد الإلكتروني: {email}",
           "لطلب تصحيح، أرسل رابط المادة والجزء الذي يحتاج إلى تعديل.",
           "## الاتحادات والرابطات والأندية والمكاتب الإعلامية",
-          "أرسلوا البيانات الرسمية وقوائم اللاعبين والجداول والترتيب والنتائج إلى {email}. واكتبوا في عنوان الرسالة اسم الجهة والموضوع، مثلًا: «الاتحاد المصري لكرة القدم: قائمة المنتخب».",
-          "يمكن الكتابة بالبرتغالية أو الفرنسية أو الإنجليزية أو العربية. وتُنشر المادة باللغات الأربع مع ذكر الجهة مصدرًا.",
-          "تتحقق هيئة التحرير من المعلومات قبل النشر وتكتب مادتها الخاصة، ولا يُنشر البيان كما ورد.",
-          "الصور: أرسلوا فقط الصور التي يحق للجهة التنازل عنها، مع اسم المصور لذكره. ولا تُنشر أي صورة دون إذن وذكر للمصدر."
+          "أرسلوا البيانات الرسمية وقوائم اللاعبين والجداول والترتيب والنتائج إلى {email}. واكتبوا في عنوان الرسالة اسم الجهة والموضوع. مثال: «الاتحاد المصري لكرة القدم: قائمة المنتخب». واذكروا اسم المسؤول وبيانات الاتصال به، ويُفضَّل الإرسال من البريد الإلكتروني الرسمي للجهة.",
+          "نستقبل الرسائل بالبرتغالية أو الفرنسية أو الإنجليزية أو العربية.",
+          "تتحقق هيئة التحرير من المعلومات وتقرر ما يُنشر. ويكتب فريقنا المواد، وتُنشر باللغات الأربع مع ذكر الجهة مصدرًا.",
+          "الصور: أرسلوا فقط الصور التي يحق للجهة التنازل عنها، مع اسم المصور والإذن بنشرها في الموقع. ولا تُنشر أي صورة دون إذن وذكر اسم المصور."
         ]
       }
     },
@@ -199,43 +199,43 @@ module.exports = {
       title: { pt: "Política editorial", fr: "Charte éditoriale", en: "Editorial policy", ar: "السياسة التحريرية" },
       body: {
         pt: [
-          "O Bola Africana cobre o esporte africano com informação conferida. Esta página explica como trabalhamos. Última atualização: 14 de novembro de 2026.",
-          "Fontes: toda matéria se apoia em fontes públicas identificáveis, como a CAF, as federações nacionais, os clubes e a imprensa esportiva, e traz no fim os links para essas fontes. Sempre que possível, resultados, datas e números são conferidos em mais de uma fonte.",
+          "O Bola Africana cobre o esporte africano com informação conferida. Esta página explica como trabalhamos. Última atualização: 24 de dezembro de 2026.",
+          "Fontes: toda matéria se apoia em fontes públicas identificáveis, como a CAF, as federações nacionais, os clubes e a imprensa esportiva, e traz no fim os links para essas fontes. Sempre que possível, resultados, datas e números são conferidos em mais de uma fonte. Notas oficiais enviadas por federações, ligas e clubes são conferidas e citadas como fonte.",
           "Quando as fontes divergem, dizemos isso no texto e indicamos qual número usamos e por quê. O que não conseguimos confirmar fica de fora.",
           "Fato e análise ficam separados: o que é dedução nossa aparece como tal. Não publicamos boatos de transferência nem conteúdo pago apresentado como notícia.",
-          "Ferramentas de inteligência artificial ajudam na pesquisa, na redação e na tradução para francês, inglês e árabe. Toda informação publicada vem de uma fonte citada na matéria.",
+          "Ferramentas de inteligência artificial ajudam na pesquisa e na redação. Todo texto é revisado por pessoas antes de ser publicado. As versões em francês, inglês e árabe são traduções automáticas. Toda informação publicada vem de uma fonte citada na matéria.",
           "Correções: se encontrar um erro, escreva para {email} com o link da matéria e o trecho que precisa mudar. Corrigimos o texto o quanto antes.",
-          "Imagens: as capas das matérias são ilustrações do próprio site. Fotos só entram com autorização de quem tem os direitos e com o crédito do autor. As bandeiras são de domínio público; os escudos dos clubes vêm dos dados da API-Sports e pertencem aos clubes; os escudos das federações não são reproduzidos.",
+          "Imagens: as capas das matérias são ilustrações do próprio site. Fotos só entram com autorização de quem tem os direitos e com o crédito do autor. Os escudos dos clubes são carregados da Wikimedia e da API-Sports, e os direitos pertencem a seus titulares. Os escudos das federações não são reproduzidos.",
           "Publicidade: os anúncios, quando houver, aparecem identificados e não interferem na escolha nem no conteúdo das matérias."
         ],
         fr: [
-          "Bola Africana couvre le sport africain avec des informations vérifiées. Cette page explique notre façon de travailler. Dernière mise à jour : 14 novembre 2026.",
-          "Sources : chaque article s'appuie sur des sources publiques identifiables, comme la CAF, les fédérations nationales, les clubs et la presse sportive, et renvoie à ces sources à la fin du texte. Dans la mesure du possible, résultats, dates et chiffres sont vérifiés dans plus d'une source.",
+          "Bola Africana couvre le sport africain avec des informations vérifiées. Cette page explique notre façon de travailler. Dernière mise à jour : 24 décembre 2026.",
+          "Sources : chaque article s'appuie sur des sources publiques identifiables, comme la CAF, les fédérations nationales, les clubs et la presse sportive, et renvoie à ces sources à la fin du texte. Dans la mesure du possible, résultats, dates et chiffres sont vérifiés dans plus d'une source. Les communiqués officiels envoyés par les fédérations, ligues et clubs sont vérifiés et cités comme source.",
           "Lorsque les sources divergent, nous le disons dans le texte et précisons quel chiffre nous retenons et pourquoi. Ce que nous ne pouvons pas confirmer n'est pas publié.",
           "Les faits et l'analyse sont séparés : ce qui relève de notre déduction est présenté comme tel. Nous ne publions ni rumeurs de transfert ni contenu payé présenté comme une information.",
-          "Des outils d'intelligence artificielle aident à la recherche, à la rédaction et à la traduction en français, en anglais et en arabe. Toute information publiée provient d'une source citée dans l'article.",
+          "Des outils d'intelligence artificielle aident à la recherche et à la rédaction. Tout texte est relu par des personnes avant d'être publié. Les versions en français, en anglais et en arabe sont des traductions automatiques. Toute information publiée provient d'une source citée dans l'article.",
           "Corrections : si vous repérez une erreur, écrivez à {email} avec le lien de l'article et le passage à modifier. Nous corrigeons le texte au plus vite.",
-          "Images : les visuels des articles sont des illustrations créées par le site. Une photo n'est publiée qu'avec l'autorisation du détenteur des droits et le crédit de son auteur. Les drapeaux sont du domaine public ; les logos des clubs proviennent des données d'API-Sports et appartiennent aux clubs ; les écussons des fédérations ne sont pas reproduits.",
+          "Images : les visuels des articles sont des illustrations créées par le site. Une photo n'est publiée qu'avec l'autorisation du détenteur des droits et le crédit de son auteur. Les logos des clubs sont chargés depuis Wikimedia et API-Sports, et les droits appartiennent à leurs titulaires. Les écussons des fédérations ne sont pas reproduits.",
           "Publicité : les annonces, lorsqu'il y en a, sont identifiées et n'influencent ni le choix ni le contenu des articles."
         ],
         en: [
-          "Bola Africana covers African sport with checked information. This page explains how we work. Last updated: 14 November 2026.",
-          "Sources: every story relies on identifiable public sources, such as CAF, national federations, clubs and the sports press, and links to them at the end. Whenever possible, results, dates and figures are checked against more than one source.",
+          "Bola Africana covers African sport with checked information. This page explains how we work. Last updated: 24 December 2026.",
+          "Sources: every story relies on identifiable public sources, such as CAF, national federations, clubs and the sports press, and links to them at the end. Whenever possible, results, dates and figures are checked against more than one source. Official statements sent by federations, leagues and clubs are checked and cited as the source.",
           "When sources disagree, we say so in the story and explain which figure we use and why. What we cannot confirm is left out.",
           "Facts and analysis are kept apart: anything that is our own inference is presented as such. We do not publish transfer rumours or paid content presented as news.",
-          "Artificial intelligence tools help with research, writing and translation into French, English and Arabic. Every piece of information we publish comes from a source cited in the story.",
+          "Artificial intelligence tools help with research and writing. Every text is reviewed by people before it is published. The French, English and Arabic versions are machine translations. Every piece of information we publish comes from a source cited in the story.",
           "Corrections: if you spot a mistake, write to {email} with the link to the story and the passage that needs changing. We fix the text as soon as possible.",
-          "Images: story covers are illustrations made by the site. Photos are published only with permission from the rights holder and with the photographer's credit. Flags are in the public domain; club crests come from API-Sports data and belong to the clubs; federation crests are not reproduced.",
+          "Images: story covers are illustrations made by the site. Photos are published only with permission from the rights holder and with the photographer's credit. Club crests are loaded from Wikimedia and API-Sports, and the rights belong to their owners. Federation crests are not reproduced.",
           "Advertising: ads, when there are any, are labelled and have no influence on which stories we cover or what they say."
         ],
         ar: [
-          "يغطي موقع Bola Africana الرياضة الأفريقية بمعلومات موثقة. توضح هذه الصفحة طريقة عملنا. آخر تحديث: 14 نوفمبر 2026.",
-          "المصادر: تستند كل مادة إلى مصادر عامة معروفة، مثل الكاف والاتحادات الوطنية والأندية والصحافة الرياضية، وتتضمن في نهايتها روابط هذه المصادر. ونتحقق من النتائج والتواريخ والأرقام في أكثر من مصدر كلما أمكن.",
+          "يغطي موقع Bola Africana الرياضة الأفريقية بمعلومات موثقة. توضح هذه الصفحة طريقة عملنا. آخر تحديث: 24 ديسمبر 2026.",
+          "المصادر: تستند كل مادة إلى مصادر عامة معروفة، مثل الكاف والاتحادات الوطنية والأندية والصحافة الرياضية، وتتضمن في نهايتها روابط هذه المصادر. ونتحقق من النتائج والتواريخ والأرقام في أكثر من مصدر كلما أمكن. والبيانات الرسمية التي ترسلها الاتحادات والرابطات والأندية نتحقق منها ونذكرها مصدرًا.",
           "عندما تختلف المصادر نذكر ذلك في النص ونوضح الرقم الذي اعتمدناه وسبب اختياره. وما لا نستطيع التأكد منه لا ننشره.",
           "نفصل بين الخبر والتحليل: ما هو استنتاج منا نقدمه على أنه كذلك. ولا ننشر شائعات الانتقالات ولا المحتوى المدفوع على أنه خبر.",
-          "تساعدنا أدوات الذكاء الاصطناعي في البحث والكتابة والترجمة إلى الفرنسية والإنجليزية والعربية. وكل معلومة ننشرها مصدرها مذكور في المادة.",
+          "تساعدنا أدوات الذكاء الاصطناعي في البحث والكتابة. ويراجع أشخاص كل نص قبل نشره. والنسخ الفرنسية والإنجليزية والعربية ترجمات آلية. وكل معلومة ننشرها مصدرها مذكور في المادة.",
           "التصحيحات: إذا وجدت خطأ فراسلنا على {email} مع رابط المادة والجزء الذي يحتاج إلى تعديل. ونصحح النص في أقرب وقت.",
-          "الصور: أغلفة المواد رسوم من إنتاج الموقع. ولا تُنشر صورة إلا بإذن صاحب الحقوق مع ذكر اسم المصور. والأعلام ملك عام؛ وشعارات الأندية مصدرها بيانات API-Sports وهي ملك للأندية؛ ولا ننشر شعارات الاتحادات.",
+          "الصور: أغلفة المواد رسوم من إنتاج الموقع. ولا تُنشر صورة إلا بإذن صاحب الحقوق مع ذكر اسم المصور. وتُحمَّل شعارات الأندية من Wikimedia وAPI-Sports، وحقوقها لأصحابها. ولا ننشر شعارات الاتحادات.",
           "الإعلانات: تظهر الإعلانات، عند وجودها، بشكل واضح ولا تؤثر في اختيار المواد ولا في مضمونها."
         ]
       }
