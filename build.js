@@ -38,6 +38,8 @@ const EXTRA_UI = {
   updated: { pt: "Atualizado em {d}", fr: "Mis à jour le {d}", en: "Updated {d}" },
   emailSoon: { pt: "O e-mail de contato será publicado em breve.", fr: "L'adresse e-mail de contact sera publiée prochainement.", en: "A contact email will be published soon.", ar: "سيُنشر البريد الإلكتروني للتواصل قريبًا." },
   homeTag: { pt: "Notícias do esporte africano", fr: "L'actualité du sport africain", en: "African sports news", ar: "أخبار الرياضة الأفريقية" },
+  /* subtítulo da marca, embaixo do logotipo: o site cobre todos os esportes, não só o futebol */
+  slogan: { pt: "Todo o esporte africano", fr: "Tout le sport africain", en: "All African sport", ar: "كل الرياضة الأفريقية" },
   skip: { pt: "Pular para o conteúdo", fr: "Aller au contenu", en: "Skip to content" },
   footNav: { pt: "Institucional", fr: "Informations", en: "Information", ar: "عن الموقع" },
   footSports: { pt: "Esportes", fr: "Sports", en: "Sports", ar: "الرياضات" },
@@ -173,13 +175,24 @@ const kicker = (n) => `<div class="meta">${tagN(n)}</div>`;
    completo continua no <title>, no RSS e nos dados para o Google, onde não há chapéu */
 const reEsc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const tituloVis = (n) => {
-  const t = L(n.title), s = t.replace(new RegExp("^" + reEsc(secaoNome(n)) + "\\s*:\\s*", "i"), "");
+  /* em árabe o chapéu leva o artigo (الرغبي) e o título às vezes não (رغبي:); as duas formas contam */
+  const nome = secaoNome(n), formas = [nome, nome.replace(/^ال/, "")].filter((x, i, a) => x && a.indexOf(x) === i).map(reEsc).join("|");
+  const t = L(n.title), s = t.replace(new RegExp("^(?:" + formas + ")\\s*:\\s*", "i"), "");
   return s === t || !s ? t : s.charAt(0).toLocaleUpperCase(LOCALE[lang]) + s.slice(1);
 };
 const dataNoticia = (n) => `<span class="date">${esc(dateLabel(n))}</span>`;
 const leadCard = (n) => `<a class="lead-story" href="${newsUrl(n)}">${kicker(n)}<h1>${esc(tituloVis(n))}</h1><p>${esc(L(n.lead))}</p>${dataNoticia(n)}</a>`;
 const rowCard = (n, attrs = "") => `<a class="row-story" href="${newsUrl(n)}"${attrs}>${meta(n)}<h3>${esc(tituloVis(n))}</h3></a>`;
-const storyCard = (n) => `<a class="story" href="${newsUrl(n)}">${kicker(n)}<h3>${esc(tituloVis(n))}</h3><p>${esc(L(n.lead))}</p>${dataNoticia(n)}</a>`;
+/* resumo dos cartões: a primeira frase do resumo, inteira (sem cortar no meio com reticências). Se a primeira frase
+   for curta demais, entra a segunda também */
+const resumo = (n) => {
+  const t = L(n.lead).trim();
+  const partes = t.split(/(?<=[.!?؟])\s+(?=[A-ZÀ-ÖØ-Þ0-9"“«(\u0600-\u06FF])/u);
+  let r = partes[0];
+  if (r.length < 60 && partes[1]) r += " " + partes[1];
+  return r;
+};
+const storyCard = (n) => `<a class="story" href="${newsUrl(n)}">${kicker(n)}<h3>${esc(tituloVis(n))}</h3><p>${esc(resumo(n))}</p>${dataNoticia(n)}</a>`;
 
 function sectionHead(title, link, linkText, id) {
   return `<div class="section-head"><h2${id ? ` id="${id}"` : ""}>${esc(title)}</h2>${link ? `<a href="${u(link)}">${esc(linkText)}</a>` : ""}</div>`;
@@ -409,7 +422,7 @@ ${adsHead}${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld
   <div class="wrap mh">
     <div class="mh-l">
       <a class="hb hb-menu" href="#menu" data-drawer aria-controls="menu" aria-expanded="false">${MENU_ICON}<span class="hb-t">${esc(T("mMenu"))}</span></a>
-      <a class="logo" href="${u("index")}" aria-label="${esc(brand())}">${logoHtml()}</a>
+      <div class="marca"><a class="logo" href="${u("index")}" aria-label="${esc(brand())}">${logoHtml()}</a><span class="slogan">${esc(T("slogan"))}</span></div>
     </div>
     <div class="mh-r">
       <form class="search" role="search" action="${u("busca")}" method="get">
@@ -430,7 +443,7 @@ ${central || EX.central()}
 </main>
 <footer>
   <div class="wrap foot">
-    <div class="foot-brand"><div class="logo">${logoHtml()}</div><p>${esc(T("foot1"))}</p></div>
+    <div class="foot-brand"><div class="logo">${logoHtml()}</div><p class="foot-slogan">${esc(T("slogan"))}</p><p>${esc(T("foot1"))}</p></div>
     <nav class="foot-col" aria-labelledby="f-fut"><h2 id="f-fut">${esc(T("gFut"))}</h2>${["can", "cl", "cc", "sel", "ligas"].map((k) => `<a href="${u(CATS[k].route)}">${esc(catName(k))}</a>`).join("")}</nav>
     <nav class="foot-col" aria-labelledby="f-esp"><h2 id="f-esp">${esc(T("footSports"))}</h2><a href="${u(CATS.fem.route)}">${esc(T("pFutFem"))}</a><a href="${u("esportes")}">${esc(T("moreSports"))}</a><a href="${u(CATS.sel.route)}">${esc(T("paises"))}</a></nav>
     <nav class="foot-col" aria-labelledby="f-serv"><h2 id="f-serv">${esc(T("footServ"))}</h2><a href="${u("noticias")}">${esc(T("news"))}</a><a href="${u("agenda")}">${esc(T("agenda"))}</a><a href="${u("tabelas")}">${esc(T("tables"))}</a><a href="${u("onde-assistir")}">${esc(T("watch"))}</a></nav>
@@ -456,9 +469,15 @@ const normTxt = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, ""
 function campDirHtml() {
   const lista = CAMP.slice().sort((a, b) => L(a.nome).localeCompare(L(b.nome), LOCALE[lang]));
   return `<section class="section cat-ligas" aria-labelledby="sec-camp">${sectionHead(T("campDir"), null, null, "sec-camp")}
-    <p class="note" style="margin:0 0 14px">${esc(T("campDirNote"))}</p>
-    <ul class="camp-dir">${lista.map((c) => `<li><a href="${campUrl(c)}"><span class="pais">${esc(L(c.nome))}</span><span class="liga">${esc(c.liga)}${campAuto(c) ? ` · ${esc(T("campHasData"))}` : ""}</span></a></li>`).join("")}</ul></section>`;
+    <p class="note" style="margin:0 0 14px">${esc(T("campDirNota"))}</p>
+    <ul class="camp-dir">${lista.map((c) => { const a = campAuto(c); const tab = a && a.tabela && a.tabela.length;
+      return `<li><a href="${campUrl(c)}"><span class="pais">${bandeira(c.code)}<span>${esc(L(c.nome))}</span></span><span class="liga">${esc(c.liga)}</span>${tab ? `<span class="selo">${esc(T("campSelo"))}</span>` : ""}</a></li>`; }).join("")}</ul></section>`;
 }
+/* o selo "Com tabela" só aparece quando o campeonato tem a classificação no site */
+Object.assign(D.UI, {
+  campSelo: { pt: "Com tabela", fr: "Avec classement", en: "With table", ar: "مع الجدول" },
+  campDirNota: { pt: "Escolha o país. Os campeonatos com o selo “Com tabela” têm a classificação; nos outros, a tabela ainda não está disponível.", fr: "Choisissez un pays. Les championnats marqués « Avec classement » ont leur classement ; pour les autres, il n'est pas encore disponible.", en: "Pick a country. Leagues marked “With table” have their standings; for the others, the table isn't available yet.", ar: "اختر البلد. البطولات التي تحمل علامة «مع الجدول» يتوفر جدول ترتيبها، أما البقية فلم يتوفر جدولها بعد." }
+});
 const th = (k, cls = "") => { const [a, t] = T(k).split("|"); return `<th${cls ? ` class="${cls}"` : ""}><abbr title="${esc(t)}">${esc(a)}</abbr></th>`; };
 function campTabela(a, c) {
   return a.tabela.map((g) => `${g.grupo ? `<h3 class="camp-grupo">${esc(g.grupo)}</h3>` : ""}<div class="table-wrap"><table class="classif">
@@ -1697,7 +1716,7 @@ for (const id of cfg.GOOGLE_ARQUIVOS || []) write(id + ".html", `google-site-ver
 write(".nojekyll", "");
 setLang("pt");
 const base = cfg.BASE_PATH || "/";
-write("404.html", `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(X.UI.notFoundPage.pt)} | Bola Africana</title><link rel="stylesheet" href="${base}assets/style.css"></head>
+write("404.html", `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(X.UI.notFoundPage.pt)} | ${esc(X.BRAND_TITLE.pt)}</title><link rel="stylesheet" href="${base}assets/style.css"></head>
 <body><main><div class="wrap"><div class="page-head"><h1>${esc(X.UI.notFoundPage.pt)}</h1><p>${LANGS.map((l) => `<a href="${base}${PREFIX[l]}index.html">${esc(X.BRAND_TITLE[l])} · ${X.LANG_NAMES[l]}</a>`).join(" &nbsp; ")}</p></div></div></main></body></html>\n`);
 
 const nCamp = CAMP.filter(campIndexavel).length;
