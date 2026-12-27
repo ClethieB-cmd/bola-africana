@@ -475,7 +475,7 @@ html[lang="ar"] .story h3, html[lang="ar"] .row-story h3, html[lang="ar"] .secti
 .res.d::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.6 4.6l6.8 6.8M11.4 4.6l-6.8 6.8' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"); }
 .time-link { color: inherit; font-weight: 600; text-decoration: none; }
 .time-link:hover { text-decoration: underline; }
-table.elenco td:nth-child(2) { font-weight: 600; }
+table.elenco td.nome { font-weight: 600; }
 .ficha { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin: 0; }
 .ficha div { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
 .ficha dt { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
@@ -924,10 +924,26 @@ table.compacta tr.eu td { background: rgba(224, 161, 27, .16); font-weight: 700;
 #el-g:checked ~ .table-wrap tbody tr:not(.p-G), #el-d:checked ~ .table-wrap tbody tr:not(.p-D), #el-m:checked ~ .table-wrap tbody tr:not(.p-M),
 #el-a:checked ~ .table-wrap tbody tr:not(.p-A), #el-x:checked ~ .table-wrap tbody tr:not(.p-X) { display: none; }
 #el-todos:not(:checked) ~ .table-wrap tbody tr.grp { display: none; }
-table.elenco tr.grp th { text-align: start; font: 700 12px/1 var(--font-body); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding-top: 14px; }
+table.elenco tr.grp th { white-space: nowrap; text-align: start; font: 700 12px/1 var(--font-body); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding-top: 14px; }
 table.elenco td.pais { white-space: nowrap; }
 table.elenco td.pais .bandeira { margin-inline-end: 6px; vertical-align: -2px; }
 @media (max-width: 480px) { table.elenco td.pais .pn { display: none; } }
+/* estatísticas do elenco: jogos, gols, assistências e cartões */
+table.elenco th.st, table.elenco td.st { width: 30px; padding-inline: 3px; text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.elenco th.st abbr { text-decoration: none; cursor: help; }
+table.elenco td.st { color: var(--muted); }
+.cartao { display: inline-block; width: 9px; height: 12px; border-radius: 2px; vertical-align: -1px; }
+.cartao.am { background: #F2C230; }
+.cartao.vm { background: #D23C32; }
+.st-leg { margin-top: 6px; }
+table.elenco td.nome { overflow-wrap: break-word; word-break: normal; hyphens: none; }
+@media (max-width: 480px) {
+  table.elenco.com-st th.pais, table.elenco.com-st td.pais { display: none; }
+  table.elenco.com-st td.num { font-size: 14px; }
+  table.elenco.com-st th, table.elenco.com-st td { padding-inline: 4px; }
+  table.elenco.com-st th.st, table.elenco.com-st td.st { width: 22px; padding-inline: 1px; font-size: 12px; }
+  table.elenco.com-st td.nome { font-size: 13px; }
+}
 
 /* quadro "Em números" da página do time */
 .fatos.time .liga-nome .escudo-mini { width: 22px; height: 22px; }
