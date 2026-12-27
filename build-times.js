@@ -60,6 +60,15 @@ module.exports = function (h) {
     tnNota: { pt: "Números do time calculados com a classificação e os jogos desta página.", fr: "Chiffres de l'équipe calculés à partir du classement et des matchs de cette page.", en: "Team figures worked out from the table and results on this page.", ar: "أرقام الفريق محسوبة من الترتيب والمباريات في هذه الصفحة." },
     posTodos: { pt: "Equipe completa", fr: "Effectif complet", en: "Full squad", ar: "التشكيلة كاملة" },
     tSquadNoteW: { pt: "Elenco da lista do clube na Wikipedia, conferido jogador por jogador com o Sofascore em {d}. Idade pela data de nascimento do Wikidata, quando bate com a do Sofascore.", fr: "Effectif tiré de la liste du club sur Wikipédia, vérifié joueur par joueur avec Sofascore le {d}. Âge d'après la date de naissance de Wikidata, quand elle concorde avec celle de Sofascore.", en: "Squad from the club's Wikipedia list, checked player by player against Sofascore on {d}. Age from the Wikidata date of birth, when it matches Sofascore's.", ar: "التشكيلة من قائمة النادي في ويكيبيديا، وتم التحقق منها لاعبًا لاعبًا مع سوفاسكور في {d}. العمر حسب تاريخ الميلاد في ويكي بيانات عندما يتطابق مع سوفاسكور." },
+    tSquadNoteG: { pt: "Elenco conferido em {d}: só entram os jogadores que estão no Global Sports Archive e na Sofascore. Posição, idade, país e número aparecem quando as duas fontes dão o mesmo. Estatísticas no campeonato nacional desta temporada; o traço indica número diferente entre as fontes.", fr: "Effectif vérifié le {d} : seuls figurent les joueurs présents sur Global Sports Archive et sur Sofascore. Poste, âge, pays et numéro apparaissent quand les deux sources concordent. Statistiques en championnat national cette saison ; le tiret signale un chiffre différent selon les sources.", en: "Squad checked on {d}: only players listed by both Global Sports Archive and Sofascore are included. Position, age, country and number appear when both sources agree. Statistics are for this season's domestic league; a dash means the sources give different numbers.", ar: "تم التحقق من التشكيلة في {d}: لا يظهر إلا اللاعبون الموجودون في Global Sports Archive وفي سوفاسكور. ويظهر المركز والعمر والبلد والرقم عندما يتفق المصدران. الإحصاءات في الدوري المحلي هذا الموسم، والشرطة تعني أن الرقم يختلف بين المصدرين." },
+    stJ: { pt: "J", fr: "MJ", en: "MP", ar: "م" },
+    stJt: { pt: "Jogos", fr: "Matchs joués", en: "Matches played", ar: "المباريات" },
+    stG: { pt: "G", fr: "B", en: "G", ar: "أ" },
+    stGt: { pt: "Gols", fr: "Buts", en: "Goals", ar: "الأهداف" },
+    stA: { pt: "A", fr: "PD", en: "A", ar: "ت" },
+    stAt: { pt: "Assistências", fr: "Passes décisives", en: "Assists", ar: "التمريرات الحاسمة" },
+    stCAt: { pt: "Cartões amarelos", fr: "Cartons jaunes", en: "Yellow cards", ar: "البطاقات الصفراء" },
+    stCVt: { pt: "Cartões vermelhos", fr: "Cartons rouges", en: "Red cards", ar: "البطاقات الحمراء" },
     tSquadNoteA: { pt: "Elenco segundo a API-Football, atualizado em {d}. Os nomes vêm abreviados na fonte.", fr: "Effectif selon API-Football, mis à jour le {d}. Les prénoms sont abrégés dans la source.", en: "Squad according to API-Football, updated {d}. First names are abbreviated in the source.", ar: "التشكيلة بحسب API-Football، حُدّثت في {d}. الأسماء الأولى مختصرة في المصدر." },
     tClub: { pt: "O clube", fr: "Le club", en: "The club", ar: "النادي" },
     tFounded: { pt: "Fundação", fr: "Fondation", en: "Founded", ar: "التأسيس" },
@@ -94,6 +103,9 @@ module.exports = function (h) {
   /* elencos conferidos à mão (conteudo/elencos.js), por "CODIGO:nome do time" */
   let ELENCOS = {};
   try { ELENCOS = require("./conteudo/elencos.js"); } catch (e) { /* sem elencos conferidos */ }
+  /* elencos conferidos no Global Sports Archive e na Sofascore, com estatísticas (conteudo/elencos-gsa.json) */
+  let ELENCOS_GSA = {};
+  try { ELENCOS_GSA = require("./conteudo/elencos-gsa.json"); } catch (e) { /* ainda sem eles */ }
   const historia = (c, t, inf) => HIST[inf.id] || HIST[`${c.code}:${t.nome}`] || null;
 
   /* ---------- escudos ----------
@@ -243,16 +255,29 @@ module.exports = function (h) {
     const abas = [["todos", "posTodos"], ...usados.map(([k, rot]) => [k.toLowerCase(), rot])];
     const temPais = lista.some((p) => p[3]);
     const temIdade = lista.some((p) => p[4] || p[5] != null);
-    const cols = 2 + (temPais ? 1 : 0) + (temIdade ? 1 : 0);
-    const corpo = usados.map(([k, rot]) => `<tr class="grp p-${k}"><th colspan="${cols}">${esc(T(rot))}</th></tr>` +
-      ordenar(lista.filter((p) => (p[2] || "X") === k)).map((p) => `<tr class="p-${k}"><td class="num">${esc(p[1] ?? "")}</td><td class="nome">${esc(p[0])}</td>${temPais ? `<td class="pais">${paisHtml(p[3])}</td>` : ""}${temIdade ? `<td class="num">${esc(idade(p[4], p[5]))}</td>` : ""}</tr>`).join("")).join("");
+    const temNum = lista.some((p) => p[1] != null);
+    /* estatísticas: [jogos, gols, assistências, amarelos, vermelhos]; nulo = as fontes não dão o mesmo número */
+    const STC = [["stJ", "stJt"], ["stG", "stGt"], ["stA", "stAt"], ["", "stCAt", "am"], ["", "stCVt", "vm"]];
+    const stIdx = [0, 1, 2, 3, 4].filter((i) => lista.some((p) => Array.isArray(p[6]) && p[6][i] !== null));
+    const temSt = stIdx.length > 0;
+    const cols = 1 + (temNum ? 1 : 0) + (temPais ? 1 : 0) + (temIdade ? 1 : 0) + stIdx.length;
+    const stCab = stIdx.map((i) => { const [ab, tit, cor] = STC[i]; return `<th class="st">${cor ? `<span class="cartao ${cor}" role="img" aria-label="${esc(T(tit))}" title="${esc(T(tit))}"></span>` : `<abbr title="${esc(T(tit))}">${esc(T(ab))}</abbr>`}</th>`; }).join("");
+    const stCel = (p) => stIdx.map((i) => `<td class="st">${Array.isArray(p[6]) ? (p[6][i] === null ? "–" : esc(p[6][i])) : ""}</td>`).join("");
+    const stLeg = stIdx.map((i) => (STC[i][2] ? T(STC[i][1]).toLocaleLowerCase(LOCALE[getLang()]) : `${T(STC[i][0])} ${T(STC[i][1]).toLocaleLowerCase(LOCALE[getLang()])}`)).join(", ");
+    /* linha do grupo com a célula do país separada, para o país poder sumir no celular sem desalinhar a tabela */
+    const antes = (temNum ? 1 : 0) + 1, depois = cols - antes - (temPais ? 1 : 0);
+    const grp = (rot) => (temPais ? `<th colspan="${antes}">${esc(T(rot))}</th><td class="pais"></td>${depois ? `<th colspan="${depois}"></th>` : ""}` : `<th colspan="${cols}">${esc(T(rot))}</th>`);
+    const corpo = usados.map(([k, rot]) => `<tr class="grp p-${k}">${grp(rot)}</tr>` +
+      ordenar(lista.filter((p) => (p[2] || "X") === k)).map((p) => `<tr class="p-${k}">${temNum ? `<td class="num">${esc(p[1] ?? "")}</td>` : ""}<td class="nome">${esc(p[0])}</td>${temPais ? `<td class="pais">${paisHtml(p[3])}</td>` : ""}${temIdade ? `<td class="num">${esc(idade(p[4], p[5]))}</td>` : ""}${stCel(p)}</tr>`).join("")).join("");
     return `<div class="elenco-box">${abas.map(([k], i) => `<input type="radio" name="elenco" id="el-${k}" class="f-${k}"${i ? "" : " checked"}>`).join("")}
       <div class="elenco-abas" role="presentation">${abas.map(([k, rot]) => `<label for="el-${k}">${esc(T(rot))}</label>`).join("")}</div>
-      <div class="table-wrap"><table class="elenco"><thead><tr><th class="num">${esc(T("thNum"))}</th><th>${esc(T("thPlayer"))}</th>${temPais ? `<th>${esc(T("thNat"))}</th>` : ""}${temIdade ? `<th class="num">${esc(T("thAge"))}</th>` : ""}</tr></thead>
-      <tbody>${corpo}</tbody></table></div></div>`;
+      <div class="table-wrap"><table class="elenco${temSt ? " com-st" : ""}"><thead><tr>${temNum ? `<th class="num">${esc(T("thNum"))}</th>` : ""}<th>${esc(T("thPlayer"))}</th>${temPais ? `<th class="pais">${esc(T("thNat"))}</th>` : ""}${temIdade ? `<th class="num">${esc(T("thAge"))}</th>` : ""}${stCab}</tr></thead>
+      <tbody>${corpo}</tbody></table></div>${temSt ? `<p class="note st-leg">${esc(stLeg)}.</p>` : ""}</div>`;
   }
   /* elenco do time: o conferido à mão, se houver; senão o da API-Football */
   function elencoDe(c, t, inf) {
+    const gs = ELENCOS_GSA[`${c.code}:${t.nome}`];
+    if (gs) return { lista: gs.jogadores, nota: T("tSquadNoteG", { d: fmt({ day: "numeric", month: "long", year: "numeric" }).format(new Date(gs.conferido + "T12:00:00Z")) }), fontes: gs.fontes };
     const w = ELENCOS[`${c.code}:${t.nome}`];
     if (w) return { lista: w.jogadores, nota: T("tSquadNoteW", { d: fmt({ day: "numeric", month: "long", year: "numeric" }).format(new Date(w.conferido)) }), fontes: w.fontes };
     if (!inf.elenco || !inf.elenco.length) return null;
@@ -343,7 +368,7 @@ module.exports = function (h) {
   /* página entra no Google quando tem mais do que a linha da tabela: elenco, dados do clube ou história */
   function indexavel(c, t) {
     const inf = info(c, t);
-    return !!((inf.elenco && inf.elenco.length) || ELENCOS[`${c.code}:${t.nome}`] || inf.estadio || historia(c, t, inf));
+    return !!((inf.elenco && inf.elenco.length) || ELENCOS_GSA[`${c.code}:${t.nome}`] || ELENCOS[`${c.code}:${t.nome}`] || inf.estadio || historia(c, t, inf));
   }
 
   function emitir(emit, pages) {
