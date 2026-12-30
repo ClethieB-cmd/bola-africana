@@ -79,7 +79,7 @@ module.exports = function (h) {
     lGols: { pt: "{n} gols", fr: "{n} buts", en: "{n} goals", ar: "{n} هدفاً" },
     lGolsCada: { pt: "{n} gols cada", fr: "{n} buts chacun", en: "{n} goals each", ar: "{n} هدفاً لكل منهم" },
     lMelhor: { pt: "Melhor jogador {s}", fr: "Meilleur joueur {s}", en: "Player of the season {s}", ar: "أفضل لاعب {s}" },
-    lConferido: { pt: "Conferido em {d}.", fr: "Vérifié le {d}.", en: "Checked on {d}.", ar: "تم التحقق في {d}." },
+    lConferido: { pt: "Dados históricos conferidos em {d}.", fr: "Données historiques vérifiées le {d}.", en: "Historical data checked on {d}.", ar: "رُوجعت البيانات التاريخية في {d}." },
     fAtual: { pt: "Atual campeão: {x}", fr: "Tenant du titre : {x}", en: "Current champion: {x}", ar: "حامل اللقب: {x}" },
     fAtualF: { pt: "Atual campeã: {x}", fr: "Tenante du titre : {x}", en: "Current champion: {x}", ar: "حاملة اللقب: {x}" },
     fClClubes: { pt: "clubes diferentes campeões em {n} finais", fr: "clubs différents sacrés en {n} finales", en: "different winners in {n} finals", ar: "نادياً مختلفاً توجوا في {n} نهائياً" },
