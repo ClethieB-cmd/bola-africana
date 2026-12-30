@@ -15,5 +15,8 @@ module.exports = {
   /* o Al Hilal de Omdurman jogou o campeonato da Mauritânia em 2024/25 e está na API com esse país */
   "SDN:Al Hilal": 5237,
   /* a API troca os nomes dos dois clubes de Singida (19838 e 24353) entre a classificação e a ficha do time */
-  "TAN:Singida Black Stars": null
+  "TAN:Singida Black Stars": null,
+  /* nomes da Celtiis Ligue Pro que a API escreve de forma curta (conferidos na lista de clubes do Benin da API, 30/12/2026) */
+  "BEN:USS Kraké": 25025,
+  "BEN:AS Dragons FC de l'Ouémé": 5459
 };
