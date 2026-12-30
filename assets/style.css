@@ -1270,6 +1270,9 @@ html[dir="rtl"] .cl-tab tr.zona td:first-child { box-shadow: inset -3px 0 0 var(
 /* página do país: conteúdo à esquerda, notícias na coluna ao lado */
 .pais-cols { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
 .pais-cols .pais-blocos { grid-template-columns: minmax(0, 1fr); }
+.pais-cols.so { grid-template-columns: minmax(0, 1fr); }
+.pg-mf.so .pg-m { cursor: default; }
+.pb-hist-liga { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line); }
 .pais-lado .pais-news { margin: 0; padding: 18px 18px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
 .pais-lado .pais-news-h { margin-bottom: 4px; }
 .pl-news { display: flex; flex-direction: column; }
