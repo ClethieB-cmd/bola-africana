@@ -20,6 +20,144 @@
    sources: [nome do veículo, link] — sempre cite de onde veio a informação */
 module.exports = [
   {
+    slug: "guine-paulo-duarte-deixa-selecao-salarios-atrasados", foco: ["GUI"], cat: "sel", paises: ["GUI", "RSA"], tags: ["can"], date: "2026-12-30T10:00",
+    cover: { big: "17", small: { pt: "meses de Paulo Duarte no comando da Guiné", fr: "mois de Paulo Duarte à la tête de la Guinée", en: "months of Paulo Duarte in charge of Guinea", ar: "شهرًا لباولو دوارتي على رأس غينيا" } },
+    title: {
+      pt: "Paulo Duarte deixa a seleção da Guiné e denuncia meses de salários atrasados",
+      fr: "Paulo Duarte quitte la sélection guinéenne et dénonce des mois de salaires impayés",
+      en: "Paulo Duarte quits as Guinea coach over months of unpaid wages",
+      ar: "باولو دوارتي يترك منتخب غينيا ويتحدث عن أشهر من الرواتب المتأخرة"
+    },
+    lead: {
+      pt: "O técnico português anunciou a saída no domingo, 27 de dezembro, depois de 17 meses no cargo. A Guiné é segunda do grupo D das eliminatórias da CAN 2027, um ponto atrás da África do Sul.",
+      fr: "Le technicien portugais a annoncé son départ le dimanche 27 décembre, après 17 mois en poste. La Guinée est deuxième du groupe D des éliminatoires de la CAN 2027, à un point de l'Afrique du Sud.",
+      en: "The Portuguese coach announced his exit on Sunday 27 December after 17 months in the job. Guinea are second in AFCON 2027 qualifying Group D, a point behind South Africa.",
+      ar: "أعلن المدرب البرتغالي رحيله يوم الأحد 27 ديسمبر بعد 17 شهرًا في المنصب. وتحتل غينيا المركز الثاني في المجموعة الرابعة من تصفيات كأس أمم أفريقيا 2027، بفارق نقطة عن جنوب أفريقيا."
+    },
+    body: {
+      pt: [
+        "Paulo Duarte não é mais o técnico da seleção da Guiné. O português de 57 anos anunciou a saída no Instagram no domingo, 27 de dezembro, e disse que deixa o cargo por causa de vários meses de salários atrasados. Na Guiné, o salário do técnico da seleção é pago pelo Estado. Quando a notícia saiu, a Federação Guineense de Futebol ainda não tinha se manifestado.",
+        "Duarte foi anunciado pela federação em 11 de agosto de 2025, no lugar de Michel Dussuyer, com a missão de levar a Guiné à CAN 2027. Antes, tinha dirigido as seleções de Burkina Faso, Gabão e Togo. Na mensagem de despedida, agradeceu aos jogadores, à comissão técnica e à torcida e desejou sorte ao Syli National.",
+        "A Guiné soma 9 pontos em quatro jogos no grupo D, com três vitórias e uma derrota, um ponto atrás da África do Sul. O Quênia, uma das sedes da CAN 2027, está no mesmo grupo e já tem vaga; por isso só mais uma seleção do grupo vai ao torneio, e a Guiné precisa terminar à frente dos sul-africanos."
+      ],
+      fr: [
+        "Paulo Duarte n'est plus le sélectionneur de la Guinée. Le Portugais de 57 ans a annoncé son départ sur Instagram le dimanche 27 décembre, en expliquant qu'il quitte son poste à cause de plusieurs mois de salaires impayés. En Guinée, le salaire du sélectionneur est versé par l'État. Au moment de l'annonce, la Fédération guinéenne de football n'avait pas réagi.",
+        "Duarte avait été nommé par la fédération le 11 août 2025 pour succéder à Michel Dussuyer, avec pour mission de qualifier la Guinée pour la CAN 2027. Il avait auparavant dirigé le Burkina Faso, le Gabon et le Togo. Dans son message d'adieu, il a remercié les joueurs, son staff et les supporters, et souhaité bonne chance au Syli National.",
+        "La Guinée compte 9 points en quatre matchs dans le groupe D, avec trois victoires et une défaite, à un point de l'Afrique du Sud. Le Kenya, l'un des pays hôtes de la CAN 2027, est dans le même groupe et déjà qualifié : une seule autre équipe du groupe ira donc au tournoi, et la Guinée doit finir devant les Sud-Africains."
+      ],
+      en: [
+        "Paulo Duarte is no longer Guinea's coach. The 57-year-old Portuguese announced his exit on Instagram on Sunday 27 December, saying he was leaving because of several months of unpaid wages. In Guinea the national coach's salary is paid by the state. When the news broke, the Guinean Football Federation had not commented.",
+        "Duarte was appointed by the federation on 11 August 2025 to replace Michel Dussuyer, with the task of taking Guinea to AFCON 2027. He had previously coached Burkina Faso, Gabon and Togo. In his farewell message he thanked the players, his staff and the fans and wished the Syli National well.",
+        "Guinea have 9 points from four games in Group D, with three wins and a defeat, a point behind South Africa. Kenya, one of the AFCON 2027 hosts, are in the same group and already qualified, so only one more team from the group will reach the tournament: Guinea need to finish above the South Africans."
+      ],
+      ar: [
+        "لم يعد باولو دوارتي مدربًا لمنتخب غينيا. وأعلن البرتغالي البالغ 57 عامًا رحيله عبر إنستغرام يوم الأحد 27 ديسمبر، موضحًا أنه يترك المنصب بسبب تأخر رواتبه عدة أشهر. وفي غينيا تتولى الدولة دفع راتب مدرب المنتخب. وعند انتشار الخبر لم يكن الاتحاد الغيني لكرة القدم قد علّق.",
+        "وكان الاتحاد قد عيّن دوارتي في 11 أغسطس 2025 خلفًا لميشيل دوسوييه، بهدف قيادة غينيا إلى كأس أمم أفريقيا 2027. وسبق له تدريب بوركينا فاسو والغابون وتوغو. وفي رسالة الوداع شكر اللاعبين وجهازه الفني والجماهير، وتمنى التوفيق لمنتخب «سيلي ناسيونال».",
+        "وتملك غينيا 9 نقاط من أربع مباريات في المجموعة الرابعة، بثلاثة انتصارات وهزيمة، بفارق نقطة عن جنوب أفريقيا. وتلعب كينيا، إحدى الدول المضيفة لكأس الأمم 2027، في المجموعة نفسها وقد ضمنت مكانها، لذلك لن يتأهل من المجموعة سوى منتخب واحد آخر، وعلى غينيا أن تنهي التصفيات أمام جنوب أفريقيا."
+      ]
+    },
+    sources: [
+      ["Afrik-Foot", "https://www.afrik-foot.com/guinee-le-selectionneur-paulo-duarte-demissionne"],
+      ["Le360 Afrique / AFP", "https://afrique.le360.ma/sports/guinee-le-selectionneur-paulo-duarte-quitte-le-syli-national-denoncant-des-salaires-impayes_MHCMU6AOXJF3XE7YDWQK3RSZYE/"],
+      ["TimesLIVE", "https://www.timeslive.co.za/sport/2026-12-28-guinea-coach-paulo-duarte-quits-over-unpaid-wages/"],
+      ["Afrique Sur7", "https://www.afrique-sur7.fr/paulo-duarte-demission-guinee-salaires-impayes"],
+      ["APA News (nomeação, 2025)", "https://fr.apanews.net/news/guinee-paulo-duarte-nouveau-selectionneur-du-syli-national/"],
+      ["Seneweb (nomeação, 2025)", "https://www.seneweb.com/en/news/Sport/guinee-le-syli-national-a-un-nouveau-selectionneur_n_465041.html"]
+    ]
+  },
+  {
+    slug: "globe-soccer-awards-2026-hakimi-melhor-defensor-drogba-carreira", foco: [], cat: "sel", paises: ["MAR", "CIV"], tags: [], date: "2026-12-30T11:00",
+    cover: { big: "17ª", small: { pt: "edição do Globe Soccer Awards, em Dubai", fr: "édition des Globe Soccer Awards, à Dubaï", en: "edition of the Globe Soccer Awards, in Dubai", ar: "نسخة جوائز غلوب سوكر في دبي" } },
+    title: {
+      pt: "Hakimi é eleito o melhor defensor do mundo no Globe Soccer Awards, e Drogba é premiado pela carreira",
+      fr: "Hakimi élu meilleur défenseur du monde aux Globe Soccer Awards, Drogba récompensé pour sa carrière",
+      en: "Hakimi named world's best defender at the Globe Soccer Awards as Drogba is honoured for his career",
+      ar: "حكيمي أفضل مدافع في العالم في جوائز غلوب سوكر، ودروغبا يُكرَّم على مسيرته"
+    },
+    lead: {
+      pt: "Na 17ª edição do prêmio, em Dubai, o lateral marroquino do PSG venceu a categoria de defensores. O marfinense Didier Drogba recebeu o prêmio pela carreira.",
+      fr: "Lors de la 17e édition, à Dubaï, le latéral marocain du PSG a remporté la catégorie des défenseurs. L'Ivoirien Didier Drogba a reçu le prix pour l'ensemble de sa carrière.",
+      en: "At the 17th edition in Dubai, the Moroccan PSG full-back won the defenders' category. Ivorian Didier Drogba received the career award.",
+      ar: "في النسخة السابعة عشرة بدبي، فاز الظهير المغربي لباريس سان جيرمان بفئة المدافعين، ونال الإيفواري ديدييه دروغبا جائزة المسيرة."
+    },
+    body: {
+      pt: [
+        "Achraf Hakimi foi eleito o melhor defensor do mundo em 2026 no Globe Soccer Awards, entregue na segunda-feira, 28 de dezembro, em Dubai. O lateral do Paris Saint-Germain superou os espanhóis Pau Cubarsí e Marc Cucurella, o brasileiro Gabriel Magalhães, o português Nuno Mendes e o equatoriano Willian Pacho.",
+        "O marfinense Didier Drogba, ex-atacante do Chelsea, recebeu o prêmio pelo conjunto da carreira. No início de dezembro, Hakimi já tinha sido eleito pela CAF o melhor jogador africano de 2026.",
+        "O francês Kylian Mbappé, do Real Madrid, foi escolhido o melhor jogador do mundo, e o Paris Saint-Germain, o melhor clube masculino. A cerimônia foi a 17ª do prêmio."
+      ],
+      fr: [
+        "Achraf Hakimi a été élu meilleur défenseur du monde 2026 aux Globe Soccer Awards, remis le lundi 28 décembre à Dubaï. Le latéral du Paris Saint-Germain a devancé les Espagnols Pau Cubarsí et Marc Cucurella, le Brésilien Gabriel Magalhães, le Portugais Nuno Mendes et l'Équatorien Willian Pacho.",
+        "L'Ivoirien Didier Drogba, ancien attaquant de Chelsea, a reçu le prix pour l'ensemble de sa carrière. Début décembre, Hakimi avait déjà été élu meilleur joueur africain de 2026 par la CAF.",
+        "Le Français Kylian Mbappé, du Real Madrid, a été désigné meilleur joueur du monde, et le Paris Saint-Germain meilleur club masculin. La cérémonie était la 17e de l'histoire du prix."
+      ],
+      en: [
+        "Achraf Hakimi was named the world's best defender of 2026 at the Globe Soccer Awards, presented on Monday 28 December in Dubai. The Paris Saint-Germain full-back beat Spain's Pau Cubarsí and Marc Cucurella, Brazil's Gabriel Magalhães, Portugal's Nuno Mendes and Ecuador's Willian Pacho.",
+        "Ivorian Didier Drogba, the former Chelsea striker, received the career award. Earlier in December, Hakimi had been named CAF's African Player of the Year for 2026.",
+        "France's Kylian Mbappé of Real Madrid was named the world's best player, and Paris Saint-Germain the best men's club. It was the 17th edition of the awards."
+      ],
+      ar: [
+        "اختير أشرف حكيمي أفضل مدافع في العالم لعام 2026 في جوائز غلوب سوكر التي وُزعت يوم الاثنين 28 ديسمبر في دبي. وتفوق ظهير باريس سان جيرمان على الإسبانيين باو كوبارسي ومارك كوكوريا والبرازيلي غابرييل ماغاليش والبرتغالي نونو منديش والإكوادوري ويليان باتشو.",
+        "ونال الإيفواري ديدييه دروغبا، مهاجم تشيلسي السابق، جائزة المسيرة. وكان حكيمي قد اختير مطلع ديسمبر أفضل لاعب أفريقي لعام 2026 من الاتحاد الأفريقي لكرة القدم.",
+        "واختير الفرنسي كيليان مبابي، لاعب ريال مدريد، أفضل لاعب في العالم، وباريس سان جيرمان أفضل نادٍ للرجال. وكانت هذه النسخة السابعة عشرة من الجوائز."
+      ]
+    },
+    sources: [
+      ["Goal", "https://www.goal.com/en-za/news/hakimi-yamal-and-mbappe-among-the-big-winners-at-the-globe-soccer-awards-2026/bltdf7abf1b8b292e1e"],
+      ["Africa Soccer", "https://africasoccer.com/kylian-mbappe-lamine-yamal-and-didier-drogba-headline-2026-globe-soccer-awards-winners/"],
+      ["Sport News Africa", "https://sportnewsafrica.com/en/news/live-african-sport-news-monday-28-december-2026/"],
+      ["Khaleej Times", "https://www.khaleejtimes.com/sports/football/mbappe-ronaldo-shine-globe-soccer-awards-dubai"],
+      ["Extra (Equador)", "https://www.extra.ec/noticia/deportes/willian-pacho-psg-mbappe-asi-quedaron-globe-soccer-awards-2026-172116.html"]
+    ]
+  },
+  {
+    slug: "caf-anuncia-sede-da-can-2028-ate-fevereiro", foco: [], cat: "can", paises: ["KEN", "TAN", "UGA"], tags: [], date: "2026-12-30T12:00",
+    cover: { big: "2028", small: { pt: "A CAF anuncia a sede até o fim de fevereiro", fr: "La CAF désignera le pays hôte d'ici fin février", en: "CAF will name the host by the end of February", ar: "الكاف يعلن البلد المضيف قبل نهاية فبراير" } },
+    title: {
+      pt: "CAF vai anunciar a sede da CAN 2028 até o fim de fevereiro",
+      fr: "La CAF désignera le pays hôte de la CAN 2028 d'ici fin février",
+      en: "CAF to name the AFCON 2028 host by the end of February",
+      ar: "الكاف يعلن مستضيف كأس أمم أفريقيا 2028 قبل نهاية فبراير"
+    },
+    lead: {
+      pt: "Patrice Motsepe disse que a confederação recebeu várias candidaturas para 2028, 2031 e 2033, sem dizer quais. No fim de janeiro, ele visita Quênia, Tanzânia e Uganda, sedes da CAN 2027.",
+      fr: "Patrice Motsepe a indiqué que la confédération a reçu plusieurs candidatures pour 2028, 2031 et 2033, sans les nommer. Fin janvier, il se rendra au Kenya, en Tanzanie et en Ouganda, hôtes de la CAN 2027.",
+      en: "Patrice Motsepe said the confederation has received several bids for 2028, 2031 and 2033, without naming them. At the end of January he visits Kenya, Tanzania and Uganda, hosts of AFCON 2027.",
+      ar: "قال باتريس موتسيبي إن الاتحاد تلقى عدة ملفات لاستضافة نسخ 2028 و2031 و2033 دون أن يسميها. وفي نهاية يناير يزور كينيا وتنزانيا وأوغندا، مضيفات نسخة 2027."
+    },
+    body: {
+      pt: [
+        "A CAF vai anunciar o país-sede da Copa Africana de Nações de 2028 antes do fim de fevereiro de 2027. A data foi dada pelo presidente da entidade, Patrice Motsepe, num comunicado de 28 de dezembro sobre o ano de 2026.",
+        "Segundo Motsepe, a CAF recebeu várias propostas para sediar as edições de 2028, 2031 e 2033, mas ele não revelou os candidatos nem o número de candidaturas. A confederação também avalia as propostas para a CAN Feminina de 2028.",
+        "No fim de janeiro, Motsepe vai liderar uma delegação da CAF ao Quênia, à Tanzânia e a Uganda para acompanhar as obras da CAN 2027, que os três países recebem de 19 de junho a 18 de julho."
+      ],
+      fr: [
+        "La CAF désignera le pays hôte de la Coupe d'Afrique des nations 2028 avant la fin du mois de février 2027. L'échéance a été donnée par son président, Patrice Motsepe, dans un communiqué du 28 décembre consacré au bilan de l'année 2026.",
+        "Selon Motsepe, la CAF a reçu plusieurs propositions pour accueillir les éditions 2028, 2031 et 2033, mais il n'a dévoilé ni les candidats ni le nombre de dossiers. La confédération étudie aussi les candidatures pour la CAN féminine 2028.",
+        "Fin janvier, Motsepe conduira une délégation de la CAF au Kenya, en Tanzanie et en Ouganda pour suivre les travaux de la CAN 2027, que les trois pays accueillent du 19 juin au 18 juillet."
+      ],
+      en: [
+        "CAF will name the host of the 2028 Africa Cup of Nations before the end of February 2027. The deadline was set by its president, Patrice Motsepe, in a statement on 28 December reviewing 2026.",
+        "According to Motsepe, CAF has received several proposals to host the 2028, 2031 and 2033 editions, but he did not reveal the candidates or the number of bids. The confederation is also assessing bids for the 2028 Women's AFCON.",
+        "At the end of January, Motsepe will lead a CAF delegation to Kenya, Tanzania and Uganda to follow construction for AFCON 2027, which the three countries host from 19 June to 18 July."
+      ],
+      ar: [
+        "سيعلن الاتحاد الأفريقي لكرة القدم البلد المضيف لكأس أمم أفريقيا 2028 قبل نهاية فبراير 2027. وحدد هذا الموعد رئيسه باتريس موتسيبي في بيان صدر في 28 ديسمبر عن حصيلة عام 2026.",
+        "وبحسب موتسيبي، تلقى الاتحاد عدة عروض لاستضافة نسخ 2028 و2031 و2033، لكنه لم يكشف أسماء المرشحين ولا عدد الملفات. ويدرس الاتحاد أيضًا ملفات استضافة كأس أمم أفريقيا للسيدات 2028.",
+        "وفي نهاية يناير، يقود موتسيبي وفدًا من الاتحاد إلى كينيا وتنزانيا وأوغندا لمتابعة أعمال كأس أمم أفريقيا 2027، التي تستضيفها الدول الثلاث من 19 يونيو إلى 18 يوليو."
+      ]
+    },
+    sources: [
+      ["Graphic Online", "https://www.graphic.com.gh/sports/sports-news/caf-to-announce-2028-afcon-host-in-february-evaluates-2031-2033-bids.html"],
+      ["Adom Online", "https://www.adomonline.com/afcon-2028-host-nation-to-be-announced-by-february-2027-patrice-motsepe/"],
+      ["The Sun (Nigéria)", "https://thesun.ng/caf-to-name-2028-afcon-host-by-february-2027/"],
+      ["The Citizen", "https://citizen.co.za/sport/soccer/caf-president-motsepe-gives-afcon-updat"],
+      ["Sport News Africa", "https://sportnewsafrica.com/en/news/live-african-sport-news-monday-28-december-2026/"],
+      ["The New Times (datas da CAN 2027)", "https://www.newtimes.co.rw/article/33289/sports/football/no-delay-for-afcon-2027-says-motsepe"],
+      ["Citizen Digital (datas da CAN 2027)", "https://citizen.digital/article/caf-confirms-afcon-2027-to-remain-in-east-africa-n377434"]
+    ]
+  },
+  {
     slug: "rugbi-springboks-vice-nations-championship-springbok-women-campeas-africa-2026", foco: ["RSA"], cat: "sel", esporte: "rugbi", genero: "misto", paises: ["RSA", "KEN/fem"], tags: ["rugbi"], date: "2026-12-22T19:00",
     cover: { big: "34–40", cx: "70%", small: { pt: "África do Sul x França, final da Nations Championship", fr: "Afrique du Sud-France, finale du Championnat des nations", en: "South Africa v France, Nations Championship final", ar: "جنوب أفريقيا وفرنسا، نهائي بطولة الأمم" } },
     title: {
