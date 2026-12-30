@@ -1175,6 +1175,13 @@ table.st-tab thead th.v { font: 600 12.5px/1.2 var(--font-body); }
 [dir="rtl"] .dr-sub .dr-3 a { padding: 6px 14px 6px 20px; }
 /* páginas de competição de seleções no formato da página do campeonato */
 .la-trofeu { color: var(--brand); }
+/* foto do troféu (CAN): recorte no centro do troféu; desenho (Liga dos Campeões): inteiro, sem moldura */
+.la-logo.la-foto, .la-logo.la-desenho { overflow: hidden; }
+.la-foto svg, .la-desenho svg { display: none; }
+.la-logo.la-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 14% 50%; transform: scale(2.6) translateY(4%); transform-origin: 50% 28%; border-radius: 0; box-shadow: none; }
+.la-logo.la-desenho img { width: auto; height: 84%; border-radius: 0; box-shadow: none; }
+.foto-credito { margin-top: 28px; }
+.foto-credito a { color: inherit; }
 .lm-fase { grid-column: 1 / -1; margin-bottom: -4px; font: 800 11px/1.2 var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .lm-r .bandeira, .sj .tm .bandeira, table.la-mini .bandeira { flex: none; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
 table.classif .tm-sel { display: inline-flex; align-items: center; gap: 8px; }
