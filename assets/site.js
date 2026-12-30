@@ -212,18 +212,10 @@
       });
     });
     /* passo 2: o país escolhido. Os esportes com dados do país aparecem em cartões, do mais forte ao mais fraco,
-       com o selo do melhor resultado africano e os botões Masc. e Fem.; o botão sem dados fica mais claro, mas leva à
-       seção do país, que diz o que ainda falta. Os outros esportes ficam guardados atrás de "Outros esportes". */
+       com o selo do melhor resultado africano e os botões Masc. e Fem. Só aparecem o esporte e o gênero que têm dados:
+       a página do país não tem seção vazia. */
     var lista = janela.querySelector(".pp-esp");
     var cartoes = lista ? Array.prototype.slice.call(lista.children) : [];
-    var maisEsp = janela.querySelector(".pp-mais");
-    var outrosEsp = janela.querySelector(".pp-outros");
-    var semTxt = janela.getAttribute("data-sem") || "";
-    function abrirOutrosEsp(sim) {
-      outrosEsp.hidden = !sim;
-      maisEsp.setAttribute("aria-expanded", sim ? "true" : "false");
-    }
-    if (maisEsp) maisEsp.addEventListener("click", function () { abrirOutrosEsp(outrosEsp.hidden); });
     janela.querySelectorAll(".pp-grid a").forEach(function (a) {
       a.addEventListener("click", function (e) {
         e.preventDefault();
@@ -251,21 +243,10 @@
             var g = b.getAttribute("data-g");
             var ok = (g === "masculino" ? m : f).indexOf(id) > -1;
             b.href = base + "#" + g + "-" + id;
-            b.classList.toggle("sem", !ok);
-            if (ok) b.removeAttribute("title"); else b.title = semTxt;
+            b.hidden = !ok;
           });
           lista.appendChild(li);
         });
-        var n = 0;
-        outrosEsp.querySelectorAll(".pg-e").forEach(function (b) {
-          var id = b.getAttribute("data-esp");
-          b.hidden = ordem.indexOf(id) > -1;
-          if (!b.hidden) n++;
-          b.href = base + "#masculino-" + id;
-        });
-        maisEsp.hidden = !n;
-        maisEsp.textContent = (maisEsp.getAttribute("data-rotulo") || "").replace("{n}", n);
-        abrirOutrosEsp(false);
         passo(2);
       });
     });
@@ -273,7 +254,7 @@
       b.addEventListener("click", function () { passo(b.getAttribute("data-voltar")); });
     });
     /* um esporte da página em que o visitante já está: só troca a aba */
-    janela.querySelectorAll(".pp-esp a, .pp-outros a, [data-pp-pagina]").forEach(function (a) {
+    janela.querySelectorAll(".pp-esp a, [data-pp-pagina]").forEach(function (a) {
       a.addEventListener("click", function () { fecharJanela(false); });
     });
     if (!inline) document.addEventListener("click", function (e) {
@@ -307,6 +288,11 @@
   pg.classList.add("js");
   function mostrar(id, rolar) {
     var alvo = document.getElementById(id);
+    /* endereço antigo (#feminino-volei, por exemplo) de um gênero ou esporte que saiu da página: o outro gênero do mesmo
+       esporte, se houver; senão a primeira seção */
+    if ((!alvo || !alvo.classList.contains("pais-sec")) && /^(masculino|feminino)-/.test(id)) {
+      alvo = document.getElementById(id.replace(/^(masculino|feminino)/, function (g) { return g === "masculino" ? "feminino" : "masculino"; }));
+    }
     if (!alvo || !alvo.classList.contains("pais-sec")) alvo = secoes[0];
     var esp = alvo.getAttribute("data-esp");
     for (var i = 0; i < secoes.length; i++) secoes[i].hidden = secoes[i] !== alvo;
