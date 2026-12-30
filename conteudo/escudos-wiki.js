@@ -581,4 +581,7 @@ module.exports = {
   "ZIM:Simba Bhora": "https://thumb.wikimedia.org/wikipedia/en/thumb/6/6b/Simba_Bhora_F.C._logo.png/120px-Simba_Bhora_F.C._logo.png",
   "ZIM:TelOne": "https://thumb.wikimedia.org/wikipedia/en/thumb/f/f2/TelOne_F.C._logo.png/120px-TelOne_F.C._logo.png",
   "ZIM:Yadah": "https://thumb.wikimedia.org/wikipedia/en/thumb/c/c4/Yadah_Stars_F.C.jpg/120px-Yadah_Stars_F.C.jpg",
+  /* acrescentados em 30/12/2026: página do clube na Wikipédia; os dois escudos trazem o nome ou o logotipo do clube */
+  "NGA:Barau FC": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Baraufclogo.jpg/120px-Baraufclogo.jpg",
+  "NGA:Warri Wolves FC": "https://thumb.wikimedia.org/wikipedia/fr/thumb/5/51/Warriwolves.jpeg/120px-Warriwolves.jpeg"
 };
