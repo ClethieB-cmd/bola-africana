@@ -1175,10 +1175,10 @@ function compSelPage(k) {
   const barra = `<nav class="gen-bar gen-seg" role="tablist" aria-label="${esc(T("abasLabel"))}">${GENS.map(([g, kk], i) => `<a class="gb" role="tab" href="#${g}" data-gen="${g}" id="gb-${g}" aria-controls="${g}" aria-selected="${!i}">${esc(T(kk))}</a>`).join("")}</nav>`;
   return `<div class="layout sel-pg" data-gen-abas data-inicial="masculino"><div class="article camp">
     <a class="back" href="${u(CATS.sel.route)}">‹ ${esc(catName("sel"))}</a>
-    <header class="la-head"><span class="la-logo la-trofeu" aria-hidden="true">${TROFEU}</span>
+    <header class="la-head">${trofeuCaixa(k)}
       <div class="la-head-t"><h1><span class="la-kicker">${esc(T("selKicker"))}</span> ${titulo}</h1></div>
       ${barra}</header>
-    ${GENS.map(([g, kk, x]) => `<section class="gen-painel" data-gen="${g}" id="${g}" role="tabpanel" aria-labelledby="gb-${g}"><h2 class="gen-h">${esc(T(kk))}</h2>${x.corpo}</section>`).join("")}
+    ${GENS.map(([g, kk, x]) => `<section class="gen-painel" data-gen="${g}" id="${g}" role="tabpanel" aria-labelledby="gb-${g}"><h2 class="gen-h">${esc(T(kk))}</h2>${x.corpo}</section>`).join("")}${trofeuCredito(k)}
   </div><aside class="sidebar">${GENS.map(([g, , x]) => `<div class="gen-painel" data-gen="${g}">${x.lado}</div>`).join("")}${ad("lateral")}</aside></div>`;
 }
 /* ---------- Liga dos Campeões da CAF: abas Masculino e Feminino, cada uma com as abas da página do campeonato ----------
@@ -1382,11 +1382,11 @@ function clPage() {
   const rodadas = feitos.length ? Math.max(...feitos.map((g) => g.r)) : 0;
   const sub = T("clSub", { s: CLM.temporada, n: Object.keys(CLM.paises).length, r: rodadas, t: 6 });
   return `<div class="layout sel-pg cl-pg" data-gen-abas data-inicial="masculino"><div class="article camp">
-    <header class="la-head"><span class="la-logo la-trofeu" aria-hidden="true">${TROFEU}</span>
+    <header class="la-head">${trofeuCaixa("cl")}
       <div class="la-head-t"><h1><span class="la-kicker">${esc(T("clKicker"))}</span> ${tit(T("clNomeM"), "masculino")}${tit(T("clNomeF"), "feminino")}</h1>
         <p class="la-sub" data-gen-t="masculino">${esc(sub)}</p></div>
       ${barra}</header>
-    ${GENS.map(([g, kk, x]) => `<section class="gen-painel" data-gen="${g}" id="${g}" role="tabpanel" aria-labelledby="gb-${g}"><h2 class="gen-h">${esc(T(kk))}</h2>${x.corpo}</section>`).join("")}
+    ${GENS.map(([g, kk, x]) => `<section class="gen-painel" data-gen="${g}" id="${g}" role="tabpanel" aria-labelledby="gb-${g}"><h2 class="gen-h">${esc(T(kk))}</h2>${x.corpo}</section>`).join("")}${trofeuCredito("cl")}
   </div><aside class="sidebar">${GENS.map(([g, , x]) => `<div class="gen-painel" data-gen="${g}">${x.lado}</div>`).join("")}${ad("lateral")}</aside></div>`;
 }
 /* página Seleções: atalhos para as três competições de seleções */
@@ -1396,6 +1396,29 @@ function selCompsHtml() {
   return `<section class="section cat-can">${sectionHead(T("selCompsT"))}<ul class="camp-dir sel-comps">${itens.map(([href, nome, k]) => `<li><a href="${href}"><span class="pais">${esc(nome)}</span><span class="liga">${esc(sub(k))}</span></a></li>`).join("")}</ul></section>`;
 }
 const TROFEU = `<svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8h18v10a9 9 0 0 1-18 0z"/><path d="M15 11H8v3a7 7 0 0 0 7 7M33 11h7v3a7 7 0 0 1-7 7"/><path d="M24 27v7M17 40h14M19 34h10v6H19z"/></svg>`;
+/* imagem do troféu no topo da página da CAN e da Liga dos Campeões: arquivos livres do Wikimedia Commons, com crédito
+   no fim da página. CAN: foto do troféu no pedestal (sem pessoas), recortada no centro do troféu. Liga dos Campeões:
+   não há foto livre do troféu masculino sozinho (as que existem mostram pessoas), então entra o desenho do troféu atual */
+const TROFEU_IMG = {
+  can: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Troph%C3%A9e_CAN_%281%29.jpg/500px-Troph%C3%A9e_CAN_%281%29.jpg", foto: true,
+    autor: "Jeanpierrekepseu", lic: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Troph%C3%A9e_CAN_(1).jpg" },
+  cl: { src: "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/CAF_Champions_League_Trophy.svg/250px-CAF_Champions_League_Trophy.svg.png", foto: false,
+    autor: "Mess", lic: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:CAF_Champions_League_Trophy.svg" }
+};
+Object.assign(D.UI, {
+  trofeuFoto: { pt: "Troféu: foto de {a}, Wikimedia Commons, licença {l}.", fr: "Trophée : photo de {a}, Wikimedia Commons, licence {l}.", en: "Trophy: photo by {a}, Wikimedia Commons, {l} licence.", ar: "الكأس: صورة {a}، ويكيميديا كومنز، رخصة {l}." },
+  trofeuDesenho: { pt: "Troféu: desenho de {a}, Wikimedia Commons, licença {l}.", fr: "Trophée : dessin de {a}, Wikimedia Commons, licence {l}.", en: "Trophy: drawing by {a}, Wikimedia Commons, {l} licence.", ar: "الكأس: رسم {a}، ويكيميديا كومنز، رخصة {l}." }
+});
+/* caixa do troféu no cabeçalho: a imagem, se houver; senão o ícone. O ícone fica escondido atrás da imagem e volta se ela não carregar */
+const trofeuCaixa = (k) => {
+  const t = TROFEU_IMG[k];
+  if (!t) return `<span class="la-logo la-trofeu" aria-hidden="true">${TROFEU}</span>`;
+  return `<span class="la-logo la-trofeu ${t.foto ? "la-foto" : "la-desenho"}" aria-hidden="true">${TROFEU}<img src="${t.src}" alt="" width="76" height="76" decoding="async" onerror="this.parentNode.className='la-logo la-trofeu';this.remove()"></span>`;
+};
+const trofeuCredito = (k) => {
+  const t = TROFEU_IMG[k];
+  return t ? `<p class="note foto-credito"><a href="${t.url}">${esc(T(t.foto ? "trofeuFoto" : "trofeuDesenho", { a: t.autor, l: t.lic }))}</a></p>` : "";
+};
 
 /* grupos das competições africanas e seção "Mais esportes" (arquivo build-esportes.js) */
 /* abas Masculino e Feminino e "Em números" dos outros esportes (arquivo build-abas.js) */
