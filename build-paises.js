@@ -70,6 +70,12 @@ module.exports = function (h) {
     pTabLiga: { pt: "Classificação · temporada {s}", fr: "Classement · saison {s}", en: "Standings · {s} season", ar: "الترتيب · موسم {s}" },
     pTabLigaFim: { pt: "Classificação final · temporada {s}", fr: "Classement final · saison {s}", en: "Final standings · {s} season", ar: "الترتيب النهائي · موسم {s}" },
     pTabNota: { pt: "Dados atualizados em {d}.", fr: "Données mises à jour le {d}.", en: "Data updated {d}.", ar: "حُدّثت البيانات في {d}." },
+    pTabConf: { pt: "Classificação conferida em {d}. Fonte:", fr: "Classement vérifié le {d}. Source :", en: "Table checked on {d}. Source:", ar: "رُوجع الترتيب في {d}. المصدر:" },
+    pTabConfN: { pt: "Classificação conferida em {d}. Fontes:", fr: "Classement vérifié le {d}. Sources :", en: "Table checked on {d}. Sources:", ar: "رُوجع الترتيب في {d}. المصادر:" },
+    pHistLiga: { pt: "Histórico do campeonato", fr: "Palmarès du championnat", en: "League history", ar: "سجل الدوري" },
+    pCampeao: { pt: "campeão", fr: "vainqueur", en: "champions", ar: "البطل" },
+    pParticipou: { pt: "participou", fr: "participant", en: "took part", ar: "مشارك" },
+    pNaDisputa: { pt: "na disputa", fr: "en course", en: "in contention", ar: "ما زال في المنافسة" },
     pPaginaLiga: { pt: "Página do campeonato", fr: "Page du championnat", en: "League page", ar: "صفحة الدوري" },
     pNewsVer: { pt: "Todas as notícias", fr: "Toute l'actualité", en: "All news", ar: "كل الأخبار" },
     pFutFem: { pt: "Futebol feminino", fr: "Football féminin", en: "Women's football", ar: "كرة القدم النسائية" },
@@ -295,13 +301,20 @@ module.exports = function (h) {
     const grupos = a.tabela.map((g) => `${a.tabela.length > 1 && g.grupo ? `<h4>${esc(g.grupo)}</h4>` : ""}${U.tabela(cab, g.linhas.map(([pos, nome, j, v, e, dd, sg, pts, , logo]) =>
       `<tr><td class="num">${esc(pos)}</td><td>${TM.timeHtml(c, nome, logo)}</td><td class="num">${esc(j)}</td><td class="num vd">${esc(v)}</td><td class="num vd">${esc(e)}</td><td class="num vd">${esc(dd)}</td><td class="num">${esc(sg > 0 ? "+" + sg : sg)}</td><td class="num"><b>${esc(pts)}</b></td></tr>`), "compacta pb-liga-tab")}`).join("");
     const quando = a.atualizado ? fmt({ day: "numeric", month: "long", year: "numeric" }).format(new Date(a.atualizado)) : "";
-    return `<h4>${esc(T(a.anterior ? "pTabLigaFim" : "pTabLiga", { s: a.temporada || "" }))}</h4>${grupos}${quando ? `<p class="note">${esc(T("pTabNota", { d: quando }))}</p>` : ""}`;
+    /* a nota diz de onde vem a tabela e quando foi conferida: as fontes do campeonato preenchido à mão ou a API-Football */
+    const fs = a.fontes || (a.fonte ? [a.fonte] : a.manual ? [] : [["API-Football", "https://www.api-football.com/"]]);
+    const nota = quando && fs.length ? `${esc(T(fs.length > 1 ? "pTabConfN" : "pTabConf", { d: quando }))} ${fs.map(([n, href]) => `<a href="${esc(href)}">${esc(n)}</a>`).join(", ")}`
+      : quando ? esc(T("pTabNota", { d: quando })) : "";
+    return `<h4>${esc(T(a.anterior ? "pTabLigaFim" : "pTabLiga", { s: a.temporada || "" }))}</h4>${grupos}${nota ? `<p class="note">${nota}</p>` : ""}`;
   }
 
   function secFutM(c) {
     const d = futM(c.code);
     const tab = ligaTabela(c);
-    const liga = `<p class="pb-liga">${bandeira(c.code)}<b>${esc(c.liga)}</b></p>${tab}${HI.linhasLiga(c)}${mais(u("campeonatos/" + c.slug), T(tab ? "pPaginaLiga" : "pVerLiga"))}`;
+    /* a tabela da temporada e o histórico (último campeão, maiores campeões, artilheiro) têm fontes e datas próprias:
+       o histórico ganha título para as duas notas não parecerem se contradizer */
+    const hist = HI.linhasLiga(c);
+    const liga = `<p class="pb-liga">${bandeira(c.code)}<b>${esc(c.liga)}</b></p>${tab}${hist ? `${tab ? `<h4 class="pb-hist-liga">${esc(T("pHistLiga"))}</h4>` : ""}${hist}` : ""}${mais(u("campeonatos/" + c.slug), T(tab ? "pPaginaLiga" : "pVerLiga"))}`;
     const ladoA = d.grupo ? qualHtml(c.code, d.grupo) : "";
     const ladoB = d.jogos.length ? `<h4>${esc(T("pJogos"))}</h4>${tzHint()}<div class="panel">${agendaList(0, d.jogos)}</div>` : "";
     const sel = (ladoA && ladoB ? `<div class="pb-cols"><div>${ladoA}</div><div>${ladoB}</div></div>` : ladoA + ladoB) + (d.grupo ? U.fontes(H.canq.fontes) : "");
@@ -338,8 +351,15 @@ module.exports = function (h) {
     const d = outro(c.code, e, g);
     /* o que o país fez na competição: colocação da seleção, clubes do país ou atletas do país (quadros de campeões e rankings) */
     const lugar = (n) => { const l = getLang(); return l === "pt" ? `${n}º lugar` : l === "fr" ? `${n}${n === 1 ? "re" : "e"} place` : l === "ar" ? `المركز ${n}` : `${n}${[, "st", "nd", "rd"][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || "th"} place`; };
+    /* clube do país numa competição africana de clubes: o nome com a colocação (campeão, 2º lugar...) ou "participante",
+       para o cartão não dar a entender que o clube foi campeão quando só disputou */
+    const colocado = (n, cmp) => {
+      const pos = (cmp.classificacao || cmp.podio || []).indexOf(n);
+      /* sem pódio, a competição ainda está em disputa */
+      return `${n} (${pos === 0 ? T("pCampeao") : pos > 0 ? lugar(pos + 1) : T(cmp.podio && cmp.podio.length ? "pParticipou" : "pNaDisputa")})`;
+    };
     function detalhe(cmp) {
-      if (cmp.tipo === "clubes") return Object.entries(cmp.paises || {}).filter(([, k]) => k === c.code).map(([n]) => n).slice(0, 3).join(", ");
+      if (cmp.tipo === "clubes") return Object.entries(cmp.paises || {}).filter(([, k]) => k === c.code).map(([n]) => colocado(n, cmp)).slice(0, 3).join(", ");
       const pos = (cmp.classificacao || cmp.podio || []).indexOf(c.code);
       if (pos > -1) return lugar(pos + 1);
       const nomes = [];
@@ -434,38 +454,37 @@ module.exports = function (h) {
     return d ? d.news : [];
   }
   /* notícias do país naquele esporte e gênero, na coluna ao lado */
+  /* sem notícia do país naquele esporte e gênero, o quadro de notícias não aparece; sem quadro e sem extra, não há coluna */
   function newsLado(c, id, g, extra = "") {
     const lista = newsDe(c, id, g).slice(0, 6);
-    const esp = nomeEsp(id).toLocaleLowerCase(LOCALE[getLang()]);
-    const corpo = lista.length ? `<div class="pl-news">${lista.map(storyCard).join("")}</div>`
-      : `<p class="pais-news-vazio">${esc(T(g === "feminino" ? "pSemNoticiaF" : "pSemNoticiaM", { pais: L(c.nome), de: L(c.de), esp }))}</p>`;
-    return `<aside class="pais-lado"><section class="pais-news"><h3 class="pais-news-h">${esc(T("pNews"))}</h3>${corpo}${mais(u("noticias"), T("pNewsVer"))}</section>${extra}</aside>`;
+    const news = lista.length ? `<section class="pais-news"><h3 class="pais-news-h">${esc(T("pNews"))}</h3><div class="pl-news">${lista.map(storyCard).join("")}</div>${mais(u("noticias"), T("pNewsVer"))}</section>` : "";
+    return news || extra ? `<aside class="pais-lado">${news}${extra}</aside>` : "";
   }
+  /* só aparecem os esportes e os gêneros com dados do país: esporte sem competição, resultado ou notícia fica fora da
+     página (antes havia uma seção "ainda sem dados" para cada um dos 15 esportes nos dois gêneros) */
   function paginaPais(c) {
     const ids = esportesDe(c.code), reg = regiaoDe[c.code];
     const ordem = ordemEsp(c.code), { selos, selosG } = forca(c.code);
-    const comDados = ordem.filter((id) => temEsp(ids, id)), outros = ordem.filter((id) => !temEsp(ids, id));
+    const comDados = ordem.filter((id) => temEsp(ids, id));
     const secoes = [];
-    for (const id of ordem) {
-      for (const g of ["masculino", "feminino"]) {
-        const tem = ids[g].includes(id);
-        const corpo = !tem ? vazioEsp(c, id, g)
-          : `<div class="pais-cols"><div class="pais-blocos">${id === "futebol" ? (g === "masculino" ? secFutM(c) : secFutF(c)) : secOutro(c, ESP.ESPORTES.find((e) => e.id === id), g)}</div>${newsLado(c, id, g, id === "futebol" && !histNoCorpo(c, g) ? histLado(c, g) : "")}</div>`;
-        const mf = ["masculino", "feminino"].map((x) => `<a class="pg-m${ids[x].includes(id) ? "" : " sem"}" href="#${x}-${id}" data-g="${x}"${x === g ? ' aria-current="true"' : ""}>${esc(T(GEN[x]))}</a>`).join("");
-        secoes.push(`<section class="pais-sec${tem ? "" : " pais-sec-vazia"}" id="${g}-${id}" data-g="${g}" data-esp="${id}" aria-labelledby="h-${g}-${id}">
+    for (const id of comDados) {
+      const gens = ["masculino", "feminino"].filter((x) => ids[x].includes(id));
+      for (const g of gens) {
+        const lado = newsLado(c, id, g, id === "futebol" && !histNoCorpo(c, g) ? histLado(c, g) : "");
+        const corpo = `<div class="pais-cols${lado ? "" : " so"}"><div class="pais-blocos">${id === "futebol" ? (g === "masculino" ? secFutM(c) : secFutF(c)) : secOutro(c, ESP.ESPORTES.find((e) => e.id === id), g)}</div>${lado}</div>`;
+        const mf = gens.map((x) => `<a class="pg-m" href="#${x}-${id}" data-g="${x}"${x === g ? ' aria-current="true"' : ""}>${esc(T(GEN[x]))}</a>`).join("");
+        secoes.push(`<section class="pais-sec" id="${g}-${id}" data-g="${g}" data-esp="${id}" aria-labelledby="h-${g}-${id}">
           <div class="pais-sec-top"><div><h2 id="h-${g}-${id}" class="pais-sec-h">${esc(nomeEsp(id))}<span class="sr-only"> · ${esc(T(GEN[g]))}</span></h2>${selosG[id] && selosG[id][g] ? `<p class="pais-selo">${esc(seloTxt(selosG[id][g], true))}</p>` : ""}</div>
-          <nav class="gen-seg pg-mf" aria-label="${esc(T("abasLabel"))}">${mf}</nav></div>
+          <nav class="gen-seg pg-mf${gens.length < 2 ? " so" : ""}" aria-label="${esc(T("abasLabel"))}">${mf}</nav></div>
           ${corpo}</section>`);
       }
     }
     const pilula = (id) => `<a class="pg-e${selos[id] ? " forte" : ""}" data-esp="${id}" href="#${genPadrao(ids, id)}-${id}"${selos[id] ? ` title="${esc(seloTxt(selos[id]))}"` : ""}>${esc(nomeEsp(id))}</a>`;
-    const idOutros = "pg-outros";
     return `<div class="pais-pg" data-pais-pg>
       <a class="back" href="${u(CATS.sel.route)}">‹ ${esc(L(CATS.sel.name))}</a>
       <header class="pais-head">${imgGrande(c.code)}<div><span class="pais-k">${esc(T("pRegiao", { r: L(reg.nome) }))} · ${esc(reg.uniao)}</span><h1>${esc(L(c.nome))}</h1></div></header>
       <nav class="pg-nav" aria-label="${esc(L(c.nome))}">
-        <div class="pg-esps">${comDados.map(pilula).join("")}${outros.length ? `<button type="button" class="pg-mais" aria-expanded="false" aria-controls="${idOutros}">${esc(T("pOutrosEsp", { n: outros.length }))}</button>` : ""}</div>
-        ${outros.length ? `<div class="pg-esps pg-outros" id="${idOutros}">${outros.map(pilula).join("")}</div>` : ""}
+        <div class="pg-esps">${comDados.map(pilula).join("")}</div>
       </nav>
       ${secoes.join("")}
     </div>`;
@@ -485,11 +504,10 @@ module.exports = function (h) {
       const selos = Object.entries(fz.selos).map(([id, s]) => `${id}=${seloTxt(s)}`).join("|");
       return `<a href="${linkPais(c)}" data-o="${ordem.join(" ")}" data-m="${ids.masculino.join(" ")}" data-f="${ids.feminino.join(" ")}"${selos ? ` data-s="${esc(selos)}"` : ""}>${bandeira(code)}<span>${esc(L(c.nome))}</span></a>`;
     }).join("")}</div>`).join("");
-    /* os 15 esportes. O script mostra em cartões os que têm dados no país escolhido (do mais forte ao mais fraco),
-       com o selo do melhor resultado africano e os botões Masc. e Fem.; os outros ficam em "Outros esportes" */
+    /* os 15 esportes. O script mostra em cartões só os que têm dados no país escolhido (do mais forte ao mais fraco),
+       com o selo do melhor resultado africano e os botões Masc. e Fem. do gênero que tem dados */
     const esportes = TODOS().map((id) => `<li class="pp-card" data-esp="${id}" hidden><a class="pp-card-n" href="#">${esc(nomeEsp(id))}</a><span class="pp-selo" hidden></span>
       <span class="pp-mf"><a href="#" data-g="masculino" aria-label="${esc(nomeEsp(id) + ", " + T("gMasc"))}">${esc(T("pMascC"))}</a><a href="#" data-g="feminino" aria-label="${esc(nomeEsp(id) + ", " + T("gFem"))}">${esc(T("pFemC"))}</a></span></li>`).join("");
-    const outros = TODOS().map((id) => `<a class="pg-e" data-esp="${id}" href="#" hidden>${esc(nomeEsp(id))}</a>`).join("");
     return (cacheJanela[chave] = `<div class="pp pp-inline" id="seletor-paises" data-pp data-sem="${esc(T("pSemDados"))}">
       <div class="pp-in">
         <div class="pp-passo" data-passo="1">
@@ -501,8 +519,6 @@ module.exports = function (h) {
           <h2 class="pp-h" tabindex="-1"><span data-pp-flag></span><span data-pp-nome></span></h2>
           <p class="pp-p">${esc(T("pEscolhaEsp"))}</p>
           <ul class="pp-esp">${esportes}</ul>
-          <button type="button" class="pg-mais pp-mais" aria-expanded="false" aria-controls="pp-outros" data-rotulo="${esc(T("pOutrosEsp", { n: "{n}" }))}"></button>
-          <div class="pg-esps pg-outros pp-outros" id="pp-outros" hidden>${outros}</div>
           <a class="pp-pagina" href="#" data-pp-pagina>${esc(T("pPagina"))} ›</a>
         </div>
       </div></div>`);
