@@ -343,6 +343,8 @@ footer p { margin: 0; max-width: 72ch; }
 .camp .page-head { margin-bottom: 8px; }
 .camp-champ { font-size: 15px; margin: 0 0 14px; }
 .camp-champ a { color: var(--muted); font-size: 13px; }
+/* escudo do atual campeão alinhado ao meio do texto, com espaço antes do nome */
+.camp-champ .escudo-mini { vertical-align: -5px; margin: 0 6px 0 4px; }
 .camp-grupo { font-family: var(--font-display); font-weight: 800; font-size: 20px; margin: 16px 0 8px; }
 .camp .table-wrap td b { font-weight: 800; }
 .camp abbr { text-decoration: none; cursor: help; }
