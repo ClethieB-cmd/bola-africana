@@ -1683,6 +1683,16 @@ th.num.th-quebra { white-space: normal; line-height: 1.15; min-width: 64px; padd
   .tb-tab .escudo-mini.ini { font-size: 7px; }
   [dir="rtl"] .tb-tab th.num { font-size: 11px; letter-spacing: 0; }
 }
+/* nos celulares mais estreitos, números mais juntos, para a maioria das tabelas caber sem deslizar */
+@media (max-width: 420px) {
+  .tb-tab { font-size: 13px; }
+  .tb-tab th, .tb-tab td { padding: 8px 3px; }
+  .tb-tab th.num, .tb-tab td.num { width: 26px; min-width: 24px; padding-inline: 2px; }
+  .tb-tab th.tb-pos, .tb-tab td.tb-pos { width: 26px; min-width: 26px; padding-inline: 3px; }
+  .tb-tab .tb-nome { inset-inline-start: 26px; padding-inline: 4px 6px; }
+  .tb-tab .tm-sel, .tb-tab .clube { gap: 5px; }
+  [dir="rtl"] .tb-tab th.num { font-size: 10px; }
+}
 /* página da seleção: os três botões das competições embaixo do nome; dentro da competição, Masculino e Feminino */
 .sel-pais .pc-comps { margin: 0 0 18px; }
 .sel-pais .pc-painel[hidden], .sel-pais .pc-g[hidden] { display: none; }
