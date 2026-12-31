@@ -1628,10 +1628,61 @@ th.num.th-quebra { white-space: normal; line-height: 1.15; min-width: 64px; padd
 /* página Tabelas, aba Eliminatórias Copa do Mundo: aviso de 2030 e grupos de 2026 em grade (dois por linha no computador) */
 .tb-aviso { margin: 0 0 18px; padding: 12px 16px; border: 1px solid var(--line); border-inline-start: 4px solid var(--gold); border-radius: 10px; background: var(--surface); font-weight: 700; }
 .tb-nota { margin: 0 0 14px; }
-.tb-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 26px; }
+/* ---------- página Tabelas: o mesmo formato de tabela em todas as competições (tbTabelas, em build.js) ----------
+   #, Seleção ou Clube, J, V, E, D, SG e Pts, como a tabela do grupo na página do país. No computador, dois grupos por
+   linha quando cabem sem apertar o nome (senão, um); no celular, um grupo na largura da tela. O nome
+   não quebra nem é cortado: quando a tabela não cabe, ela desliza para o lado e a posição e o nome ficam parados */
+/* no máximo dois por linha; o segundo só entra quando cada coluna tem pelo menos a largura da tabela mais larga
+   (520 px; 560 px em árabe, onde os cabeçalhos são palavras inteiras) */
+.tb-grade { --tb-min: 520px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(var(--tb-min), calc((100% - 26px) / 2))), 1fr)); gap: 20px 26px; align-items: start; }
+[dir="rtl"] .tb-grade { --tb-min: 560px; }
 .tb-grupo { min-width: 0; }
-.tb-grupo .camp-grupo { margin-top: 10px; }
-@media (max-width: 860px) { .tb-grade { grid-template-columns: minmax(0, 1fr); } }
+.tb-gh { margin: 4px 0 8px; color: var(--kicker); font: 800 12.5px/1.3 var(--font-body); letter-spacing: .07em; text-transform: uppercase; }
+.tb-wrap { -webkit-overflow-scrolling: touch; }
+.tb-tab { font-size: 13.5px; }
+.tb-tab th, .tb-tab td { padding: 9px 8px; vertical-align: middle; }
+.tb-tab th.num, .tb-tab td.num { width: 40px; min-width: 32px; text-align: center; }
+.tb-tab th.tb-pos, .tb-tab td.tb-pos { box-sizing: border-box; width: 38px; min-width: 38px; padding-inline: 6px; }
+.tb-tab .tb-nome { white-space: nowrap; text-align: start; }
+.tb-tab .tb-pos, .tb-tab .tb-nome { position: sticky; z-index: 1; background: var(--surface); }
+.tb-tab thead .tb-pos, .tb-tab thead .tb-nome { z-index: 2; background: var(--surface-2); }
+.tb-tab .tb-pos { inset-inline-start: 0; }
+.tb-tab .tb-nome { inset-inline-start: 38px; }
+.tb-tab td b { font-weight: 800; }
+/* cabeçalho: cada célula estende o fundo 1 px para os lados, para não aparecer fresta entre elas nas telas de alta densidade */
+.tb-tab thead th { background: var(--surface-2); box-shadow: 1px 0 0 var(--surface-2), -1px 0 0 var(--surface-2); }
+.tb-tab th abbr { text-decoration: none; cursor: help; }
+.tb-tab .tm-sel, .tb-tab .clube { display: inline-flex; align-items: center; gap: 7px; }
+.tb-tab .tm-sel a, .tb-tab .clube a { color: inherit; text-decoration: none; }
+.tb-tab .tm-sel a:hover, .tb-tab .clube a:hover { text-decoration: underline; }
+.tb-tab .escudo-mini { flex: none; }
+.tb-tab .host { margin-inline-start: 2px; }
+.tb-tab .tb-sub td { padding: 8px 8px 4px; border-top: 1px solid var(--line); color: var(--kicker); font-size: 11.5px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
+/* cabeçalho e rodapé de cada campeonato nas ligas nacionais */
+.tb-lh { margin: 2px 0 8px; }
+.tb-lh h4 { margin: 3px 0 0; font-family: var(--font-display); font-weight: 800; font-size: 22px; line-height: 1.05; }
+.tb-lh h4 a { color: var(--ink); text-decoration: none; }
+.tb-lh h4 a:hover { text-decoration: underline; }
+.tb-pe { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
+.tb-pe a { color: var(--brand); font-weight: 700; font-size: 13.5px; text-decoration: none; white-space: nowrap; }
+.tb-pe a:hover { text-decoration: underline; }
+/* Masculino e Feminino, abaixo da aba da competição (sem JavaScript, os dois aparecem, cada um com o título) */
+.tb-gen { margin: 0 0 18px; }
+.tb.js .tb-gtit { display: none; }
+.tb-gtit { margin: 18px 0 6px; font-family: var(--font-display); font-weight: 800; font-size: 20px; }
+.tb .tb-gp[hidden] { display: none; }
+.tb .pais-vazio { margin: 0; padding: 20px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); font-size: 16px; }
+@media (max-width: 640px) {
+  .tb-tab th, .tb-tab td { padding: 8px 5px; }
+  .tb-tab th.num, .tb-tab td.num { width: 32px; min-width: 30px; }
+  .tb-tab th.tb-pos, .tb-tab td.tb-pos { width: 30px; min-width: 30px; padding-inline: 4px; }
+  .tb-tab .tb-nome { inset-inline-start: 30px; box-shadow: inset -1px 0 0 var(--line); }
+  [dir="rtl"] .tb-tab .tb-nome { box-shadow: inset 1px 0 0 var(--line); }
+  .tb-tab .tm-sel, .tb-tab .clube { gap: 6px; }
+  .tb-tab .escudo-mini { width: 16px; height: 16px; }
+  .tb-tab .escudo-mini.ini { font-size: 7px; }
+  [dir="rtl"] .tb-tab th.num { font-size: 11px; letter-spacing: 0; }
+}
 /* página da seleção: os três botões das competições embaixo do nome; dentro da competição, Masculino e Feminino */
 .sel-pais .pc-comps { margin: 0 0 18px; }
 .sel-pais .pc-painel[hidden], .sel-pais .pc-g[hidden] { display: none; }
