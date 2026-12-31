@@ -343,8 +343,8 @@ footer p { margin: 0; max-width: 72ch; }
 .camp .page-head { margin-bottom: 8px; }
 .camp-champ { font-size: 15px; margin: 0 0 14px; }
 .camp-champ a { color: var(--muted); font-size: 13px; }
-/* escudo do atual campeão alinhado ao meio do texto, com espaço antes do nome */
-.camp-champ .escudo-mini { vertical-align: -5px; margin: 0 6px 0 4px; }
+/* escudo do atual campeão: alinhado ao meio do texto (regra mais abaixo, em .camp-champ .escudo-mini) */
+.camp-champ .escudo-mini { margin-inline-start: 4px; }
 .camp-grupo { font-family: var(--font-display); font-weight: 800; font-size: 20px; margin: 16px 0 8px; }
 .camp .table-wrap td b { font-weight: 800; }
 .camp abbr { text-decoration: none; cursor: help; }
@@ -1261,7 +1261,7 @@ table.la-lideres .cl > :first-child { margin-top: 1px; }
 
 /* Liga dos Campeões: título, aba História (os maiores campeões) e finais por década */
 .cl-pg .la-head h1 [data-gen-t] { font-size: clamp(28px, 3.4vw, 38px); line-height: 1.05; }
-.camp-champ .escudo-mini { margin-inline-end: 6px; vertical-align: -4px; }
+.camp-champ .escudo-mini { margin-inline-end: 6px; vertical-align: 2px; }
 .cl-intro p { margin: 0 0 12px; max-width: 68ch; }
 .cm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
 .cm-card { display: flex; flex-direction: column; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 16px; }
