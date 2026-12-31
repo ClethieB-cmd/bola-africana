@@ -345,8 +345,8 @@ function langMenu(id) {
     <ul>${LANGS.map((l) => `<li><a href="${u(id, l)}" hreflang="${LOCALE[l]}" lang="${LOCALE[l]}" data-lang="${l}"${l === lang ? ' aria-current="true"' : ""}>${X.LANG_NAMES[l]}</a></li>`).join("")}</ul></details>`;
 }
 /* menu lateral (botão MENU do cabeçalho): Início, Competições, serviços e páginas institucionais.
-   Países fica dentro de Seleções (aba Países da página Seleções, build-paises.js). Masculino e Feminino não ficam
-   no menu: o gênero se escolhe dentro do país.
+   Os 54 países ficam na página Seleções (build-paises.js). Masculino e Feminino não ficam no menu: o gênero se escolhe
+   na página da seleção.
    Sem JavaScript, o menu abre pelo endereço #menu e fecha pelo X. */
 function drawerHtml(active, editionLabel) {
   const item = ([href, texto, id]) => `<li><a href="${href}"${id && id === active ? ' aria-current="page"' : ""}>${esc(texto)}</a></li>`;
@@ -378,12 +378,25 @@ function drawerHtml(active, editionLabel) {
 <a class="dr-fundo" href="#" tabindex="-1" aria-hidden="true" data-drawer-fechar></a>`;
 }
 /* linha das seções, logo abaixo do cabeçalho: as páginas principais sempre à vista. No celular ela rola para o lado
-   (site.js deixa a seção atual à vista); o menu lateral continua com a lista completa */
+   (site.js deixa a seção atual à vista); o menu lateral continua com a lista completa.
+   Seleções abre uma lista, como no menu lateral: todos os países (página Seleções), CAN 2027, CHAN e Eliminatórias da
+   Copa. A lista fica fora da linha que rola, para não ser cortada no celular; sem JavaScript, Seleções leva à página
+   Seleções */
+Object.assign(D.UI, {
+  secTodos: { pt: "Todos os países", fr: "Tous les pays", en: "All countries", ar: "كل الدول" },
+  secAbrir: { pt: "Seleções: abrir a lista", fr: "Sélections : ouvrir la liste", en: "National teams: open the list", ar: "المنتخبات: فتح القائمة" }
+});
 function secoesHtml(active) {
-  const itens = [["index", T("home")], ["noticias", T("news")], ...["can", "cl", "sel", "ligas"].map((k) => [CATS[k].route, catName(k)]),
+  const doSel = ["chan", "mundq"].filter((k) => ESP.futChaves("masc").includes(k));
+  const sub = [[CATS.sel.route, u(CATS.sel.route), T("secTodos")], [CATS.can.route, u(CATS.can.route), catName("can")], ...doSel.map((k) => [null, ESP.futUrl(k), L(ESP.NOMES_FUT[k])])];
+  const noSel = active === CATS.sel.route || active === CATS.can.route;
+  const itens = [["index", T("home")], ["noticias", T("news")], [CATS.cl.route, catName("cl")], [CATS.sel.route, catName("sel"), true], [CATS.ligas.route, catName("ligas")],
     ["esportes", T("moreSports")], ["agenda", T("agenda")], ["tabelas", T("tables")]];
-  return `<nav class="secoes" aria-label="${esc(T("navLabel"))}"><div class="wrap"><ul class="sec-l" data-secoes>${itens.map(([id, texto]) =>
-    `<li><a href="${u(id)}"${id === active ? ' aria-current="page"' : ""}>${esc(texto)}</a></li>`).join("")}</ul></div></nav>`;
+  const item = ([id, texto, pai]) => pai
+    ? `<li class="sec-pai"><a href="${u(id)}" data-sec-abre aria-controls="sec-sel"${noSel ? ' aria-current="page"' : ""}>${esc(texto)}${CHEV}</a></li>`
+    : `<li><a href="${u(id)}"${id === active ? ' aria-current="page"' : ""}>${esc(texto)}</a></li>`;
+  return `<nav class="secoes" aria-label="${esc(T("navLabel"))}"><div class="wrap"><ul class="sec-l" data-secoes>${itens.map(item).join("")}</ul>
+    <div class="sec-sub" id="sec-sel" hidden><ul>${sub.map(([id, href, texto]) => `<li><a href="${href}"${id && id === active ? ' aria-current="page"' : ""}>${esc(texto)}</a></li>`).join("")}</ul></div></div></nav>`;
 }
 function logoHtml(cls = "logo") {
   const w = L(X.BRAND).split(" ");
@@ -888,7 +901,37 @@ function laNumeros(c, a, lt) {
   }
   const hist = HI.linhasLiga(c, true);
   if (hist) partes.push(`<section class="section cat-ligas">${sectionHead(T("laHist"))}<div class="panel fatos liga la-hist">${hist}</div></section>`);
+  const caf = cafClubes(c);
+  if (caf) partes.push(caf);
   return partes.join("");
+}
+/* títulos e finais dos clubes do país nas competições da CAF (Liga dos Campeões, Copa das Confederações e Liga dos
+   Campeões Feminina). Ficavam na página do país; com a página do país só da seleção, passaram para cá */
+let HPAIS = {};
+try { HPAIS = require("./conteudo/historia-paises.js"); } catch (e) { /* sem textos */ }
+function cafClubes(c) {
+  const H = HI.util.H;
+  const lista = (rows) => `<ul class="pb-tit">${rows.map(([cl, , n, as]) => `<li><b>${n}</b> <span class="n">${esc(cl)}</span> <span>${esc(as.join(", "))}</span></li>`).join("")}</ul>`;
+  const cl = H.clClubes.filter((r) => r[1] === c.code), cc = H.ccClubes.filter((r) => r[1] === c.code);
+  const fem = [];
+  for (const [ano, camp, cp, , vice, vp] of H.clfFinais) {
+    for (const [nome, pais, ganhou] of [[camp, cp, true], [vice, vp, false]]) {
+      if (pais !== c.code) continue;
+      let x = fem.find((k) => k.nome === nome);
+      if (!x) fem.push((x = { nome, tit: [], vice: [] }));
+      (ganhou ? x.tit : x.vice).push(ano);
+    }
+  }
+  const texto = HPAIS[c.code] && HPAIS[c.code].clubes ? `<div class="pb-texto">${L(HPAIS[c.code].clubes).map((t) => `<p>${esc(t)}</p>`).join("")}</div>` : "";
+  if (!cl.length && !cc.length && !fem.length && !texto) return "";
+  const partes = [
+    cl.length && `<h3 class="camp-grupo">${esc(L(ESP.NOMES_FUT.cl))}</h3>${lista(cl)}`,
+    cc.length && `<h3 class="camp-grupo">${esc(L(ESP.NOMES_FUT.cc))}</h3>${lista(cc)}`,
+    fem.length && `<h3 class="camp-grupo">${esc(L(ESP.NOMES_FUT.clf))}</h3><ul class="pb-tit">${fem.map((k) => `<li><span class="n">${esc(k.nome)}</span> <span>${esc([k.tit.length && T("pCampAnos", { a: k.tit.join(", ") }), k.vice.length && T("pViceAnos", { a: k.vice.join(", ") })].filter(Boolean).join("; "))}</span></li>`).join("")}</ul>`
+  ].filter(Boolean).join("");
+  /* a frase sobre os clubes trata da Liga dos Campeões: as fontes são as da lista da competição */
+  const fontes = [...(cl.length ? H.clFontes : []), ...(cc.length ? H.ccFontes : []), ...(fem.length ? H.clfFontes : [])];
+  return `<section class="section cat-ligas la-caf">${sectionHead(T("pCaf"))}<div class="panel">${texto}${partes}${HI.util.fontes(fontes)}</div></section>`;
 }
 function campPage(c) {
   const a = campAuto(c);
@@ -1481,7 +1524,8 @@ const HI = require("./build-historia.js")({ D, esc, L, T, C, u, CATS, bandeira, 
 const EX = require("./build-extras.js")({ D, CAMP, NEWS, esc, L, T, u, bandeira, teamName, teamCode, timeTag, fmtDay, fmtTime, absUrl, pathOf, brand, storyCard, sectionHead, LOCALE, PREFIX, getLang: () => lang });
 const GEN = require("./build-generos.js")({ D, X, CATS, ESP, HI, sorted, esc, L, T, u, storyCard, agendaList, tzHint, watchHtml, sectionHead, LOCALE, getLang: () => lang });
 /* janela Países do cabeçalho e página de cada país: país, depois gênero, depois esporte (arquivo build-paises.js) */
-const PA = require("./build-paises.js")({ D, CAMP, NEWS, sorted, ESP, TM, HI, EX, CATS, AUTO, ISO2, esc, L, T, C, u, bandeira, storyCard, agendaList, tzHint, fmt, LOCALE, getLang: () => lang });
+const PA = require("./build-paises.js")({ D, CAMP, sorted, ESP, HI, EX, CATS, AUTO, ISO2, esc, L, T, C, u, bandeira, storyCard, tzHint, LOCALE, getLang: () => lang,
+  SEL: { SELD, selJogos, selJogosF, linksFonte, diaSel, timeTag, fmtDay, fmtTime } });
 
 /* árabe: as traduções ficam em conteudo/traducao-ar.js; o que faltar aparece em francês */
 const AR = require("./conteudo/traducao-ar.js");
@@ -1585,8 +1629,8 @@ function categoryPage(k) {
   });
 }
 
-/* página Seleções: só o seletor dos 54 países. Masculino e feminino aparecem depois que o visitante escolhe o país
-   e o esporte. A história da CAN está na aba Em números da página CAN 2027, com o Jogador Africano do Ano */
+/* página Seleções: o seletor dos 54 países, por região. O país leva direto à página da seleção, com as abas Masculino
+   e Feminino. A história da CAN está na aba Em números da página CAN 2027, com o Jogador Africano do Ano */
 function selPage() {
   return ad("topo") + `<div class="layout"><div>
     <div class="page-head cat-sel"><h1>${esc(catName("sel"))}</h1><p>${esc(T("paisesDesc"))}</p></div>
