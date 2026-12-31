@@ -808,14 +808,17 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-liga-abas]"), func
    Tocar ou clicar num país (ou ponto), ou escolher na caixa "Escolha um país", só destaca o país e mostra bandeira, nome,
    liga e o botão "Ver campeonato"; só o botão abre a página. Arrastar não seleciona nada. Com o mouse, bandeira, país e
    liga também aparecem numa dica ao passar por cima.
-   Zoom no celular com dois dedos: o mapa amplia enquanto os dedos estão na tela e, quando eles saem, volta ao tamanho
-   inteiro; com um dedo a página rola normalmente. No computador, Ctrl + rodinha sobre o mapa amplia em torno do cursor
-   (o navegador não amplia a página) e o mapa ampliado se arrasta com o mouse; sem Ctrl a rodinha rola a página */
+   Zoom no celular com dois dedos: afastar amplia, juntar reduz até o tamanho inteiro, e o mapa fica como está quando os
+   dedos saem. Ampliado, um dedo arrasta o mapa (sem selecionar país); inteiro, um dedo rola a página.
+   No computador, Ctrl + rodinha sobre o mapa amplia em torno do cursor (o navegador não amplia a página) e o mapa
+   ampliado se arrasta com o mouse; sem Ctrl a rodinha rola a página */
 function zoomMapa(quadro) {
   var svg = quadro.querySelector("svg");
   if (!svg) return null;
   var vb = svg.getAttribute("viewBox").split(/\s+/).map(Number), X0 = vb[0], Y0 = vb[1], W = vb[2], H = vb[3];
   var z = 1, cx = X0 + W / 2, cy = Y0 + H / 2, MAX = 8, anim = 0;
+  /* abaixo disto o mapa conta como inteiro (volta a rolar a página com um dedo) */
+  var INTEIRO = 1.04;
   Array.prototype.forEach.call(svg.querySelectorAll("circle"), function (c) { c.setAttribute("data-r0", c.getAttribute("r")); });
   function aplicar() {
     var w = W / z, h = H / z;
@@ -824,21 +827,6 @@ function zoomMapa(quadro) {
     svg.setAttribute("viewBox", [cx - w / 2, cy - h / 2, w, h].map(function (n) { return Math.round(n * 100) / 100; }).join(" "));
     Array.prototype.forEach.call(svg.querySelectorAll("circle[data-r0]"), function (c) { c.setAttribute("r", Math.round(+c.getAttribute("data-r0") / Math.sqrt(z) * 100) / 100); });
     quadro.classList.toggle("ampliado", z > 1);
-  }
-  /* volta ao mapa inteiro em 0,25 s (na hora, para quem pediu menos movimento no sistema) */
-  function voltar() {
-    var z0 = z, x0 = cx, y0 = cy, xc = X0 + W / 2, yc = Y0 + H / 2, t0 = null;
-    if (anim && window.cancelAnimationFrame) cancelAnimationFrame(anim);
-    var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (z0 <= 1 || calmo || !window.requestAnimationFrame) { z = 1; cx = xc; cy = yc; aplicar(); return; }
-    function passo(t) {
-      if (t0 === null) t0 = t;
-      var k = Math.min(1, (t - t0) / 250), e = 1 - Math.pow(1 - k, 3);
-      z = z0 + (1 - z0) * e; cx = x0 + (xc - x0) * e; cy = y0 + (yc - y0) * e;
-      if (k >= 1) { z = 1; cx = xc; cy = yc; anim = 0; } else anim = requestAnimationFrame(passo);
-      aplicar();
-    }
-    anim = requestAnimationFrame(passo);
   }
   function pararAnim() { if (anim && window.cancelAnimationFrame) { cancelAnimationFrame(anim); anim = 0; } }
   /* Ctrl + rodinha: amplia ou reduz em torno do ponto sob o cursor (o pinça do touchpad chega do mesmo jeito) */
@@ -900,11 +888,18 @@ function zoomMapa(quadro) {
     var a = e.touches[0], b = e.touches[1], r = svg.getBoundingClientRect();
     var fx = ((a.clientX + b.clientX) / 2 - r.left) / r.width, fy = ((a.clientY + b.clientY) / 2 - r.top) / r.height;
     z = Math.min(MAX, Math.max(1, pin.z * dist(a, b) / pin.d));
+    if (z < 1.005) z = 1;
     cx = pin.x - (fx - 0.5) * W / z;
     cy = pin.y - (fy - 0.5) * H / z;
     aplicar();
   }, { passive: false });
-  function soltar(e) { if (pin && (!e.touches || e.touches.length < 2)) { pin = null; moveu = true; voltar(); } }
+  /* ao tirar os dedos o mapa fica como está: ampliado continua ampliado; quase inteiro vira inteiro */
+  function soltar(e) {
+    if (!pin || (e.touches && e.touches.length >= 2)) return;
+    pin = null;
+    moveu = true;
+    if (z < INTEIRO) { z = 1; aplicar(); }
+  }
   svg.addEventListener("touchend", soltar);
   svg.addEventListener("touchcancel", soltar);
   aplicar();
