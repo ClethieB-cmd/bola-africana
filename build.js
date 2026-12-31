@@ -303,24 +303,23 @@ Object.assign(D.UI, {
   tbCl: { pt: "Liga dos Campeões", fr: "Ligue des champions", en: "Champions League", ar: "دوري الأبطال" },
   tbCc: { pt: "Copa das Confederações", fr: "Coupe de la Confédération", en: "Confederation Cup", ar: "كأس الكونفدرالية" },
   ltN: { pt: "{n} campeonatos", fr: "{n} championnats", en: "{n} leagues", ar: "{n} بطولات" },
-  tablesDesc: { pt: "As tabelas das ligas nacionais da temporada 2026/27, os grupos das competições de clubes da CAF, as eliminatórias da CAN 2027 e as tabelas finais das eliminatórias africanas da Copa de 2026.", fr: "Les classements des championnats nationaux 2026/27, les groupes des compétitions de clubs de la CAF, les éliminatoires de la CAN 2027 et les classements finaux des éliminatoires africaines de la Coupe du monde 2026.", en: "2026/27 domestic league tables, CAF club competition groups, AFCON 2027 qualifying and the final tables of African qualifying for the 2026 World Cup.", ar: "جداول الدوريات المحلية لموسم 2026/27، ومجموعات مسابقات الأندية في الكاف، وتصفيات كأس أمم أفريقيا 2027، والجداول النهائية للتصفيات الأفريقية لكأس العالم 2026." }
+  tablesDesc: { pt: "As tabelas das ligas nacionais da temporada 2026/27, os grupos das competições de clubes da CAF, as eliminatórias da CAN 2027 e as tabelas finais das eliminatórias africanas da Copa de 2026, no masculino e no feminino.", fr: "Les classements des championnats nationaux 2026/27, les groupes des compétitions de clubs de la CAF, les éliminatoires de la CAN 2027 et les classements finaux des éliminatoires africaines de la Coupe du monde 2026, chez les hommes et chez les femmes.", en: "2026/27 domestic league tables, CAF club competition groups, AFCON 2027 qualifying and the final tables of African qualifying for the 2026 World Cup, for men and women.", ar: "جداول الدوريات المحلية لموسم 2026/27، ومجموعات مسابقات الأندية في الكاف، وتصفيات كأس أمم أفريقيا 2027، والجداول النهائية للتصفيات الأفريقية لكأس العالم 2026، للرجال والسيدات." }
 });
 const abbrTh = (k) => { const [curto, longo] = T(k).split("|"); return `<abbr title="${esc(longo || curto)}">${esc(curto)}</abbr>`; };
 const ligaAtual = (code) => { const a = (AUTO.ligas || {})[code]; return a && a.temporada === TEMPORADA_LIGAS && !a.anterior && a.tabela && a.tabela.length ? a : null; };
-function cartaoTabela(c) {
+/* cada campeonato é um bloco no formato único das tabelas (tbTabelas): os quatro primeiros (com duas zonas, os dois
+   primeiros de cada uma), a data da conferência e o link para a tabela completa */
+function blocoLiga(c) {
   const a = ligaAtual(c.code);
   const varios = a.tabela.length > 1;
-  /* J, V, E, D, SG e Pts; no celular as colunas V, E e D (classe vd) saem para o nome do clube caber */
-  const linha = ([pos, nome, j, v, e, d, sg, pts, , logo]) => `<tr><td class="num">${esc(pos)}</td><td>${TM.timeHtml(c, nome, logo)}</td><td class="num">${esc(j)}</td><td class="num vd">${esc(v)}</td><td class="num vd">${esc(e)}</td><td class="num vd">${esc(d)}</td><td class="num c-sg">${esc(sg > 0 ? "+" + sg : sg)}</td><td class="num c-pts"><b>${esc(pts)}</b></td></tr>`;
-  /* a linha da zona é dividida para somar as colunas visíveis também no celular, onde V, E e D somem */
-  const zona = (g) => `<tr class="lt-g"><td colspan="3">${esc(g.grupo)}</td><td class="vd"></td><td class="vd"></td><td class="vd"></td><td colspan="2"></td></tr>`;
-  const corpo = a.tabela.map((g) => `${varios && g.grupo ? zona(g) : ""}${g.linhas.slice(0, varios ? 2 : 4).map(linha).join("")}`).join("");
+  const linhas = a.tabela.flatMap((g) => [...(varios && g.grupo ? [{ sub: g.grupo }] : []),
+    ...g.linhas.slice(0, varios ? 2 : 4).map(([pos, nome, j, v, e, d, sg, pts, , logo]) => ({ pos, nome: TM.timeHtml(c, nome, logo), j, v, e, d, sg, pts }))]);
   const quando = a.atualizado ? fmt({ day: "2-digit", month: "2-digit" }).format(new Date(a.atualizado)) : "";
-  return `<article class="lt-card">
-    <header><a class="lt-pais" href="${campUrl(c)}">${bandeira(c.code)}<span>${esc(L(c.nome))}</span></a><h4><a href="${campUrl(c)}">${esc(c.liga)}</a></h4></header>
-    <table class="lt-tab"><thead><tr><th class="num">#</th><th>${esc(T("thClub"))}</th><th class="num">${abbrTh("thP")}</th><th class="num vd">${abbrTh("thW")}</th><th class="num vd">${abbrTh("thD")}</th><th class="num vd">${abbrTh("thL")}</th><th class="num c-sg">${abbrTh("thGD")}</th><th class="num c-pts">${abbrTh("thPts")}</th></tr></thead><tbody>${corpo}</tbody></table>
-    <footer><span>${quando ? esc(T("ltConf", { d: quando })) : ""}</span><a href="${campUrl(c)}">${esc(T("ltCompleta"))} ›</a></footer>
-  </article>`;
+  return {
+    cab: `<div class="tb-lh"><a class="lt-pais" href="${campUrl(c)}">${bandeira(c.code)}<span>${esc(L(c.nome))}</span></a><h4><a href="${campUrl(c)}">${esc(c.liga)}</a></h4></div>`,
+    linhas,
+    pe: `<p class="tb-pe"><span>${quando ? esc(T("ltConf", { d: quando })) : ""}</span><a href="${campUrl(c)}">${esc(T("ltCompleta"))} ›</a></p>`
+  };
 }
 function tabelasLigasHtml() {
   const regioes = EX.REGIOES.map(([id, nome, uniao, codes]) => [id, nome, uniao, codes.map((k) => CAMP.find((c) => c.code === k)).filter((c) => c && ligaAtual(c.code))
@@ -329,7 +328,7 @@ function tabelasLigasHtml() {
   const abas = regioes.map(([id, nome, uniao, lista], i) => `<a class="nt-g" role="tab" href="#ligas-${id}" data-tb-r="${id}" aria-selected="${!i}" title="${esc(uniao)} · ${esc(T("ltN", { n: lista.length }))}">${esc(L(nome))}</a>`).join("");
   return `<p class="note lt-nota">${esc(T("ltNota"))}</p>
     <div class="nt-gs tb-rs" role="tablist" aria-label="${esc(T("tbRegioes"))}">${abas}</div>
-    ${regioes.map(([id, nome, uniao, lista]) => `<div class="lt-reg" role="tabpanel" data-r="${id}"><h3 class="camp-grupo">${esc(L(nome))} <span>· ${esc(uniao)}</span></h3><div class="lt-grid">${lista.map(cartaoTabela).join("")}</div></div>`).join("")}`;
+    ${regioes.map(([id, nome, uniao, lista]) => `<div class="lt-reg" role="tabpanel" data-r="${id}"><h3 class="camp-grupo">${esc(L(nome))} <span>· ${esc(uniao)}</span></h3>${tbTabelas(lista.map(blocoLiga), "thClub")}</div>`).join("")}`;
 }
 function watchHtml(lista = X.WATCH) {
   return lista.map((w) => `<section class="watch cat-${w.cat}"><h2>${esc(L(w.comp))}</h2>
@@ -1481,11 +1480,11 @@ function selCompsHtml() {
 const TROFEU = `<svg viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8h18v10a9 9 0 0 1-18 0z"/><path d="M15 11H8v3a7 7 0 0 0 7 7M33 11h7v3a7 7 0 0 1-7 7"/><path d="M24 27v7M17 40h14M19 34h10v6H19z"/></svg>`;
 /* ilustrações originais no topo das páginas da CAN 2027, da Liga dos Campeões da CAF e das Eliminatórias da Copa
    (no lugar das fotos de taças): mesmo estilo e tamanho, sem taças, letras ou logotipos da CAF ou da FIFA.
-   CAN 2027: fundo vermelho, África dourada e uma estrela. Liga dos Campeões: fundo verde, escudo genérico e bola dourada.
+   CAN 2027: fundo no verde do botão Masculino (--brand), África no dourado do ponto do logotipo (--gold) e estrela branca. Liga dos Campeões: fundo verde, escudo genérico e bola dourada.
    Eliminatórias da Copa: fundo verde-escuro, África amarela e bola. Desenhadas para o site (silhueta da África a partir
    do Natural Earth, domínio público). As outras competições ficam com o ícone simples */
 const ILUS = {
-  can: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="48" height="48" fill="#B3202C"/><path d="M19.6 36.7L17.1 30.8L18.2 26.9L17.3 24.2L17.7 24L15.2 21.1L16 20.6L15.8 18.4L15 17.9L13.8 18.3L12.5 17L9.3 18L5.8 18L3.6 16.4L2.4 13.7L1.5 13.3L1.6 12.8L2.3 12.8L1.3 12L2.2 10.4L2 8.5L2.9 6.8L4.8 4.6L6.3 3.9L7.1 2.1L9 0.5L10.9 1L12.5 0.3L15.6 0.2L17.1 0.2L16.6 2L20.9 3.8L22.2 2.4L25.9 3.5L28.4 3.1L28.7 5L27.7 4.1L32.1 11.8L34.3 13.5L33.9 14.1L35.3 14.6L38.3 13.6L38.7 14.5L37.1 18L32.3 23.4L32.9 29.2L29.4 31.9L29.6 34.3L28.1 35.2L27.7 36.8L24.9 39.4L21.4 40L20.6 39.7L19.6 36.7ZM37.7 27.9L38 29.7L35.5 35L33.9 35L34.2 32.7L34.8 30.1L36.2 29.6L37.7 27.9Z" fill="#E9B949" transform="translate(5 7) scale(0.82)"/><path d="M37.5 5.4L38.9 9.1L42.8 9.3L39.7 11.7L40.8 15.5L37.5 13.4L34.2 15.5L35.3 11.7L32.2 9.3L36.1 9.1Z" fill="#FFF1C9"/></svg>',
+  can: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="48" height="48" fill="#1A5C38"/><path d="M19.6 36.7L17.1 30.8L18.2 26.9L17.3 24.2L17.7 24L15.2 21.1L16 20.6L15.8 18.4L15 17.9L13.8 18.3L12.5 17L9.3 18L5.8 18L3.6 16.4L2.4 13.7L1.5 13.3L1.6 12.8L2.3 12.8L1.3 12L2.2 10.4L2 8.5L2.9 6.8L4.8 4.6L6.3 3.9L7.1 2.1L9 0.5L10.9 1L12.5 0.3L15.6 0.2L17.1 0.2L16.6 2L20.9 3.8L22.2 2.4L25.9 3.5L28.4 3.1L28.7 5L27.7 4.1L32.1 11.8L34.3 13.5L33.9 14.1L35.3 14.6L38.3 13.6L38.7 14.5L37.1 18L32.3 23.4L32.9 29.2L29.4 31.9L29.6 34.3L28.1 35.2L27.7 36.8L24.9 39.4L21.4 40L20.6 39.7L19.6 36.7ZM37.7 27.9L38 29.7L35.5 35L33.9 35L34.2 32.7L34.8 30.1L36.2 29.6L37.7 27.9Z" fill="#E0A11B" transform="translate(5 7) scale(0.82)"/><path d="M37.5 5.4L38.9 9.1L42.8 9.3L39.7 11.7L40.8 15.5L37.5 13.4L34.2 15.5L35.3 11.7L32.2 9.3L36.1 9.1Z" fill="#FFFFFF"/></svg>',
   cl: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="48" height="48" fill="#1E6B44"/><path d="M24 6.5 37.5 11v11.5c0 9.2-5.9 15.6-13.5 19-7.6-3.4-13.5-9.8-13.5-19V11z" fill="#145234" stroke="#F3E3B0" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="23.5" r="7.8" fill="#E9B949" stroke="#145234" stroke-width="1.1"/><path d="M24 20.2L27.1 22.5L25.9 26.2L22.1 26.2L20.9 22.5Z" fill="#145234"/><path d="M24 20.2L24 15.7M27.1 22.5L31.4 21.1M25.9 26.2L28.6 29.8M22.1 26.2L19.4 29.8M20.9 22.5L16.6 21.1" stroke="#145234" stroke-width="1.1" stroke-linecap="round"/></svg>',
   mundq: '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><rect width="48" height="48" fill="#0E2D20"/><path d="M19.6 36.7L17.1 30.8L18.2 26.9L17.3 24.2L17.7 24L15.2 21.1L16 20.6L15.8 18.4L15 17.9L13.8 18.3L12.5 17L9.3 18L5.8 18L3.6 16.4L2.4 13.7L1.5 13.3L1.6 12.8L2.3 12.8L1.3 12L2.2 10.4L2 8.5L2.9 6.8L4.8 4.6L6.3 3.9L7.1 2.1L9 0.5L10.9 1L12.5 0.3L15.6 0.2L17.1 0.2L16.6 2L20.9 3.8L22.2 2.4L25.9 3.5L28.4 3.1L28.7 5L27.7 4.1L32.1 11.8L34.3 13.5L33.9 14.1L35.3 14.6L38.3 13.6L38.7 14.5L37.1 18L32.3 23.4L32.9 29.2L29.4 31.9L29.6 34.3L28.1 35.2L27.7 36.8L24.9 39.4L21.4 40L20.6 39.7L19.6 36.7ZM37.7 27.9L38 29.7L35.5 35L33.9 35L34.2 32.7L34.8 30.1L36.2 29.6L37.7 27.9Z" fill="#F4CC3C" transform="translate(4 5) scale(0.82)"/><circle cx="37" cy="36.5" r="7" fill="#FFFFFF" stroke="#0E2D20" stroke-width="1"/><path d="M37 33.6L39.8 35.6L38.7 38.9L35.3 38.9L34.2 35.6Z" fill="#0E2D20"/><path d="M37 33.6L37 29.5M39.8 35.6L43.7 34.3M38.7 38.9L41.1 42.2M35.3 38.9L32.9 42.2M34.2 35.6L30.3 34.3" stroke="#0E2D20" stroke-width="1" stroke-linecap="round"/></svg>'
 };
@@ -1702,30 +1701,118 @@ function tabelasMundqHtml() {
   if (!grupos.length) return "";
   /* os quatro melhores segundos: as seleções da semifinal da repescagem africana */
   const repesc = new Set(selJogos("mundq").filter((x) => x.fase === "psf").flatMap((x) => [x.c, x.f]));
-  const zona = (g, r) => (r[0] === 1 ? ["ok", "zCopa26"] : repesc.has(r[1]) ? ["po", "zRepesc"] : null);
+  const zona = (r) => (r[0] === 1 ? ["ok", "zCopa26"] : repesc.has(r[1]) ? ["po", "zRepesc"] : null);
   const fontes = MUNDQ_FONTES.map(([k, h]) => `<a href="${esc(h)}">${esc(T(k))}</a>`).join(", ");
   return `<p class="tb-aviso">${esc(T("tbMundq30"))}</p>
     ${sectionHead(T("tbMundq26"), "competicoes/eliminatorias-copa-do-mundo-africa", T("tbVerComp"))}
     <p class="note tb-nota">${esc(T("tbMundqNota"))}</p>
-    ${selTabelaHtml(grupos, zona, true)}
+    ${tbTabelas(grupos.map((g) => ({ nome: g.nome, linhas: g.linhas.map((r) => tbSel(r, zona(r))) })), "thSelecao")}
     <p class="note">${esc(T("tbMundqFonte", { f: "§" })).replace("§", fontes)}</p>`;
 }
 
+/* ---------- tabelas: o mesmo formato em todas as competições da página Tabelas ----------
+   Colunas #, Seleção (ou Clube), J, V, E, D, SG e Pts, no modelo da tabela do grupo na página do país. No computador,
+   dois grupos por linha (um só quando a tela não dá para os dois sem cortar nomes); no celular, um grupo por vez na
+   largura da tela, e a tabela desliza para o lado quando não cabe, com a posição e o nome sempre à vista.
+   grupos: [{ nome | cab, linhas: [{ pos, nome (html), j, v, e, d, sg, pts, z: [tipo, chave] } | { sub }], pe }].
+   Número que falta vira "—"; a zona (z) marca a linha e entra na legenda */
+Object.assign(D.UI, {
+  tbCanf26: { pt: "CAN Feminina 2026 (encerrada)", fr: "CAN féminine 2026 (terminée)", en: "2026 Women's AFCON (completed)", ar: "كأس أمم أفريقيا للسيدات 2026 (انتهت)" },
+  tbCanfNota: { pt: "Fase de grupos da CAN Feminina 2026, no Marrocos. As oito seleções marcadas jogaram as quartas de final.", fr: "Phase de groupes de la CAN féminine 2026, au Maroc. Les huit sélections signalées ont disputé les quarts de finale.", en: "Group stage of the 2026 Women's AFCON in Morocco. The eight highlighted teams played the quarter-finals.", ar: "دور المجموعات في كأس أمم أفريقيا للسيدات 2026 بالمغرب. خاضت المنتخبات الثمانية المميزة ربع النهائي." },
+  tbClf26: { pt: "Liga dos Campeões Feminina 2026 (encerrada)", fr: "Ligue des champions féminine 2026 (terminée)", en: "2026 Women's Champions League (completed)", ar: "دوري أبطال أفريقيا للسيدات 2026 (انتهى)" },
+  tbClfNota: { pt: "Fase de grupos, no Egito, de 1º a 8 de novembro de 2026. Os dois primeiros de cada grupo foram às semifinais; nos empates em pontos, a ordem é a da CAF, pelo confronto direto. O AS FAR foi campeão.", fr: "Phase de groupes, en Égypte, du 1er au 8 novembre 2026. Les deux premiers de chaque groupe ont joué les demi-finales ; en cas d'égalité de points, l'ordre est celui de la CAF, à la confrontation directe. L'AS FAR a remporté le titre.", en: "Group stage in Egypt, 1 to 8 November 2026. The top two in each group reached the semi-finals; teams level on points are ordered as CAF ranked them, on head-to-head. AS FAR won the title.", ar: "دور المجموعات في مصر من 1 إلى 8 نوفمبر 2026. تأهل أول فريقين من كل مجموعة إلى نصف النهائي، وعند التساوي في النقاط يُعتمد ترتيب الكاف بالمواجهات المباشرة. توّج الجيش الملكي باللقب." },
+  tbMundqF: { pt: "Copa do Mundo Feminina 2027", fr: "Coupe du monde féminine 2027", en: "2027 Women's World Cup", ar: "كأس العالم للسيدات 2027" },
+  tbMundqFNota: { pt: "Na África, a CAN Feminina 2026 valeu como eliminatória, sem grupos próprios. Classificadas: {c}. Na repescagem intercontinental: {r}.", fr: "En Afrique, la CAN féminine 2026 a servi d'éliminatoires, sans groupes propres. Qualifiées : {c}. Aux barrages intercontinentaux : {r}.", en: "In Africa, the 2026 Women's AFCON served as qualifying, with no separate groups. Qualified: {c}. In the inter-confederation play-offs: {r}.", ar: "في أفريقيا، كانت كأس أمم أفريقيا للسيدات 2026 هي التصفيات، دون مجموعات خاصة. المتأهلات: {c}. في الملحق العالمي: {r}." },
+  tbVerCanf: { pt: "Grupos da CAN Feminina 2026", fr: "Groupes de la CAN féminine 2026", en: "2026 Women's AFCON groups", ar: "مجموعات كأس أمم أفريقيا للسيدات 2026" },
+  tbConf: { pt: "Conferida em {d}.", fr: "Vérifié le {d}.", en: "Checked {d}.", ar: "رُوجع في {d}." },
+  tbSemInfo: { pt: "Ainda sem informações.", fr: "Pas encore d'informations.", en: "No information yet.", ar: "لا توجد معلومات بعد." },
+  zSF: { pt: "Semifinais", fr: "Demi-finales", en: "Semi-finals", ar: "نصف النهائي" }
+});
+const tbN = (x) => (x === null || x === undefined || x === "" ? "—" : x);
+const tbSg = (x) => (typeof x === "number" && x > 0 ? "+" + x : tbN(x));
+/* linha de seleção: [pos, código, J, V, E, D, SG, Pts] */
+const tbSel = (r, z, extra = "") => ({ pos: r[0], nome: `<span class="tm-sel">${selTime(r[1])}${extra}</span>`, j: r[2], v: r[3], e: r[4], d: r[5], sg: r[6], pts: r[7], z });
+/* clube com escudo, nome e a bandeira do país depois */
+const tbClube = (nome, code, html) => `<span class="clube">${TM.escudo(code, nome)}${html || esc(nome)}${code ? bandeira(code).replace('class="bandeira"', 'class="bandeira depois"') : ""}</span>`;
+const tbFontes = (lista) => `<p class="note">${esc(T("sources"))}: ${lista.map(([t, h]) => `<a href="${esc(h)}">${esc(t)}</a>`).join(", ")}.</p>`;
+function tbTabelas(grupos, col) {
+  const usadas = [];
+  const cab = `<tr><th class="num tb-pos">#</th><th class="tb-nome">${esc(T(col))}</th>${["thP", "thW", "thD", "thL", "thGD", "thPts"].map((k) => th(k, "num")).join("")}</tr>`;
+  const linha = (r) => {
+    if (r.sub) return `<tr class="tb-sub"><td colspan="8">${esc(r.sub)}</td></tr>`;
+    if (r.z) usadas.push(r.z);
+    return `<tr${r.z ? ` class="z-${r.z[0]}"` : ""}><td class="num tb-pos">${esc(tbN(r.pos))}</td><td class="tb-nome">${r.nome}</td><td class="num">${esc(tbN(r.j))}</td><td class="num">${esc(tbN(r.v))}</td><td class="num">${esc(tbN(r.e))}</td><td class="num">${esc(tbN(r.d))}</td><td class="num">${esc(tbSg(r.sg))}</td><td class="num"><b>${esc(tbN(r.pts))}</b></td></tr>`;
+  };
+  return `<div class="tb-grade">${grupos.map((g) => `<div class="tb-grupo">${g.cab || (g.nome ? `<h3 class="tb-gh">${esc(g.nome)}</h3>` : "")}<div class="table-wrap tb-wrap"><table class="tb-tab"><thead>${cab}</thead><tbody>${g.linhas.map(linha).join("")}</tbody></table></div>${g.pe || ""}</div>`).join("")}</div>${leg(usadas, false)}`;
+}
+const tbGrupoX = (g) => T("selGrupoX", { x: g });
+/* eliminatórias da CAN 2027: os dois primeiros de cada grupo; no grupo com sede, a sede e o melhor dos outros */
+function tbCanM() {
+  const q = HI.util.H.canq;
+  const grupos = q.grupos.map(([g, linhas]) => {
+    const vai = HI.util.zona(linhas, q.sedes);
+    return { nome: tbGrupoX(g), linhas: linhas.map((r, i) => tbSel([i + 1, ...r], vai.includes(r[0]) ? ["ok", "zCan27"] : null, q.sedes.includes(r[0]) ? ` <span class="host">${esc(T("hSede"))}</span>` : "")) };
+  });
+  return `${sectionHead(T("qualTitle"), CATS.can.route, T("news"))}<p class="note tb-nota">${esc(T("hQualRegra"))}</p>${tbTabelas(grupos, "thSelecao")}
+    <p class="note">${esc(T("hQualAte", { d: HI.util.data(q.ate) }))} <a href="${u(CATS.can.route)}#eliminatorias">${esc(T("fullPage"))}</a></p>${tbFontes(q.fontes)}`;
+}
+/* CAN Feminina 2026 (encerrada): a zona marca quem jogou as quartas de final */
+function tbCanF() {
+  const zona = zonaCanF();
+  const grupos = selGruposF().map((g) => ({ nome: g.nome, linhas: g.linhas.map((r) => tbSel(r, zona(g, r))) }));
+  return `${sectionHead(T("tbCanf26"), CATS.can.route, T("news"))}<p class="note tb-nota">${esc(T("tbCanfNota"))}</p>${tbTabelas(grupos, "thSelecao")}${tbFontes(SELF.can.fontes)}`;
+}
+/* Liga dos Campeões e Copa das Confederações 2026/27 (conteudo/continentais-manuais.js): os dois primeiros de cada
+   grupo vão às quartas de final */
+const CCM = require("./conteudo/continentais-manuais.js").cc;
+function tbClubesCaf(k) {
+  const m = k === "cl" ? CLM : CCM;
+  const nome = (n) => (k === "cl" ? clTime(n) : tbClube(n, m.paises[n]));
+  const grupos = m.tabela.map((g) => ({ nome: tbGrupoX(g.grupo.replace(/^Group\s+/i, "")), linhas: g.linhas.map((r) => ({ pos: r[0], nome: nome(r[1]), j: r[2], v: r[3], e: r[4], d: r[5], sg: r[6], pts: r[7], z: r[0] <= 2 ? ["ok", "zQF"] : null })) }));
+  const quando = fmt({ day: "numeric", month: "long", year: "numeric" }).format(new Date(m.atualizado));
+  return `${sectionHead(T(k === "cl" ? "clTitle" : "ccTitle"), CATS[k].route, T("news"))}<p class="note tb-nota">${esc(T("clRegra"))}</p>${tbTabelas(grupos, "thClub")}
+    <p class="note">${esc(T("tbConf", { d: quando }))} <a href="${ESP.futUrl(k)}">${esc(T("fullPage"))}</a></p>${tbFontes(m.fontes.slice(0, 2))}`;
+}
+/* Liga dos Campeões Feminina 2026 (encerrada), conteudo/historia.js */
+function tbClF() {
+  const f = HI.util.H.clfGrupos;
+  if (!f) return "";
+  const grupos = f.grupos.map(([g, linhas]) => ({ nome: tbGrupoX(g), linhas: linhas.map(([n, code, j, v, e, d, sg, pts], i) => ({ pos: i + 1, nome: tbClube(n, code), j, v, e, d, sg, pts, z: i < 2 ? ["ok", "zSF"] : null })) }));
+  return `${sectionHead(T("tbClf26"), CATS.cl.route, T("news"))}<p class="note tb-nota">${esc(T("tbClfNota"))}</p>${tbTabelas(grupos, "thClub")}${tbFontes(f.fontes)}`;
+}
+/* Copa do Mundo Feminina 2027: na África não houve grupos de eliminatória (a CAN Feminina 2026 valeu como eliminatória) */
+function tbMundqF() {
+  const nomes = (lista) => lista.map((c) => C(c)).join(", ");
+  const rep = SELF.mundq.final.map(([, af]) => af);
+  return `${sectionHead(T("tbMundqF"))}<p class="tb-aviso">${esc(T("tbMundqFNota", { c: nomes(SELF.mundq.classificadas), r: nomes(rep) }))}</p>
+    <p class="note"><a href="#can-feminino" data-tb-ir="can-feminino">${esc(T("tbVerCanf"))} ›</a></p>${tbFontes(SELF.mundq.numeros.fontes)}`;
+}
+const tbVazio = () => `<p class="pais-vazio pais-sem-info">${esc(T("tbSemInfo"))}</p>`;
+
 function tablesPage() {
   /* abas no topo: cada competição num painel (#can, #cl, #cc, #ligas, #mundq; #ligas-norte abre a região). Os ids dos
-     painéis levam o prefixo tb- para o navegador não pular até eles */
+     painéis levam o prefixo tb- para o navegador não pular até eles. Abaixo da aba, Masculino e Feminino
+     (#can-feminino); a Copa das Confederações não tem seletor, porque não há edição feminina */
   const mundq = tabelasMundqHtml();
   const partes = [
-    ["can", T("tbElim"), `${sectionHead(T("qualTitle"), CATS.can.route, T("news"))}${qualTable()}`],
-    ["cl", T("tbCl"), `${sectionHead(T("clTitle"), CATS.cl.route, T("news"))}${groupsHtml(D.CL_GROUPS, "cl")}`],
-    ["cc", T("tbCc"), `${sectionHead(T("ccTitle"), CATS.cc.route, T("news"))}${groupsHtml(D.CC_GROUPS, "cc")}`],
-    ["ligas", T("secLigas"), `${sectionHead(T("secLigas"), CATS.ligas.route, T("ltTodos"))}${tabelasLigasHtml()}`],
-    ...(mundq ? [["mundq", T("tbMundq"), mundq]] : [])
+    ["can", T("tbElim"), tbCanM(), tbCanF()],
+    ["cl", T("tbCl"), tbClubesCaf("cl"), tbClF() || tbVazio()],
+    ["cc", T("tbCc"), tbClubesCaf("cc"), null],
+    ["ligas", T("secLigas"), `${sectionHead(T("secLigas"), CATS.ligas.route, T("ltTodos"))}${tabelasLigasHtml()}`, tbVazio()],
+    ...(mundq ? [["mundq", T("tbMundq"), mundq, tbMundqF()]] : [])
   ];
+  const gm = T("gMasc"), gf = T("gFem");
+  const painel = ([k, , masc, fem]) => {
+    if (fem === null) return `<section class="section tb-p cat-${k}" id="tb-${k}" role="tabpanel" data-k="${k}">${masc}</section>`;
+    const seg = `<nav class="gen-seg tb-gen" role="tablist" aria-label="${esc(T("ntGenero"))}"><a class="gb" role="tab" href="#${k}" data-tb-g="masculino" aria-selected="true">${esc(gm)}</a><a class="gb" role="tab" href="#${k}-feminino" data-tb-g="feminino" aria-selected="false">${esc(gf)}</a></nav>`;
+    return `<section class="section tb-p cat-${k}" id="tb-${k}" role="tabpanel" data-k="${k}">${seg}
+      <div class="tb-gp" data-g="masculino"><h3 class="tb-gtit">${esc(gm)}</h3>${masc}</div>
+      <div class="tb-gp" data-g="feminino"><h3 class="tb-gtit">${esc(gf)}</h3>${fem}</div></section>`;
+  };
   return `<div class="page-head"><h1>${esc(T("tables"))}</h1><p>${esc(T("tablesDesc"))}</p></div>
     <div class="nt tb" data-tb>
       <div class="nt-cs" role="tablist" aria-label="${esc(T("tbPartes"))}">${partes.map(([k, nome], i) => `<a class="nt-c" role="tab" href="#${k}" data-tb-k="${k}" aria-selected="${!i}">${esc(nome)}</a>`).join("")}</div>
-      ${partes.map(([k, , html]) => `<section class="section tb-p cat-${k}" id="tb-${k}" role="tabpanel" data-k="${k}">${html}</section>`).join("")}
+      ${partes.map(painel).join("")}
     </div>
     ${ad("meio")}`;
 }
