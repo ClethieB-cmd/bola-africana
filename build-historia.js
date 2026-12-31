@@ -159,7 +159,7 @@ module.exports = function (h) {
       + notas.map((n) => `<p class="note">${esc(L(n))}</p>`).join("");
   }
   function titulosSelHtml(lista, finais, comVices) {
-    return tabela(`<th class="num">#</th>${th("thSelecao")}${th("thTitulos", "num")}${comVices ? th("thVices", "num") : ""}${th("thAnos")}`,
+    return tabela(`<th class="num">#</th>${th("thSelecao")}${th("thTitulos", "num")}${comVices ? th("thVices", "num th-quebra") : ""}${th("thAnos")}`,
       lista.map(([code, n, v], i) => `<tr><td class="num">${i + 1}</td><td>${sel(code)}</td><td class="num"><b>${n}</b></td>${comVices ? `<td class="num">${v}</td>` : ""}<td class="anos">${anosDe(finais, code).join(", ")}</td></tr>`));
   }
   function recordesHtml() {
