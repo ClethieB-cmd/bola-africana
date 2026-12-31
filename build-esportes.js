@@ -461,7 +461,7 @@ module.exports = function (h) {
   function emitir(emit, pages) {
     for (const k of Object.keys(SLUG_FUT)) {
       if (!temDados(FUT[k])) continue;
-      pages.push(emit("competicoes/" + SLUG_FUT[k], { title: L(NOMES_FUT[k]), desc: T("compDesc", { nome: L(NOMES_FUT[k]) }), body: () => futPage(k), active: FUT_FEM.includes(k) ? "feminino" : "masculino" }));
+      pages.push(emit("competicoes/" + SLUG_FUT[k], { title: L(NOMES_FUT[k]), desc: T("compDesc", { nome: L(NOMES_FUT[k]) }), body: () => futPage(k), active: k === "chan" || k === "mundq" ? D.CATS.sel.route : FUT_FEM.includes(k) ? "feminino" : "masculino" }));
     }
     pages.push(emit("esportes", { title: T("moreSports"), desc: T("moreSportsDesc"), body: () => hubPage(), active: "esportes" }));
     for (const e of ESPORTES) {
