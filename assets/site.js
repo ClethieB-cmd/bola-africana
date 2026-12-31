@@ -767,3 +767,31 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-liga-abas]"), func
     el.textContent = (el.getAttribute("data-modelo") || "{d}").replace("{d}", txt);
   } catch (e) {}
 })();
+
+/* Mapa dos campeonatos (Ligas nacionais): o nome do país e do campeonato aparece ao passar o mouse ou ao focar com o teclado */
+(function () {
+  document.querySelectorAll(".mapa-ligas .m-box").forEach(function (box) {
+    var tip = box.querySelector(".m-tip");
+    if (!tip) return;
+    function mostrar(a, x, y) {
+      tip.textContent = a.getAttribute("data-nome");
+      tip.hidden = false;
+      tip.style.left = x + "px";
+      tip.style.top = (y - 10) + "px";
+    }
+    box.addEventListener("mousemove", function (e) {
+      var a = e.target.closest ? e.target.closest("a.m-p") : null;
+      if (!a) { tip.hidden = true; return; }
+      var r = box.getBoundingClientRect();
+      mostrar(a, e.clientX - r.left, e.clientY - r.top);
+    });
+    box.addEventListener("mouseleave", function () { tip.hidden = true; });
+    box.addEventListener("focusin", function (e) {
+      var a = e.target.closest ? e.target.closest("a.m-p") : null;
+      if (!a) return;
+      var r = box.getBoundingClientRect(), q = a.getBoundingClientRect();
+      mostrar(a, q.left - r.left + q.width / 2, q.top - r.top);
+    });
+    box.addEventListener("focusout", function () { tip.hidden = true; });
+  });
+})();
