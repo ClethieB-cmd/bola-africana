@@ -372,6 +372,8 @@ module.exports = function (h) {
     pFonteJog26: { pt: "Posição e clube: lista de convocados na Wikipédia. Jogos: Sofascore (uma fonte). Gols: Wikipédia e Sofascore. Consultados em {d}.", fr: "Poste et club : liste des sélectionnés sur Wikipédia. Matchs : Sofascore (une source). Buts : Wikipédia et Sofascore. Consultés le {d}.", en: "Position and club: Wikipedia squad list. Games: Sofascore (single source). Goals: Wikipedia and Sofascore. Checked {d}.", ar: "المركز والنادي: قائمة ويكيبيديا. المباريات: سوفاسكور (مصدر واحد). الأهداف: ويكيبيديا وسوفاسكور. رُوجعت في {d}." },
     pSumula: { pt: "Súmulas: {f}.", fr: "Feuilles de match : {f}.", en: "Match reports: {f}.", ar: "تقارير المباريات: {f}." },
     pConvCan: { pt: "Última convocação: Eliminatórias da CAN 2027 contra {a} ({d}).", fr: "Dernière convocation : éliminatoires de la CAN 2027 contre {a} ({d}).", en: "Latest call-up: AFCON 2027 qualifiers against {a} ({d}).", ar: "آخر استدعاء: تصفيات كأس أمم أفريقيا 2027 ضد {a} ({d})." },
+    pConvCanPre: { pt: "Última lista divulgada (pré-convocação): Eliminatórias da CAN 2027 contra {a} ({d}).", fr: "Dernière liste publiée (présélection) : éliminatoires de la CAN 2027 contre {a} ({d}).", en: "Latest list published (preliminary squad): AFCON 2027 qualifiers against {a} ({d}).", ar: "آخر قائمة معلنة (قائمة أولية): تصفيات كأس أمم أفريقيا 2027 ضد {a} ({d})." },
+    pSemClube: { pt: "Sem clube", fr: "Sans club", en: "Without a club", ar: "بلا نادٍ" },
     pConvAmist: { pt: "Também o amistoso contra {a} ({d}).", fr: "Aussi le match amical contre {a} ({d}).", en: "Also the friendly against {a} ({d}).", ar: "وكذلك المباراة الودية ضد {a} ({d})." },
     pConvChan: { pt: "Convocados para a fase final do CHAN 2024 (agosto de 2025).", fr: "Sélectionnés pour la phase finale du CHAN 2024 (août 2025).", en: "Squad for the CHAN 2024 finals (August 2025).", ar: "القائمة المستدعاة لنهائيات الشان 2024 (أغسطس 2025)." },
     pConvCanf: { pt: "Convocadas para a CAN Feminina 2026 (julho e agosto de 2026).", fr: "Sélectionnées pour la CAN féminine 2026 (juillet et août 2026).", en: "Squad for the 2026 Women's AFCON (July and August 2026).", ar: "القائمة المستدعاة لكأس أمم أفريقيا للسيدات 2026 (يوليو وأغسطس 2026)." },
@@ -479,13 +481,13 @@ module.exports = function (h) {
     const e = (ELE[k] || {})[code];
     if (!e || !e.jogadores || !e.jogadores.length) return "";
     const fem = k === "canf";
-    const linhas = e.jogadores.map(([p, nome, clube, pais]) => `<tr><td class="pc-n">${esc(nome)}</td><td>${esc(posNome(p, fem))}</td><td>${esc(clube || "")}</td><td>${esc(nomePais(pais))}</td></tr>`);
+    const linhas = e.jogadores.map(([p, nome, clube, pais]) => `<tr><td class="pc-n">${esc(nome)}</td><td>${esc(posNome(p, fem))}</td><td>${esc(clube || T("pSemClube"))}</td><td>${esc(nomePais(pais))}</td></tr>`);
     const fonte = fonteWiki([e.pagina || ELE.fontes[k][0], e.rev || ELE.fontes[k][1]]);
     /* datas dos jogos da convocação: dia e mês, ou só o mês quando a fonte não dá o dia */
     const dia = (x) => (x.length === 7 ? fmt({ month: "long", year: "numeric" }).format(new Date(x + "-15T12:00:00Z")) : fmt({ day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date(x + "T12:00:00Z")));
     const adv = e.adv.map(nomePais).join(L({ pt: " e ", fr: " et ", en: " and ", ar: " و" }));
     const amist = e.amistoso ? (([a, d]) => T("pConvAmist", { a: nomePais(a), d: dia(d) }))(e.amistoso.split(":")) : "";
-    const desc = k === "can" ? T("pConvCan", { a: adv, d: e.datas.map(dia).join(", ") }) + (amist ? " " + amist : "") : k === "chan" ? T("pConvChan") : T("pConvCanf");
+    const desc = k === "can" ? T(e.pre ? "pConvCanPre" : "pConvCan", { a: adv, d: e.datas.map(dia).join(", ") }) + (amist ? " " + amist : "") : k === "chan" ? T("pConvChan") : T("pConvCanf");
     return `<p class="pc-conv">${esc(desc)}</p>${tabelaPc([[T("pNome"), "pc-n"], [T("pPosicao")], [T("pClube")], [T("pPaisClube")]], linhas, 12)}${fonte}`;
   }
   const FASE26 = { t: "fxt", r: "fxr", q: "fxq", s: "fxs", g: "fxg" };
@@ -513,8 +515,9 @@ module.exports = function (h) {
     if (comp === "copa" && g === "masculino") linhas.push([bloco(T("pPercurso"), percurso(code))]);
     linhas.push([bloco(T("pHist"), historia(k, code) || `<p class="pais-vazio">${esc(T("pSemInfo"))}</p>`)]);
     linhas.push([bloco(T("pDestaques"), destaques(k, code))]);
-    const el = elenco(k, code);
-    if (el) linhas.push([bloco(T("pElenco"), el)]);
+    /* elenco: a última convocação da seleção; na Copa masculina, a mesma lista das Eliminatórias da CAN */
+    const el = elenco(k === "copa" ? "can" : k, code);
+    linhas.push([bloco(T("pElenco"), el || `<p class="pais-vazio">${esc(T("pSemInfo"))}</p>`)]);
     return blocos(linhas);
   }
 
