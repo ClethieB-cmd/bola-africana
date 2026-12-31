@@ -1566,7 +1566,9 @@ tr.z-rb > td:first-child { box-shadow: inset 4px 0 0 var(--z-rb); }
 @media (min-width: 721px) { .mapa-ligas .m-box { max-width: min(820px, 75vh); } }
 /* um dedo rola a página; dois dedos ampliam o mapa no celular (o navegador não amplia a página em cima dele) */
 .mapa-ligas svg { display: block; width: 100%; height: auto; touch-action: pan-x pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-.mapa-ligas .ampliado svg { touch-action: none; }
+.mapa-ligas .ampliado svg { cursor: grab; touch-action: none; }
+.mapa-ligas .arrastando svg { cursor: grabbing; }
+.mapa-ligas .arrastando .m-tip { display: none; }
 .mapa-ligas svg path, .mapa-ligas svg circle { vector-effect: non-scaling-stroke; }
 .mapa-ligas svg a { -webkit-tap-highlight-color: transparent; }
 .mapa-ligas .m-outros path { fill: var(--paper); stroke: var(--line); stroke-width: .8; }
@@ -1588,6 +1590,9 @@ tr.z-rb > td:first-child { box-shadow: inset 4px 0 0 var(--z-rb); }
 .mapa-ligas .m-sw { width: 14px; height: 14px; border-radius: 3px; background: var(--line); }
 .mapa-ligas .m-sw.com { background: var(--brand); }
 .mapa-ligas .m-ajuda .note { text-align: center; margin: 0 auto; max-width: 560px; }
+/* texto de ajuda conforme o aparelho: com mouse, o do Ctrl + rodinha; com toque, o dos dois dedos */
+.mapa-ligas .m-nota-pc { display: none; }
+@media (hover: hover) and (pointer: fine) { .mapa-ligas .m-nota-pc { display: inline; } .mapa-ligas .m-nota-cel { display: none; } }
 /* cartão do país escolhido */
 .mapa-grande .m-card { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 18px; }
 .mapa-grande .m-card-vazio { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.45; }
