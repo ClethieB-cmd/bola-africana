@@ -378,6 +378,8 @@
     }
     for (var j = 0; j < paineis.length; j++) paineis[j].hidden = paineis[j].getAttribute("data-gen") !== g;
     for (var k = 0; k < titulos.length; k++) titulos[k].hidden = titulos[k].getAttribute("data-gen-t") !== g;
+    /* gênero visível, para o CSS (na página Ligas nacionais, a coluna lateral só aparece no Feminino) */
+    raiz.setAttribute("data-gen-ativo", g);
     /* a coluna lateral segue a aba interna (Visão geral, Jogos...) do gênero visível */
     var liga = raiz.querySelector('.gen-painel[data-gen="' + g + '"] [data-liga-abas]');
     if (liga && liga.getAttribute("data-ativa")) raiz.setAttribute("data-ativa", liga.getAttribute("data-ativa"));
@@ -768,16 +770,31 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-liga-abas]"), func
   } catch (e) {}
 })();
 
-/* Mapa dos campeonatos (Ligas nacionais): o nome do país e do campeonato aparece ao passar o mouse ou ao focar com o teclado */
+/* Mapa dos campeonatos (Ligas nacionais): bandeira, país e liga aparecem ao passar o mouse ou ao focar com o teclado;
+   a caixa "Escolha um país" abre o campeonato escolhido */
 (function () {
+  document.querySelectorAll("select[data-ir]").forEach(function (s) {
+    s.addEventListener("change", function () { if (s.value) location.href = s.value; });
+  });
   document.querySelectorAll(".mapa-ligas .m-box").forEach(function (box) {
     var tip = box.querySelector(".m-tip");
     if (!tip) return;
     function mostrar(a, x, y) {
-      tip.textContent = a.getAttribute("data-nome");
+      tip.textContent = "";
+      var iso = a.getAttribute("data-iso");
+      if (iso) {
+        var img = document.createElement("img");
+        img.src = "https://flagcdn.com/w40/" + iso + ".png";
+        img.alt = "";
+        tip.appendChild(img);
+      }
+      var t = document.createElement("div"), b = document.createElement("b"), l = document.createElement("span");
+      b.textContent = a.getAttribute("data-pais");
+      l.textContent = a.getAttribute("data-liga");
+      t.appendChild(b); t.appendChild(l); tip.appendChild(t);
       tip.hidden = false;
       tip.style.left = x + "px";
-      tip.style.top = (y - 10) + "px";
+      tip.style.top = (y - 12) + "px";
     }
     box.addEventListener("mousemove", function (e) {
       var a = e.target.closest ? e.target.closest("a.m-p") : null;
