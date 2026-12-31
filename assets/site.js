@@ -770,25 +770,27 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-liga-abas]"), func
   } catch (e) {}
 })();
 
-/* Mapa dos campeonatos (Ligas nacionais): bandeira, país e liga aparecem ao passar o mouse ou ao focar com o teclado;
-   a caixa "Escolha um país" abre o campeonato escolhido */
-/* zoom do mapa: botões +, − e Ver tudo mudam o viewBox do SVG; ampliado, o mapa pode ser arrastado (mouse ou dedo).
-   A roda do mouse continua rolando a página. Os pontos das ilhas mantêm o mesmo tamanho na tela em qualquer zoom */
-function zoomMapa(box) {
-  var svg = box.querySelector("svg"), barra = box.querySelector(".m-zoom");
-  if (!svg || !barra) return;
-  var vb = svg.getAttribute("viewBox").split(/\s+/).map(Number), W = vb[2], H = vb[3];
-  var z = 1, cx = W / 2, cy = H / 2, MAX = 8;
-  var pontos = Array.prototype.slice.call(svg.querySelectorAll("circle"));
-  var r0 = pontos.map(function (c) { return +c.getAttribute("r"); });
+/* Mapa dos campeonatos (Ligas nacionais).
+   Tocar ou clicar num país (ou ponto), ou escolher na caixa "Escolha um país", só destaca o país e mostra bandeira, nome,
+   liga e o botão "Ver campeonato"; só o botão abre a página. Arrastar não seleciona nada. Com o mouse, bandeira, país e
+   liga também aparecem numa dica ao passar por cima.
+   Zoom: + / − / Ver tudo mudam o viewBox; ampliado, o mapa se arrasta (mouse ou dedo); no celular amplia com dois dedos.
+   Sem zoom, um dedo rola a página normalmente e a roda do mouse sempre rola a página. Os pontos das ilhas mantêm quase o
+   mesmo tamanho na tela em qualquer zoom */
+function zoomMapa(quadro) {
+  var svg = quadro.querySelector("svg"), barra = quadro.querySelector(".m-zoom");
+  if (!svg || !barra) return null;
+  var vb = svg.getAttribute("viewBox").split(/\s+/).map(Number), X0 = vb[0], Y0 = vb[1], W = vb[2], H = vb[3];
+  var z = 1, cx = X0 + W / 2, cy = Y0 + H / 2, MAX = 8;
+  Array.prototype.forEach.call(svg.querySelectorAll("circle"), function (c) { c.setAttribute("data-r0", c.getAttribute("r")); });
   var bMais = barra.querySelector('[data-z="mais"]'), bMenos = barra.querySelector('[data-z="menos"]');
   function aplicar() {
     var w = W / z, h = H / z;
-    cx = Math.min(Math.max(cx, w / 2), W - w / 2);
-    cy = Math.min(Math.max(cy, h / 2), H - h / 2);
+    cx = Math.min(Math.max(cx, X0 + w / 2), X0 + W - w / 2);
+    cy = Math.min(Math.max(cy, Y0 + h / 2), Y0 + H - h / 2);
     svg.setAttribute("viewBox", [cx - w / 2, cy - h / 2, w, h].map(function (n) { return Math.round(n * 100) / 100; }).join(" "));
-    pontos.forEach(function (c, i) { c.setAttribute("r", Math.round(r0[i] / Math.sqrt(z) * 100) / 100); });
-    box.classList.toggle("ampliado", z > 1);
+    Array.prototype.forEach.call(svg.querySelectorAll("circle[data-r0]"), function (c) { c.setAttribute("r", Math.round(+c.getAttribute("data-r0") / Math.sqrt(z) * 100) / 100); });
+    quadro.classList.toggle("ampliado", z > 1);
     bMais.disabled = z >= MAX;
     bMenos.disabled = z <= 1;
   }
@@ -799,68 +801,149 @@ function zoomMapa(box) {
     var q = b.getAttribute("data-z");
     if (q === "mais") z = Math.min(MAX, z * 1.6);
     else if (q === "menos") z = Math.max(1, z / 1.6);
-    else { z = 1; cx = W / 2; cy = H / 2; }
-    if (z < 1.01) { z = 1; }
+    else { z = 1; cx = X0 + W / 2; cy = Y0 + H / 2; }
+    if (z < 1.01) z = 1;
     aplicar();
   });
-  /* arrastar: só com o mapa ampliado; um arraste não abre o país em que começou */
-  var ini = null, moveu = false;
+  /* arrastar: move o mapa só quando ampliado; qualquer arraste (ampliado ou não) cancela o clique em que começou */
+  var ini = null, moveu = false, pin = null;
+  svg.addEventListener("dragstart", function (e) { e.preventDefault(); });
   svg.addEventListener("pointerdown", function (e) {
-    if (z <= 1 || (e.pointerType === "mouse" && e.button !== 0)) return;
-    ini = { x: e.clientX, y: e.clientY, cx: cx, cy: cy };
+    if (pin || (e.pointerType === "mouse" && e.button !== 0)) return;
+    ini = { x: e.clientX, y: e.clientY, cx: cx, cy: cy, id: e.pointerId };
     moveu = false;
   });
   svg.addEventListener("pointermove", function (e) {
-    if (!ini) return;
+    if (!ini || pin || e.pointerId !== ini.id) return;
     var dx = e.clientX - ini.x, dy = e.clientY - ini.y;
-    if (!moveu && Math.abs(dx) + Math.abs(dy) < 4) return;
-    if (!moveu) { moveu = true; box.classList.add("arrastando"); try { svg.setPointerCapture(e.pointerId); } catch (err) {} }
+    if (!moveu && Math.abs(dx) + Math.abs(dy) < 6) return;
+    moveu = true;
+    if (z <= 1) return;
+    if (!quadro.classList.contains("arrastando")) { quadro.classList.add("arrastando"); try { svg.setPointerCapture(e.pointerId); } catch (err) {} }
     var k = (W / z) / svg.getBoundingClientRect().width;
     cx = ini.cx - dx * k;
     cy = ini.cy - dy * k;
     aplicar();
   });
-  function fim() { ini = null; box.classList.remove("arrastando"); }
+  function fim() { ini = null; quadro.classList.remove("arrastando"); }
   svg.addEventListener("pointerup", fim);
-  svg.addEventListener("pointercancel", fim);
+  svg.addEventListener("pointercancel", function () { fim(); moveu = true; });
   svg.addEventListener("click", function (e) { if (moveu) { e.preventDefault(); e.stopPropagation(); moveu = false; } }, true);
+  /* dois dedos: amplia em torno do ponto entre os dedos; o navegador não faz o zoom da página em cima do mapa */
+  function dist(a, b) { return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) || 1; }
+  svg.addEventListener("touchstart", function (e) {
+    if (e.touches.length !== 2) return;
+    e.preventDefault();
+    var a = e.touches[0], b = e.touches[1], r = svg.getBoundingClientRect();
+    var fx = ((a.clientX + b.clientX) / 2 - r.left) / r.width, fy = ((a.clientY + b.clientY) / 2 - r.top) / r.height;
+    pin = { d: dist(a, b), z: z, x: cx - W / z / 2 + fx * W / z, y: cy - H / z / 2 + fy * H / z };
+    fim();
+    moveu = true;
+  }, { passive: false });
+  svg.addEventListener("touchmove", function (e) {
+    if (!pin || e.touches.length < 2) return;
+    e.preventDefault();
+    var a = e.touches[0], b = e.touches[1], r = svg.getBoundingClientRect();
+    var fx = ((a.clientX + b.clientX) / 2 - r.left) / r.width, fy = ((a.clientY + b.clientY) / 2 - r.top) / r.height;
+    z = Math.min(MAX, Math.max(1, pin.z * dist(a, b) / pin.d));
+    if (z < 1.03) z = 1;
+    cx = pin.x - (fx - 0.5) * W / z;
+    cy = pin.y - (fy - 0.5) * H / z;
+    aplicar();
+  }, { passive: false });
+  svg.addEventListener("touchend", function (e) { if (pin && e.touches.length < 2) { pin = null; moveu = true; } });
+  svg.addEventListener("touchcancel", function () { pin = null; });
   aplicar();
+  return true;
 }
 (function () {
   document.querySelectorAll("select[data-ir]").forEach(function (s) {
     s.addEventListener("change", function () { if (s.value) location.href = s.value; });
   });
-  document.querySelectorAll(".mapa-ligas .m-box").forEach(function (box) {
-    zoomMapa(box);
-    var tip = box.querySelector(".m-tip");
+  document.querySelectorAll(".mapa-ligas .m-grade").forEach(function (grade) {
+    var quadro = grade.querySelector(".m-quadro"), box = grade.querySelector(".m-box");
+    var svg = box && box.querySelector("svg"), tip = box && box.querySelector(".m-tip");
+    var card = grade.querySelector(".m-card"), sel = grade.querySelector("#m-sel"), destaque = svg && svg.querySelector(".m-destaque");
+    if (!quadro || !svg) return;
+    zoomMapa(quadro);
+    function bandeiraImg(iso, w) {
+      var img = document.createElement("img");
+      img.src = "https://flagcdn.com/w" + w + "/" + iso + ".png";
+      img.alt = "";
+      img.onerror = function () { if (img.parentNode) img.parentNode.removeChild(img); };
+      return img;
+    }
+    function el(tag, cls, txt) { var x = document.createElement(tag); if (cls) x.className = cls; if (txt != null) x.textContent = txt; return x; }
+    function selecionar(code, deOnde) {
+      var partes = svg.querySelectorAll('a.m-p[data-code="' + code + '"]');
+      if (!partes.length) return;
+      var a = partes[0];
+      Array.prototype.forEach.call(svg.querySelectorAll("a.m-p.sel"), function (x) { x.classList.remove("sel"); x.removeAttribute("aria-current"); });
+      if (destaque) destaque.textContent = "";
+      Array.prototype.forEach.call(partes, function (x) {
+        x.classList.add("sel");
+        x.setAttribute("aria-current", "true");
+        if (destaque) {
+          var f = x.firstElementChild.cloneNode(true);
+          if (x.classList.contains("com")) f.setAttribute("class", "com");
+          destaque.appendChild(f);
+        }
+      });
+      if (sel && sel.value !== code) sel.value = code;
+      if (!card) return;
+      card.textContent = "";
+      card.classList.add("cheio");
+      var topo = el("div", "m-card-pais"), iso = a.getAttribute("data-iso");
+      if (iso) topo.appendChild(bandeiraImg(iso, 80));
+      var nome = el("div");
+      nome.appendChild(el("b", null, a.getAttribute("data-pais")));
+      nome.appendChild(el("span", null, a.getAttribute("data-liga")));
+      topo.appendChild(nome);
+      card.appendChild(topo);
+      var com = a.classList.contains("com");
+      card.appendChild(el("p", "m-card-st" + (com ? " com" : ""), card.getAttribute(com ? "data-com" : "data-sem")));
+      var ver = el("a", "hm-btn m-card-btn", card.getAttribute("data-ver"));
+      ver.href = a.getAttribute("href");
+      card.appendChild(ver);
+      /* no celular o cartão fica embaixo do mapa: quem escolheu na caixa lá em cima é levado até ele */
+      if (deOnde === "caixa" && window.matchMedia && window.matchMedia("(max-width: 860px)").matches && card.scrollIntoView) card.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+    box.addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest("a.m-p") : null;
+      if (!a) return;
+      e.preventDefault();
+      if (tip) tip.hidden = true;
+      selecionar(a.getAttribute("data-code"), "mapa");
+    });
+    if (sel) sel.addEventListener("change", function () { if (sel.value) selecionar(sel.value, "caixa"); });
     if (!tip) return;
     function mostrar(a, x, y) {
       tip.textContent = "";
       var iso = a.getAttribute("data-iso");
-      if (iso) {
-        var img = document.createElement("img");
-        img.src = "https://flagcdn.com/w40/" + iso + ".png";
-        img.alt = "";
-        tip.appendChild(img);
-      }
-      var t = document.createElement("div"), b = document.createElement("b"), l = document.createElement("span");
-      b.textContent = a.getAttribute("data-pais");
-      l.textContent = a.getAttribute("data-liga");
-      t.appendChild(b); t.appendChild(l); tip.appendChild(t);
+      if (iso) tip.appendChild(bandeiraImg(iso, 40));
+      var t = el("div");
+      t.appendChild(el("b", null, a.getAttribute("data-pais")));
+      t.appendChild(el("span", null, a.getAttribute("data-liga")));
+      tip.appendChild(t);
       tip.hidden = false;
       tip.style.left = x + "px";
       tip.style.top = (y - 12) + "px";
     }
-    box.addEventListener("mousemove", function (e) {
+    /* a dica só aparece com o mouse; no toque, quem mostra o país é o cartão */
+    box.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return;
       var a = e.target.closest ? e.target.closest("a.m-p") : null;
       if (!a) { tip.hidden = true; return; }
       var r = box.getBoundingClientRect();
       mostrar(a, e.clientX - r.left, e.clientY - r.top);
     });
-    box.addEventListener("mouseleave", function () { tip.hidden = true; });
+    box.addEventListener("pointerleave", function () { tip.hidden = true; });
     box.addEventListener("focusin", function (e) {
       var a = e.target.closest ? e.target.closest("a.m-p") : null;
       if (!a) return;
+      var fv = true;
+      try { fv = a.matches(":focus-visible"); } catch (err) {}
+      if (!fv) return;
       var r = box.getBoundingClientRect(), q = a.getBoundingClientRect();
       mostrar(a, q.left - r.left + q.width / 2, q.top - r.top);
     });
