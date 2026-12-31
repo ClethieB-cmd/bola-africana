@@ -1547,3 +1547,21 @@ tr.z-rb > td:first-child { box-shadow: inset 4px 0 0 var(--z-rb); }
   .leg-g.leg-f { display: none; }
   .leg:not(:has(.leg-g:not(.leg-f))) { display: none; }
 }
+
+/* mapa dos campeonatos (página Ligas nacionais): verde com tabela, cinza sem; some no celular, onde ficam os cartões */
+.mapa-ligas .m-box { position: relative; margin: 6px 0 10px; }
+.mapa-ligas svg { display: block; width: 100%; height: auto; }
+.mapa-ligas .m-outros path { fill: var(--paper); stroke: var(--line); stroke-width: .6; }
+.mapa-ligas .m-p path, .mapa-ligas .m-p circle { fill: var(--line); stroke: var(--surface); stroke-width: .6; transition: fill .15s; }
+.mapa-ligas .m-p.com path, .mapa-ligas .m-p.com circle { fill: var(--brand); }
+.mapa-ligas .m-p circle { stroke-width: 1.4; }
+.mapa-ligas .m-p:hover path, .mapa-ligas .m-p:focus path, .mapa-ligas .m-p:hover circle, .mapa-ligas .m-p:focus circle { fill: var(--gold); }
+.mapa-ligas .m-p:focus { outline: none; }
+.mapa-ligas .m-tip { position: absolute; z-index: 3; transform: translate(-50%, -100%); padding: 4px 8px; border-radius: 6px; background: var(--night); color: #fff; font-size: 12.5px; font-weight: 600; white-space: nowrap; pointer-events: none; }
+.mapa-ligas .m-leg { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 6px; padding: 0; list-style: none; font-size: 13px; }
+.mapa-ligas .m-leg li { display: inline-flex; align-items: center; gap: 6px; }
+.mapa-ligas .m-sw { width: 12px; height: 12px; border-radius: 3px; background: var(--line); }
+.mapa-ligas .m-sw.com { background: var(--brand); }
+@media (max-width: 960px) { .mapa-ligas { display: none; } }
+/* quadro de títulos da CAN: cabeçalho longo ("Finales perdues") em duas linhas, sem invadir a coluna ao lado */
+th.num.th-quebra { white-space: normal; line-height: 1.15; min-width: 64px; padding-inline-end: 14px; }
