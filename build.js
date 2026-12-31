@@ -484,10 +484,12 @@ function campDirHtml() {
     <ul class="camp-dir">${lista.map((c) => { const a = campAuto(c); const tab = a && a.tabela && a.tabela.length;
       return `<li><a href="${campUrl(c)}"><span class="pais">${bandeira(c.code)}<span>${esc(L(c.nome))}</span></span><span class="liga">${esc(c.liga)}</span>${tab ? `<span class="selo">${esc(T("campSelo"))}</span>` : ""}</a></li>`; }).join("")}</ul></section>`;
 }
-/* mapa da África no centro da página Ligas nacionais, no lugar dos cartões dos 54 países: cada país leva ao seu campeonato
-   e mostra bandeira, país e liga ao passar o mouse; verde quando o campeonato tem tabela, cinza quando não tem. Ilhas e
-   países pequenos têm um ponto clicável. Acima do mapa, a caixa "Escolha um país" com os 54 em ordem alfabética.
-   Contornos em conteudo/mapa-africa.js. No celular o mapa ocupa a largura da tela */
+/* mapa da África na página Ligas nacionais, no lugar dos cartões dos 54 países: verde quando o campeonato tem tabela,
+   cinza quando não tem; ilhas e países pequenos têm um ponto. Tocar ou clicar num país (ou escolher na caixa "Escolha um
+   país") só destaca o país e mostra bandeira, nome, liga e o botão "Ver campeonato"; só o botão abre a página. Os links
+   continuam no SVG para quem navega sem JavaScript. No computador são duas colunas (mapa num quadro à esquerda, caixa e
+   país escolhido à direita); no celular, a caixa em cima, o mapa e o cartão do país embaixo.
+   Contornos em conteudo/mapa-africa.js; o viewBox ganha uma margem para nenhum ponto ficar cortado na borda */
 let MAPA = null;
 try { MAPA = require("./conteudo/mapa-africa.js"); } catch (e) { /* sem o mapa, ficam os cartões */ }
 function mapaPagina() {
@@ -497,20 +499,29 @@ function mapaPagina() {
   const link = (code, forma) => {
     const c = porCode[code];
     if (!c) return "";
-    return `<a href="${campUrl(c)}" class="m-p${tem(c) ? " com" : ""}" data-pais="${esc(L(c.nome))}" data-liga="${esc(c.liga)}" data-iso="${ISO2[code] || ""}" aria-label="${esc(`${L(c.nome)} · ${c.liga}`)}">${forma}</a>`;
+    return `<a href="${campUrl(c)}" class="m-p${tem(c) ? " com" : ""}" data-code="${code}" data-pais="${esc(L(c.nome))}" data-liga="${esc(c.liga)}" data-iso="${ISO2[code] || ""}" aria-label="${esc(`${L(c.nome)} · ${c.liga}`)}">${forma}</a>`;
   };
-  const formas = Object.entries(MAPA.paises).map(([code, d]) => link(code, `<path d="${d}"/>`)).join("");
+  /* partes de um país fora do quadro (as ilhas Príncipe Eduardo, da África do Sul, perto da Antártida) ficam de fora */
+  const dentro = (d) => d.split(/(?=M)/).filter((sp) => {
+    const n = sp.match(/-?\d+(?:\.\d+)?/g).map(Number), xs = n.filter((_, i) => i % 2 === 0), ys = n.filter((_, i) => i % 2 === 1);
+    return Math.max(...xs) >= 0 && Math.min(...xs) <= MAPA.w && Math.max(...ys) >= 0 && Math.min(...ys) <= MAPA.h;
+  }).join("");
+  const formas = Object.entries(MAPA.paises).map(([code, d]) => link(code, `<path d="${dentro(d)}"/>`)).join("");
   const pontos = Object.entries(MAPA.pontos).map(([code, [x, y]]) => link(code, `<circle cx="${x}" cy="${y}" r="7"/>`)).join("");
   const lista = CAMP.slice().sort((a, b) => L(a.nome).localeCompare(L(b.nome), LOCALE[lang]));
+  const M = 16;
   return `<section class="section cat-ligas mapa-ligas mapa-grande" aria-labelledby="sec-camp">${sectionHead(T("campDir"), null, null, "sec-camp")}
+    <div class="m-grade">
     <div class="m-escolha"><label for="m-sel">${esc(T("mapaEscolha"))}</label>
-      <select id="m-sel" data-ir><option value="">${esc(T("mapaEscolhaOp"))}</option>${lista.map((c) => `<option value="${campUrl(c)}">${esc(L(c.nome))}</option>`).join("")}</select></div>
-    <div class="m-box"><div class="m-zoom" hidden><button type="button" data-z="mais" aria-label="${esc(T("mapaMais"))}">+</button><button type="button" data-z="menos" aria-label="${esc(T("mapaMenos"))}">−</button><button type="button" data-z="tudo">${esc(T("mapaTudo"))}</button></div>
-      <svg viewBox="0 0 ${MAPA.w} ${MAPA.h}" role="group" aria-labelledby="sec-camp">
-      <g class="m-outros">${MAPA.outros.map((d) => `<path d="${d}"/>`).join("")}</g><g class="m-paises">${formas}</g><g class="m-pontos">${pontos}</g></svg>
+      <select id="m-sel"><option value="">${esc(T("mapaEscolhaOp"))}</option>${lista.map((c) => `<option value="${c.code}">${esc(L(c.nome))}</option>`).join("")}</select></div>
+    <div class="m-quadro"><div class="m-zoom" hidden><button type="button" data-z="mais" aria-label="${esc(T("mapaMais"))}">+</button><button type="button" data-z="menos" aria-label="${esc(T("mapaMenos"))}">−</button><button type="button" data-z="tudo">${esc(T("mapaTudo"))}</button></div>
+      <div class="m-box"><svg viewBox="${-M} ${-M} ${MAPA.w + 2 * M} ${MAPA.h + 2 * M}" role="group" aria-labelledby="sec-camp">
+      <g class="m-outros">${MAPA.outros.map((d) => `<path d="${d}"/>`).join("")}</g><g class="m-paises">${formas}</g><g class="m-pontos">${pontos}</g><g class="m-destaque" aria-hidden="true"></g></svg>
       <div class="m-tip" hidden></div></div>
-    <ul class="m-leg"><li><span class="m-sw com" aria-hidden="true"></span>${esc(T("campSelo"))}</li><li><span class="m-sw" aria-hidden="true"></span>${esc(T("mapaSem"))}</li></ul>
-    <p class="note">${esc(T("mapaNota"))}</p></section>`;
+      <ul class="m-leg"><li><span class="m-sw com" aria-hidden="true"></span>${esc(T("campSelo"))}</li><li><span class="m-sw" aria-hidden="true"></span>${esc(T("mapaSem"))}</li></ul>
+      <p class="note">${esc(T("mapaNota"))}</p></div>
+    <div class="m-card" aria-live="polite" data-com="${esc(T("campSelo"))}" data-sem="${esc(T("mapaSemTab"))}" data-ver="${esc(T("mapaVer"))}"><p class="m-card-vazio">${esc(T("mapaToque"))}</p></div>
+    </div></section>`;
 }
 /* o selo "Com tabela" só aparece quando o campeonato tem a classificação no site */
 Object.assign(D.UI, {
@@ -521,7 +532,10 @@ Object.assign(D.UI, {
   mapaTudo: { pt: "Ver tudo", fr: "Tout voir", en: "Show all", ar: "عرض الكل" },
   mapaEscolhaOp: { pt: "Os 54 países, de A a Z", fr: "Les 54 pays, de A à Z", en: "All 54 countries, A to Z", ar: "الدول الـ54 أبجديًا" },
   mapaSem: { pt: "Sem tabela", fr: "Sans classement", en: "No table yet", ar: "بلا جدول" },
-  mapaNota: { pt: "Clique num país para abrir o campeonato. Os pontos marcam as ilhas e os países pequenos. Use + e − para ampliar e arraste o mapa ampliado.", fr: "Cliquez sur un pays pour ouvrir son championnat. Les points indiquent les îles et les petits pays. Utilisez + et − pour zoomer et faites glisser la carte agrandie.", en: "Click a country to open its league. Dots mark islands and small countries. Use + and − to zoom, and drag the map when zoomed in.", ar: "انقر على دولة لفتح بطولتها. النقاط تشير إلى الجزر والدول الصغيرة. استخدم + و − للتكبير، واسحب الخريطة بعد تكبيرها." },
+  mapaNota: { pt: "Os pontos marcam as ilhas e os países pequenos. Use + e − para ampliar e arraste o mapa ampliado; no celular, amplie com dois dedos.", fr: "Les points indiquent les îles et les petits pays. Utilisez + et − pour zoomer et faites glisser la carte agrandie ; sur mobile, zoomez à deux doigts.", en: "Dots mark islands and small countries. Use + and − to zoom and drag the map when zoomed in; on a phone, pinch with two fingers.", ar: "النقاط تشير إلى الجزر والدول الصغيرة. استخدم + و − للتكبير واسحب الخريطة بعد تكبيرها، وعلى الهاتف كبّرها بإصبعين." },
+  mapaToque: { pt: "Toque ou clique num país do mapa, ou escolha na lista, para ver a liga.", fr: "Touchez ou cliquez sur un pays de la carte, ou choisissez-le dans la liste, pour voir son championnat.", en: "Tap or click a country on the map, or pick one from the list, to see its league.", ar: "المس دولة على الخريطة أو انقر عليها، أو اخترها من القائمة، لعرض بطولتها." },
+  mapaSemTab: { pt: "Tabela ainda não disponível", fr: "Classement pas encore disponible", en: "Table not available yet", ar: "الجدول غير متاح بعد" },
+  mapaVer: { pt: "Ver campeonato", fr: "Voir le championnat", en: "View league", ar: "عرض البطولة" },
   campDirNota: { pt: "Escolha o país. Os campeonatos com o selo “Com tabela” têm a classificação; nos outros, a tabela ainda não está disponível.", fr: "Choisissez un pays. Les championnats marqués « Avec classement » ont leur classement ; pour les autres, il n'est pas encore disponible.", en: "Pick a country. Leagues marked “With table” have their standings; for the others, the table isn't available yet.", ar: "اختر البلد. البطولات التي تحمل علامة «مع الجدول» يتوفر جدول ترتيبها، أما البقية فلم يتوفر جدولها بعد." }
 });
 const th = (k, cls = "") => { const [a, t] = T(k).split("|"); return `<th${cls ? ` class="${cls}"` : ""}><abbr title="${esc(t)}">${esc(a)}</abbr></th>`; };
