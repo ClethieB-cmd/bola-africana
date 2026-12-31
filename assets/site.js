@@ -906,7 +906,7 @@ function zoomMapa(quadro) {
       ver.href = a.getAttribute("href");
       card.appendChild(ver);
       /* no celular o cartão fica embaixo do mapa: quem escolheu na caixa lá em cima é levado até ele */
-      if (deOnde === "caixa" && window.matchMedia && window.matchMedia("(max-width: 860px)").matches && card.scrollIntoView) card.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      if (deOnde === "caixa" && window.matchMedia && window.matchMedia("(max-width: 720px)").matches && card.scrollIntoView) card.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
     box.addEventListener("click", function (e) {
       var a = e.target.closest ? e.target.closest("a.m-p") : null;
