@@ -272,6 +272,18 @@ module.exports = {
   clfFinais: [[2026, "AS FAR", "MAR", "3–1", "Mamelodi Sundowns", "RSA"], [2025, "AS FAR", "MAR", "2–1", "ASEC Mimosas", "CIV"], [2024, "TP Mazembe", "COD", "1–0", "AS FAR", "MAR"], [2023, "Mamelodi Sundowns", "RSA", "3–0", "SC Casablanca", "MAR"],
     [2022, "AS FAR", "MAR", "4–0", "Mamelodi Sundowns", "RSA"], [2021, "Mamelodi Sundowns", "RSA", "2–0", "Hasaacas Ladies", "GHA"]],
   clfFontes: [W("CAF_Women%27s_Champions_League")],
+  /* Liga dos Campeões Feminina 2026, no Egito: fase de grupos (1 a 8/11/2026). [posição, clube, país, J, V, E, D, SG, Pts].
+     Números iguais no FotMob e no Sofascore, conferidos em 31/12/2026. Nos empates em pontos, a ordem é a da CAF (confronto
+     direto): Lekié à frente do FC Masar e Kawempe à frente do Ampem Darkoa; os dois primeiros de cada grupo foram às semifinais */
+  clfGrupos: {
+    edicao: 2026,
+    grupos: [
+      ["A", [["Mamelodi Sundowns", "RSA", 3, 2, 1, 0, 4, 7], ["Lekié Football Filles", "CMR", 3, 1, 1, 1, 0, 4], ["FC Masar", "EGY", 3, 1, 1, 1, 2, 4], ["FUS Rabat", "MAR", 3, 0, 1, 2, -6, 1]]],
+      ["B", [["AS FAR", "MAR", 3, 2, 0, 1, 7, 6], ["Kawempe Muslim Ladies", "UGA", 3, 2, 0, 1, 3, 6], ["Ampem Darkoa", "GHA", 3, 2, 0, 1, 3, 6], ["USFAS Bamako", "MLI", 3, 0, 0, 3, -13, 0]]]
+    ],
+    fontes: [["FotMob", "https://www.fotmob.com/leagues/11011/table/caf-womens-champions-league"], ["Sofascore", "https://www.sofascore.com/football/tournament/africa/caf-womens-champions-league/21446"],
+      ["CAF", "https://www.cafonline.com/caf-womens-champions-league/news/caf-womens-champions-league-five-defining-moments-from-a-dramatic-group-stage-in-egypt/"]]
+  },
 
   /* Jogador e Jogadora Africanos do Ano (CAF): [ano, nome, seleção, clube] */
   potyM: [
