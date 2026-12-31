@@ -378,25 +378,15 @@ function drawerHtml(active, editionLabel) {
 <a class="dr-fundo" href="#" tabindex="-1" aria-hidden="true" data-drawer-fechar></a>`;
 }
 /* linha das seções, logo abaixo do cabeçalho: as páginas principais sempre à vista. No celular ela rola para o lado
-   (site.js deixa a seção atual à vista); o menu lateral continua com a lista completa.
-   Seleções abre uma lista, como no menu lateral: todos os países (página Seleções), CAN 2027, CHAN e Eliminatórias da
-   Copa. A lista fica fora da linha que rola, para não ser cortada no celular; sem JavaScript, Seleções leva à página
-   Seleções */
-Object.assign(D.UI, {
-  secTodos: { pt: "Todos os países", fr: "Tous les pays", en: "All countries", ar: "كل الدول" },
-  secAbrir: { pt: "Seleções: abrir a lista", fr: "Sélections : ouvrir la liste", en: "National teams: open the list", ar: "المنتخبات: فتح القائمة" }
-});
+   (site.js deixa a seção atual à vista); o menu lateral continua com a lista completa (CAN 2027, CHAN e
+   Eliminatórias da Copa ficam lá, dentro de Seleções). Seleções abre direto a página das regiões e dos países e fica
+   marcada também na página da CAN 2027 */
 function secoesHtml(active) {
-  const doSel = ["chan", "mundq"].filter((k) => ESP.futChaves("masc").includes(k));
-  const sub = [[CATS.sel.route, u(CATS.sel.route), T("secTodos")], [CATS.can.route, u(CATS.can.route), catName("can")], ...doSel.map((k) => [null, ESP.futUrl(k), L(ESP.NOMES_FUT[k])])];
   const noSel = active === CATS.sel.route || active === CATS.can.route;
-  const itens = [["index", T("home")], ["noticias", T("news")], [CATS.cl.route, catName("cl")], [CATS.sel.route, catName("sel"), true], [CATS.ligas.route, catName("ligas")],
+  const itens = [["index", T("home")], ["noticias", T("news")], [CATS.cl.route, catName("cl")], [CATS.sel.route, catName("sel")], [CATS.ligas.route, catName("ligas")],
     ["esportes", T("moreSports")], ["agenda", T("agenda")], ["tabelas", T("tables")]];
-  const item = ([id, texto, pai]) => pai
-    ? `<li class="sec-pai"><a href="${u(id)}" data-sec-abre aria-controls="sec-sel"${noSel ? ' aria-current="page"' : ""}>${esc(texto)}${CHEV}</a></li>`
-    : `<li><a href="${u(id)}"${id === active ? ' aria-current="page"' : ""}>${esc(texto)}</a></li>`;
-  return `<nav class="secoes" aria-label="${esc(T("navLabel"))}"><div class="wrap"><ul class="sec-l" data-secoes>${itens.map(item).join("")}</ul>
-    <div class="sec-sub" id="sec-sel" hidden><ul>${sub.map(([id, href, texto]) => `<li><a href="${href}"${id && id === active ? ' aria-current="page"' : ""}>${esc(texto)}</a></li>`).join("")}</ul></div></div></nav>`;
+  return `<nav class="secoes" aria-label="${esc(T("navLabel"))}"><div class="wrap"><ul class="sec-l" data-secoes>${itens.map(([id, texto]) =>
+    `<li><a href="${u(id)}"${id === active || (id === CATS.sel.route && noSel) ? ' aria-current="page"' : ""}>${esc(texto)}</a></li>`).join("")}</ul></div></nav>`;
 }
 function logoHtml(cls = "logo") {
   const w = L(X.BRAND).split(" ");
@@ -1514,7 +1504,8 @@ const EX = require("./build-extras.js")({ D, CAMP, NEWS, esc, L, T, u, bandeira,
 const GEN = require("./build-generos.js")({ D, X, CATS, ESP, HI, sorted, esc, L, T, u, storyCard, agendaList, tzHint, watchHtml, sectionHead, LOCALE, getLang: () => lang });
 /* janela Países do cabeçalho e página de cada país: país, depois gênero, depois esporte (arquivo build-paises.js) */
 const PA = require("./build-paises.js")({ D, CAMP, sorted, ESP, HI, EX, CATS, AUTO, ISO2, esc, L, T, C, u, bandeira, storyCard, tzHint, LOCALE, getLang: () => lang,
-  SEL: { SELD, selJogos, selJogosF, linksFonte, diaSel, timeTag, fmtDay, fmtTime } });
+  SEL: { SELD, selJogos, selJogosF, selGrupos, linksFonte, diaSel, timeTag, fmtDay, fmtTime,
+    fontesMundq: () => MUNDQ_FONTES.map(([k, h]) => `<a href="${esc(h)}">${esc(T(k))}</a>`).join(", ") } });
 
 /* árabe: as traduções ficam em conteudo/traducao-ar.js; o que faltar aparece em francês */
 const AR = require("./conteudo/traducao-ar.js");
