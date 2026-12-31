@@ -126,6 +126,36 @@
   }
 })();
 
+/* Linha das seções: Seleções abre a lista (todos os países, CAN 2027, CHAN e Eliminatórias da Copa). No computador a
+   lista aparece embaixo de Seleções; no celular, na largura da tela. Fecha com um clique fora, com Esc ou ao rolar a
+   linha para o lado. Sem JavaScript, Seleções leva à página Seleções. */
+(function () {
+  var a = document.querySelector("[data-sec-abre]");
+  var sub = document.getElementById("sec-sel");
+  if (!a || !sub) return;
+  var nav = a.closest(".secoes"), linha = a.closest(".sec-l");
+  a.setAttribute("role", "button");
+  a.setAttribute("aria-haspopup", "true");
+  a.setAttribute("aria-expanded", "false");
+  function posicionar() {
+    sub.style.left = sub.style.right = "";
+    if (window.innerWidth <= 720) return;
+    var r = a.getBoundingClientRect(), n = nav.getBoundingClientRect(), w = sub.offsetWidth;
+    if (document.documentElement.dir === "rtl") sub.style.right = Math.max(0, Math.min(n.right - r.right, n.width - w)) + "px";
+    else sub.style.left = Math.max(0, Math.min(r.left - n.left, n.width - w)) + "px";
+  }
+  function abrir(sim) {
+    sub.hidden = !sim;
+    a.setAttribute("aria-expanded", sim ? "true" : "false");
+    if (sim) posicionar();
+  }
+  a.addEventListener("click", function (e) { e.preventDefault(); abrir(sub.hidden); });
+  document.addEventListener("click", function (e) { if (!sub.hidden && !sub.contains(e.target) && !a.contains(e.target)) abrir(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sub.hidden) { abrir(false); a.focus(); } });
+  if (linha) linha.addEventListener("scroll", function () { if (!sub.hidden && window.innerWidth > 720) abrir(false); }, { passive: true });
+  window.addEventListener("resize", function () { if (!sub.hidden) posicionar(); });
+})();
+
 /* Cabeçalho: o botão MENU abre o menu lateral. O seletor de países fica na aba Países da página Seleções
    (pp-inline): o visitante escolhe o país, depois o esporte, e em cada esporte masculino ou feminino.
    Sem JavaScript, MENU abre o menu pelo endereço #menu e cada país leva direto à página dele. */
@@ -223,7 +253,8 @@
        a página do país não tem seção vazia. */
     var lista = janela.querySelector(".pp-esp");
     var cartoes = lista ? Array.prototype.slice.call(lista.children) : [];
-    janela.querySelectorAll(".pp-grid a").forEach(function (a) {
+    /* sem o passo dos esportes (página Seleções), o país abre direto a página da seleção */
+    if (lista) janela.querySelectorAll(".pp-grid a").forEach(function (a) {
       a.addEventListener("click", function (e) {
         e.preventDefault();
         var img = a.querySelector("img");
@@ -360,6 +391,9 @@
   var titulos = raiz.querySelectorAll("[data-gen-t]");
   function generoDe(h) {
     if (h === "masculino" || h === "feminino") return h;
+    /* endereço antigo da página do país (#masculino-futebol, #feminino-handebol): abre o gênero */
+    var m = /^(masculino|feminino)-/.exec(h || "");
+    if (m && !document.getElementById(h)) return m[1];
     var el = h ? document.getElementById(h) : null;
     if (!el || !raiz.contains(el)) return null;
     while (el && el !== raiz) {
