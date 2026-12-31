@@ -484,9 +484,36 @@ function campDirHtml() {
     <ul class="camp-dir">${lista.map((c) => { const a = campAuto(c); const tab = a && a.tabela && a.tabela.length;
       return `<li><a href="${campUrl(c)}"><span class="pais">${bandeira(c.code)}<span>${esc(L(c.nome))}</span></span><span class="liga">${esc(c.liga)}</span>${tab ? `<span class="selo">${esc(T("campSelo"))}</span>` : ""}</a></li>`; }).join("")}</ul></section>`;
 }
+/* mapa da África na coluna da página Ligas nacionais: cada país leva ao seu campeonato e mostra o nome ao passar o mouse;
+   verde quando o campeonato tem tabela, cinza quando não tem. Ilhas e países pequenos têm um ponto clicável.
+   Contornos em conteudo/mapa-africa.js. No celular o mapa some e ficam os cartões */
+let MAPA = null;
+try { MAPA = require("./conteudo/mapa-africa.js"); } catch (e) { /* sem o mapa, a coluna fica com o quadro Em números */ }
+function mapaLigas() {
+  if (!MAPA) return "";
+  const porCode = Object.fromEntries(CAMP.map((c) => [c.code, c]));
+  const tem = (c) => { const a = campAuto(c); return !!(a && a.tabela && a.tabela.length); };
+  const link = (code, forma) => {
+    const c = porCode[code];
+    if (!c) return "";
+    const nome = `${L(c.nome)} · ${c.liga}`;
+    return `<a href="${campUrl(c)}" class="m-p${tem(c) ? " com" : ""}" data-nome="${esc(nome)}" aria-label="${esc(nome)}">${forma}</a>`;
+  };
+  const formas = Object.entries(MAPA.paises).map(([code, d]) => link(code, `<path d="${d}"/>`)).join("");
+  const pontos = Object.entries(MAPA.pontos).map(([code, [x, y]]) => link(code, `<circle class="m-ponto" cx="${x}" cy="${y}" r="4.6"/>`)).join("");
+  return `<section class="panel mapa-ligas" aria-labelledby="mapa-h"><h2 id="mapa-h">${esc(T("mapaTit"))}</h2>
+    <div class="m-box"><svg viewBox="0 0 ${MAPA.w} ${MAPA.h}" role="group" aria-labelledby="mapa-h">
+      <g class="m-outros">${MAPA.outros.map((d) => `<path d="${d}"/>`).join("")}</g><g class="m-paises">${formas}</g><g class="m-pontos">${pontos}</g></svg>
+      <div class="m-tip" hidden></div></div>
+    <ul class="m-leg"><li><span class="m-sw com" aria-hidden="true"></span>${esc(T("campSelo"))}</li><li><span class="m-sw" aria-hidden="true"></span>${esc(T("mapaSem"))}</li></ul>
+    <p class="note">${esc(T("mapaNota"))}</p></section>`;
+}
 /* o selo "Com tabela" só aparece quando o campeonato tem a classificação no site */
 Object.assign(D.UI, {
   campSelo: { pt: "Com tabela", fr: "Avec classement", en: "With table", ar: "مع الجدول" },
+  mapaTit: { pt: "Mapa dos campeonatos", fr: "Carte des championnats", en: "League map", ar: "خريطة البطولات" },
+  mapaSem: { pt: "Sem tabela", fr: "Sans classement", en: "No table yet", ar: "بلا جدول" },
+  mapaNota: { pt: "Clique num país para abrir o campeonato. Os pontos marcam as ilhas e os países pequenos.", fr: "Cliquez sur un pays pour ouvrir son championnat. Les points indiquent les îles et les petits pays.", en: "Click a country to open its league. Dots mark islands and small countries.", ar: "انقر على دولة لفتح بطولتها. النقاط تشير إلى الجزر والدول الصغيرة." },
   campDirNota: { pt: "Escolha o país. Os campeonatos com o selo “Com tabela” têm a classificação; nos outros, a tabela ainda não está disponível.", fr: "Choisissez un pays. Les championnats marqués « Avec classement » ont leur classement ; pour les autres, il n'est pas encore disponible.", en: "Pick a country. Leagues marked “With table” have their standings; for the others, the table isn't available yet.", ar: "اختر البلد. البطولات التي تحمل علامة «مع الجدول» يتوفر جدول ترتيبها، أما البقية فلم يتوفر جدولها بعد." }
 });
 const th = (k, cls = "") => { const [a, t] = T(k).split("|"); return `<th${cls ? ` class="${cls}"` : ""}><abbr title="${esc(t)}">${esc(a)}</abbr></th>`; };
@@ -1530,7 +1557,7 @@ function categoryPage(k) {
   return ad("topo") + ABAS.pagina({
     cabeca: `<div class="page-head cat-${k}"><h1>${esc(catName(k))}</h1></div>`,
     corpo: { masculino: masc, feminino: fem },
-    lado: { masculino: HI.painel(k), feminino: HI.painel(FEM_PAINEL[k]) },
+    lado: { masculino: (k === "ligas" && mapaLigas()) || HI.painel(k), feminino: HI.painel(FEM_PAINEL[k]) },
     ad: ad("lateral")
   });
 }
