@@ -8,7 +8,8 @@
   /* Horários: as páginas saem em GMT; aqui convertemos para o fuso de quem visita. */
   try {
     var tf = new Intl.DateTimeFormat(locale, { hour: "2-digit", minute: "2-digit" });
-    var df = new Intl.DateTimeFormat(locale, { weekday: "short", day: "2-digit", month: "2-digit" });
+    /* data dos jogos com o ano (qua., 24/03/2027) */
+    var df = new Intl.DateTimeFormat(locale, { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric" });
     var localDay = function (d) { return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
     var utcDay = function (d) { return d.getUTCFullYear() + "-" + (d.getUTCMonth() + 1) + "-" + d.getUTCDate(); };
     document.querySelectorAll("time[data-local]").forEach(function (el) {
@@ -23,8 +24,14 @@
     });
     var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
     if (tz) {
+      /* nome do fuso como as pessoas falam ("Horário de Brasília", "West Africa Time"); sem ele, o código do fuso */
+      var nomeFuso = "";
+      try {
+        var pz = new Intl.DateTimeFormat(locale, { timeZone: tz, timeZoneName: "longGeneric" }).formatToParts(new Date()).filter(function (x) { return x.type === "timeZoneName"; })[0];
+        if (pz && !/^(GMT|UTC)/.test(pz.value)) nomeFuso = cap(pz.value.replace(/Padrão /, ""));
+      } catch (e) { /* navegador sem esse formato */ }
       document.querySelectorAll("[data-tz-template]").forEach(function (el) {
-        el.textContent = el.getAttribute("data-tz-template").replace("{tz}", tz.replace(/_/g, " "));
+        el.textContent = nomeFuso || el.getAttribute("data-tz-template").replace("{tz}", tz.replace(/_/g, " "));
       });
     }
   } catch (e) { /* mantém os horários em GMT */ }
