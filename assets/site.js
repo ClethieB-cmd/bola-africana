@@ -772,11 +772,66 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-liga-abas]"), func
 
 /* Mapa dos campeonatos (Ligas nacionais): bandeira, país e liga aparecem ao passar o mouse ou ao focar com o teclado;
    a caixa "Escolha um país" abre o campeonato escolhido */
+/* zoom do mapa: botões +, − e Ver tudo mudam o viewBox do SVG; ampliado, o mapa pode ser arrastado (mouse ou dedo).
+   A roda do mouse continua rolando a página. Os pontos das ilhas mantêm o mesmo tamanho na tela em qualquer zoom */
+function zoomMapa(box) {
+  var svg = box.querySelector("svg"), barra = box.querySelector(".m-zoom");
+  if (!svg || !barra) return;
+  var vb = svg.getAttribute("viewBox").split(/\s+/).map(Number), W = vb[2], H = vb[3];
+  var z = 1, cx = W / 2, cy = H / 2, MAX = 8;
+  var pontos = Array.prototype.slice.call(svg.querySelectorAll("circle"));
+  var r0 = pontos.map(function (c) { return +c.getAttribute("r"); });
+  var bMais = barra.querySelector('[data-z="mais"]'), bMenos = barra.querySelector('[data-z="menos"]');
+  function aplicar() {
+    var w = W / z, h = H / z;
+    cx = Math.min(Math.max(cx, w / 2), W - w / 2);
+    cy = Math.min(Math.max(cy, h / 2), H - h / 2);
+    svg.setAttribute("viewBox", [cx - w / 2, cy - h / 2, w, h].map(function (n) { return Math.round(n * 100) / 100; }).join(" "));
+    pontos.forEach(function (c, i) { c.setAttribute("r", Math.round(r0[i] / Math.sqrt(z) * 100) / 100); });
+    box.classList.toggle("ampliado", z > 1);
+    bMais.disabled = z >= MAX;
+    bMenos.disabled = z <= 1;
+  }
+  barra.hidden = false;
+  barra.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("button") : null;
+    if (!b) return;
+    var q = b.getAttribute("data-z");
+    if (q === "mais") z = Math.min(MAX, z * 1.6);
+    else if (q === "menos") z = Math.max(1, z / 1.6);
+    else { z = 1; cx = W / 2; cy = H / 2; }
+    if (z < 1.01) { z = 1; }
+    aplicar();
+  });
+  /* arrastar: só com o mapa ampliado; um arraste não abre o país em que começou */
+  var ini = null, moveu = false;
+  svg.addEventListener("pointerdown", function (e) {
+    if (z <= 1 || (e.pointerType === "mouse" && e.button !== 0)) return;
+    ini = { x: e.clientX, y: e.clientY, cx: cx, cy: cy };
+    moveu = false;
+  });
+  svg.addEventListener("pointermove", function (e) {
+    if (!ini) return;
+    var dx = e.clientX - ini.x, dy = e.clientY - ini.y;
+    if (!moveu && Math.abs(dx) + Math.abs(dy) < 4) return;
+    if (!moveu) { moveu = true; box.classList.add("arrastando"); try { svg.setPointerCapture(e.pointerId); } catch (err) {} }
+    var k = (W / z) / svg.getBoundingClientRect().width;
+    cx = ini.cx - dx * k;
+    cy = ini.cy - dy * k;
+    aplicar();
+  });
+  function fim() { ini = null; box.classList.remove("arrastando"); }
+  svg.addEventListener("pointerup", fim);
+  svg.addEventListener("pointercancel", fim);
+  svg.addEventListener("click", function (e) { if (moveu) { e.preventDefault(); e.stopPropagation(); moveu = false; } }, true);
+  aplicar();
+}
 (function () {
   document.querySelectorAll("select[data-ir]").forEach(function (s) {
     s.addEventListener("change", function () { if (s.value) location.href = s.value; });
   });
   document.querySelectorAll(".mapa-ligas .m-box").forEach(function (box) {
+    zoomMapa(box);
     var tip = box.querySelector(".m-tip");
     if (!tip) return;
     function mostrar(a, x, y) {
