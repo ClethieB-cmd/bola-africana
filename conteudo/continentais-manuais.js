@@ -125,38 +125,49 @@ module.exports = {
       ["Djigui Diarra","Young Africans",1] ]
   },
 
-  /* Copa das Confederações 2026/27, fase de grupos depois de duas rodadas. Placares iguais no FotMob, no Sofascore e no AfricaSoccer, conferidos em 11/12/2026.\n     CR Belouizdad x Red Arrows, da 1ª rodada, está marcado para 12/12; a vaga do CR Belouizdad só foi decidida em 1º/12, contra o AS Douanes.\n     Na 3ª rodada, só entram os jogos com a mesma data no FotMob e no Sofascore; os outros ficam de fora até a confirmação.\n     Ordem do Grupo C: pontos, saldo e gols marcados, como no FotMob. */
+  /* Copa das Confederações 2026/27, fase de grupos depois de três rodadas. Tabela e placares iguais no FotMob e no Sofascore, conferidos em 31/12/2026.
+     A 4ª rodada ainda não tem data igual nas duas fontes (o Sofascore marca os oito jogos para 8/1, o FotMob os divide entre 8 e 10/1):
+     os próximos jogos ficam de fora até a confirmação. */
   cc: {
     manual: true,
     atual: true,
     ano: 2026,
     apiNome: "CAF Confederation Cup",
     temporada: "2026/27",
-    atualizado: "2026-12-11T19:00:00Z",
+    atualizado: "2026-12-31T12:00:00Z",
     fontes: [["FotMob", "https://www.fotmob.com/leagues/9468/table/caf-confed-cup"], ["Sofascore", "https://www.sofascore.com/football/tournament/africa/caf-confederations-cup/1115"], ["AfricaSoccer", "https://africasoccer.com/2026-27-caf-confederation-cup-fixtures-results/"]],
     paises: {"Al Ahly": "EGY", "Primeiro de Agosto": "ANG", "Raja Casablanca": "MAR", "ASKO Kara": "TOG", "Al Ahli Tripoli": "LBA", "AS FAR": "MAR", "Azam": "TAN", "Durban City": "RSA", "Singida Black Stars": "TAN", "Maniema Union": "COD", "Red Arrows": "ZAM", "CR Belouizdad": "ALG", "CS Sfaxien": "TUN", "USM Alger": "ALG", "Black Bulls": "MOZ", "Real Bamako": "MLI"},
     tabela: [
       { grupo: "Group A", linhas: [
-        [1, "Al Ahly", 2, 2, 0, 0, 6, 6],
-        [2, "Primeiro de Agosto", 2, 1, 0, 1, -3, 3],
-        [3, "Raja Casablanca", 2, 0, 1, 1, -1, 1],
-        [4, "ASKO Kara", 2, 0, 1, 1, -2, 1] ] },
+        [1, "Al Ahly", 3, 3, 0, 0, 8, 9],
+        [2, "Primeiro de Agosto", 3, 2, 0, 1, -2, 6],
+        [3, "Raja Casablanca", 3, 0, 1, 2, -3, 1],
+        [4, "ASKO Kara", 3, 0, 1, 2, -3, 1] ] },
       { grupo: "Group B", linhas: [
-        [1, "Al Ahli Tripoli", 2, 2, 0, 0, 3, 6],
-        [2, "AS FAR", 2, 1, 0, 1, 0, 3],
-        [3, "Azam", 2, 1, 0, 1, 0, 3],
-        [4, "Durban City", 2, 0, 0, 2, -3, 0] ] },
+        [1, "Al Ahli Tripoli", 3, 3, 0, 0, 8, 9],
+        [2, "AS FAR", 3, 2, 0, 1, 1, 6],
+        [3, "Azam", 3, 1, 0, 2, -1, 3],
+        [4, "Durban City", 3, 0, 0, 3, -8, 0] ] },
       { grupo: "Group C", linhas: [
-        [1, "Singida Black Stars", 2, 1, 0, 1, 2, 3],
-        [2, "Maniema Union", 2, 1, 0, 1, 1, 3],
-        [3, "Red Arrows", 1, 1, 0, 0, 1, 3],
-        [4, "CR Belouizdad", 1, 0, 0, 1, -4, 0] ] },
+        [1, "CR Belouizdad", 3, 2, 0, 1, 2, 6],
+        [2, "Singida Black Stars", 3, 1, 1, 1, 2, 4],
+        [3, "Red Arrows", 3, 1, 1, 1, -3, 4],
+        [4, "Maniema Union", 3, 1, 0, 2, -1, 3] ] },
       { grupo: "Group D", linhas: [
-        [1, "CS Sfaxien", 2, 2, 0, 0, 4, 6],
-        [2, "USM Alger", 2, 2, 0, 0, 2, 6],
-        [3, "Black Bulls", 2, 0, 0, 2, -2, 0],
-        [4, "Real Bamako", 2, 0, 0, 2, -4, 0] ] } ],
+        [1, "CS Sfaxien", 3, 2, 1, 0, 4, 7],
+        [2, "USM Alger", 3, 2, 1, 0, 2, 7],
+        [3, "Black Bulls", 3, 1, 0, 2, 0, 3],
+        [4, "Real Bamako", 3, 0, 0, 3, -6, 0] ] } ],
     resultados: [
+      {"d": "2026-12-20T19:00:00Z", "c": "USM Alger", "f": "CS Sfaxien", "gc": 2, "gf": 2},
+      {"d": "2026-12-20T16:00:00Z", "c": "Al Ahly", "f": "Raja Casablanca", "gc": 3, "gf": 1},
+      {"d": "2026-12-20T16:00:00Z", "c": "Real Bamako", "f": "Black Bulls", "gc": 1, "gf": 3},
+      {"d": "2026-12-19T19:00:00Z", "c": "AS FAR", "f": "Azam", "gc": 1, "gf": 0},
+      {"d": "2026-12-19T19:00:00Z", "c": "Durban City", "f": "Al Ahli Tripoli", "gc": 0, "gf": 5},
+      {"d": "2026-12-19T16:00:00Z", "c": "Primeiro de Agosto", "f": "ASKO Kara", "gc": 1, "gf": 0},
+      {"d": "2026-12-19T13:00:00Z", "c": "Red Arrows", "f": "Singida Black Stars", "gc": 1, "gf": 1},
+      {"d": "2026-12-18T19:00:00Z", "c": "CR Belouizdad", "f": "Maniema Union", "gc": 2, "gf": 0},
+      {"d": "2026-12-12T19:00:00Z", "c": "CR Belouizdad", "f": "Red Arrows", "gc": 4, "gf": 0},
       {"d": "2026-12-06T16:00:00Z", "c": "Real Bamako", "f": "CS Sfaxien", "gc": 1, "gf": 4},
       {"d": "2026-12-06T16:00:00Z", "c": "ASKO Kara", "f": "Al Ahly", "gc": 0, "gf": 2},
       {"d": "2026-12-06T13:00:00Z", "c": "Black Bulls", "f": "USM Alger", "gc": 2, "gf": 3},
@@ -172,9 +183,6 @@ module.exports = {
       {"d": "2026-11-28T19:00:00Z", "c": "AS FAR", "f": "Durban City", "gc": 3, "gf": 1},
       {"d": "2026-11-28T19:00:00Z", "c": "Raja Casablanca", "f": "ASKO Kara", "gc": 0, "gf": 0},
       {"d": "2026-11-27T13:00:00Z", "c": "Azam", "f": "Al Ahli Tripoli", "gc": 1, "gf": 2} ],
-    proximos: [
-      {"d": "2026-12-12T19:00:00Z", "c": "CR Belouizdad", "f": "Red Arrows", "gc": null, "gf": null},
-      {"d": "2026-12-19T16:00:00Z", "c": "Primeiro de Agosto", "f": "ASKO Kara", "gc": null, "gf": null},
-      {"d": "2026-12-20T16:00:00Z", "c": "Al Ahly", "f": "Raja Casablanca", "gc": null, "gf": null} ]
+    proximos: []
   }
 };
