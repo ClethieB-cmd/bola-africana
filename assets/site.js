@@ -774,16 +774,14 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-liga-abas]"), func
    Tocar ou clicar num país (ou ponto), ou escolher na caixa "Escolha um país", só destaca o país e mostra bandeira, nome,
    liga e o botão "Ver campeonato"; só o botão abre a página. Arrastar não seleciona nada. Com o mouse, bandeira, país e
    liga também aparecem numa dica ao passar por cima.
-   Zoom: + / − / Ver tudo mudam o viewBox; ampliado, o mapa se arrasta (mouse ou dedo); no celular amplia com dois dedos.
-   Sem zoom, um dedo rola a página normalmente e a roda do mouse sempre rola a página. Os pontos das ilhas mantêm quase o
-   mesmo tamanho na tela em qualquer zoom */
+   Zoom só no celular, com dois dedos: o mapa amplia enquanto os dedos estão na tela e, quando eles saem, volta ao tamanho
+   inteiro. Com um dedo a página rola normalmente; no computador não há zoom e a roda do mouse rola a página */
 function zoomMapa(quadro) {
-  var svg = quadro.querySelector("svg"), barra = quadro.querySelector(".m-zoom");
-  if (!svg || !barra) return null;
+  var svg = quadro.querySelector("svg");
+  if (!svg) return null;
   var vb = svg.getAttribute("viewBox").split(/\s+/).map(Number), X0 = vb[0], Y0 = vb[1], W = vb[2], H = vb[3];
-  var z = 1, cx = X0 + W / 2, cy = Y0 + H / 2, MAX = 8;
+  var z = 1, cx = X0 + W / 2, cy = Y0 + H / 2, MAX = 8, anim = 0;
   Array.prototype.forEach.call(svg.querySelectorAll("circle"), function (c) { c.setAttribute("data-r0", c.getAttribute("r")); });
-  var bMais = barra.querySelector('[data-z="mais"]'), bMenos = barra.querySelector('[data-z="menos"]');
   function aplicar() {
     var w = W / z, h = H / z;
     cx = Math.min(Math.max(cx, X0 + w / 2), X0 + W - w / 2);
@@ -791,53 +789,47 @@ function zoomMapa(quadro) {
     svg.setAttribute("viewBox", [cx - w / 2, cy - h / 2, w, h].map(function (n) { return Math.round(n * 100) / 100; }).join(" "));
     Array.prototype.forEach.call(svg.querySelectorAll("circle[data-r0]"), function (c) { c.setAttribute("r", Math.round(+c.getAttribute("data-r0") / Math.sqrt(z) * 100) / 100); });
     quadro.classList.toggle("ampliado", z > 1);
-    bMais.disabled = z >= MAX;
-    bMenos.disabled = z <= 1;
   }
-  barra.hidden = false;
-  barra.addEventListener("click", function (e) {
-    var b = e.target.closest ? e.target.closest("button") : null;
-    if (!b) return;
-    var q = b.getAttribute("data-z");
-    if (q === "mais") z = Math.min(MAX, z * 1.6);
-    else if (q === "menos") z = Math.max(1, z / 1.6);
-    else { z = 1; cx = X0 + W / 2; cy = Y0 + H / 2; }
-    if (z < 1.01) z = 1;
-    aplicar();
-  });
-  /* arrastar: move o mapa só quando ampliado; qualquer arraste (ampliado ou não) cancela o clique em que começou */
+  /* volta ao mapa inteiro em 0,25 s (na hora, para quem pediu menos movimento no sistema) */
+  function voltar() {
+    var z0 = z, x0 = cx, y0 = cy, xc = X0 + W / 2, yc = Y0 + H / 2, t0 = null;
+    if (anim && window.cancelAnimationFrame) cancelAnimationFrame(anim);
+    var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (z0 <= 1 || calmo || !window.requestAnimationFrame) { z = 1; cx = xc; cy = yc; aplicar(); return; }
+    function passo(t) {
+      if (t0 === null) t0 = t;
+      var k = Math.min(1, (t - t0) / 250), e = 1 - Math.pow(1 - k, 3);
+      z = z0 + (1 - z0) * e; cx = x0 + (xc - x0) * e; cy = y0 + (yc - y0) * e;
+      if (k >= 1) { z = 1; cx = xc; cy = yc; anim = 0; } else anim = requestAnimationFrame(passo);
+      aplicar();
+    }
+    anim = requestAnimationFrame(passo);
+  }
+  /* qualquer arraste (mouse ou dedo) cancela o clique em que começou: arrastar não seleciona país */
   var ini = null, moveu = false, pin = null;
   svg.addEventListener("dragstart", function (e) { e.preventDefault(); });
   svg.addEventListener("pointerdown", function (e) {
     if (pin || (e.pointerType === "mouse" && e.button !== 0)) return;
-    ini = { x: e.clientX, y: e.clientY, cx: cx, cy: cy, id: e.pointerId };
+    ini = { x: e.clientX, y: e.clientY, id: e.pointerId };
     moveu = false;
   });
   svg.addEventListener("pointermove", function (e) {
-    if (!ini || pin || e.pointerId !== ini.id) return;
-    var dx = e.clientX - ini.x, dy = e.clientY - ini.y;
-    if (!moveu && Math.abs(dx) + Math.abs(dy) < 6) return;
-    moveu = true;
-    if (z <= 1) return;
-    if (!quadro.classList.contains("arrastando")) { quadro.classList.add("arrastando"); try { svg.setPointerCapture(e.pointerId); } catch (err) {} }
-    var k = (W / z) / svg.getBoundingClientRect().width;
-    cx = ini.cx - dx * k;
-    cy = ini.cy - dy * k;
-    aplicar();
+    if (!ini || e.pointerId !== ini.id) return;
+    if (Math.abs(e.clientX - ini.x) + Math.abs(e.clientY - ini.y) >= 6) moveu = true;
   });
-  function fim() { ini = null; quadro.classList.remove("arrastando"); }
-  svg.addEventListener("pointerup", fim);
-  svg.addEventListener("pointercancel", function () { fim(); moveu = true; });
+  svg.addEventListener("pointerup", function () { ini = null; });
+  svg.addEventListener("pointercancel", function () { ini = null; moveu = true; });
   svg.addEventListener("click", function (e) { if (moveu) { e.preventDefault(); e.stopPropagation(); moveu = false; } }, true);
-  /* dois dedos: amplia em torno do ponto entre os dedos; o navegador não faz o zoom da página em cima do mapa */
+  /* dois dedos: amplia em torno do ponto entre os dedos e acompanha os dedos; o navegador não amplia a página em cima do mapa */
   function dist(a, b) { return Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) || 1; }
   svg.addEventListener("touchstart", function (e) {
     if (e.touches.length !== 2) return;
     e.preventDefault();
+    if (anim && window.cancelAnimationFrame) { cancelAnimationFrame(anim); anim = 0; }
     var a = e.touches[0], b = e.touches[1], r = svg.getBoundingClientRect();
     var fx = ((a.clientX + b.clientX) / 2 - r.left) / r.width, fy = ((a.clientY + b.clientY) / 2 - r.top) / r.height;
     pin = { d: dist(a, b), z: z, x: cx - W / z / 2 + fx * W / z, y: cy - H / z / 2 + fy * H / z };
-    fim();
+    ini = null;
     moveu = true;
   }, { passive: false });
   svg.addEventListener("touchmove", function (e) {
@@ -846,13 +838,13 @@ function zoomMapa(quadro) {
     var a = e.touches[0], b = e.touches[1], r = svg.getBoundingClientRect();
     var fx = ((a.clientX + b.clientX) / 2 - r.left) / r.width, fy = ((a.clientY + b.clientY) / 2 - r.top) / r.height;
     z = Math.min(MAX, Math.max(1, pin.z * dist(a, b) / pin.d));
-    if (z < 1.03) z = 1;
     cx = pin.x - (fx - 0.5) * W / z;
     cy = pin.y - (fy - 0.5) * H / z;
     aplicar();
   }, { passive: false });
-  svg.addEventListener("touchend", function (e) { if (pin && e.touches.length < 2) { pin = null; moveu = true; } });
-  svg.addEventListener("touchcancel", function () { pin = null; });
+  function soltar(e) { if (pin && (!e.touches || e.touches.length < 2)) { pin = null; moveu = true; voltar(); } }
+  svg.addEventListener("touchend", soltar);
+  svg.addEventListener("touchcancel", soltar);
   aplicar();
   return true;
 }
