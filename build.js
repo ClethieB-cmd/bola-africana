@@ -487,8 +487,9 @@ function campDirHtml() {
 /* mapa da África na página Ligas nacionais, no lugar dos cartões dos 54 países: verde quando o campeonato tem tabela,
    cinza quando não tem; ilhas e países pequenos têm um ponto. Tocar ou clicar num país (ou escolher na caixa "Escolha um
    país") só destaca o país e mostra bandeira, nome, liga e o botão "Ver campeonato"; só o botão abre a página. Os links
-   continuam no SVG para quem navega sem JavaScript. No computador são duas colunas (mapa num quadro à esquerda, caixa e
-   país escolhido à direita); no celular, a caixa em cima, o mapa e o cartão do país embaixo.
+   continuam no SVG para quem navega sem JavaScript. No computador são duas colunas (mapa e legenda num quadro à
+   esquerda, caixa e país escolhido à direita); no celular, a caixa em cima, o mapa, o cartão do país logo abaixo dele e,
+   por último, a legenda e o texto de ajuda.
    Contornos em conteudo/mapa-africa.js; o viewBox ganha uma margem para nenhum ponto ficar cortado na borda */
 let MAPA = null;
 try { MAPA = require("./conteudo/mapa-africa.js"); } catch (e) { /* sem o mapa, ficam os cartões */ }
@@ -517,10 +518,10 @@ function mapaPagina() {
     <div class="m-quadro"><div class="m-zoom" hidden><button type="button" data-z="mais" aria-label="${esc(T("mapaMais"))}">+</button><button type="button" data-z="menos" aria-label="${esc(T("mapaMenos"))}">−</button><button type="button" data-z="tudo">${esc(T("mapaTudo"))}</button></div>
       <div class="m-box"><svg viewBox="${-M} ${-M} ${MAPA.w + 2 * M} ${MAPA.h + 2 * M}" role="group" aria-labelledby="sec-camp">
       <g class="m-outros">${MAPA.outros.map((d) => `<path d="${d}"/>`).join("")}</g><g class="m-paises">${formas}</g><g class="m-pontos">${pontos}</g><g class="m-destaque" aria-hidden="true"></g></svg>
-      <div class="m-tip" hidden></div></div>
-      <ul class="m-leg"><li><span class="m-sw com" aria-hidden="true"></span>${esc(T("campSelo"))}</li><li><span class="m-sw" aria-hidden="true"></span>${esc(T("mapaSem"))}</li></ul>
-      <p class="note">${esc(T("mapaNota"))}</p></div>
+      <div class="m-tip" hidden></div></div></div>
     <div class="m-card" aria-live="polite" data-com="${esc(T("campSelo"))}" data-sem="${esc(T("mapaSemTab"))}" data-ver="${esc(T("mapaVer"))}"><p class="m-card-vazio">${esc(T("mapaToque"))}</p></div>
+    <div class="m-ajuda"><ul class="m-leg"><li><span class="m-sw com" aria-hidden="true"></span>${esc(T("campSelo"))}</li><li><span class="m-sw" aria-hidden="true"></span>${esc(T("mapaSem"))}</li></ul>
+      <p class="note">${esc(T("mapaNota"))}</p></div>
     </div></section>`;
 }
 /* o selo "Com tabela" só aparece quando o campeonato tem a classificação no site */
