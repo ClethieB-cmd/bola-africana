@@ -733,8 +733,8 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-liga-abas]"), func
   window.addEventListener("hashchange", function () { var s = ler(location.hash); if (s) mostrar(s.k, s.g, true); });
 })();
 
-/* Página Tabelas: a aba de cima escolhe a competição e, nas ligas nacionais, a de baixo escolhe a região. O
-   endereço guarda a escolha (#cl, #ligas, #ligas-oeste). */
+/* Página Tabelas: a aba de cima escolhe a competição; abaixo dela, Masculino ou Feminino (a Copa das Confederações
+   não tem seletor) e, nas ligas nacionais, a região. O endereço guarda a escolha (#cl, #cl-feminino, #ligas-oeste). */
 (function () {
   var raiz = document.querySelector("[data-tb]");
   if (!raiz) return;
@@ -742,30 +742,41 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-liga-abas]"), func
   var chips = raiz.querySelectorAll("[data-tb-k]"), ps = raiz.querySelectorAll(".tb-p");
   var regs = raiz.querySelectorAll("[data-tb-r]"), rps = raiz.querySelectorAll(".lt-reg");
   var faixa = raiz.querySelector(".nt-cs"), faixaR = raiz.querySelector(".tb-rs");
-  var atual = { k: chips[0].getAttribute("data-tb-k"), r: regs.length ? regs[0].getAttribute("data-tb-r") : "" };
+  var atual = { k: chips[0].getAttribute("data-tb-k"), r: regs.length ? regs[0].getAttribute("data-tb-r") : "", g: "masculino" };
   function de(sel, v) { return raiz.querySelector("[" + sel + '="' + v + '"]'); }
+  function painel(k) { return raiz.querySelector('.tb-p[data-k="' + k + '"]'); }
   function ler(h) {
     var m = (h || "").replace(/^#/, "").match(/^([a-z]+)(?:-([a-z]+))?$/);
     if (!m || !de("data-tb-k", m[1])) return null;
-    return { k: m[1], r: m[1] === "ligas" && m[2] && de("data-tb-r", m[2]) ? m[2] : atual.r };
+    var fem = m[2] === "feminino";
+    return { k: m[1], g: fem ? "feminino" : "masculino", r: m[1] === "ligas" && m[2] && !fem && de("data-tb-r", m[2]) ? m[2] : atual.r };
   }
   function centrar(f, el) {
     if (!f || !el || f.scrollWidth <= f.clientWidth) return;
     var a = el.getBoundingClientRect(), b = f.getBoundingClientRect();
     f.scrollLeft += (a.left + a.width / 2) - (b.left + b.width / 2);
   }
-  function marcar(lista, el) { lista.forEach(function (x) { var s = x === el; x.setAttribute("aria-selected", s ? "true" : "false"); x.tabIndex = s ? 0 : -1; }); }
-  function mostrar(k, r) {
-    atual = { k: k, r: r };
-    var c = de("data-tb-k", k), g = de("data-tb-r", r);
+  function marcar(lista, el) { Array.prototype.forEach.call(lista, function (x) { var s = x === el; x.setAttribute("aria-selected", s ? "true" : "false"); x.tabIndex = s ? 0 : -1; }); }
+  function mostrar(k, r, g) {
+    var p = painel(k);
+    if (!p || !p.querySelector("[data-tb-g]")) g = "masculino";
+    atual = { k: k, r: r, g: g };
+    var c = de("data-tb-k", k), rg = de("data-tb-r", r);
     marcar(chips, c);
-    marcar(regs, g);
-    ps.forEach(function (p) { p.hidden = p.getAttribute("data-k") !== k; });
-    rps.forEach(function (p) { p.hidden = p.getAttribute("data-r") !== r; });
+    marcar(regs, rg);
+    ps.forEach(function (x) { x.hidden = x.getAttribute("data-k") !== k; });
+    rps.forEach(function (x) { x.hidden = x.getAttribute("data-r") !== r; });
+    raiz.querySelectorAll(".tb-gp").forEach(function (x) { x.hidden = x.getAttribute("data-g") !== g; });
+    ps.forEach(function (x) { var gs = x.querySelectorAll("[data-tb-g]"); marcar(gs, x.querySelector('[data-tb-g="' + g + '"]')); });
     centrar(faixa, c);
-    if (k === "ligas") centrar(faixaR, g);
+    if (k === "ligas" && g === "masculino") centrar(faixaR, rg);
   }
-  function ir(k, r) { history.replaceState(null, "", "#" + (k === "ligas" ? "ligas-" + r : k)); mostrar(k, r); }
+  function ir(k, r, g) {
+    var p = painel(k);
+    if (!p || !p.querySelector("[data-tb-g]")) g = "masculino";
+    history.replaceState(null, "", "#" + (g === "feminino" ? k + "-feminino" : k === "ligas" ? "ligas-" + r : k));
+    mostrar(k, r, g);
+  }
   function setas(lista, i, e, fn) {
     var rtl = document.documentElement.dir === "rtl", d = 0;
     if (e.key === "ArrowRight") d = rtl ? -1 : 1;
@@ -777,16 +788,27 @@ Array.prototype.forEach.call(document.querySelectorAll("[data-liga-abas]"), func
     n.focus();
   }
   chips.forEach(function (x, i) {
-    x.addEventListener("click", function (e) { e.preventDefault(); ir(x.getAttribute("data-tb-k"), atual.r); });
-    x.addEventListener("keydown", function (e) { setas(chips, i, e, function (n) { ir(n.getAttribute("data-tb-k"), atual.r); }); });
+    x.addEventListener("click", function (e) { e.preventDefault(); ir(x.getAttribute("data-tb-k"), atual.r, atual.g); });
+    x.addEventListener("keydown", function (e) { setas(chips, i, e, function (n) { ir(n.getAttribute("data-tb-k"), atual.r, atual.g); }); });
   });
   regs.forEach(function (x, i) {
-    x.addEventListener("click", function (e) { e.preventDefault(); ir("ligas", x.getAttribute("data-tb-r")); });
-    x.addEventListener("keydown", function (e) { setas(regs, i, e, function (n) { ir("ligas", n.getAttribute("data-tb-r")); }); });
+    x.addEventListener("click", function (e) { e.preventDefault(); ir("ligas", x.getAttribute("data-tb-r"), "masculino"); });
+    x.addEventListener("keydown", function (e) { setas(regs, i, e, function (n) { ir("ligas", n.getAttribute("data-tb-r"), "masculino"); }); });
+  });
+  ps.forEach(function (p) {
+    var gs = p.querySelectorAll("[data-tb-g]");
+    gs.forEach(function (x, i) {
+      x.addEventListener("click", function (e) { e.preventDefault(); ir(p.getAttribute("data-k"), atual.r, x.getAttribute("data-tb-g")); });
+      x.addEventListener("keydown", function (e) { setas(gs, i, e, function (n) { ir(p.getAttribute("data-k"), atual.r, n.getAttribute("data-tb-g")); }); });
+    });
+  });
+  /* links internos da página (por exemplo, da Copa Feminina para os grupos da CAN Feminina) */
+  raiz.querySelectorAll("[data-tb-ir]").forEach(function (a) {
+    a.addEventListener("click", function (e) { var s = ler("#" + a.getAttribute("data-tb-ir")); if (!s) return; e.preventDefault(); ir(s.k, s.r, s.g); window.scrollTo({ top: raiz.getBoundingClientRect().top + window.pageYOffset - 80 }); });
   });
   var ini = ler(location.hash) || atual;
-  mostrar(ini.k, ini.r);
-  window.addEventListener("hashchange", function () { var s = ler(location.hash); if (s) mostrar(s.k, s.r); });
+  mostrar(ini.k, ini.r, ini.g);
+  window.addEventListener("hashchange", function () { var s = ler(location.hash); if (s) mostrar(s.k, s.r, s.g); });
 })();
 
 /* Início: "Mais notícias" mostra as primeiras e o botão Ver mais abre mais um lote a cada toque. */
