@@ -1177,11 +1177,13 @@ table.st-tab thead th.v { font: 600 12.5px/1.2 var(--font-body); }
 [dir="rtl"] .dr-sub .dr-3 a { padding: 6px 14px 6px 20px; }
 /* páginas de competição de seleções no formato da página do campeonato */
 .la-trofeu { color: var(--brand); }
-/* foto do troféu (CAN): recorte no centro do troféu; desenho (Liga dos Campeões): inteiro, sem moldura */
+/* foto do troféu (CAN e Liga dos Campeões): quadrada, ocupa a caixa inteira, um pouco maior que o logotipo das ligas */
 .la-logo.la-foto, .la-logo.la-desenho { overflow: hidden; }
+.la-logo.la-foto { width: 88px; height: 88px; border: 0; }
 .la-foto svg, .la-desenho svg { display: none; }
-.la-logo.la-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 14% 50%; transform: scale(2.6) translateY(4%); transform-origin: 50% 28%; border-radius: 0; box-shadow: none; }
+.la-logo.la-foto img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; box-shadow: none; }
 .la-logo.la-desenho img { width: auto; height: 84%; border-radius: 0; box-shadow: none; }
+@media (max-width: 720px) { .la-logo.la-foto { width: 64px; height: 64px; } }
 .foto-credito { margin-top: 28px; }
 .foto-credito a { color: inherit; }
 .lm-fase { grid-column: 1 / -1; margin-bottom: -4px; font: 800 11px/1.2 var(--font-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
@@ -1190,6 +1192,10 @@ table.classif .tm-sel { display: inline-flex; align-items: center; gap: 8px; }
 table.classif .tm-sel .n a { color: inherit; text-decoration: none; }
 table.classif .tm-sel .n a:hover { text-decoration: underline; }
 table.la-mini td.gr { width: 26px; color: var(--muted); font-weight: 700; }
+/* líderes dos grupos: o nome quebra em duas linhas em vez de ser cortado */
+table.la-lideres .n { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: break-word; line-height: 1.2; }
+table.la-lideres .cl { align-items: flex-start; }
+table.la-lideres .cl > :first-child { margin-top: 1px; }
 .sel-comps .liga { white-space: normal; }
 
 /* páginas de seleções (CAN 2027, CHAN, Eliminatórias da Copa): Masculino e Feminino ao lado do título, cada um com suas abas */
