@@ -1502,7 +1502,7 @@ const HI = require("./build-historia.js")({ D, esc, L, T, C, u, CATS, bandeira, 
 const EX = require("./build-extras.js")({ D, CAMP, NEWS, esc, L, T, u, bandeira, teamName, teamCode, timeTag, fmtDay, fmtTime, absUrl, pathOf, brand, storyCard, sectionHead, LOCALE, PREFIX, getLang: () => lang });
 const GEN = require("./build-generos.js")({ D, X, CATS, ESP, HI, sorted, esc, L, T, u, storyCard, agendaList, tzHint, watchHtml, sectionHead, LOCALE, getLang: () => lang });
 /* janela Países do cabeçalho e página de cada país: país, depois gênero, depois esporte (arquivo build-paises.js) */
-const PA = require("./build-paises.js")({ D, CAMP, sorted, ESP, HI, EX, CATS, AUTO, ISO2, esc, L, T, C, u, bandeira, storyCard, tzHint, LOCALE, getLang: () => lang,
+const PA = require("./build-paises.js")({ D, CAMP, sorted, ESP, HI, EX, CATS, AUTO, ISO2, esc, L, T, C, u, bandeira, storyCard, tzHint, LOCALE, fmt, getLang: () => lang,
   SEL: { SELD, selJogos, selJogosF, selGrupos, linksFonte, diaSel, timeTag, fmtDay, fmtTime,
     fontesMundq: () => MUNDQ_FONTES.map(([k, h]) => `<a href="${esc(h)}">${esc(T(k))}</a>`).join(", ") } });
 
@@ -1677,7 +1677,7 @@ function agendaPage() {
    repescagem africana) ficam marcados. A Eritreia desistiu antes do início e não entra no Grupo E.
    Os grupos das eliminatórias de 2030 ainda não foram sorteados: não há tabela, só o aviso */
 Object.assign(D.UI, {
-  tbMundq: { pt: "Eliminatórias Copa do Mundo", fr: "Éliminatoires Coupe du monde", en: "World Cup qualifiers", ar: "تصفيات كأس العالم" },
+  tbMundq: { pt: "Eliminatórias Copa do Mundo 2026", fr: "Éliminatoires Coupe du monde 2026", en: "2026 World Cup qualifiers", ar: "تصفيات كأس العالم 2026" },
   tbMundq26: { pt: "Copa do Mundo 2026 (encerradas)", fr: "Coupe du monde 2026 (terminées)", en: "2026 World Cup (completed)", ar: "كأس العالم 2026 (انتهت)" },
   tbMundq30: { pt: "Eliminatórias de 2030: grupos ainda não sorteados", fr: "Éliminatoires 2030 : groupes pas encore tirés au sort", en: "2030 qualifiers: groups not yet drawn", ar: "تصفيات 2030: لم تُسحب قرعة المجموعات بعد" },
   tbMundqNota: { pt: "Classificação final da primeira fase das eliminatórias africanas. O primeiro de cada grupo foi à Copa do Mundo de 2026; os quatro melhores segundos colocados disputaram a repescagem africana. A Eritreia desistiu antes do início, e o Grupo E teve cinco seleções.", fr: "Classement final de la première phase des éliminatoires africaines. Le premier de chaque groupe s'est qualifié pour la Coupe du monde 2026 ; les quatre meilleurs deuxièmes ont disputé les barrages africains. L'Érythrée a renoncé avant le début, et le groupe E a compté cinq sélections.", en: "Final standings of the first round of African qualifying. Each group winner qualified for the 2026 World Cup; the four best runners-up played the African play-offs. Eritrea withdrew before the start, so Group E had five teams.", ar: "الترتيب النهائي للدور الأول من التصفيات الأفريقية. تأهل متصدر كل مجموعة إلى كأس العالم 2026، وخاض أفضل أربعة منتخبات في المركز الثاني الملحق الأفريقي. انسحبت إريتريا قبل البداية، فضمت المجموعة E خمسة منتخبات." },
