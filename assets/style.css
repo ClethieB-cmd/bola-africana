@@ -1596,6 +1596,8 @@ tr.z-rb > td:first-child { box-shadow: inset 4px 0 0 var(--z-rb); }
 .mapa-ligas .m-sw { width: 14px; height: 14px; border-radius: 3px; background: var(--line); }
 .mapa-ligas .m-sw.com { background: var(--brand); }
 .mapa-ligas .m-ajuda .note { text-align: center; margin: 0 auto; max-width: 560px; }
+.mapa-ligas .m-nota-pc { display: none; }
+@media (min-width: 721px) { .mapa-ligas .m-nota-pc { display: inline; } .mapa-ligas .m-nota-cel { display: none; } }
 /* cartão do país escolhido */
 .mapa-grande .m-card { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 18px; }
 .mapa-grande .m-card-vazio { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.45; }
