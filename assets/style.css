@@ -657,22 +657,6 @@ html[lang="ar"] .foot-slogan { letter-spacing: 0; }
 .sec-l a[aria-current="page"]::after { content: ""; position: absolute; inset-inline: 13px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--gold); }
 .sec-l li:first-child a[aria-current="page"]::after { inset-inline-start: 0; }
 /* bordas esmaecidas quando há mais seções para o lado (site.js marca .ini e .fim) */
-/* Seleções na linha das seções: a lista aparece embaixo (fora da linha que rola, para não ser cortada) */
-.secoes .wrap { position: relative; }
-.sec-l .sec-pai a { gap: 5px; }
-.sec-l .sec-pai .chev { transition: transform .15s; }
-.sec-l .sec-pai a[aria-expanded="true"] { color: #fff; }
-.sec-l .sec-pai a[aria-expanded="true"] .chev { transform: rotate(180deg); }
-.sec-sub { position: absolute; top: 100%; z-index: 60; min-width: 270px; padding: 6px 0; border-radius: 0 0 12px 12px; background: #14251D; box-shadow: 0 14px 30px rgba(0, 0, 0, .28); }
-:root[data-theme="dark"] .sec-sub { background: #0E1A14; }
-.sec-sub[hidden] { display: none; }
-.sec-sub ul { list-style: none; margin: 0; padding: 0; }
-.sec-sub a { display: block; padding: 12px 18px; color: #D5E0DA; font: 700 14.5px/1.3 var(--font-body); text-decoration: none; }
-.sec-sub li:first-child a { border-bottom: 1px solid rgba(255, 255, 255, .08); }
-.sec-sub a:hover { background: rgba(255, 255, 255, .06); color: #fff; }
-.sec-sub a:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
-.sec-sub a[aria-current="page"] { color: var(--gold); }
-@media (max-width: 720px) { .sec-sub { inset-inline: 0; min-width: 0; border-radius: 0; } .sec-sub a { padding: 14px 16px; } }
 .sec-l.fim { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 44px), transparent); }
 .sec-l.ini { -webkit-mask-image: linear-gradient(to right, transparent, #000 44px); mask-image: linear-gradient(to right, transparent, #000 44px); }
 .sec-l.ini.fim { -webkit-mask-image: linear-gradient(to right, transparent, #000 44px, #000 calc(100% - 44px), transparent); mask-image: linear-gradient(to right, transparent, #000 44px, #000 calc(100% - 44px), transparent); }
@@ -1648,3 +1632,19 @@ th.num.th-quebra { white-space: normal; line-height: 1.15; min-width: 64px; padd
 .tb-grupo { min-width: 0; }
 .tb-grupo .camp-grupo { margin-top: 10px; }
 @media (max-width: 860px) { .tb-grade { grid-template-columns: minmax(0, 1fr); } }
+/* página da seleção: os três botões das competições embaixo do nome; dentro da competição, Masculino e Feminino */
+.sel-pais .pc-comps { margin: 0 0 18px; }
+.sel-pais .pc-painel[hidden], .sel-pais .pc-g[hidden] { display: none; }
+.sel-pais .pc-h { margin: 22px 0 10px; font: 800 20px/1.2 var(--font-body); }
+.sel-pais.js .pc-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sel-pais .pc-gen { margin: 0 0 14px; }
+.sel-pais .pc-g + .pc-g { margin-top: 18px; }
+.sel-pais.js .pc-g + .pc-g { margin-top: 0; }
+.sel-pais .pc-nome { margin: 0 0 12px; color: var(--muted); font: 800 13px/1.3 var(--font-body); letter-spacing: .06em; text-transform: uppercase; }
+.sel-pais .pc-sit { margin: 0 0 14px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.sel-pais .pc-sit .pb-dl { margin: 0; }
+.sel-pais .pc-sit .note { margin: 6px 0 0; }
+.sel-pais .pc-sit dt { color: var(--brand); font: 800 12px/1.3 var(--font-body); letter-spacing: .06em; text-transform: uppercase; }
+.sel-pais .pc-sit dd { margin: 3px 0 0; font-size: 16px; font-weight: 700; }
+/* no celular os três botões quebram linha em vez de rolar para o lado, para os três ficarem à vista */
+@media (max-width: 720px) { .sel-pais .pc-comps { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding: 0; } }
