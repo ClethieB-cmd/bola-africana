@@ -8,7 +8,7 @@
 "use strict";
 
 module.exports = function (h) {
-  const { D, CAMP, sorted, ESP, HI, EX, CATS, AUTO, ISO2, esc, L, T, C, u, bandeira, storyCard, tzHint, LOCALE, getLang } = h;
+  const { D, CAMP, sorted, ESP, HI, EX, CATS, AUTO, ISO2, esc, L, T, C, u, bandeira, storyCard, tzHint, LOCALE, fmt, getLang } = h;
   /* legenda das tabelas (cores das zonas e ícones dos últimos 5): build-legenda.js */
   const leg = (zonas, forma) => require("./build-legenda.js").legenda({ T, esc }, zonas, forma);
   const U = HI.util;
@@ -199,7 +199,13 @@ module.exports = function (h) {
     const fim = x.gc != null && x.gf != null;
     const quando = !x.d ? esc(T("selDataConf")) : fim ? timeTag(x.d, "day", fmtDay(x.d)) : `${timeTag(x.d, "day", fmtDay(x.d))} · ${timeTag(x.d, "time", fmtTime(x.d))}`;
     const pen = x.pen ? ` <span class="pen">(${esc(T("selPen"))}: ${esc(C(x.pen))})</span>` : "";
-    return `<li><span class="d">${quando}${x.rot ? ` · ${esc(x.rot)}` : ""}</span><span class="j">${timeSel(x.c, code)} ${fim ? `<b>${esc(x.gc)}–${esc(x.gf)}</b>` : "×"} ${timeSel(x.f, code)}${pen}</span></li>`;
+    /* V, E ou D do ponto de vista da seleção da página (decisão por pênaltis conta como empate) */
+    let ved = "";
+    if (fim && (x.c === code || x.f === code)) {
+      const [V, E, Dd] = T("tRes").split("|"); const meu = x.c === code ? +x.gc : +x.gf, deles = x.c === code ? +x.gf : +x.gc;
+      ved = meu > deles ? `<b class="ved ved-v">${esc(V)}</b>` : meu < deles ? `<b class="ved ved-d">${esc(Dd)}</b>` : `<b class="ved ved-e">${esc(E)}</b>`;
+    }
+    return `<li><span class="d">${quando}${x.rot ? ` · ${esc(x.rot)}` : ""}</span><span class="j">${ved}${timeSel(x.c, code)} ${fim ? `<b>${esc(x.gc)}–${esc(x.gf)}</b>` : "×"} ${timeSel(x.f, code)}${pen}</span></li>`;
   };
   /* de onde vêm os jogos: as fontes de cada competição (nos próximos jogos, a nota fala de datas) */
   function fontesJogos(lista, prox = false) {
@@ -279,13 +285,237 @@ module.exports = function (h) {
     const notaSemData = prox.some((x) => !x.d) ? `<p class="note">${esc(T("selFinalNota"))}</p>` : "";
     const tabela = comp === "can" ? (g === "masculino" ? tabCanM(code) : tabCanF(code)) : comp === "copa" ? (g === "masculino" ? tabApi("mundq", code) : "") : tabApi("chan", code);
     const sit = comp === "copa" && g === "feminino" ? situacaoF(code) : null;
-    if (!prox.length && !res.length && !tabela && !sit) return "";
     const topo = sit ? `<div class="pc-sit">${dl([[T("pCopaF27"), esc(T(sit))]])}<p class="note">${esc(T("pCaminhoF"))}</p></div>` : "";
-    return topo + blocos([
+    /* resultados: os mais antigos abrem ao tocar quando passam de seis */
+    const listaRes = (l) => (l.length <= 6 ? lista(l) : `${lista(l.slice(0, 6))}<details class="pc-mais"><summary>${esc(T("pVerTodos", { n: l.length }))}</summary>${lista(l.slice(6))}</details>`);
+    const atual = prox.length || res.length || tabela ? blocos([
       [bloco(T("pProx"), prox.length ? `${prox.some((x) => x.d) ? tzHint() : ""}${lista(prox)}${notaSemData}${fontesJogos(prox, true)}` : ""),
-        bloco(T("pResult"), res.length ? `${lista(res)}${fontesJogos(res)}` : "")],
+        bloco(T("pResult"), res.length ? `${listaRes(res)}${fontesJogos(res)}` : "")],
       [bloco(T("pTabela"), tabela)]
-    ]);
+    ]) : "";
+    return topo + atual + extras(comp, g, code);
+  }
+
+  /* ---------- história, destaques, elenco e Copa do Mundo 2026 em cada competição ----------
+     Dados: conteudo/selecoes-historia.js (participações, títulos, campanhas), selecoes-destaques.js (artilheiro e prêmios
+     oficiais), selecoes-elencos.js (última convocação de cada competição) e selecoes-copa2026.js (percurso e jogadores
+     na Copa de 2026). O que não tem fonte fica "Ainda sem informações". Listas longas abrem ao tocar (details) */
+  const HIS = require("./conteudo/selecoes-historia.js");
+  const DES = require("./conteudo/selecoes-destaques.js");
+  const C26 = require("./conteudo/selecoes-copa2026.js");
+  let ELE = {};
+  try { ELE = require("./conteudo/selecoes-elencos.js"); } catch (e) { /* ainda sem elencos */ }
+  Object.assign(D.UI, {
+    pBtnChan: { pt: "Campeonato Africano de Nações (CHAN)", fr: "Championnat d'Afrique des nations (CHAN)", en: "African Nations Championship (CHAN)", ar: "بطولة أمم أفريقيا للمحليين (شان)" },
+    pChanNota: { pt: "Só para jogadores que atuam no campeonato do próprio país.", fr: "Réservé aux joueurs évoluant dans le championnat de leur pays.", en: "Only for players based in their own country's league.", ar: "للاعبين الذين ينشطون في الدوري المحلي لبلدهم فقط." },
+    pHist: { pt: "História", fr: "Histoire", en: "History", ar: "التاريخ" },
+    pFaseFinal: { pt: "Fase final", fr: "Phase finale", en: "Finals", ar: "النهائيات" },
+    pElim: { pt: "Eliminatórias", fr: "Éliminatoires", en: "Qualifying", ar: "التصفيات" },
+    pParticip: { pt: "Participações", fr: "Participations", en: "Appearances", ar: "المشاركات" },
+    pTitulosH: { pt: "Títulos", fr: "Titres", en: "Titles", ar: "الألقاب" },
+    pMelhor: { pt: "Melhor campanha", fr: "Meilleur parcours", en: "Best finish", ar: "أفضل نتيجة" },
+    pNenhum: { pt: "Nenhum", fr: "Aucun", en: "None", ar: "لا شيء" },
+    pNenhuma: { pt: "Nenhuma", fr: "Aucune", en: "None", ar: "لا شيء" },
+    pNaoClass: { pt: "Disputou e não se classificou", fr: "Éliminée en qualifications", en: "Entered but did not qualify", ar: "شارك ولم يتأهل" },
+    pNaoDisp: { pt: "Não disputou ou desistiu", fr: "Absente ou forfait", en: "Did not enter or withdrew", ar: "لم يشارك أو انسحب" },
+    pDesist: { pt: "Classificou-se e desistiu ou foi desclassificada", fr: "Qualifiée puis forfait ou disqualifiée", en: "Qualified, then withdrew or was disqualified", ar: "تأهل ثم انسحب أو استُبعد" },
+    pVezesN: { pt: "{n} vezes", fr: "{n} fois", en: "{n} times", ar: "{n} مرات" },
+    pVez1: { pt: "1 vez", fr: "1 fois", en: "once", ar: "مرة واحدة" },
+    pTambem: { pt: "Venceu também as edições de {a}, disputadas em jogos de ida e volta (a CAF conta os títulos a partir de 1998).", fr: "A aussi remporté les éditions {a}, disputées en matchs aller-retour (la CAF compte les titres à partir de 1998).", en: "Also won the {a} editions, played over two legs (CAF counts titles from 1998).", ar: "فاز أيضًا بنسختي {a} بنظام الذهاب والإياب (يحسب الكاف الألقاب منذ 1998)." },
+    pSede2030: { pt: "Classificado para a Copa de 2030 como um dos países-sede.", fr: "Qualifié pour la Coupe du monde 2030 en tant que pays hôte.", en: "Qualified for the 2030 World Cup as a co-host.", ar: "متأهل إلى كأس العالم 2030 بصفته أحد البلدان المضيفة." },
+    pClass2027: { pt: "Classificada para a Copa de 2027.", fr: "Qualifiée pour la Coupe du monde 2027.", en: "Qualified for the 2027 World Cup.", ar: "متأهل إلى كأس العالم 2027." },
+    pDestaques: { pt: "Destaques", fr: "Faits marquants", en: "Highlights", ar: "أبرز الأرقام" },
+    pArtilheiro: { pt: "Maior artilheiro na fase final", fr: "Meilleur buteur en phase finale", en: "Top scorer at the finals", ar: "الهداف التاريخي في النهائيات" },
+    pAssist: { pt: "Líder em assistências", fr: "Meilleur passeur", en: "Most assists", ar: "صاحب أكثر التمريرات الحاسمة" },
+    pPremios: { pt: "Prêmios oficiais", fr: "Récompenses officielles", en: "Official awards", ar: "الجوائز الرسمية" },
+    pGolsJ: { pt: "{n}: {g} gols em {j} jogos ({p})", fr: "{n} : {g} buts en {j} matchs ({p})", en: "{n}: {g} goals in {j} games ({p})", ar: "{n}: {g} أهداف في {j} مباراة ({p})" },
+    pGolsN: { pt: "{g} gols", fr: "{g} buts", en: "{g} goals", ar: "{g} أهداف" },
+    prArt: { pt: "Artilheiro", fr: "Meilleur buteur", en: "Top scorer", ar: "الهداف" },
+    prArtF: { pt: "Artilheira", fr: "Meilleure buteuse", en: "Top scorer", ar: "الهدافة" },
+    prCraque: { pt: "Melhor jogador", fr: "Meilleur joueur", en: "Best player", ar: "أفضل لاعب" },
+    prCraqueF: { pt: "Melhor jogadora", fr: "Meilleure joueuse", en: "Best player", ar: "أفضل لاعبة" },
+    prGol: { pt: "Gol do torneio", fr: "But du tournoi", en: "Goal of the tournament", ar: "هدف البطولة" },
+    prSelecao: { pt: "Seleção do torneio", fr: "Équipe type du tournoi", en: "Team of the tournament", ar: "التشكيلة المثالية" },
+    prGoleira: { pt: "Melhor goleira", fr: "Meilleure gardienne", en: "Best goalkeeper", ar: "أفضل حارسة" },
+    prBota3: { pt: "Chuteira de Bronze (3º artilheiro)", fr: "Soulier de bronze (3e buteur)", en: "Bronze Boot (third top scorer)", ar: "الحذاء البرونزي (ثالث الهدافين)" },
+    pFonteWiki: { pt: "Fonte: Wikipédia ({p}), consultada em {d}. Uma fonte só.", fr: "Source : Wikipédia ({p}), consultée le {d}. Une seule source.", en: "Source: Wikipedia ({p}), checked {d}. Single source.", ar: "المصدر: ويكيبيديا ({p})، رُوجع في {d}. مصدر واحد." },
+    pElenco: { pt: "Elenco", fr: "Effectif", en: "Squad", ar: "القائمة" },
+    pPosicao: { pt: "Posição", fr: "Poste", en: "Position", ar: "المركز" },
+    pClube: { pt: "Clube", fr: "Club", en: "Club", ar: "النادي" },
+    pPaisClube: { pt: "País do clube", fr: "Pays du club", en: "Club country", ar: "بلد النادي" },
+    pNome: { pt: "Nome", fr: "Nom", en: "Name", ar: "الاسم" },
+    posGK: { pt: "Goleiro", fr: "Gardien", en: "Goalkeeper", ar: "حارس مرمى" },
+    posDF: { pt: "Defensor", fr: "Défenseur", en: "Defender", ar: "مدافع" },
+    posMF: { pt: "Meio-campo", fr: "Milieu", en: "Midfielder", ar: "وسط" },
+    posFW: { pt: "Atacante", fr: "Attaquant", en: "Forward", ar: "مهاجم" },
+    posGKf: { pt: "Goleira", fr: "Gardienne", en: "Goalkeeper", ar: "حارسة مرمى" },
+    posDFf: { pt: "Defensora", fr: "Défenseure", en: "Defender", ar: "مدافعة" },
+    posFWf: { pt: "Atacante", fr: "Attaquante", en: "Forward", ar: "مهاجمة" },
+    pVerTodos: { pt: "Ver todos ({n})", fr: "Voir tout ({n})", en: "See all ({n})", ar: "عرض الكل ({n})" },
+    pVerAnos: { pt: "Ver os anos", fr: "Voir les années", en: "See the years", ar: "عرض السنوات" },
+    pPercurso: { pt: "Percurso na Copa do Mundo 2026", fr: "Parcours à la Coupe du monde 2026", en: "2026 World Cup run", ar: "المشوار في كأس العالم 2026" },
+    pData: { pt: "Data", fr: "Date", en: "Date", ar: "التاريخ" },
+    pFase: { pt: "Fase", fr: "Phase", en: "Stage", ar: "الدور" },
+    pAdversario: { pt: "Adversário", fr: "Adversaire", en: "Opponent", ar: "المنافس" },
+    pPlacar: { pt: "Placar", fr: "Score", en: "Score", ar: "النتيجة" },
+    pResultado: { pt: "Resultado", fr: "Résultat", en: "Result", ar: "النتيجة النهائية" },
+    pAutores: { pt: "Gols da seleção", fr: "Buteurs de la sélection", en: "Scorers", ar: "مسجلو الأهداف" },
+    pFaseAlc: { pt: "Fase alcançada: {f}.", fr: "Phase atteinte : {f}.", en: "Stage reached: {f}.", ar: "الدور الذي بلغه: {f}." },
+    pJogCopa: { pt: "Jogadores que entraram em campo na Copa 2026", fr: "Joueurs utilisés à la Coupe du monde 2026", en: "Players used at the 2026 World Cup", ar: "اللاعبون الذين شاركوا في كأس العالم 2026" },
+    pClubeEpoca: { pt: "Clube na época", fr: "Club à l'époque", en: "Club at the time", ar: "النادي آنذاك" },
+    pJogos: { pt: "Jogos", fr: "Matchs", en: "Games", ar: "المباريات" },
+    pGols: { pt: "Gols", fr: "Buts", en: "Goals", ar: "الأهداف" },
+    pNaoClass26: { pt: "Não se classificou para a Copa 2026.", fr: "Non qualifiée pour la Coupe du monde 2026.", en: "Did not qualify for the 2026 World Cup.", ar: "لم يتأهل إلى كأس العالم 2026." },
+    pProrr: { pt: "prorr.", fr: "a.p.", en: "a.e.t.", ar: "بعد التمديد" },
+    pPenS: { pt: "pên. {p}", fr: "t.a.b. {p}", en: "pens {p}", ar: "ركلات الترجيح {p}" },
+    pFonteC26: { pt: "Jogos e gols: Wikipédia (páginas da Copa de 2026, com as súmulas da FIFA) e Sofascore, consultados em {d}.", fr: "Matchs et buts : Wikipédia (pages de la Coupe du monde 2026, avec les feuilles de match de la FIFA) et Sofascore, consultés le {d}.", en: "Games and goals: Wikipedia (2026 World Cup pages, citing FIFA match reports) and Sofascore, checked {d}.", ar: "المباريات والأهداف: ويكيبيديا (صفحات كأس العالم 2026 مع تقارير الفيفا) وسوفاسكور، رُوجعت في {d}." },
+    pFonteJog26: { pt: "Posição e clube: lista de convocados na Wikipédia. Jogos: Sofascore (uma fonte). Gols: Wikipédia e Sofascore. Consultados em {d}.", fr: "Poste et club : liste des sélectionnés sur Wikipédia. Matchs : Sofascore (une source). Buts : Wikipédia et Sofascore. Consultés le {d}.", en: "Position and club: Wikipedia squad list. Games: Sofascore (single source). Goals: Wikipedia and Sofascore. Checked {d}.", ar: "المركز والنادي: قائمة ويكيبيديا. المباريات: سوفاسكور (مصدر واحد). الأهداف: ويكيبيديا وسوفاسكور. رُوجعت في {d}." },
+    pSumula: { pt: "Súmulas: {f}.", fr: "Feuilles de match : {f}.", en: "Match reports: {f}.", ar: "تقارير المباريات: {f}." },
+    pConvCan: { pt: "Última convocação: Eliminatórias da CAN 2027 contra {a} ({d}).", fr: "Dernière convocation : éliminatoires de la CAN 2027 contre {a} ({d}).", en: "Latest call-up: AFCON 2027 qualifiers against {a} ({d}).", ar: "آخر استدعاء: تصفيات كأس أمم أفريقيا 2027 ضد {a} ({d})." },
+    pConvAmist: { pt: "Também o amistoso contra {a} ({d}).", fr: "Aussi le match amical contre {a} ({d}).", en: "Also the friendly against {a} ({d}).", ar: "وكذلك المباراة الودية ضد {a} ({d})." },
+    pConvChan: { pt: "Convocados para a fase final do CHAN 2024 (agosto de 2025).", fr: "Sélectionnés pour la phase finale du CHAN 2024 (août 2025).", en: "Squad for the CHAN 2024 finals (August 2025).", ar: "القائمة المستدعاة لنهائيات الشان 2024 (أغسطس 2025)." },
+    pConvCanf: { pt: "Convocadas para a CAN Feminina 2026 (julho e agosto de 2026).", fr: "Sélectionnées pour la CAN féminine 2026 (juillet et août 2026).", en: "Squad for the 2026 Women's AFCON (July and August 2026).", ar: "القائمة المستدعاة لكأس أمم أفريقيا للسيدات 2026 (يوليو وأغسطس 2026)." },
+    pSemInfoC: { pt: "Ainda sem informações", fr: "Pas encore d'informations", en: "No information yet", ar: "لا توجد معلومات بعد" },
+    fx1: { pt: "campeã", fr: "championne", en: "champions", ar: "البطل" }, fx2: { pt: "vice-campeã", fr: "finaliste", en: "runners-up", ar: "الوصيف" },
+    fx3: { pt: "3º lugar", fr: "3e place", en: "third place", ar: "المركز الثالث" }, fx4: { pt: "4º lugar", fr: "4e place", en: "fourth place", ar: "المركز الرابع" },
+    fxs: { pt: "semifinal", fr: "demi-finale", en: "semi-finals", ar: "نصف النهائي" }, fxq: { pt: "quartas de final", fr: "quarts de finale", en: "quarter-finals", ar: "ربع النهائي" },
+    fxr: { pt: "oitavas de final", fr: "huitièmes de finale", en: "round of 16", ar: "ثمن النهائي" }, fxu: { pt: "segunda fase", fr: "second tour", en: "second round", ar: "الدور الثاني" },
+    fxt: { pt: "16-avos de final", fr: "seizièmes de finale", en: "round of 32", ar: "دور الـ32" }, fxg: { pt: "fase de grupos", fr: "phase de groupes", en: "group stage", ar: "دور المجموعات" },
+    fxW: { pt: "campeã", fr: "championne", en: "champions", ar: "البطل" }
+  });
+  /* nomes dos países de fora da África (adversários na Copa e países dos clubes) */
+  const MUNDO = {
+    ARG: ["Argentina", "Argentine", "Argentina", "الأرجنتين"], ARM: ["Armênia", "Arménie", "Armenia", "أرمينيا"], AUS: ["Austrália", "Australie", "Australia", "أستراليا"], AUT: ["Áustria", "Autriche", "Austria", "النمسا"],
+    BEL: ["Bélgica", "Belgique", "Belgium", "بلجيكا"], BRA: ["Brasil", "Brésil", "Brazil", "البرازيل"], BUL: ["Bulgária", "Bulgarie", "Bulgaria", "بلغاريا"], CAN: ["Canadá", "Canada", "Canada", "كندا"],
+    COL: ["Colômbia", "Colombie", "Colombia", "كولومبيا"], CRO: ["Croácia", "Croatie", "Croatia", "كرواتيا"], CUW: ["Curaçao", "Curaçao", "Curaçao", "كوراساو"], CYP: ["Chipre", "Chypre", "Cyprus", "قبرص"],
+    CZE: ["Tchéquia", "Tchéquie", "Czech Republic", "التشيك"], DEN: ["Dinamarca", "Danemark", "Denmark", "الدنمارك"], ECU: ["Equador", "Équateur", "Ecuador", "الإكوادور"], ENG: ["Inglaterra", "Angleterre", "England", "إنجلترا"],
+    ESP: ["Espanha", "Espagne", "Spain", "إسبانيا"], FIN: ["Finlândia", "Finlande", "Finland", "فنلندا"], FRA: ["França", "France", "France", "فرنسا"], GER: ["Alemanha", "Allemagne", "Germany", "ألمانيا"],
+    GRE: ["Grécia", "Grèce", "Greece", "اليونان"], HAI: ["Haiti", "Haïti", "Haiti", "هايتي"], HUN: ["Hungria", "Hongrie", "Hungary", "المجر"], IRL: ["Irlanda", "Irlande", "Ireland", "أيرلندا"],
+    IRN: ["Irã", "Iran", "Iran", "إيران"], IRQ: ["Iraque", "Irak", "Iraq", "العراق"], ISR: ["Israel", "Israël", "Israel", "إسرائيل"], ITA: ["Itália", "Italie", "Italy", "إيطاليا"],
+    JOR: ["Jordânia", "Jordanie", "Jordan", "الأردن"], JPN: ["Japão", "Japon", "Japan", "اليابان"], KOR: ["Coreia do Sul", "Corée du Sud", "South Korea", "كوريا الجنوبية"], KSA: ["Arábia Saudita", "Arabie saoudite", "Saudi Arabia", "السعودية"],
+    MEX: ["México", "Mexique", "Mexico", "المكسيك"], NED: ["Países Baixos", "Pays-Bas", "Netherlands", "هولندا"], NOR: ["Noruega", "Norvège", "Norway", "النرويج"], NZL: ["Nova Zelândia", "Nouvelle-Zélande", "New Zealand", "نيوزيلندا"],
+    PAN: ["Panamá", "Panama", "Panama", "بنما"], POL: ["Polônia", "Pologne", "Poland", "بولندا"], POR: ["Portugal", "Portugal", "Portugal", "البرتغال"], QAT: ["Catar", "Qatar", "Qatar", "قطر"],
+    ROU: ["Romênia", "Roumanie", "Romania", "رومانيا"], RUS: ["Rússia", "Russie", "Russia", "روسيا"], SCO: ["Escócia", "Écosse", "Scotland", "اسكتلندا"], SUI: ["Suíça", "Suisse", "Switzerland", "سويسرا"],
+    SVN: ["Eslovênia", "Slovénie", "Slovenia", "سلوفينيا"], SWE: ["Suécia", "Suède", "Sweden", "السويد"], TUR: ["Turquia", "Turquie", "Turkey", "تركيا"], UAE: ["Emirados Árabes", "Émirats arabes unis", "United Arab Emirates", "الإمارات"],
+    URU: ["Uruguai", "Uruguay", "Uruguay", "الأوروغواي"], USA: ["Estados Unidos", "États-Unis", "United States", "الولايات المتحدة"], UZB: ["Uzbequistão", "Ouzbékistan", "Uzbekistan", "أوزبكستان"],
+    WAL: ["País de Gales", "Pays de Galles", "Wales", "ويلز"], NIR: ["Irlanda do Norte", "Irlande du Nord", "Northern Ireland", "أيرلندا الشمالية"], AZE: ["Azerbaijão", "Azerbaïdjan", "Azerbaijan", "أذربيجان"],
+    KAZ: ["Cazaquistão", "Kazakhstan", "Kazakhstan", "كازاخستان"], SRB: ["Sérvia", "Serbie", "Serbia", "صربيا"], SVK: ["Eslováquia", "Slovaquie", "Slovakia", "سلوفاكيا"], UKR: ["Ucrânia", "Ukraine", "Ukraine", "أوكرانيا"],
+    BIH: ["Bósnia", "Bosnie", "Bosnia and Herzegovina", "البوسنة"], MLT: ["Malta", "Malte", "Malta", "مالطا"], LUX: ["Luxemburgo", "Luxembourg", "Luxembourg", "لوكسمبورغ"], AND: ["Andorra", "Andorre", "Andorra", "أندورا"],
+    BHR: ["Bahrein", "Bahreïn", "Bahrain", "البحرين"], KUW: ["Kuwait", "Koweït", "Kuwait", "الكويت"], OMA: ["Omã", "Oman", "Oman", "عُمان"], CHN: ["China", "Chine", "China", "الصين"],
+    IND: ["Índia", "Inde", "India", "الهند"], THA: ["Tailândia", "Thaïlande", "Thailand", "تايلاند"], VIE: ["Vietnã", "Viêt Nam", "Vietnam", "فيتنام"], IDN: ["Indonésia", "Indonésie", "Indonesia", "إندونيسيا"],
+    MAS: ["Malásia", "Malaisie", "Malaysia", "ماليزيا"], LTU: ["Lituânia", "Lituanie", "Lithuania", "ليتوانيا"], LVA: ["Letônia", "Lettonie", "Latvia", "لاتفيا"], EST: ["Estônia", "Estonie", "Estonia", "إستونيا"],
+    ISL: ["Islândia", "Islande", "Iceland", "آيسلندا"], GEO: ["Geórgia", "Géorgie", "Georgia", "جورجيا"], MDA: ["Moldávia", "Moldavie", "Moldova", "مولدوفا"], MNE: ["Montenegro", "Monténégro", "Montenegro", "الجبل الأسود"],
+    MKD: ["Macedônia do Norte", "Macédoine du Nord", "North Macedonia", "مقدونيا الشمالية"], ALB: ["Albânia", "Albanie", "Albania", "ألبانيا"], KOS: ["Kosovo", "Kosovo", "Kosovo", "كوسوفو"], BLR: ["Belarus", "Biélorussie", "Belarus", "بيلاروس"],
+    LIB: ["Líbano", "Liban", "Lebanon", "لبنان"], SYR: ["Síria", "Syrie", "Syria", "سوريا"], PLE: ["Palestina", "Palestine", "Palestine", "فلسطين"], YEM: ["Iêmen", "Yémen", "Yemen", "اليمن"],
+    CHI: ["Chile", "Chili", "Chile", "تشيلي"], PER: ["Peru", "Pérou", "Peru", "بيرو"], PAR: ["Paraguai", "Paraguay", "Paraguay", "باراغواي"], BOL: ["Bolívia", "Bolivie", "Bolivia", "بوليفيا"],
+    VEN: ["Venezuela", "Venezuela", "Venezuela", "فنزويلا"], CRC: ["Costa Rica", "Costa Rica", "Costa Rica", "كوستاريكا"], HON: ["Honduras", "Honduras", "Honduras", "هندوراس"], JAM: ["Jamaica", "Jamaïque", "Jamaica", "جامايكا"],
+    REU: ["Reunião", "La Réunion", "Réunion", "ريونيون"], MTQ: ["Martinica", "Martinique", "Martinique", "مارتينيك"], GLP: ["Guadalupe", "Guadeloupe", "Guadeloupe", "غوادلوب"], GUF: ["Guiana Francesa", "Guyane", "French Guiana", "غويانا الفرنسية"],
+    MON: ["Mônaco", "Monaco", "Monaco", "موناكو"], SMR: ["San Marino", "Saint-Marin", "San Marino", "سان مارينو"], LIE: ["Liechtenstein", "Liechtenstein", "Liechtenstein", "ليختنشتاين"], FRO: ["Ilhas Faroé", "Îles Féroé", "Faroe Islands", "جزر فارو"],
+    HKG: ["Hong Kong", "Hong Kong", "Hong Kong", "هونغ كونغ"], SGP: ["Singapura", "Singapour", "Singapore", "سنغافورة"], CAM: ["Camboja", "Cambodge", "Cambodia", "كمبوديا"], MYA: ["Mianmar", "Birmanie", "Myanmar", "ميانمار"],
+    BAN: ["Bangladesh", "Bangladesh", "Bangladesh", "بنغلاديش"], NEP: ["Nepal", "Népal", "Nepal", "نيبال"], MDV: ["Maldivas", "Maldives", "Maldives", "جزر المالديف"], TPE: ["Taipé Chinesa", "Taipei chinois", "Chinese Taipei", "تايبيه الصينية"]
+  };
+  const LI = { pt: 0, fr: 1, en: 2, ar: 3 };
+  const nomePais = (code) => (porCode[code] ? L(porCode[code].nome) : MUNDO[code] ? MUNDO[code][LI[getLang()]] : code || "");
+  const semInfo = () => `<span class="pc-vazio">${esc(T("pSemInfoC"))}</span>`;
+  const anosTxt = (lista) => lista.join(", ");
+  /* lista longa: as primeiras à vista, o resto ao tocar */
+  const longa = (itens, max, sep = ", ") => (itens.length <= max ? itens.join(sep) : `${itens.slice(0, max).join(sep)}<details class="pc-mais"><summary>${esc(T("pVerTodos", { n: itens.length }))}</summary>${itens.slice(max).join(sep)}</details>`);
+  const fonteWiki = (par) => `<p class="note src">${esc(T("pFonteWiki", { p: "§", d: U.data(HIS.consultado) })).replace("§", `<a href="https://en.wikipedia.org/w/index.php?title=${encodeURIComponent(par[0].replace(/ /g, "_"))}&oldid=${par[1]}">${esc(par[0])}</a>`)}</p>`;
+  /* chave dos dados de cada competição e gênero */
+  const CHAVE = { can: { masculino: "can", feminino: "canf" }, copa: { masculino: "copa", feminino: "copaf" }, chan: { masculino: "chan" } };
+  const ATE = { can: 2025, copa: 2026, chan: 2024, canf: 2026, copaf: 2023 };
+  const ORDEM = "1W234squtg";
+  function historia(k, code) {
+    const H = HIS[k], s = H.res[code];
+    if (!s) return "";
+    const ed = H.anos.map((a, i) => [a, s[i]]).filter(([a]) => a <= ATE[k]);
+    const fases = H.fases ? Object.entries(H.fases[code] || {}).map(([a, f]) => [+a, f]) : ed.filter(([, f]) => ORDEM.includes(f));
+    const tit = fases.filter(([, f]) => f === "1").map(([a]) => a), w = fases.filter(([, f]) => f === "W").map(([a]) => a);
+    const melhor = fases.length ? fases.reduce((m, x) => (ORDEM.indexOf(x[1]) < ORDEM.indexOf(m[1]) ? x : m))[1] : null;
+    const anosMelhor = fases.filter(([, f]) => f === melhor || (melhor === "1" && f === "W" && false)).map(([a]) => a);
+    const nq = ed.filter(([, f]) => f === ".").map(([a]) => a), nd = ed.filter(([, f]) => f === "x").map(([a]) => a), ds = ed.filter(([, f]) => f === ":").map(([a]) => a);
+    const vezes = (n) => (n === 1 ? T("pVez1") : T("pVezesN", { n }));
+    const fem = k === "canf" || k === "copaf";
+    const rot = (f) => T("fx" + f);
+    const final = [
+      [T("pParticip"), fases.length ? `${esc(vezes(fases.length))}: ${longa(fases.map(([a]) => a), 10)}` : esc(T(fem ? "pNenhuma" : "pNenhuma"))],
+      [T("pTitulosH"), tit.length ? `${esc(String(tit.length))} (${anosTxt(tit)})` : esc(T("pNenhum"))],
+      [T("pMelhor"), melhor ? `${esc(rot(melhor))} (${anosTxt(anosMelhor)})` : esc(T("pNenhuma"))]
+    ];
+    const elim = [
+      [T("pNaoClass"), nq.length ? `${esc(vezes(nq.length))}: ${longa(nq, 10)}` : esc(T("pNenhuma"))],
+      ...(ds.length ? [[T("pDesist"), anosTxt(ds)]] : []),
+      [T("pNaoDisp"), nd.length ? `${esc(vezes(nd.length))}: ${longa(nd, 10)}` : esc(T("pNenhuma"))]
+    ];
+    const extra = [
+      w.length ? `<p class="note">${esc(T("pTambem", { a: anosTxt(w) }))}</p>` : "",
+      k === "copa" && (H.sede2030 || []).includes(code) ? `<p class="note">${esc(T("pSede2030"))}</p>` : "",
+      k === "copaf" && (H.classificadas2027 || []).includes(code) ? `<p class="note">${esc(T("pClass2027"))}</p>` : ""
+    ].join("");
+    return `<h4>${esc(T("pFaseFinal"))}</h4>${dl(final)}<h4>${esc(T("pElim"))}</h4>${dl(elim)}${extra}${fonteWiki(HIS.fontes[k])}`;
+  }
+  const PREMIO = { art: ["prArt", "prArtF"], craque: ["prCraque", "prCraqueF"], gol: ["prGol", "prGol"], selecao: ["prSelecao", "prSelecao"], goleira: ["prGoleira", "prGoleira"], bota3: ["prBota3", "prBota3"] };
+  function destaques(k, code) {
+    const fem = k === "canf" || k === "copaf";
+    const art = (DES.artilheiro[k] || {})[code];
+    const prem = (DES.premios[k] || []).filter((p) => p[3] === code);
+    const itens = prem.map(([ano, tipo, nome, , n]) => `${esc(T(PREMIO[tipo][fem ? 1 : 0]))} ${ano}: <b>${esc(nome)}</b>${n ? ` (${esc(T("pGolsN", { g: n }))})` : ""}`);
+    const fonte = k === "copa" ? [DES.fontes.copa, DES.fontes.copaPremios] : k === "copaf" ? [DES.fontes.copafPremios] : [DES.fontes[k]];
+    return dl([
+      ...(k === "can" || k === "copa" ? [[T("pArtilheiro"), art ? esc(T("pGolsJ", { n: art[0], g: art[1], j: art[2], p: art[3] })) : semInfo()]] : []),
+      [T("pAssist"), semInfo()],
+      [T("pPremios"), itens.length ? `<ul class="pc-lista">${longa(itens.map((x) => `<li>${x}</li>`), 6, "")}</ul>` : semInfo()]
+    ]) + fonte.map(fonteWiki).join("");
+  }
+  const POS = { GK: "posGK", DF: "posDF", MF: "posMF", FW: "posFW" };
+  const posNome = (p, fem) => (POS[p] ? T(POS[p] + (fem && p !== "MF" ? "f" : "")) : p || "");
+  /* tabela com o nome parado à esquerda e rolagem para o lado quando não cabe; mais de 12 linhas abrem ao tocar */
+  function tabelaPc(cab, linhas, max = 12) {
+    const t = (ls) => `<div class="table-wrap pc-wrap"><table class="pc-tab"><thead><tr>${cab.map(([txt, cls]) => `<th${cls ? ` class="${cls}"` : ""}>${esc(txt)}</th>`).join("")}</tr></thead><tbody>${ls.join("")}</tbody></table></div>`;
+    if (linhas.length <= max) return t(linhas);
+    return `${t(linhas.slice(0, max))}<details class="pc-mais pc-mais-t"><summary>${esc(T("pVerTodos", { n: linhas.length }))}</summary>${t(linhas.slice(max))}</details>`;
+  }
+  function elenco(k, code) {
+    const e = (ELE[k] || {})[code];
+    if (!e || !e.jogadores || !e.jogadores.length) return "";
+    const fem = k === "canf";
+    const linhas = e.jogadores.map(([p, nome, clube, pais]) => `<tr><td class="pc-n">${esc(nome)}</td><td>${esc(posNome(p, fem))}</td><td>${esc(clube || "")}</td><td>${esc(nomePais(pais))}</td></tr>`);
+    const fonte = fonteWiki([e.pagina || ELE.fontes[k][0], e.rev || ELE.fontes[k][1]]);
+    /* datas dos jogos da convocação: dia e mês, ou só o mês quando a fonte não dá o dia */
+    const dia = (x) => (x.length === 7 ? fmt({ month: "long", year: "numeric" }).format(new Date(x + "-15T12:00:00Z")) : fmt({ day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date(x + "T12:00:00Z")));
+    const adv = e.adv.map(nomePais).join(L({ pt: " e ", fr: " et ", en: " and ", ar: " و" }));
+    const amist = e.amistoso ? (([a, d]) => T("pConvAmist", { a: nomePais(a), d: dia(d) }))(e.amistoso.split(":")) : "";
+    const desc = k === "can" ? T("pConvCan", { a: adv, d: e.datas.map(dia).join(", ") }) + (amist ? " " + amist : "") : k === "chan" ? T("pConvChan") : T("pConvCanf");
+    return `<p class="pc-conv">${esc(desc)}</p>${tabelaPc([[T("pNome"), "pc-n"], [T("pPosicao")], [T("pClube")], [T("pPaisClube")]], linhas, 12)}${fonte}`;
+  }
+  const FASE26 = { t: "fxt", r: "fxr", q: "fxq", s: "fxs", g: "fxg" };
+  function percurso(code) {
+    const s = C26.selecoes[code];
+    if (!s) return `<p class="pais-vazio">${esc(T("pNaoClass26"))}</p>`;
+    const [V, E, Dd] = T("tRes").split("|");
+    const linhas = s.jogos.map(([d, f, adv, gp, gc, pen, pr, aut]) => {
+      const r = gp > gc ? ["ved-v", V] : gp < gc ? ["ved-d", Dd] : ["ved-e", E];
+      const placar = `${gp}–${gc}${pr ? ` (${T("pProrr")})` : ""}${pen ? ` (${T("pPenS", { p: pen.replace("-", "–") })})` : ""}`;
+      const fase = /^[A-L]$/.test(f) ? T("pGrupoX", { x: f }) : T(FASE26[f]).replace(/^./, (x) => x.toUpperCase());
+      return `<tr><td class="pc-n">${esc(fmt({ day: "2-digit", month: "2-digit", year: "numeric" }).format(new Date(d + "T12:00:00Z")))}</td><td>${esc(fase)}</td><td>${esc(nomePais(adv))}</td><td class="num">${esc(placar)}</td><td><b class="ved ${r[0]}">${esc(r[1])}</b></td><td>${esc(aut)}</td></tr>`;
+    });
+    const sum = s.jogos.map(([d, , adv, , , , , , id]) => `<a href="${C26.sumula}${id}">${esc(nomePais(adv))}</a>`).join(", ");
+    const jog = (C26.jogadores[code] || []).slice().sort((a, b) => b[4] - a[4] || b[5] - a[5]).map(([n, p, cl, pc, j, g]) => `<tr><td class="pc-n">${esc(n)}</td><td>${esc(posNome(p))}</td><td>${esc(cl)}${pc ? ` (${esc(nomePais(pc))})` : ""}</td><td class="num">${j}</td><td class="num">${g}</td></tr>`);
+    return `${tabelaPc([[T("pData"), "pc-n"], [T("pFase")], [T("pAdversario")], [T("pPlacar"), "num"], [T("pResultado")], [T("pAutores")]], linhas, 12)}
+      <p class="pc-fase">${esc(T("pFaseAlc", { f: T(FASE26[s.fase]) }))}</p>
+      <p class="note src">${esc(T("pFonteC26", { d: U.data(C26.consultado) }))} ${esc(T("pSumula", { f: "§" })).replace("§", sum)}</p>
+      ${jog.length ? `<h4>${esc(T("pJogCopa"))}</h4>${tabelaPc([[T("pNome"), "pc-n"], [T("pPosicao")], [T("pClubeEpoca")], [T("pJogos"), "num"], [T("pGols"), "num"]], jog, 12)}<p class="note src">${esc(T("pFonteJog26", { d: U.data(C26.consultado) }))}</p>` : ""}`;
+  }
+  /* os blocos extras de cada competição: Copa 2026 (só no masculino da Copa), história, destaques e elenco */
+  function extras(comp, g, code) {
+    const k = CHAVE[comp][g];
+    const linhas = [];
+    if (comp === "copa" && g === "masculino") linhas.push([bloco(T("pPercurso"), percurso(code))]);
+    linhas.push([bloco(T("pHist"), historia(k, code) || `<p class="pais-vazio">${esc(T("pSemInfo"))}</p>`)]);
+    linhas.push([bloco(T("pDestaques"), destaques(k, code))]);
+    const el = elenco(k, code);
+    if (el) linhas.push([bloco(T("pElenco"), el)]);
+    return blocos(linhas);
   }
 
   /* ---------- página do país ---------- */
@@ -294,7 +524,7 @@ module.exports = function (h) {
   const COMPS = () => [
     ["can", T("pBtnCan"), T("pQualCurto"), T("pCanf26")],
     ["copa", T("pBtnCopa"), T("pMundq26"), T("pCaminhoF27")],
-    ["chan", "CHAN", T("pChanAno", { a: anoChan }), null]
+    ["chan", T("pBtnChan"), T("pChanAno", { a: anoChan }), null]
   ];
   /* sem JavaScript, as competições aparecem uma embaixo da outra, com masculino e feminino em sequência */
   function paginaPais(c) {
@@ -309,7 +539,7 @@ module.exports = function (h) {
     const paineis = lista.map(([id, rot, nomeM, nomeF]) => {
       const seletor = nomeF ? `<nav class="gen-seg pc-gen" role="tablist" aria-label="${esc(T("abasLabel"))}">${["masculino", "feminino"].map((g, i) => `<a class="gb" role="tab" href="#${id}${i ? "-feminino" : ""}" data-g="${g}" aria-selected="${!i}">${esc(T(GEN[g]))}</a>`).join("")}</nav>` : "";
       return `<section class="pc-painel" id="${id}" data-comp="${id}" role="tabpanel" aria-labelledby="pcb-${id}"><h2 class="pc-h">${esc(rot)}</h2>
-        ${seletor}${genero(id, "masculino", nomeM)}${nomeF ? genero(id, "feminino", nomeF) : ""}</section>`;
+        ${id === "chan" ? `<p class="pc-chan-nota">${esc(T("pChanNota"))}</p>` : ""}${seletor}${genero(id, "masculino", nomeM)}${nomeF ? genero(id, "feminino", nomeF) : ""}</section>`;
     }).join("");
     return `<div class="pais-pg sel-pais" data-pais-comp>
       <a class="back" href="${u(CATS.sel.route)}">‹ ${esc(L(CATS.sel.name))}</a>
