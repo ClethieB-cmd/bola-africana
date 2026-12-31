@@ -521,7 +521,7 @@ function mapaPagina() {
       <div class="m-tip" hidden></div></div></div>
     <div class="m-card" aria-live="polite" data-com="${esc(T("campSelo"))}" data-sem="${esc(T("mapaSemTab"))}" data-ver="${esc(T("mapaVer"))}"><p class="m-card-vazio">${esc(T("mapaToque"))}</p></div>
     <div class="m-ajuda"><ul class="m-leg"><li><span class="m-sw com" aria-hidden="true"></span>${esc(T("campSelo"))}</li><li><span class="m-sw" aria-hidden="true"></span>${esc(T("mapaSem"))}</li></ul>
-      <p class="note">${esc(T("mapaNota"))}</p></div>
+      <p class="note"><span class="m-nota-pc">${esc(T("mapaNotaPc"))}</span><span class="m-nota-cel">${esc(T("mapaNota"))}</span></p></div>
     </div></section>`;
 }
 /* o selo "Com tabela" só aparece quando o campeonato tem a classificação no site */
@@ -534,6 +534,8 @@ Object.assign(D.UI, {
   mapaEscolhaOp: { pt: "Os 54 países, de A a Z", fr: "Les 54 pays, de A à Z", en: "All 54 countries, A to Z", ar: "الدول الـ54 أبجديًا" },
   mapaSem: { pt: "Sem tabela", fr: "Sans classement", en: "No table yet", ar: "بلا جدول" },
   mapaNota: { pt: "Os pontos marcam as ilhas e os países pequenos. Use + e − para ampliar e arraste o mapa ampliado; no celular, amplie com dois dedos.", fr: "Les points indiquent les îles et les petits pays. Utilisez + et − pour zoomer et faites glisser la carte agrandie ; sur mobile, zoomez à deux doigts.", en: "Dots mark islands and small countries. Use + and − to zoom and drag the map when zoomed in; on a phone, pinch with two fingers.", ar: "النقاط تشير إلى الجزر والدول الصغيرة. استخدم + و − للتكبير واسحب الخريطة بعد تكبيرها، وعلى الهاتف كبّرها بإصبعين." },
+  /* texto de ajuda no computador (no celular fica o mapaNota, que fala dos dois dedos) */
+  mapaNotaPc: { pt: "Os pontos marcam as ilhas e os países pequenos. Use + e − para ampliar o mapa.", fr: "Les points indiquent les îles et les petits pays. Utilisez + et − pour zoomer sur la carte.", en: "Dots mark islands and small countries. Use + and − to zoom the map.", ar: "النقاط تشير إلى الجزر والدول الصغيرة. استخدم + و − لتكبير الخريطة." },
   mapaToque: { pt: "Toque ou clique num país do mapa, ou escolha na lista, para ver a liga.", fr: "Touchez ou cliquez sur un pays de la carte, ou choisissez-le dans la liste, pour voir son championnat.", en: "Tap or click a country on the map, or pick one from the list, to see its league.", ar: "المس دولة على الخريطة أو انقر عليها، أو اخترها من القائمة، لعرض بطولتها." },
   mapaSemTab: { pt: "Tabela ainda não disponível", fr: "Classement pas encore disponible", en: "Table not available yet", ar: "الجدول غير متاح بعد" },
   mapaVer: { pt: "Ver campeonato", fr: "Voir le championnat", en: "View league", ar: "عرض البطولة" },
