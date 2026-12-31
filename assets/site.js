@@ -126,34 +126,54 @@
   }
 })();
 
-/* Linha das seções: Seleções abre a lista (todos os países, CAN 2027, CHAN e Eliminatórias da Copa). No computador a
-   lista aparece embaixo de Seleções; no celular, na largura da tela. Fecha com um clique fora, com Esc ou ao rolar a
-   linha para o lado. Sem JavaScript, Seleções leva à página Seleções. */
+/* Página da seleção: os botões Eliminatórias CAN 2027, Eliminatórias Copa do Mundo 2026 e CHAN escolhem a competição;
+   dentro dela, Masculino e Feminino (o CHAN só tem masculino). O endereço guarda a escolha (#can, #can-feminino, #copa,
+   #copa-feminino, #chan); os antigos #masculino e #feminino abrem a CAN. Sem JavaScript, tudo aparece em sequência. */
 (function () {
-  var a = document.querySelector("[data-sec-abre]");
-  var sub = document.getElementById("sec-sel");
-  if (!a || !sub) return;
-  var nav = a.closest(".secoes"), linha = a.closest(".sec-l");
-  a.setAttribute("role", "button");
-  a.setAttribute("aria-haspopup", "true");
-  a.setAttribute("aria-expanded", "false");
-  function posicionar() {
-    sub.style.left = sub.style.right = "";
-    if (window.innerWidth <= 720) return;
-    var r = a.getBoundingClientRect(), n = nav.getBoundingClientRect(), w = sub.offsetWidth;
-    if (document.documentElement.dir === "rtl") sub.style.right = Math.max(0, Math.min(n.right - r.right, n.width - w)) + "px";
-    else sub.style.left = Math.max(0, Math.min(r.left - n.left, n.width - w)) + "px";
+  var pg = document.querySelector("[data-pais-comp]");
+  if (!pg) return;
+  pg.classList.add("js");
+  var botoes = pg.querySelectorAll(".pc-comps [data-comp]"), paineis = pg.querySelectorAll(".pc-painel");
+  function ler(h) {
+    h = (h || "").replace(/^#/, "");
+    var m = /^(can|copa|chan)(?:-(masculino|feminino))?$/.exec(h);
+    if (m) return { c: m[1], g: m[2] || "masculino" };
+    var v = /^(masculino|feminino)/.exec(h);
+    return { c: "can", g: v ? v[1] : "masculino" };
   }
-  function abrir(sim) {
-    sub.hidden = !sim;
-    a.setAttribute("aria-expanded", sim ? "true" : "false");
-    if (sim) posicionar();
+  function mostrar(e) {
+    var painel = pg.querySelector('.pc-painel[data-comp="' + e.c + '"]') || paineis[0];
+    var c = painel.getAttribute("data-comp");
+    var g = painel.querySelector('.pc-g[data-g="' + e.g + '"]') ? e.g : "masculino";
+    Array.prototype.forEach.call(botoes, function (b) { var s = b.getAttribute("data-comp") === c; b.setAttribute("aria-selected", s ? "true" : "false"); b.tabIndex = s ? 0 : -1; });
+    Array.prototype.forEach.call(paineis, function (p) {
+      p.hidden = p !== painel;
+      Array.prototype.forEach.call(p.querySelectorAll(".pc-g"), function (x) { x.hidden = x.getAttribute("data-g") !== g; });
+      Array.prototype.forEach.call(p.querySelectorAll(".pc-gen [data-g]"), function (a) { a.setAttribute("aria-selected", a.getAttribute("data-g") === g ? "true" : "false"); });
+    });
   }
-  a.addEventListener("click", function (e) { e.preventDefault(); abrir(sub.hidden); });
-  document.addEventListener("click", function (e) { if (!sub.hidden && !sub.contains(e.target) && !a.contains(e.target)) abrir(false); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !sub.hidden) { abrir(false); a.focus(); } });
-  if (linha) linha.addEventListener("scroll", function () { if (!sub.hidden && window.innerWidth > 720) abrir(false); }, { passive: true });
-  window.addEventListener("resize", function () { if (!sub.hidden) posicionar(); });
+  function ir(href) { history.replaceState(null, "", href); mostrar(ler(href)); }
+  pg.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest(".pc-comps [data-comp], .pc-gen [data-g]") : null;
+    if (!a) return;
+    e.preventDefault();
+    ir(a.getAttribute("href"));
+  });
+  /* setas do teclado nos botões das competições */
+  Array.prototype.forEach.call(botoes, function (b, i) {
+    b.addEventListener("keydown", function (e) {
+      var rtl = document.documentElement.dir === "rtl", d = 0;
+      if (e.key === "ArrowRight") d = rtl ? -1 : 1;
+      if (e.key === "ArrowLeft") d = rtl ? 1 : -1;
+      if (!d) return;
+      e.preventDefault();
+      var n = botoes[(i + d + botoes.length) % botoes.length];
+      ir(n.getAttribute("href"));
+      n.focus();
+    });
+  });
+  window.addEventListener("hashchange", function () { mostrar(ler(location.hash)); });
+  mostrar(ler(location.hash));
 })();
 
 /* Cabeçalho: o botão MENU abre o menu lateral. O seletor de países fica na aba Países da página Seleções
