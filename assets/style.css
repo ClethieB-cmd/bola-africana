@@ -1709,3 +1709,42 @@ th.num.th-quebra { white-space: normal; line-height: 1.15; min-width: 64px; padd
 .sel-pais .pc-sit dd { margin: 3px 0 0; font-size: 16px; font-weight: 700; }
 /* no celular os três botões quebram linha em vez de rolar para o lado, para os três ficarem à vista */
 @media (max-width: 720px) { .sel-pais .pc-comps { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding: 0; } }
+
+/* ---------- página do país: história, destaques, elenco e Copa 2026 (build-paises.js) ---------- */
+/* os três botões das competições quebram em duas linhas quando o texto não cabe, sem cortar */
+.sel-pais .pc-comps .nt-c { white-space: normal; text-align: center; line-height: 1.25; max-width: 100%; }
+@media (max-width: 720px) { .sel-pais .pc-comps .nt-c { flex: 1 1 auto; } }
+.pc-chan-nota { margin: -4px 0 14px; padding: 10px 14px; border: 1px solid var(--line); border-inline-start: 4px solid var(--gold); border-radius: 10px; background: var(--surface); font-size: 14px; font-weight: 600; }
+/* V, E e D com cores diferentes: verde, cinza e vermelho, com a letra à vista */
+.ved { display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: 22px; height: 22px; padding: 0 4px; border-radius: 6px; color: #fff; font: 800 12px/1 var(--font-body); }
+.ved.ved-v { background: #1E7B3C; }
+.ved.ved-e { background: #6B7570; }
+.ved.ved-d { background: #C0392B; }
+.pb-res .j .ved { margin-inline-end: 8px; }
+/* listas longas abrem ao tocar */
+.pc-mais { margin-top: 6px; }
+.pc-mais > summary { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--brand); font-weight: 700; font-size: 13.5px; cursor: pointer; list-style: none; }
+.pc-mais > summary::-webkit-details-marker { display: none; }
+.pc-mais > summary::after { content: "▾"; font-size: 11px; }
+.pc-mais[open] > summary::after { content: "▴"; }
+.pc-mais[open] > summary { margin-bottom: 8px; }
+.pc-mais-t > .pc-wrap { margin-top: 0; }
+.pc-vazio { color: var(--muted); }
+.pc-lista { margin: 0; padding-inline-start: 18px; }
+.pc-lista li { margin: 2px 0; }
+.pc-conv { margin: 0 0 8px; font-weight: 600; }
+.pc-fase { margin: 10px 0 0; font-weight: 700; }
+/* tabelas de elenco e da Copa: o nome não quebra nem é cortado; no celular, a tabela desliza e o nome fica parado */
+.pc-wrap { margin-top: 4px; }
+.pc-tab { font-size: 13.5px; }
+.pc-tab th, .pc-tab td { padding: 8px 10px; vertical-align: middle; }
+.pc-tab td { white-space: nowrap; }
+.pc-tab td:last-child { white-space: normal; min-width: 140px; }
+.pc-tab th.num, .pc-tab td.num { text-align: center; }
+.pc-tab .pc-n { position: sticky; inset-inline-start: 0; z-index: 1; background: var(--surface); font-weight: 600; }
+.pc-tab thead .pc-n { background: var(--surface-2); z-index: 2; }
+@media (max-width: 640px) {
+  .pc-tab th, .pc-tab td { padding: 7px 7px; }
+  .pc-tab .pc-n { box-shadow: inset -1px 0 0 var(--line); }
+  [dir="rtl"] .pc-tab .pc-n { box-shadow: inset 1px 0 0 var(--line); }
+}
