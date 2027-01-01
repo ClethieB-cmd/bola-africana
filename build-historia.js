@@ -6,6 +6,7 @@
 module.exports = function (h) {
   const { D, esc, L, T, C, u, CATS, bandeira, sectionHead, fmt } = h;
   const H = require("./conteudo/historia.js");
+  const SEL = require("./conteudo/selecoes.js");
   /* legenda das tabelas (cores das zonas e ícones dos últimos 5): build-legenda.js */
   const leg = (zonas, forma) => require("./build-legenda.js").legenda({ T, esc }, zonas, forma);
 
@@ -132,14 +133,20 @@ module.exports = function (h) {
     const sede = linhas.find((r) => sedes.includes(r[0]));
     return sede ? [sede[0], linhas.find((r) => r !== sede)[0]] : linhas.slice(0, 2).map((r) => r[0]);
   };
+  /* fase de grupos em andamento? Enquanto houver jogo sem placar, a legenda fala em "vagas de classificação"; a vaga
+     confirmada (sedes e H.canq.classificados, lista da CAF que bate com a conta dos jogos que faltam) leva a marca ✓ */
+  const canqAberta = () => SEL.canq.jogos.some((j) => j[5] !== "P" && j[3] == null);
+  const canqConf = () => new Set([...H.canq.sedes, ...(H.canq.classificados || [])]);
+  const canqLeg = (temConf) => [["ok", canqAberta() ? "zCan27v" : "zCan27"], ...(temConf ? [["cf", "zCan27ok"]] : [])];
+  const canqTag = (code) => (H.canq.sedes.includes(code) ? `<span class="host ok">✓ ${esc(T("hSede"))}</span>` : (H.canq.classificados || []).includes(code) ? `<span class="host ok" title="${esc(T("hClassif"))}">✓<span class="host-t"> ${esc(T("hClassif"))}</span></span>` : "");
   function qualHtml() {
     const q = H.canq;
     return `<section class="section cat-can" id="eliminatorias" aria-labelledby="h-qual">${sectionHead(T("hQual"), "tabelas", T("allTables"), "h-qual")}
       <p class="note">${esc(T("hQualAte", { d: data(q.ate) }))} ${esc(T("hQualRegra"))}</p>
       <div class="qual-grid">${q.grupos.map(([g, linhas]) => { const vai = zona(linhas, q.sedes); return `<div class="qual-g"><h3 class="camp-grupo">${esc(T("group"))} ${esc(g)}</h3>
         ${tabela(`<th class="num">#</th>${th("thSelecao")}${thAbbr("thP")}${thAbbr("thW", "num vd")}${thAbbr("thD", "num vd")}${thAbbr("thL", "num vd")}${thAbbr("thGD")}${thAbbr("thPts")}`,
-          linhas.map((r, i) => `<tr${vai.includes(r[0]) ? ' class="zona z-ok"' : ""}><td class="num">${i + 1}</td><td>${sel(r[0])}${q.sedes.includes(r[0]) ? ` <span class="host">${esc(T("hSede"))}</span>` : (q.classificados || []).includes(r[0]) ? ` <span class="host">${esc(T("hClassif"))}</span>` : ""}</td><td class="num">${r[1]}</td><td class="num vd">${r[2]}</td><td class="num vd">${r[3]}</td><td class="num vd">${r[4]}</td><td class="num">${r[5] > 0 ? "+" + r[5] : r[5]}</td><td class="num"><b>${r[6]}</b></td></tr>`), "compacta")}</div>`; }).join("")}</div>
-      ${leg([["ok", "zCan27"]])}${fontes(q.fontes)}</section>`;
+          linhas.map((r, i) => `<tr${vai.includes(r[0]) ? ' class="zona z-ok"' : ""}><td class="num">${i + 1}</td><td>${sel(r[0])} ${canqTag(r[0])}</td><td class="num">${r[1]}</td><td class="num vd">${r[2]}</td><td class="num vd">${r[3]}</td><td class="num vd">${r[4]}</td><td class="num">${r[5] > 0 ? "+" + r[5] : r[5]}</td><td class="num"><b>${r[6]}</b></td></tr>`), "compacta")}</div>`; }).join("")}</div>
+      ${leg(canqLeg(true))}${fontes(q.fontes)}</section>`;
   }
   /* grupos das eliminatórias no formato da página de seleções (build.js): [posição, seleção, J, V, E, D, SG, Pts] */
   const canqGrupos = () => H.canq.grupos.map(([g, linhas]) => ({ nome: T("selGrupoX", { x: g }), linhas: linhas.map((r, i) => [i + 1, ...r]) }));
@@ -148,8 +155,8 @@ module.exports = function (h) {
     const q = H.canq;
     return `<p class="note">${esc(T("hQualRegra"))}</p>
       <div class="groups gtab">${q.grupos.map(([g, linhas]) => { const vai = zona(linhas, q.sedes); return `<div class="group"><h3>${esc(T("group"))} ${esc(g)}</h3><ol>${
-      linhas.map((r, i) => `<li${vai.includes(r[0]) ? ' class="zona z-ok"' : ""}><span class="pos">${i + 1}</span><span class="tm">${bandeira(r[0])}${esc(C(r[0]))}</span><span class="pj">${r[1]} ${esc(T("jShort"))}</span><span class="pt"><b>${r[6]}</b></span></li>`).join("")}</ol></div>`; }).join("")}</div>
-      ${leg([["ok", "zCan27"]])}<p class="note">${esc(T("hQualAte", { d: data(q.ate) }))} <a href="${u(CATS.can.route)}#eliminatorias">${esc(T("fullPage"))}</a></p>`;
+      linhas.map((r, i) => `<li${vai.includes(r[0]) ? ' class="zona z-ok"' : ""}><span class="pos">${i + 1}</span><span class="tm">${bandeira(r[0])}${esc(C(r[0]))} ${canqTag(r[0])}</span><span class="pj">${r[1]} ${esc(T("jShort"))}</span><span class="pt"><b>${r[6]}</b></span></li>`).join("")}</ol></div>`; }).join("")}</div>
+      ${leg(canqLeg(true))}<p class="note">${esc(T("hQualAte", { d: data(q.ate) }))} <a href="${u(CATS.can.route)}#eliminatorias">${esc(T("fullPage"))}</a></p>`;
   }
 
   /* ---------- CAN ---------- */
@@ -375,5 +382,5 @@ module.exports = function (h) {
   }
 
   return { qualHtml, qualCards, canqGrupos, canHtml, clHtml, ccHtml, clHist, clfHist, selHtml, potyMHtml, femHtml, canfHtml, clfHtml, selFemHtml, fatos, painel, fatosLiga, temLiga, linhasLiga,
-    util: { H, sel, clube, tabela, th, thAbbr, fontes, data, zona, AND } };
+    util: { H, sel, clube, tabela, th, thAbbr, fontes, data, zona, AND, canqLeg, canqTag, canqConf } };
 };
