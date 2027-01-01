@@ -578,7 +578,7 @@ module.exports = function (h) {
      Destaques: artilheiro num cartão e prêmios numa tabela Ano | Prêmio | Jogador, com os empates. Elenco separado por
      posição, cada grupo abrindo ao tocar. A conferência numa segunda fonte (selecoes-conferencia.js) aparece no pé de
      cada bloco; o que tem uma fonte só leva a marca "uma fonte". Nada é apagado: os dados são os mesmos do modelo antigo */
-  const MODELO = new Set(["CIV", "ALG", "EGY", "LBA", "MAR", "TUN", "BEN", "BFA", "CPV", "GAM", "GHA", "GUI", "GNB", "LBR", "MLI", "MTN", "NIG", "NGA", "SEN", "SLE", "TOG"]);
+  const MODELO = new Set(["CIV", "ALG", "EGY", "LBA", "MAR", "TUN", "BEN", "BFA", "CPV", "GAM", "GHA", "GUI", "GNB", "LBR", "MLI", "MTN", "NIG", "NGA", "SEN", "SLE", "TOG", "CMR", "CTA", "CHA", "CGO", "COD", "EQG", "GAB", "STP"]);
   let CONF = { paises: {}, destaques: {} }, GRA = { paises: {} };
   try { CONF = require("./conteudo/selecoes-conferencia.js"); } catch (e) { /* sem conferência */ }
   try { GRA = require("./conteudo/selecoes-grandes.js"); } catch (e) { /* sem grandes nomes */ }
