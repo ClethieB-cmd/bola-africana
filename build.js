@@ -1735,7 +1735,7 @@ const tbSel = (r, z, extra = "") => ({ pos: r[0], nome: `<span class="tm-sel">${
 /* clube com escudo, nome e a bandeira do país depois */
 const tbClube = (nome, code, html) => `<span class="clube">${TM.escudo(code, nome)}${html || esc(nome)}${code ? bandeira(code).replace('class="bandeira"', 'class="bandeira depois"') : ""}</span>`;
 const tbFontes = (lista) => `<p class="note">${esc(T("sources"))}: ${lista.map(([t, h]) => `<a href="${esc(h)}">${esc(t)}</a>`).join(", ")}.</p>`;
-function tbTabelas(grupos, col) {
+function tbTabelas(grupos, col, extra = []) {
   const usadas = [];
   const cab = `<tr><th class="num tb-pos">#</th><th class="tb-nome">${esc(T(col))}</th>${["thP", "thW", "thD", "thL", "thGD", "thPts"].map((k) => th(k, "num")).join("")}</tr>`;
   const linha = (r) => {
@@ -1743,7 +1743,7 @@ function tbTabelas(grupos, col) {
     if (r.z) usadas.push(r.z);
     return `<tr${r.z ? ` class="z-${r.z[0]}"` : ""}><td class="num tb-pos">${esc(tbN(r.pos))}</td><td class="tb-nome">${r.nome}</td><td class="num">${esc(tbN(r.j))}</td><td class="num">${esc(tbN(r.v))}</td><td class="num">${esc(tbN(r.e))}</td><td class="num">${esc(tbN(r.d))}</td><td class="num">${esc(tbSg(r.sg))}</td><td class="num"><b>${esc(tbN(r.pts))}</b></td></tr>`;
   };
-  return `<div class="tb-grade">${grupos.map((g) => `<div class="tb-grupo">${g.cab || (g.nome ? `<h3 class="tb-gh">${esc(g.nome)}</h3>` : "")}<div class="table-wrap tb-wrap"><table class="tb-tab"><thead>${cab}</thead><tbody>${g.linhas.map(linha).join("")}</tbody></table></div>${g.pe || ""}</div>`).join("")}</div>${leg(usadas, false)}`;
+  return `<div class="tb-grade">${grupos.map((g) => `<div class="tb-grupo">${g.cab || (g.nome ? `<h3 class="tb-gh">${esc(g.nome)}</h3>` : "")}<div class="table-wrap tb-wrap"><table class="tb-tab"><thead>${cab}</thead><tbody>${g.linhas.map(linha).join("")}</tbody></table></div>${g.pe || ""}</div>`).join("")}</div>${leg([...usadas, ...extra], false)}`;
 }
 const tbGrupoX = (g) => T("selGrupoX", { x: g });
 /* eliminatórias da CAN 2027: os dois primeiros de cada grupo; no grupo com sede, a sede e o melhor dos outros */
@@ -1751,9 +1751,10 @@ function tbCanM() {
   const q = HI.util.H.canq;
   const grupos = q.grupos.map(([g, linhas]) => {
     const vai = HI.util.zona(linhas, q.sedes);
-    return { nome: tbGrupoX(g), linhas: linhas.map((r, i) => tbSel([i + 1, ...r], vai.includes(r[0]) ? ["ok", "zCan27"] : null, q.sedes.includes(r[0]) ? ` <span class="host">${esc(T("hSede"))}</span>` : "")) };
+    return { nome: tbGrupoX(g), linhas: linhas.map((r, i) => tbSel([i + 1, ...r], vai.includes(r[0]) ? HI.util.canqLeg(false)[0] : null, HI.util.canqTag(r[0]) ? ` ${HI.util.canqTag(r[0])}` : "")) };
   });
-  return `${sectionHead(T("qualTitle"), CATS.can.route, T("news"))}<p class="note tb-nota">${esc(T("hQualRegra"))}</p>${tbTabelas(grupos, "thSelecao")}
+  const conf = HI.util.canqConf();
+  return `${sectionHead(T("qualTitle"), CATS.can.route, T("news"))}<p class="note tb-nota">${esc(T("hQualRegra"))}</p>${tbTabelas(grupos, "thSelecao", conf.size ? [["cf", "zCan27ok"]] : [])}
     <p class="note">${esc(T("hQualAte", { d: HI.util.data(q.ate) }))} <a href="${u(CATS.can.route)}#eliminatorias">${esc(T("fullPage"))}</a></p>${tbFontes(q.fontes)}`;
 }
 /* CAN Feminina 2026 (encerrada): a zona marca quem jogou as quartas de final */
