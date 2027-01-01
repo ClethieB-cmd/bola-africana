@@ -1846,3 +1846,38 @@ th.num.th-quebra { white-space: normal; line-height: 1.15; min-width: 64px; padd
 .leg-q.z-cf::after { content: "✓"; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font: 800 9px/1 var(--font-body); }
 /* no celular o selo "classificada" vira só o ✓ (a legenda explica), para a tabela caber sem cortar nomes */
 @media (max-width: 640px) { .host.ok .host-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .host.ok { padding: 0 5px; } }
+/* ---------- página do país, modelo novo: resultados numa linha e item "Fontes" ---------- */
+.sel-pais .pb-res li:first-child { border-top: 0; }
+.pb-res li.jl { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.jg { display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 6px 10px; }
+.jg > .ved, .ved-vazio { width: 22px; min-width: 22px; margin: 0; }
+.jg-a, .jg-b { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.jg-a { justify-content: flex-end; text-align: end; }
+.jg-b { justify-content: flex-start; }
+.jg .n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jg .n.eu { font-weight: 700; }
+.jg .bandeira { flex: none; margin: 0; }
+.jg-p { min-width: 46px; font-variant-numeric: tabular-nums; text-align: center; }
+.jg-ga, .jg-gb { display: none; font-variant-numeric: tabular-nums; }
+/* empilhado: cada seleção numa linha, com os gols ao lado (no celular, quando a linha não cabe) */
+.jg.stk { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "v a ga" "v b gb"; gap: 6px 10px; }
+.jg.stk > .ved, .jg.stk > .ved-vazio { grid-area: v; align-self: center; }
+.jg.stk .jg-a { grid-area: a; justify-content: flex-start; text-align: start; }
+.jg.stk .jg-b { grid-area: b; flex-direction: row-reverse; justify-content: flex-end; }
+.jg.stk .jg-p { display: none; }
+.jg.stk .jg-ga { grid-area: ga; display: block; }
+.jg.stk .jg-gb { grid-area: gb; display: block; }
+.jg.stk .n { white-space: normal; }
+@media (max-width: 340px) { .jg { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "v a ga" "v b gb"; } .jg > .ved, .jg > .ved-vazio { grid-area: v; } .jg .jg-a { grid-area: a; justify-content: flex-start; } .jg .jg-b { grid-area: b; flex-direction: row-reverse; justify-content: flex-end; } .jg .jg-p { display: none; } .jg .jg-ga { grid-area: ga; display: block; } .jg .jg-gb { grid-area: gb; display: block; } }
+.jl .pen { color: var(--muted); font-size: 13px; }
+/* notas recolhidas num item "Fontes" que abre ao tocar */
+.pc-fontes { margin-top: 12px; }
+.pc-fontes > summary { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; list-style: none; }
+.pc-fontes > summary::-webkit-details-marker { display: none; }
+.pc-fontes > summary::after { content: "▾"; font-size: 10px; }
+.pc-fontes[open] > summary::after { content: "▴"; }
+.pc-fontes > .note { margin: 8px 0 0; }
+/* grandes nomes dentro do painel, na largura toda */
+.pb .pc-grandes { margin: 0; }
+.pb .pc-gn-l { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+@media (max-width: 640px) { .pb .pc-gn-l { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
