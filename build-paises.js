@@ -205,6 +205,12 @@ module.exports = function (h) {
       const [V, E, Dd] = T("tRes").split("|"); const meu = x.c === code ? +x.gc : +x.gf, deles = x.c === code ? +x.gf : +x.gc;
       ved = meu > deles ? `<b class="ved ved-v">${esc(V)}</b>` : meu < deles ? `<b class="ved ved-d">${esc(Dd)}</b>` : `<b class="ved ved-e">${esc(E)}</b>`;
     }
+    if (MODELO.has(code)) {
+      /* modelo novo: cada jogo numa linha (V/E/D, bandeira e seleção A, placar, seleção B e bandeira); no celular, quando
+         não cabe, as seleções ficam uma embaixo da outra com os gols de cada uma ao lado (assets/site.js marca .stk) */
+      const nome = (k) => `<span class="n${k === code ? " eu" : ""}">${esc(C(k))}</span>`;
+      return `<li class="jl"><span class="d">${quando}${x.rot ? ` · ${esc(x.rot)}` : ""}</span><span class="jg${fim ? "" : " jg-prox"}">${ved || `<span class="ved-vazio" aria-hidden="true"></span>`}<span class="jg-a">${bandeira(x.c)}${nome(x.c)}</span><b class="jg-p">${fim ? `${esc(x.gc)}–${esc(x.gf)}` : "×"}</b><span class="jg-b">${nome(x.f)}${bandeira(x.f)}</span>${fim ? `<b class="jg-ga">${esc(x.gc)}</b><b class="jg-gb">${esc(x.gf)}</b>` : ""}</span>${pen}</li>`;
+    }
     return `<li><span class="d">${quando}${x.rot ? ` · ${esc(x.rot)}` : ""}</span><span class="j">${ved}${timeSel(x.c, code)} ${fim ? `<b>${esc(x.gc)}–${esc(x.gf)}</b>` : "×"} ${timeSel(x.f, code)}${pen}</span></li>`;
   };
   /* de onde vêm os jogos: as fontes de cada competição (nos próximos jogos, a nota fala de datas) */
@@ -222,8 +228,15 @@ module.exports = function (h) {
   /* ---------- blocos ---------- */
   const bloco = (titulo, corpo) => (corpo ? `<h3>${esc(titulo)}</h3>${corpo}` : "");
   /* linhas de blocos: os dois blocos de uma linha ficam lado a lado; sozinho, o bloco ocupa a linha inteira */
-  function blocos(linhas) {
-    return linhas.map((l) => l.filter(Boolean)).map((l) => l.map((html) => `<section class="pb${l.length < 2 ? " pb-larga" : ""}">${html}</section>`).join("")).join("");
+  function blocos(linhas, novo = false) {
+    return linhas.map((l) => l.filter(Boolean)).map((l) => l.map((html) => `<section class="pb${l.length < 2 ? " pb-larga" : ""}">${novo ? comFontes(html) : html}</section>`).join("")).join("");
+  }
+  /* as notas (fontes, datas de conferência, regras) saem do meio do bloco e vão para o fim, num item "Fontes" que abre
+     ao tocar; a legenda da linha do tempo fica à vista, e a marca "uma fonte" continua junto do dado */
+  function comFontes(html) {
+    const notas = [];
+    const resto = html.replace(/<p class="note(?![^"]*pc-tl-leg)[^"]*">[\s\S]*?<\/p>/g, (m) => { notas.push(m); return ""; });
+    return notas.length ? `${resto}<details class="pc-fontes"><summary>${esc(T("pFontesItem"))}</summary>${notas.join("")}</details>` : html;
   }
   const dl = (rows) => (rows.length ? `<dl class="pb-dl">${rows.map(([dt, dd]) => `<div><dt>${esc(dt)}</dt><dd>${dd}</dd></div>`).join("")}</dl>` : "");
   const mais = (href, texto) => `<a class="pb-mais" href="${href}">${esc(texto)} ›</a>`;
@@ -292,7 +305,7 @@ module.exports = function (h) {
       [bloco(T("pProx"), prox.length ? `${prox.some((x) => x.d) ? tzHint() : ""}${lista(prox)}${notaSemData}${fontesJogos(prox, true)}` : ""),
         bloco(T("pResult"), res.length ? `${listaRes(res)}${fontesJogos(res)}` : "")],
       [bloco(T("pTabela"), tabela)]
-    ]) : "";
+    ], MODELO.has(code)) : "";
     return topo + atual + extras(comp, g, code);
   }
 
@@ -430,6 +443,7 @@ module.exports = function (h) {
     pFotoNota: { pt: "Silhueta no lugar da foto até haver imagem com licença verificada.", fr: "Silhouette à la place de la photo tant qu'il n'y a pas d'image à licence vérifiée.", en: "A silhouette stands in for the photo until an image with a verified licence is available.", ar: "صورة ظلية بدل الصورة إلى أن تتوفر صورة برخصة موثقة." },
     pFotoCred: { pt: "Foto: {a}, {l}", fr: "Photo : {a}, {l}", en: "Photo: {a}, {l}", ar: "الصورة: {a}، {l}" },
     pFontesC: { pt: "Fontes: {f}", fr: "Sources : {f}", en: "Sources: {f}", ar: "المصادر: {f}" },
+    pFontesItem: { pt: "Fontes", fr: "Sources", en: "Sources", ar: "المصادر" },
     pSilhueta: { pt: "Sem foto", fr: "Pas de photo", en: "No photo", ar: "بدون صورة" }
   });
   /* nomes dos países de fora da África (adversários na Copa e países dos clubes) */
@@ -659,7 +673,13 @@ module.exports = function (h) {
   }
   /* grandes nomes: de 3 a 6 cartões; silhueta quando não há foto com licença verificada */
   const SILHUETA = `<svg class="pc-sil" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="24" r="12"/><path d="M10 60c0-13 10-22 22-22s22 9 22 22z"/></svg>`;
-  function grandesHtml(code) {
+  function grandesBloco(code, fem) {
+    const g = GRA.paises[code], itens = g ? g[fem ? "fem" : "masc"] : null;
+    if (!itens || !itens.length) return `<p class="pais-vazio">${esc(T("pSemInfo"))}</p>`;
+    const html = grandesHtml(code, fem ? "fem" : "masc");
+    return html.replace(/<h2 class="pc-gns-h">[\s\S]*?<\/h2>/, "").replace(/ data-g="[a-z]+"/, "");
+  }
+  function grandesHtml(code, so) {
     const g = GRA.paises[code];
     if (!g) return "";
     const lista = (gen, itens) => {
@@ -675,7 +695,7 @@ module.exports = function (h) {
       return `<div class="pc-gns" data-g="${fem ? "feminino" : "masculino"}"><h2 class="pc-gns-h">${esc(T(fem ? "pGrandesF" : "pGrandes"))}</h2><ul class="pc-gn-l">${cards}</ul></div>`;
     };
     const semFoto = [...(g.masc || []), ...(g.fem || [])].some((p) => !(p.foto && p.foto.src));
-    return `<section class="pc-grandes" aria-label="${esc(T("pGrandes"))}">${lista("masc", g.masc)}${lista("fem", g.fem)}${semFoto ? `<p class="note pc-gn-nota">${esc(T("pFotoNota"))}</p>` : ""}</section>`;
+    return `<div class="pc-grandes">${so !== "fem" ? lista("masc", g.masc) : ""}${so !== "masc" ? lista("fem", g.fem) : ""}${semFoto ? `<p class="note pc-gn-nota">${esc(T("pFotoNota"))}</p>` : ""}</div>`;
   }
   function extras(comp, g, code) {
     const k = CHAVE[comp][g];
@@ -683,11 +703,12 @@ module.exports = function (h) {
     if (comp === "copa" && g === "masculino") linhas.push([bloco(T("pPercurso"), percurso(code))]);
     const novo = MODELO.has(code);
     linhas.push([bloco(T("pHist"), (novo ? historiaNova(k, code) : historia(k, code)) || `<p class="pais-vazio">${esc(T("pSemInfo"))}</p>`)]);
+    if (novo) linhas.push([bloco(T(g === "feminino" ? "pGrandesF" : "pGrandes"), grandesBloco(code, g === "feminino"))]);
     linhas.push([bloco(T("pDestaques"), novo ? destaquesNova(k, code) : destaques(k, code))]);
     /* elenco: a última convocação da seleção; na Copa masculina, a mesma lista das Eliminatórias da CAN */
     const el = novo ? elencoNovo(k === "copa" ? "can" : k, code) : elenco(k === "copa" ? "can" : k, code);
     linhas.push([bloco(T("pElenco"), el || `<p class="pais-vazio">${esc(T("pSemInfo"))}</p>`)]);
-    return blocos(linhas);
+    return blocos(linhas, novo);
   }
 
   /* ---------- página do país ---------- */
@@ -716,7 +737,7 @@ module.exports = function (h) {
     return `<div class="pais-pg sel-pais" data-pais-comp>
       <a class="back" href="${u(CATS.sel.route)}">‹ ${esc(L(CATS.sel.name))}</a>
       <header class="pais-head">${imgGrande(c.code)}<div><span class="pais-k">${esc(T("pRegiao", { r: L(reg.nome) }))} · ${esc(reg.uniao)}</span><h1>${esc(L(c.nome))}</h1></div></header>
-      ${MODELO.has(c.code) ? grandesHtml(c.code) : ""}${botoes}${paineis}
+      ${botoes}${paineis}
     </div>`;
   }
 
