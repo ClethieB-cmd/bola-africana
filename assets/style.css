@@ -1748,3 +1748,101 @@ th.num.th-quebra { white-space: normal; line-height: 1.15; min-width: 64px; padd
   .pc-tab .pc-n { box-shadow: inset -1px 0 0 var(--line); }
   [dir="rtl"] .pc-tab .pc-n { box-shadow: inset 1px 0 0 var(--line); }
 }
+
+/* ---------- página do país, modelo novo: história, destaques, elenco por posição e grandes nomes (build-paises.js) ---------- */
+/* marca "uma fonte": o que ainda não foi confirmado numa segunda fonte */
+.pc-uma { display: inline-block; margin-inline-start: 4px; padding: 0 7px; border: 1px solid rgba(224, 161, 27, .55); border-radius: 999px; background: rgba(224, 161, 27, .14); color: #7A5200; font: 700 10.5px/1.7 var(--font-body); letter-spacing: 0; text-transform: none; vertical-align: middle; white-space: nowrap; }
+:root[data-theme="dark"] .pc-uma { color: #F2C15A; }
+.pc-conf { margin-top: 8px; }
+.pc-conf-ok::before { content: "✓ "; color: #1E7B3C; font-weight: 800; }
+:root[data-theme="dark"] .pc-conf-ok::before { color: #5CC489; }
+.pc-conf-falta { color: #7A5200; }
+:root[data-theme="dark"] .pc-conf-falta { color: #F2C15A; }
+/* três destaques grandes no topo da história */
+.pc-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0 0 16px; }
+.pc-stat { display: flex; flex-direction: column; gap: 5px; min-width: 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); }
+.pc-stat-k { color: var(--muted); font: 800 11px/1.3 var(--font-body); letter-spacing: .06em; text-transform: uppercase; }
+.pc-stat-n { color: var(--ink); font: 800 36px/1 var(--font-display); }
+.pc-stat-t { color: var(--ink); font: 800 19px/1.2 var(--font-body); }
+.pc-stat-s { color: var(--muted); font-size: 12.5px; line-height: 1.35; }
+.pc-stat-ouro { border-color: var(--gold); background: rgba(224, 161, 27, .09); }
+.pc-selos { display: flex; flex-wrap: wrap; gap: 5px; }
+.pc-selo { display: inline-flex; align-items: center; justify-content: center; min-width: 46px; height: 24px; padding: 0 9px; border-radius: 999px; background: var(--gold); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .16); color: #14211B; font: 800 12.5px/1 var(--font-body); }
+@media (max-width: 520px) {
+  .pc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pc-stats .pc-stat:last-child { grid-column: 1 / -1; }
+  .pc-stat-n { font-size: 32px; }
+}
+/* linha do tempo das participações: anos de título em dourado */
+.pc-tl { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px; margin: 6px 0 6px; padding: 0; list-style: none; }
+.pc-tl-i { position: relative; padding: 7px 4px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); text-align: center; }
+.pc-tl-i b { display: block; font: 800 14px/1.1 var(--font-body); }
+.pc-tl-i span { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 1.2; }
+.pc-tl-ouro { border-color: var(--gold); background: var(--gold); }
+.pc-tl-ouro b, .pc-tl-ouro span { color: #14211B; }
+.pc-tl-leg { display: flex; align-items: center; gap: 6px; margin: 4px 0 8px; }
+.pc-tl-q { flex: none; width: 12px; height: 12px; border-radius: 3px; background: var(--gold); }
+@media (max-width: 520px) {
+  .pc-tl { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 5px; }
+  .pc-tl-i { padding: 6px 2px 7px; }
+  .pc-tl-i b { font-size: 13px; }
+  .pc-tl-i span { font-size: 10.5px; }
+}
+.pc-elim { margin: 8px 0 4px; }
+.pc-elim > summary .pc-uma { margin-inline-start: 2px; }
+.pc-elim .pb-dl { margin: 0; }
+/* artilheiro em destaque */
+.pc-art { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "k k" "c nome" "c s"; gap: 2px 14px; align-items: center; margin: 0 0 12px; padding: 14px 16px; border-radius: 14px; background: var(--brand); color: #fff; }
+.pc-art-k { grid-area: k; margin-bottom: 6px; font: 800 11px/1.3 var(--font-body); letter-spacing: .06em; text-transform: uppercase; opacity: .88; }
+.pc-art-c { grid-area: c; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 74px; height: 74px; border: 2px solid var(--gold); border-radius: 50%; background: rgba(255, 255, 255, .1); }
+.pc-art-n { color: var(--gold); font: 800 30px/1 var(--font-display); }
+.pc-art-g { font-size: 11px; font-weight: 700; }
+.pc-art-g .pc-uma, .pc-art-s .pc-uma { border-color: transparent; background: rgba(255, 255, 255, .2); color: #fff; }
+.pc-art-nome { grid-area: nome; align-self: end; font-size: 18px; line-height: 1.2; }
+.pc-art-s { grid-area: s; align-self: start; font-size: 13px; opacity: .92; }
+/* prêmios: Ano | Prêmio | Jogador, com o empate embaixo do nome */
+.pc-empate { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; font-weight: 600; white-space: normal; }
+.pc-gols { color: var(--muted); font-weight: 600; }
+/* elenco separado por posição: cada grupo abre ao tocar */
+.pc-posl { display: flex; flex-direction: column; gap: 6px; }
+.pc-pos > summary { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer; font-weight: 700; list-style: none; }
+.pc-pos > summary::-webkit-details-marker { display: none; }
+.pc-pos > summary span { flex: 1; }
+.pc-pos > summary b { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--surface-2); font-size: 12px; }
+.pc-pos > summary::after { content: "▾"; color: var(--brand); font-size: 12px; }
+.pc-pos[open] > summary { border-color: var(--brand); }
+.pc-pos[open] > summary::after { content: "▴"; }
+.pc-pos > .pc-wrap { margin-top: 6px; }
+/* grandes nomes: cartões; dois por linha no celular */
+.pc-grandes { margin: 0 0 20px; }
+.pc-gns + .pc-gns { margin-top: 18px; }
+.sel-pais.js .pc-gns + .pc-gns { margin-top: 0; }
+.pc-gns-h { margin: 0 0 10px; font: 800 20px/1.2 var(--font-display); }
+.pc-gn-l { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.pc-gn { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; padding: 16px 14px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); text-align: center; }
+.pc-gn-foto { display: grid; place-items: center; width: 72px; height: 72px; margin-bottom: 8px; overflow: hidden; border: 2px solid var(--gold); border-radius: 50%; background: var(--surface-2); object-fit: cover; }
+.pc-sil { width: 50px; height: 50px; margin-top: 10px; fill: var(--muted); opacity: .5; }
+.pc-gn-nome { font-size: 15.5px; line-height: 1.25; }
+.pc-gn-pos { color: var(--brand); font: 800 11px/1.3 var(--font-body); letter-spacing: .06em; text-transform: uppercase; }
+:root[data-theme="dark"] .pc-gn-pos { color: var(--gold); }
+.pc-gn-anos { color: var(--muted); font-size: 12.5px; }
+.pc-gn-feito { margin: 8px 0 0; font-size: 13.5px; line-height: 1.45; }
+.pc-gn-f, .pc-gn-cred { margin-top: auto; padding-top: 10px; color: var(--muted); font-size: 11.5px; line-height: 1.4; }
+.pc-gn-cred { margin-top: 0; padding-top: 2px; }
+.pc-gn-f a, .pc-gn-cred a { color: inherit; text-decoration: underline; }
+.pc-gn-nota { margin-top: 8px; }
+@media (max-width: 640px) {
+  .pc-gn-l { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pc-gn { padding: 12px 8px 10px; }
+  .pc-gn-foto { width: 60px; height: 60px; }
+  .pc-sil { width: 42px; height: 42px; margin-top: 8px; }
+  .pc-gn-nome { font-size: 14px; }
+  .pc-gn-feito { font-size: 12.5px; }
+  .pc-gns-h { font-size: 18px; }
+}
+/* vaga confirmada nas eliminatórias da CAN 2027: selo verde com ✓ e o mesmo sinal na legenda */
+.host.ok { border-color: var(--z-ok); background: var(--z-ok); color: #fff; }
+.leg-q.z-cf { position: relative; background: var(--z-ok); }
+.leg-q.z-cf::after { content: "✓"; position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font: 800 9px/1 var(--font-body); }
+/* no celular o selo "classificada" vira só o ✓ (a legenda explica), para a tabela caber sem cortar nomes */
+@media (max-width: 640px) { .host.ok .host-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } .host.ok { padding: 0 5px; } }
