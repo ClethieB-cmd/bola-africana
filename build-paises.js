@@ -241,9 +241,9 @@ module.exports = function (h) {
     const q = H.canq, [g, linhas] = gr, vai = U.zona(linhas, q.sedes);
     const rows = linhas.map((r, i) => {
       const cls = [vai.includes(r[0]) && "zona z-ok", r[0] === code && "eu"].filter(Boolean).join(" ");
-      return `<tr${cls ? ` class="${cls}"` : ""}><td class="num">${i + 1}</td><td>${U.sel(r[0])}${q.sedes.includes(r[0]) ? ` <span class="host">${esc(T("hSede"))}</span>` : ""}</td><td class="num">${r[1]}</td><td class="num vd">${r[2]}</td><td class="num vd">${r[3]}</td><td class="num vd">${r[4]}</td><td class="num">${r[5] > 0 ? "+" + r[5] : r[5]}</td><td class="num"><b>${r[6]}</b></td></tr>`;
+      return `<tr${cls ? ` class="${cls}"` : ""}><td class="num">${i + 1}</td><td>${U.sel(r[0])}${U.canqTag(r[0]) ? ` ${U.canqTag(r[0])}` : ""}</td><td class="num">${r[1]}</td><td class="num vd">${r[2]}</td><td class="num vd">${r[3]}</td><td class="num vd">${r[4]}</td><td class="num">${r[5] > 0 ? "+" + r[5] : r[5]}</td><td class="num"><b>${r[6]}</b></td></tr>`;
     });
-    return `<h4>${esc(T("pGrupoX", { x: g }))}</h4>${U.tabela(cabTab(), rows, "compacta")}${leg([["ok", "zCan27"]])}
+    return `<h4>${esc(T("pGrupoX", { x: g }))}</h4>${U.tabela(cabTab(), rows, "compacta")}${leg(U.canqLeg(linhas.some((r) => U.canqConf().has(r[0]))))}
       <p class="note">${esc(T("hQualAte", { d: U.data(q.ate) }))} ${esc(T("hQualRegra"))}</p>${U.fontes(q.fontes)}${mais(u(CATS.can.route) + "#eliminatorias", T("pTodosGrupos"))}`;
   }
   /* CAN Feminina 2026: grupo do país (competição encerrada; a zona marca quem jogou as quartas de final) */
@@ -338,6 +338,7 @@ module.exports = function (h) {
     prSelecao: { pt: "Seleção do torneio", fr: "Équipe type du tournoi", en: "Team of the tournament", ar: "التشكيلة المثالية" },
     prGoleira: { pt: "Melhor goleira", fr: "Meilleure gardienne", en: "Best goalkeeper", ar: "أفضل حارسة" },
     prBota3: { pt: "Chuteira de Bronze (3º artilheiro)", fr: "Soulier de bronze (3e buteur)", en: "Bronze Boot (third top scorer)", ar: "الحذاء البرونزي (ثالث الهدافين)" },
+    pFonteWiki1: { pt: "Primeira fonte: Wikipédia ({p}), consultada em {d}.", fr: "Première source : Wikipédia ({p}), consultée le {d}.", en: "First source: Wikipedia ({p}), checked {d}.", ar: "المصدر الأول: ويكيبيديا ({p})، رُوجع في {d}." },
     pFonteWiki: { pt: "Fonte: Wikipédia ({p}), consultada em {d}. Uma fonte só.", fr: "Source : Wikipédia ({p}), consultée le {d}. Une seule source.", en: "Source: Wikipedia ({p}), checked {d}. Single source.", ar: "المصدر: ويكيبيديا ({p})، رُوجع في {d}. مصدر واحد." },
     pElenco: { pt: "Elenco", fr: "Effectif", en: "Squad", ar: "القائمة" },
     pPosicao: { pt: "Posição", fr: "Poste", en: "Position", ar: "المركز" },
@@ -383,7 +384,53 @@ module.exports = function (h) {
     fxs: { pt: "semifinal", fr: "demi-finale", en: "semi-finals", ar: "نصف النهائي" }, fxq: { pt: "quartas de final", fr: "quarts de finale", en: "quarter-finals", ar: "ربع النهائي" },
     fxr: { pt: "oitavas de final", fr: "huitièmes de finale", en: "round of 16", ar: "ثمن النهائي" }, fxu: { pt: "segunda fase", fr: "second tour", en: "second round", ar: "الدور الثاني" },
     fxt: { pt: "16-avos de final", fr: "seizièmes de finale", en: "round of 32", ar: "دور الـ32" }, fxg: { pt: "fase de grupos", fr: "phase de groupes", en: "group stage", ar: "دور المجموعات" },
-    fxW: { pt: "campeã", fr: "championne", en: "champions", ar: "البطل" }
+    fxW: { pt: "campeã", fr: "championne", en: "champions", ar: "البطل" },
+    /* modelo novo da página (Costa do Marfim primeiro) */
+    pDesde: { pt: "desde {a}", fr: "depuis {a}", en: "since {a}", ar: "منذ {a}" },
+    pNenhumaAinda: { pt: "nenhuma até agora", fr: "aucune à ce jour", en: "none so far", ar: "لا شيء حتى الآن" },
+    pNenhumAinda: { pt: "nenhum até agora", fr: "aucun à ce jour", en: "none so far", ar: "لا شيء حتى الآن" },
+    pLinhaTempo: { pt: "Participações na fase final", fr: "Participations en phase finale", en: "Final-tournament appearances", ar: "المشاركات في النهائيات" },
+    pLinhaTitulo: { pt: "Dourado: ano de título", fr: "En or : année de titre", en: "Gold: title year", ar: "بالذهبي: سنة التتويج" },
+    pElimBloco: { pt: "Eliminatórias e desistências", fr: "Éliminatoires et forfaits", en: "Qualifying and withdrawals", ar: "التصفيات والانسحابات" },
+    pUmaFonte: { pt: "uma fonte", fr: "une source", en: "one source", ar: "مصدر واحد" },
+    pConfOk: { pt: "Conferido em duas fontes: {i}.", fr: "Vérifié dans deux sources : {i}.", en: "Checked against two sources: {i}.", ar: "تم التحقق في مصدرين: {i}." },
+    pConfFalta: { pt: "Só uma fonte, ainda não confirmado: {i}.", fr: "Une seule source, pas encore confirmé : {i}.", en: "Single source, not yet confirmed: {i}.", ar: "مصدر واحد، لم يتأكد بعد: {i}." },
+    pConfNq: { pt: "Eliminatórias de {a}: só a segunda fonte registra.", fr: "Éliminatoires de {a} : seule la seconde source les recense.", en: "Qualifying in {a}: recorded only by the second source.", ar: "تصفيات {a}: لا يسجلها إلا المصدر الثاني." },
+    pSegFonte: { pt: "Segunda fonte: {f}", fr: "Seconde source : {f}", en: "Second source: {f}", ar: "المصدر الثاني: {f}" },
+    ciParticip: { pt: "participações", fr: "participations", en: "appearances", ar: "المشاركات" },
+    ciTitulos: { pt: "títulos", fr: "titres", en: "titles", ar: "الألقاب" },
+    ciMelhor: { pt: "melhor campanha", fr: "meilleur parcours", en: "best finish", ar: "أفضل نتيجة" },
+    ciFases: { pt: "fase de cada edição", fr: "tour atteint à chaque édition", en: "stage reached in each edition", ar: "الدور في كل نسخة" },
+    ciElim: { pt: "eliminatórias", fr: "éliminatoires", en: "qualifying", ar: "التصفيات" },
+    ciGols: { pt: "gols", fr: "buts", en: "goals", ar: "الأهداف" },
+    ciJogos: { pt: "jogos e período", fr: "matchs et période", en: "games and period", ar: "المباريات والفترة" },
+    ciPremios: { pt: "prêmios", fr: "prix", en: "awards", ar: "الجوائز" },
+    fc1: { pt: "Campeã", fr: "Champion", en: "Champions", ar: "البطل" }, fcW: { pt: "Campeã", fr: "Champion", en: "Champions", ar: "البطل" },
+    fc2: { pt: "Vice", fr: "Finaliste", en: "Runners-up", ar: "الوصيف" }, fc3: { pt: "3º lugar", fr: "3e place", en: "Third", ar: "المركز الثالث" },
+    fc4: { pt: "4º lugar", fr: "4e place", en: "Fourth", ar: "المركز الرابع" }, fcs: { pt: "Semifinal", fr: "Demi-finale", en: "Semi-final", ar: "نصف النهائي" },
+    fcq: { pt: "Quartas", fr: "Quarts", en: "Quarter-final", ar: "ربع النهائي" }, fcr: { pt: "Oitavas", fr: "Huitièmes", en: "Round of 16", ar: "ثمن النهائي" },
+    fcu: { pt: "2ª fase", fr: "2e tour", en: "2nd round", ar: "الدور الثاني" }, fct: { pt: "16-avos", fr: "Seizièmes", en: "Round of 32", ar: "دور الـ32" },
+    fcg: { pt: "Grupos", fr: "Poules", en: "Groups", ar: "المجموعات" },
+    pArtCard: { pt: "Maior artilheiro na competição", fr: "Meilleur buteur dans la compétition", en: "All-time top scorer in the competition", ar: "الهداف التاريخي في البطولة" },
+    pGolsGrande: { pt: "gols", fr: "buts", en: "goals", ar: "أهداف" },
+    pEmJogos: { pt: "em {j} jogos · {p}", fr: "en {j} matchs · {p}", en: "in {j} games · {p}", ar: "في {j} مباراة · {p}" },
+    pAno: { pt: "Ano", fr: "Année", en: "Year", ar: "السنة" },
+    pPremio: { pt: "Prêmio", fr: "Prix", en: "Award", ar: "الجائزة" },
+    pJogadorC: { pt: "Jogador", fr: "Joueur", en: "Player", ar: "اللاعب" },
+    pJogadoraC: { pt: "Jogadora", fr: "Joueuse", en: "Player", ar: "اللاعبة" },
+    pEmpateCom: { pt: "Empate com {n}", fr: "Ex aequo avec {n}", en: "Shared with {n}", ar: "مناصفة مع {n}" },
+    pEmpateN: { pt: "Empate com outros {n} jogadores", fr: "Ex aequo avec {n} autres joueurs", en: "Shared with {n} other players", ar: "مناصفة مع {n} لاعبين آخرين" },
+    posGKp: { pt: "Goleiros", fr: "Gardiens", en: "Goalkeepers", ar: "حراس المرمى" }, posGKpf: { pt: "Goleiras", fr: "Gardiennes", en: "Goalkeepers", ar: "حارسات المرمى" },
+    posDFp: { pt: "Defensores", fr: "Défenseurs", en: "Defenders", ar: "المدافعون" }, posDFpf: { pt: "Defensoras", fr: "Défenseuses", en: "Defenders", ar: "المدافعات" },
+    posMFp: { pt: "Meio-campistas", fr: "Milieux", en: "Midfielders", ar: "لاعبو الوسط" }, posMFpf: { pt: "Meio-campistas", fr: "Milieux", en: "Midfielders", ar: "لاعبات الوسط" },
+    posFWp: { pt: "Atacantes", fr: "Attaquants", en: "Forwards", ar: "المهاجمون" }, posFWpf: { pt: "Atacantes", fr: "Attaquantes", en: "Forwards", ar: "المهاجمات" },
+    pGrandes: { pt: "Grandes nomes da seleção", fr: "Les grands noms de la sélection", en: "National team greats", ar: "أبرز نجوم المنتخب" },
+    pGrandesF: { pt: "Grandes jogadoras da seleção", fr: "Les grandes joueuses de la sélection", en: "Women's national team greats", ar: "أبرز نجمات المنتخب" },
+    pNaSelecao: { pt: "Na seleção: {a}", fr: "En sélection : {a}", en: "International career: {a}", ar: "مع المنتخب: {a}" },
+    pFotoNota: { pt: "Silhueta no lugar da foto até haver imagem com licença verificada.", fr: "Silhouette à la place de la photo tant qu'il n'y a pas d'image à licence vérifiée.", en: "A silhouette stands in for the photo until an image with a verified licence is available.", ar: "صورة ظلية بدل الصورة إلى أن تتوفر صورة برخصة موثقة." },
+    pFotoCred: { pt: "Foto: {a}, {l}", fr: "Photo : {a}, {l}", en: "Photo: {a}, {l}", ar: "الصورة: {a}، {l}" },
+    pFontesC: { pt: "Fontes: {f}", fr: "Sources : {f}", en: "Sources: {f}", ar: "المصادر: {f}" },
+    pSilhueta: { pt: "Sem foto", fr: "Pas de photo", en: "No photo", ar: "بدون صورة" }
   });
   /* nomes dos países de fora da África (adversários na Copa e países dos clubes) */
   const MUNDO = {
@@ -422,11 +469,12 @@ module.exports = function (h) {
   const anosTxt = (lista) => lista.join(", ");
   /* lista longa: as primeiras à vista, o resto ao tocar */
   const longa = (itens, max, sep = ", ") => (itens.length <= max ? itens.join(sep) : `${itens.slice(0, max).join(sep)}<details class="pc-mais"><summary>${esc(T("pVerTodos", { n: itens.length }))}</summary>${itens.slice(max).join(sep)}</details>`);
-  const fonteWiki = (par) => `<p class="note src">${esc(T("pFonteWiki", { p: "§", d: U.data(HIS.consultado) })).replace("§", `<a href="https://en.wikipedia.org/w/index.php?title=${encodeURIComponent(par[0].replace(/ /g, "_"))}&oldid=${par[1]}">${esc(par[0])}</a>`)}</p>`;
+  const fonteWiki = (par, conferida) => `<p class="note src">${esc(T(conferida ? "pFonteWiki1" : "pFonteWiki", { p: "§", d: U.data(HIS.consultado) })).replace("§", `<a href="https://en.wikipedia.org/w/index.php?title=${encodeURIComponent(par[0].replace(/ /g, "_"))}&oldid=${par[1]}">${esc(par[0])}</a>`)}</p>`;
   /* chave dos dados de cada competição e gênero */
   const CHAVE = { can: { masculino: "can", feminino: "canf" }, copa: { masculino: "copa", feminino: "copaf" }, chan: { masculino: "chan" } };
   const ATE = { can: 2025, copa: 2026, chan: 2024, canf: 2026, copaf: 2023 };
-  const ORDEM = "1W234squtg";
+  /* ordem das fases, da melhor para a pior; "r" (oitavas) faltava e fazia a conta pular essas campanhas */
+  const ORDEM = "1W234sqrutg";
   function historia(k, code) {
     const H = HIS[k], s = H.res[code];
     if (!s) return "";
@@ -509,14 +557,135 @@ module.exports = function (h) {
       ${jog.length ? `<h4>${esc(T("pJogCopa"))}</h4>${tabelaPc([[T("pNome"), "pc-n"], [T("pPosicao")], [T("pClubeEpoca")], [T("pJogos"), "num"], [T("pGols"), "num"]], jog, 12)}<p class="note src">${esc(T("pFonteJog26", { d: U.data(C26.consultado) }))}</p>` : ""}`;
   }
   /* os blocos extras de cada competição: Copa 2026 (só no masculino da Copa), história, destaques e elenco */
+  /* ---------- modelo novo da página (Costa do Marfim primeiro; depois de aprovado, os 54 países) ----------
+     História: três destaques grandes (participações, títulos em selos dourados, melhor campanha), as participações
+     numa linha do tempo com os anos de título em dourado, e eliminatórias e desistências num bloco que abre ao tocar.
+     Destaques: artilheiro num cartão e prêmios numa tabela Ano | Prêmio | Jogador, com os empates. Elenco separado por
+     posição, cada grupo abrindo ao tocar. A conferência numa segunda fonte (selecoes-conferencia.js) aparece no pé de
+     cada bloco; o que tem uma fonte só leva a marca "uma fonte". Nada é apagado: os dados são os mesmos do modelo antigo */
+  const MODELO = new Set(["CIV"]);
+  let CONF = { paises: {}, destaques: {} }, GRA = { paises: {} };
+  try { CONF = require("./conteudo/selecoes-conferencia.js"); } catch (e) { /* sem conferência */ }
+  try { GRA = require("./conteudo/selecoes-grandes.js"); } catch (e) { /* sem grandes nomes */ }
+  const tagUma = () => ` <span class="pc-uma">${esc(T("pUmaFonte"))}</span>`;
+  const linksF = (fs) => fs.map(([rot, url]) => `<a href="${esc(url)}" rel="noopener">${esc(rot)}</a>`).join(", ");
+  /* pé de conferência: o que bate nas duas fontes, o que tem uma fonte só e a segunda fonte */
+  function peConf(c, itens) {
+    if (!c) return "";
+    const nomes = (l) => l.filter((x) => itens.includes(x)).map((x) => T("ci" + x[0].toUpperCase() + x.slice(1)));
+    const ok = nomes(c.ok || []), falta = nomes(c.falta || []);
+    const p = [];
+    if (ok.length) p.push(`<span class="pc-conf-ok">${esc(T("pConfOk", { i: ok.join(", ") }))}</span>`);
+    if (falta.length) p.push(`<span class="pc-conf-falta">${esc(T("pConfFalta", { i: falta.join(", ") }))}</span>`);
+    if (c.nq && c.nq.length) p.push(`<span class="pc-conf-falta">${esc(T("pConfNq", { a: anosTxt(c.nq) }))}</span>`);
+    return `<p class="note pc-conf">${p.join(" ")} ${esc(T("pSegFonte", { f: "§" })).replace("§", linksF(c.fontes || []))}.</p>`;
+  }
+  function historiaNova(k, code) {
+    const H = HIS[k], s = H.res[code];
+    if (!s) return "";
+    const conf = (CONF.paises[code] || {})[k];
+    const falta = (i) => (conf && (conf.falta || []).includes(i) ? tagUma() : "");
+    const ed = H.anos.map((a, i) => [a, s[i]]).filter(([a]) => a <= ATE[k]);
+    const fases = H.fases ? Object.entries(H.fases[code] || {}).map(([a, f]) => [+a, f]) : ed.filter(([, f]) => ORDEM.includes(f));
+    /* títulos como a CAF conta: as edições "W" (ida e volta, antes de 1998) ficam numa nota, como no modelo antigo */
+    const tit = fases.filter(([, f]) => f === "1").map(([a]) => a), w = fases.filter(([, f]) => f === "W").map(([a]) => a);
+    const melhor = fases.length ? fases.reduce((m, x) => (ORDEM.indexOf(x[1]) < ORDEM.indexOf(m[1]) ? x : m))[1] : null;
+    const anosMelhor = fases.filter(([, f]) => f === melhor).map(([a]) => a);
+    const nq = ed.filter(([, f]) => f === ".").map(([a]) => a), nd = ed.filter(([, f]) => f === "x").map(([a]) => a), ds = ed.filter(([, f]) => f === ":").map(([a]) => a);
+    const nqMais = conf && conf.nq ? conf.nq.filter((a) => !nq.includes(a)) : [];
+    const vezes = (n) => (n === 1 ? T("pVez1") : T("pVezesN", { n }));
+    const fem = k === "canf" || k === "copaf";
+    /* três destaques grandes */
+    const card = (rot, num, resto, cls = "") => `<div class="pc-stat${cls}"><span class="pc-stat-k">${esc(rot)}${falta(rot === T("pParticip") ? "particip" : rot === T("pTitulosH") ? "titulos" : "melhor")}</span>${num}${resto}</div>`;
+    const selos = tit.length ? `<span class="pc-selos">${tit.map((a) => `<b class="pc-selo">${a}</b>`).join("")}</span>` : "";
+    const stats = `<div class="pc-stats">
+      ${card(T("pParticip"), `<b class="pc-stat-n">${fases.length}</b>`, `<span class="pc-stat-s">${esc(fases.length ? T("pDesde", { a: fases[0][0] }) : T(fem ? "pNenhumaAinda" : "pNenhumaAinda"))}</span>`)}
+      ${card(T("pTitulosH"), `<b class="pc-stat-n">${tit.length}</b>`, selos || `<span class="pc-stat-s">${esc(T("pNenhumAinda"))}</span>`, tit.length ? " pc-stat-ouro" : "")}
+      ${card(T("pMelhor"), `<b class="pc-stat-t">${esc(melhor ? T("fc" + melhor) : T("pNenhumaAinda"))}</b>`, melhor ? `<span class="pc-stat-s">${esc(anosTxt(anosMelhor))}</span>` : "")}
+    </div>`;
+    /* linha do tempo das participações */
+    const linha = fases.length ? `<h4>${esc(T("pLinhaTempo"))}${falta("fases")}</h4><ol class="pc-tl">${fases.map(([a, f]) => `<li class="pc-tl-i${f === "1" ? " pc-tl-ouro" : ""}"><b>${a}</b><span>${esc(T("fc" + f))}</span></li>`).join("")}</ol>${tit.length ? `<p class="note pc-tl-leg"><i class="pc-tl-q" aria-hidden="true"></i>${esc(T("pLinhaTitulo"))}</p>` : ""}` : "";
+    /* eliminatórias e desistências: abrem ao tocar */
+    const nqTodos = [...nq, ...nqMais].sort((a, b) => a - b).map((a) => (nqMais.includes(a) ? `${a}${tagUma()}` : String(a)));
+    const elim = [
+      [T("pNaoClass"), nqTodos.length ? `${esc(vezes(nqTodos.length))}: ${nqTodos.join(", ")}` : esc(T("pNenhuma"))],
+      ...(ds.length ? [[T("pDesist"), anosTxt(ds)]] : []),
+      [T("pNaoDisp"), nd.length ? `${esc(vezes(nd.length))}: ${anosTxt(nd)}` : esc(T("pNenhuma"))]
+    ];
+    const blocoElim = `<details class="pc-mais pc-elim"><summary>${esc(T("pElimBloco"))}${falta("elim")}</summary>${dl(elim)}</details>`;
+    const extra = [
+      w.length ? `<p class="note">${esc(T("pTambem", { a: anosTxt(w) }))}</p>` : "",
+      k === "copa" && (H.sede2030 || []).includes(code) ? `<p class="note">${esc(T("pSede2030"))}</p>` : "",
+      k === "copaf" && (H.classificadas2027 || []).includes(code) ? `<p class="note">${esc(T("pClass2027"))}</p>` : ""
+    ].join("");
+    return `${stats}${linha}${blocoElim}${extra}${fonteWiki(HIS.fontes[k], !!conf)}${peConf(conf, ["particip", "titulos", "melhor", "fases", "elim"])}`;
+  }
+  function destaquesNova(k, code) {
+    const fem = k === "canf" || k === "copaf";
+    const conf = (CONF.destaques[code] || {})[k];
+    const art = (DES.artilheiro[k] || {})[code];
+    const todos = DES.premios[k] || [];
+    const prem = todos.filter((p) => p[3] === code);
+    const artFalta = (i) => (conf && conf.art && (conf.art.falta || []).includes(i) ? tagUma() : "");
+    const cartao = k === "can" || k === "copa" ? (art ? `<div class="pc-art"><span class="pc-art-k">${esc(T("pArtCard"))}</span>
+      <div class="pc-art-c"><b class="pc-art-n">${art[1]}</b><span class="pc-art-g">${esc(T("pGolsGrande"))}${artFalta("gols")}</span></div>
+      <b class="pc-art-nome">${esc(art[0])}</b><span class="pc-art-s">${esc(T("pEmJogos", { j: art[2], p: art[3] }))}${artFalta("jogos")}</span></div>`
+      : dl([[T("pArtilheiro"), semInfo()]])) : "";
+    /* prêmios: Ano | Prêmio | Jogador; empate quando mais de um jogador dividiu o prêmio no mesmo ano */
+    const linhas = prem.map(([ano, tipo, nome, , n]) => {
+      const outros = todos.filter((p) => p[0] === ano && p[1] === tipo && p[2] !== nome);
+      const emp = outros.length ? `<span class="pc-empate">${esc(outros.length <= 3 ? T("pEmpateCom", { n: outros.map((p) => `${p[2]} (${nomePais(p[3])})`).join(", ") }) : T("pEmpateN", { n: outros.length }))}</span>` : "";
+      return `<tr><td class="pc-n num">${ano}</td><td>${esc(T(PREMIO[tipo][fem ? 1 : 0]))}</td><td><b>${esc(nome)}</b>${n ? ` <span class="pc-gols">(${esc(T("pGolsN", { g: n }))})</span>` : ""}${emp}</td></tr>`;
+    });
+    const tabela = linhas.length ? tabelaPc([[T("pAno"), "pc-n num"], [T("pPremio")], [T(fem ? "pJogadoraC" : "pJogadorC")]], linhas, 8) : semInfo();
+    const fonte = k === "copa" ? [DES.fontes.copa, DES.fontes.copaPremios] : k === "copaf" ? [DES.fontes.copafPremios] : [DES.fontes[k]];
+    const pe = conf ? peConf({ ok: [...(conf.art ? conf.art.ok : []), ...(conf.premios && prem.length ? ["premios"] : [])], falta: conf.art ? conf.art.falta : [], fontes: conf.fontes }, ["gols", "jogos", "premios"]) : "";
+    return `${cartao}${dl([[T("pAssist"), semInfo()]])}<h4>${esc(T("pPremios"))}</h4>${tabela}${fonte.map((f) => fonteWiki(f, !!conf)).join("")}${pe}`;
+  }
+  /* elenco separado por posição: cada grupo abre ao tocar */
+  function elencoNovo(k, code) {
+    const e = (ELE[k] || {})[code];
+    if (!e || !e.jogadores || !e.jogadores.length) return "";
+    const fem = k === "canf";
+    const velho = elenco(k, code);
+    const desc = (velho.match(/<p class="pc-conv">[\s\S]*?<\/p>/) || [""])[0];
+    const fonte = fonteWiki([e.pagina || ELE.fontes[k][0], e.rev || ELE.fontes[k][1]]);
+    const grupos = ["GK", "DF", "MF", "FW"].map((p) => [p, e.jogadores.filter((j) => j[0] === p)]).filter(([, l]) => l.length);
+    const outros = e.jogadores.filter((j) => !POS[j[0]]);
+    const tab = (l) => tabelaPc([[T("pNome"), "pc-n"], [T("pClube")], [T("pPaisClube")]], l.map(([, nome, clube, pais]) => `<tr><td class="pc-n">${esc(nome)}</td><td>${esc(clube || T("pSemClube"))}</td><td>${esc(nomePais(pais))}</td></tr>`), 99);
+    const html = grupos.map(([p, l]) => `<details class="pc-pos"><summary><span>${esc(T("pos" + p + "p" + (fem ? "f" : "")))}</span><b>${l.length}</b></summary>${tab(l)}</details>`).join("")
+      + (outros.length ? `<details class="pc-pos"><summary><span>${esc(T("pPosicao"))}</span><b>${outros.length}</b></summary>${tab(outros)}</details>` : "");
+    return `${desc}<div class="pc-posl">${html}</div>${fonte}`;
+  }
+  /* grandes nomes: de 3 a 6 cartões; silhueta quando não há foto com licença verificada */
+  const SILHUETA = `<svg class="pc-sil" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle cx="32" cy="24" r="12"/><path d="M10 60c0-13 10-22 22-22s22 9 22 22z"/></svg>`;
+  function grandesHtml(code) {
+    const g = GRA.paises[code];
+    if (!g) return "";
+    const lista = (gen, itens) => {
+      if (!itens || !itens.length) return "";
+      const fem = gen === "fem";
+      const cards = itens.map((p) => {
+        const foto = p.foto && p.foto.src ? `<img class="pc-gn-foto" src="${esc(p.foto.src)}" alt="${esc(p.nome)}" width="72" height="72" loading="lazy">` : `<span class="pc-gn-foto pc-gn-sil" role="img" aria-label="${esc(T("pSilhueta"))}">${SILHUETA}</span>`;
+        const cred = p.foto && p.foto.src ? `<span class="pc-gn-cred">${esc(T("pFotoCred", { a: p.foto.autor, l: p.foto.licenca }))} <a href="${esc(p.foto.link)}" rel="noopener">↗</a></span>` : "";
+        return `<li class="pc-gn">${foto}<b class="pc-gn-nome">${esc(p.nome)}</b><span class="pc-gn-pos">${esc(posNome(p.pos, fem))}</span>
+          <span class="pc-gn-anos">${esc(T("pNaSelecao", { a: p.anos || T("pSemInfoC") }))}</span><p class="pc-gn-feito">${esc(L(p.feito))}</p>
+          <span class="pc-gn-f">${esc(T("pFontesC", { f: "§" })).replace("§", linksF(p.fontes))}</span>${cred}</li>`;
+      }).join("");
+      return `<div class="pc-gns" data-g="${fem ? "feminino" : "masculino"}"><h2 class="pc-gns-h">${esc(T(fem ? "pGrandesF" : "pGrandes"))}</h2><ul class="pc-gn-l">${cards}</ul></div>`;
+    };
+    const semFoto = [...(g.masc || []), ...(g.fem || [])].some((p) => !(p.foto && p.foto.src));
+    return `<section class="pc-grandes" aria-label="${esc(T("pGrandes"))}">${lista("masc", g.masc)}${lista("fem", g.fem)}${semFoto ? `<p class="note pc-gn-nota">${esc(T("pFotoNota"))}</p>` : ""}</section>`;
+  }
   function extras(comp, g, code) {
     const k = CHAVE[comp][g];
     const linhas = [];
     if (comp === "copa" && g === "masculino") linhas.push([bloco(T("pPercurso"), percurso(code))]);
-    linhas.push([bloco(T("pHist"), historia(k, code) || `<p class="pais-vazio">${esc(T("pSemInfo"))}</p>`)]);
-    linhas.push([bloco(T("pDestaques"), destaques(k, code))]);
+    const novo = MODELO.has(code);
+    linhas.push([bloco(T("pHist"), (novo ? historiaNova(k, code) : historia(k, code)) || `<p class="pais-vazio">${esc(T("pSemInfo"))}</p>`)]);
+    linhas.push([bloco(T("pDestaques"), novo ? destaquesNova(k, code) : destaques(k, code))]);
     /* elenco: a última convocação da seleção; na Copa masculina, a mesma lista das Eliminatórias da CAN */
-    const el = elenco(k === "copa" ? "can" : k, code);
+    const el = novo ? elencoNovo(k === "copa" ? "can" : k, code) : elenco(k === "copa" ? "can" : k, code);
     linhas.push([bloco(T("pElenco"), el || `<p class="pais-vazio">${esc(T("pSemInfo"))}</p>`)]);
     return blocos(linhas);
   }
@@ -547,7 +716,7 @@ module.exports = function (h) {
     return `<div class="pais-pg sel-pais" data-pais-comp>
       <a class="back" href="${u(CATS.sel.route)}">‹ ${esc(L(CATS.sel.name))}</a>
       <header class="pais-head">${imgGrande(c.code)}<div><span class="pais-k">${esc(T("pRegiao", { r: L(reg.nome) }))} · ${esc(reg.uniao)}</span><h1>${esc(L(c.nome))}</h1></div></header>
-      ${botoes}${paineis}
+      ${MODELO.has(c.code) ? grandesHtml(c.code) : ""}${botoes}${paineis}
     </div>`;
   }
 
