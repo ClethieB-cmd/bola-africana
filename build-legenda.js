@@ -12,6 +12,10 @@ const UI = {
   legD: { pt: "Derrota", fr: "Défaite", en: "Loss", ar: "خسارة" },
   zQF: { pt: "Quartas de final", fr: "Quarts de finale", en: "Quarter-finals", ar: "ربع النهائي" },
   zCan27: { pt: "Vão à CAN 2027", fr: "Qualifiés pour la CAN 2027", en: "Qualify for AFCON 2027", ar: "التأهل إلى كأس أمم أفريقيا 2027" },
+  /* enquanto a fase de grupos não termina: as posições que dão vaga, e a vaga já garantida (sede ou classificação
+     confirmada pela CAF e pela conta dos jogos que faltam) */
+  zCan27v: { pt: "Vagas de classificação", fr: "Places qualificatives", en: "Qualifying places", ar: "مراكز التأهل" },
+  zCan27ok: { pt: "Vaga confirmada", fr: "Qualification assurée", en: "Place secured", ar: "تأهل مؤكد" },
   zCopa26: { pt: "Copa do Mundo 2026", fr: "Coupe du monde 2026", en: "2026 World Cup", ar: "كأس العالم 2026" },
   zRepesc: { pt: "Repescagem africana", fr: "Barrages africains", en: "African play-off", ar: "الملحق الأفريقي" },
   zCL: { pt: "Liga dos Campeões da CAF", fr: "Ligue des champions de la CAF", en: "CAF Champions League", ar: "دوري أبطال أفريقيا" },
