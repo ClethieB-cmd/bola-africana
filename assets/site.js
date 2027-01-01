@@ -133,6 +133,19 @@
   var pg = document.querySelector("[data-pais-comp]");
   if (!pg) return;
   pg.classList.add("js");
+  /* resultados: quando a linha não cabe (nome cortado), as seleções ficam uma embaixo da outra com os gols ao lado */
+  function empilhar() {
+    Array.prototype.forEach.call(pg.querySelectorAll(".jg"), function (j) {
+      if (!j.offsetParent) return;
+      j.classList.remove("stk");
+      var nomes = j.querySelectorAll(".n"), corta = false;
+      Array.prototype.forEach.call(nomes, function (n) { if (n.scrollWidth > n.clientWidth + 1) corta = true; });
+      if (corta) j.classList.add("stk");
+    });
+  }
+  window.addEventListener("resize", empilhar);
+  pg.addEventListener("click", function () { setTimeout(empilhar, 0); });
+  setTimeout(empilhar, 0);
   var botoes = pg.querySelectorAll(".pc-comps [data-comp]"), paineis = pg.querySelectorAll(".pc-painel");
   function ler(h) {
     h = (h || "").replace(/^#/, "");
@@ -155,7 +168,7 @@
     var gns = pg.querySelectorAll(".pc-gns[data-g]"), temG = pg.querySelector('.pc-gns[data-g="' + g + '"]') ? g : "masculino";
     Array.prototype.forEach.call(gns, function (x) { x.hidden = x.getAttribute("data-g") !== temG; });
   }
-  function ir(href) { history.replaceState(null, "", href); mostrar(ler(href)); }
+  function ir(href) { history.replaceState(null, "", href); mostrar(ler(href)); setTimeout(empilhar, 0); }
   pg.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest(".pc-comps [data-comp], .pc-gen [data-g]") : null;
     if (!a) return;
