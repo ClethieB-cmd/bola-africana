@@ -643,9 +643,12 @@ module.exports = function (h) {
     const todos = DES.premios[k] || [];
     const prem = todos.filter((p) => p[3] === code);
     const artFalta = (i) => (conf && conf.art && (conf.art.falta || []).includes(i) ? tagUma() : "");
-    const cartao = k === "can" || k === "copa" ? (art ? `<div class="pc-art"><span class="pc-art-k">${esc(T("pArtCard"))}</span>
-      <div class="pc-art-c"><b class="pc-art-n">${art[1]}</b><span class="pc-art-g">${esc(T("pGolsGrande"))}${artFalta("gols")}</span></div>
-      <b class="pc-art-nome">${esc(art[0])}</b><span class="pc-art-s">${esc(T("pEmJogos", { j: art[2], p: art[3] }))}${artFalta("jogos")}</span></div>`
+    /* a marca "uma fonte" fica fora do círculo: no título do cartão quando os gols não foram conferidos (e então vale
+       para o cartão todo), ou depois dos jogos quando só eles faltam */
+    const gF = artFalta("gols"), jF = gF ? "" : artFalta("jogos");
+    const cartao = k === "can" || k === "copa" ? (art ? `<div class="pc-art"><span class="pc-art-k">${esc(T("pArtCard"))}${gF}</span>
+      <div class="pc-art-c"><b class="pc-art-n">${art[1]}</b><span class="pc-art-g">${esc(T("pGolsGrande"))}</span></div>
+      <b class="pc-art-nome">${esc(art[0])}</b><span class="pc-art-s">${esc(T("pEmJogos", { j: art[2], p: "§" }).replace(/(^|\s)(\d+) مباراة/, (m, a, n) => (n % 100 >= 3 && n % 100 <= 10 ? `${a}${n} مباريات` : m))).replace("§", `<bdi dir="ltr">${esc(art[3])}</bdi>`)}${jF}</span></div>`
       : dl([[T("pArtilheiro"), semInfo()]])) : "";
     /* prêmios: Ano | Prêmio | Jogador; empate quando mais de um jogador dividiu o prêmio no mesmo ano */
     /* prêmio conferido: premios true (todos), ou lista por tipo ("art") ou por [ano, tipo] */
