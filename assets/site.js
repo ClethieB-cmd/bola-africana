@@ -151,6 +151,9 @@
       Array.prototype.forEach.call(p.querySelectorAll(".pc-g"), function (x) { x.hidden = x.getAttribute("data-g") !== g; });
       Array.prototype.forEach.call(p.querySelectorAll(".pc-gen [data-g]"), function (a) { a.setAttribute("aria-selected", a.getAttribute("data-g") === g ? "true" : "false"); });
     });
+    /* grandes nomes acompanham o gênero escolhido (sem a lista feminina, fica a masculina) */
+    var gns = pg.querySelectorAll(".pc-gns[data-g]"), temG = pg.querySelector('.pc-gns[data-g="' + g + '"]') ? g : "masculino";
+    Array.prototype.forEach.call(gns, function (x) { x.hidden = x.getAttribute("data-g") !== temG; });
   }
   function ir(href) { history.replaceState(null, "", href); mostrar(ler(href)); }
   pg.addEventListener("click", function (e) {
