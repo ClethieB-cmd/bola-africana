@@ -418,6 +418,7 @@ module.exports = function (h) {
     ciGols: { pt: "gols", fr: "buts", en: "goals", ar: "الأهداف" },
     ciJogos: { pt: "jogos e período", fr: "matchs et période", en: "games and period", ar: "المباريات والفترة" },
     ciPremios: { pt: "prêmios", fr: "prix", en: "awards", ar: "الجوائز" },
+    ciPremiosExc: { pt: "prêmios, exceto os marcados", fr: "prix, sauf ceux marqués", en: "awards, except those marked", ar: "الجوائز، باستثناء المعلَّمة" },
     fc1: { pt: "Campeã", fr: "Champion", en: "Champions", ar: "البطل" }, fcW: { pt: "Campeã", fr: "Champion", en: "Champions", ar: "البطل" },
     fc2: { pt: "Vice", fr: "Finaliste", en: "Runners-up", ar: "الوصيف" }, fc3: { pt: "3º lugar", fr: "3e place", en: "Third", ar: "المركز الثالث" },
     fc4: { pt: "4º lugar", fr: "4e place", en: "Fourth", ar: "المركز الرابع" }, fcs: { pt: "Semifinal", fr: "Demi-finale", en: "Semi-final", ar: "نصف النهائي" },
@@ -577,7 +578,7 @@ module.exports = function (h) {
      Destaques: artilheiro num cartão e prêmios numa tabela Ano | Prêmio | Jogador, com os empates. Elenco separado por
      posição, cada grupo abrindo ao tocar. A conferência numa segunda fonte (selecoes-conferencia.js) aparece no pé de
      cada bloco; o que tem uma fonte só leva a marca "uma fonte". Nada é apagado: os dados são os mesmos do modelo antigo */
-  const MODELO = new Set(["CIV"]);
+  const MODELO = new Set(["CIV", "ALG", "EGY", "LBA", "MAR", "TUN"]);
   let CONF = { paises: {}, destaques: {} }, GRA = { paises: {} };
   try { CONF = require("./conteudo/selecoes-conferencia.js"); } catch (e) { /* sem conferência */ }
   try { GRA = require("./conteudo/selecoes-grandes.js"); } catch (e) { /* sem grandes nomes */ }
@@ -592,7 +593,8 @@ module.exports = function (h) {
     if (ok.length) p.push(`<span class="pc-conf-ok">${esc(T("pConfOk", { i: ok.join(", ") }))}</span>`);
     if (falta.length) p.push(`<span class="pc-conf-falta">${esc(T("pConfFalta", { i: falta.join(", ") }))}</span>`);
     if (c.nq && c.nq.length) p.push(`<span class="pc-conf-falta">${esc(T("pConfNq", { a: anosTxt(c.nq) }))}</span>`);
-    return `<p class="note pc-conf">${p.join(" ")} ${esc(T("pSegFonte", { f: "§" })).replace("§", linksF(c.fontes || []))}.</p>`;
+    const seg = (c.fontes || []).length ? ` ${esc(T("pSegFonte", { f: "§" })).replace("§", linksF(c.fontes))}.` : "";
+    return `<p class="note pc-conf">${p.join(" ")}${seg}</p>`;
   }
   function historiaNova(k, code) {
     const H = HIS[k], s = H.res[code];
@@ -646,14 +648,18 @@ module.exports = function (h) {
       <b class="pc-art-nome">${esc(art[0])}</b><span class="pc-art-s">${esc(T("pEmJogos", { j: art[2], p: art[3] }))}${artFalta("jogos")}</span></div>`
       : dl([[T("pArtilheiro"), semInfo()]])) : "";
     /* prêmios: Ano | Prêmio | Jogador; empate quando mais de um jogador dividiu o prêmio no mesmo ano */
+    /* prêmio conferido: premios true (todos), ou lista por tipo ("art") ou por [ano, tipo] */
+    const premOk = (ano, tipo) => !!conf && (conf.premios === true || (Array.isArray(conf.premios) && conf.premios.some((x) => x === tipo || (Array.isArray(x) && x[0] === ano && x[1] === tipo))));
     const linhas = prem.map(([ano, tipo, nome, , n]) => {
       const outros = todos.filter((p) => p[0] === ano && p[1] === tipo && p[2] !== nome);
       const emp = outros.length ? `<span class="pc-empate">${esc(outros.length <= 3 ? T("pEmpateCom", { n: outros.map((p) => `${p[2]} (${nomePais(p[3])})`).join(", ") }) : T("pEmpateN", { n: outros.length }))}</span>` : "";
-      return `<tr><td class="pc-n num">${ano}</td><td>${esc(T(PREMIO[tipo][fem ? 1 : 0]))}</td><td><b>${esc(nome)}</b>${n ? ` <span class="pc-gols">(${esc(T("pGolsN", { g: n }))})</span>` : ""}${emp}</td></tr>`;
+      return `<tr><td class="pc-n num">${ano}</td><td>${esc(T(PREMIO[tipo][fem ? 1 : 0]))}${conf && !premOk(ano, tipo) ? tagUma() : ""}</td><td><b>${esc(nome)}</b>${n ? ` <span class="pc-gols">(${esc(T("pGolsN", { g: n }))})</span>` : ""}${emp}</td></tr>`;
     });
     const tabela = linhas.length ? tabelaPc([[T("pAno"), "pc-n num"], [T("pPremio")], [T(fem ? "pJogadoraC" : "pJogadorC")]], linhas, 8) : semInfo();
     const fonte = k === "copa" ? [DES.fontes.copa, DES.fontes.copaPremios] : k === "copaf" ? [DES.fontes.copafPremios] : [DES.fontes[k]];
-    const pe = conf ? peConf({ ok: [...(conf.art ? conf.art.ok : []), ...(conf.premios && prem.length ? ["premios"] : [])], falta: conf.art ? conf.art.falta : [], fontes: conf.fontes }, ["gols", "jogos", "premios"]) : "";
+    const nOk = prem.filter(([ano, tipo]) => premOk(ano, tipo)).length;
+    const itPrem = !prem.length ? [[], []] : nOk === prem.length ? [["premios"], []] : nOk ? [["premiosExc"], []] : [[], ["premios"]];
+    const pe = conf ? peConf({ ok: [...(conf.art ? conf.art.ok : []), ...itPrem[0]], falta: [...(conf.art && (DES.artilheiro[k] || {})[code] ? conf.art.falta : []), ...itPrem[1]], fontes: conf.fontes }, ["gols", "jogos", "premios", "premiosExc"]) : "";
     return `${cartao}${dl([[T("pAssist"), semInfo()]])}<h4>${esc(T("pPremios"))}</h4>${tabela}${fonte.map((f) => fonteWiki(f, !!conf)).join("")}${pe}`;
   }
   /* elenco separado por posição: cada grupo abre ao tocar */
@@ -688,8 +694,8 @@ module.exports = function (h) {
       const cards = itens.map((p) => {
         const foto = p.foto && p.foto.src ? `<img class="pc-gn-foto" src="${esc(p.foto.src)}" alt="${esc(p.nome)}" width="72" height="72" loading="lazy">` : `<span class="pc-gn-foto pc-gn-sil" role="img" aria-label="${esc(T("pSilhueta"))}">${SILHUETA}</span>`;
         const cred = p.foto && p.foto.src ? `<span class="pc-gn-cred">${esc(T("pFotoCred", { a: p.foto.autor, l: p.foto.licenca }))} <a href="${esc(p.foto.link)}" rel="noopener">↗</a></span>` : "";
-        return `<li class="pc-gn">${foto}<b class="pc-gn-nome">${esc(p.nome)}</b><span class="pc-gn-pos">${esc(posNome(p.pos, fem))}</span>
-          <span class="pc-gn-anos">${esc(T("pNaSelecao", { a: p.anos || T("pSemInfoC") }))}</span><p class="pc-gn-feito">${esc(L(p.feito))}</p>
+        return `<li class="pc-gn">${foto}<b class="pc-gn-nome">${esc(p.nome)}</b>${p.pos ? `<span class="pc-gn-pos">${esc(posNome(p.pos, fem))}</span>` : ""}
+          <span class="pc-gn-anos">${p.anos ? esc(T("pNaSelecao", { a: "§" })).replace("§", `<bdi dir="ltr">${esc(p.anos)}</bdi>`) : esc(T("pNaSelecao", { a: T("pSemInfoC") }))}${p.anos && p.anosUma ? tagUma() : ""}</span><p class="pc-gn-feito">${esc(L(p.feito))}</p>
           <span class="pc-gn-f">${esc(T("pFontesC", { f: "§" })).replace("§", linksF(p.fontes))}</span>${cred}</li>`;
       }).join("");
       return `<div class="pc-gns" data-g="${fem ? "feminino" : "masculino"}"><h2 class="pc-gns-h">${esc(T(fem ? "pGrandesF" : "pGrandes"))}</h2><ul class="pc-gn-l">${cards}</ul></div>`;
